@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoswan AI &amp; Agent Frontier Wiki</title>
+  <meta name="description" content="关于 AI 与 Agent 前沿概念、架构模式、开源项目、学术论文与工程实践的结构化专题知识站。" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot"></span>
+        <span>Hoswan AI Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-link" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色 / 浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-container">
+    <section class="hero">
+      <span class="hero-badge">AI &amp; Agent Frontier Notes</span>
+      <h1>AI / Agent 前沿知识精选发布站</h1>
+      <p>
+        整理沉淀关于大模型、Agent Harness、Runtime 自进化、架构模式、代表论文与开源生态的结构化专题长文。每篇均按“第一性原理 × 行业全景 × 工程落地”交叉核验后发布。
+      </p>
+    </section>
+
+    <section>
+      <p class="section-label">Published Guides · 已发布专题</p>
+      <div class="card-grid">
+        <a class="guide-card" href="./rsi/">
+          <div class="guide-card-meta">
+            <span>2026-12-09</span>
+            <span>·</span>
+            <span class="tag-pill">RSI</span>
+            <span class="tag-pill">Harness Engineering</span>
+            <span class="tag-pill">Agent Runtime</span>
+            <span class="tag-pill">行业全景</span>
+          </div>
+          <h2>一文讲懂 RSI（Recursive Self-Improvement / 递归自我改进）</h2>
+          <p>
+            系统拆解 RSI 的本质与四层工程光谱（Agent Runtime / Harness / AI R&amp;D 加速 / 权重自演化），全景盘点 DeepMind、Meta FAIR、Anthropic、OpenAI、Sakana AI、Prime Intellect、7 个代表开源项目及 4 条顶会论文脉络的核心思想、当前阶段与暴露问题，并给出工程落地顺序与 5 条安全红线。
+          </p>
+          <span class="guide-card-cta">阅读全文 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Published from Hoswan's Personal Knowledge Harness · Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    function updateBtn() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '切换浅色' : '切换深色';
+    }
+    updateBtn();
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = dark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateBtn();
+    });
+  </script>
+</body>
+</html>
