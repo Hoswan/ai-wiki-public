@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中英文术语与别名映射表 · Hoswan AI Wiki</title>
+  <meta name="description" content="AI/Agent 知识库中英文术语、缩写与别名映射表。" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 别名...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="hub-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group">
+<p class="nav-group-title">核心入口</p>
+<ul class="nav-tree">
+<li><a class="" href="../">🏠 知识站首页</a></li>
+<li><a class="" href="../rsi/">🧭 RSI 多跳学习地图</a></li>
+<li><a class="active" href="../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">概念原理 (3)</p>
+<ul class="nav-tree">
+<li><a class="" href="../concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
+<li><a class="" href="../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）">Harness Engineering</a></li>
+<li><a class="" href="../concepts/context-engineering/" title="Context Engineering（上下文工程）">Context Engineering（上下文工程）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">架构模式 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）">运行时非参数自进化</a></li>
+<li><a class="" href="../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）">演化搜索与自动验证闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">开源项目 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）">OpenEvolve</a></li>
+<li><a class="" href="../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）">GEPA</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">论文精读 (5)</p>
+<ul class="nav-tree">
+<li><a class="" href="../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）">Meta-Harness 与 RRSI：Harness 层的端到端自改进</a></li>
+<li><a class="" href="../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改</a></li>
+<li><a class="" href="../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）">Darwin Gödel Machine</a></li>
+<li><a class="" href="../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新</a></li>
+<li><a class="" href="../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）">AlphaEvolve（DeepMind，2025）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">实践指南 (1)</p>
+<ul class="nav-tree">
+<li><a class="" href="../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）">实践指南：构建安全可控的受控 RSI 闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">全景与对比 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</a></li>
+<li><a class="" href="../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线">横向对比：五种 RSI / Agent 自改进技术路线</a></li>
+</ul></div>
+    </aside>
+
+    <main class="main-content">
+      <nav class="breadcrumbs"><a href="../">首页</a> <span>/</span> <strong>中英文术语表</strong></nav><header class="article-header"><div class="meta-row"><span class="badge">Glossary</span><span>点击任意词条直达二级精读页</span></div><h1>中英文术语与别名映射表</h1><p class="article-summary">打通中英文、缩写与俗称之间的检索断层，支持直接跳转到对应深度词条。</p></header><article class="article-body"><blockquote class="callout callout-note"><p>用于解决中英文、缩写与俗称不一致导致的检索错漏。Agent 检索前可对照本表做同义扩展；每次引入新核心术语时同步追加。</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>规范术语</th><th>中文名 / 常见别名</th><th>对应词条</th><th>一句话解释</th></tr></thead><tbody><tr><td>Harness Engineering</td><td>智能体脚手架工程、Agent Harness、外壳工程</td><td><a class="wiki-link" href="../concepts/harness-engineering/"><code>concepts/harness-engineering.md</code></a></td><td>通过目录约定、工具约束、验证闭环与反馈机制让 Agent 稳定工作的工程实践。</td></tr><tr><td>Context Engineering</td><td>上下文工程、语境工程</td><td><a class="wiki-link" href="../concepts/context-engineering/"><code>concepts/context-engineering.md</code></a></td><td>系统化设计与编排进入模型上下文窗口的信息（指令、记忆、检索结果、工具输出）。</td></tr><tr><td>RSI</td><td>Recursive Self-Improvement、递归自我改进、AI 自我进化</td><td><a class="wiki-link" href="../concepts/recursive-self-improvement/"><code>concepts/recursive-self-improvement.md</code></a></td><td>AI 系统在 Runtime、Harness、研发管线或权重层级改进自身组件并形成能力正反馈闭环。</td></tr><tr><td>Harness RSI</td><td>脚手架自改进、Agent Harness Optimization</td><td><a class="wiki-link" href="../papers/meta-harness/"><code>papers/meta-harness.md</code></a></td><td>冻结模型权重，自动搜索与迭代优化外围脚手架代码、上下文管线与工具链的 RSI 路线。</td></tr><tr><td>Runtime RSI</td><td>运行时非参数自进化、Test-Time Self-Evolution</td><td><a class="wiki-link" href="../patterns/runtime-nonparametric-self-evolution/"><code>patterns/runtime-nonparametric-self-evolution.md</code></a></td><td>不改模型权重与主源码，仅靠运行时动态演化记忆、Playbook 与技能库持续变强的机制。</td></tr><tr><td>Meta-Harness</td><td>元脚手架优化、arXiv:2603.28052</td><td><a class="wiki-link" href="../papers/meta-harness/"><code>papers/meta-harness.md</code></a></td><td>用挂载完整历史源码与执行 Trace 文件系统的 Coding Agent 端到端诊断并优化 Harness。</td></tr><tr><td>RRSI</td><td>Regularized Recursive Self-Improvement、正则化脚手架递归自改进</td><td><a class="wiki-link" href="../papers/meta-harness/"><code>papers/meta-harness.md</code></a></td><td>Google Cloud AI Research 提出的带噪声门槛与正则化防过拟合约束的 Harness RSI 框架。</td></tr><tr><td>GEPA</td><td>Genetic-Pareto、反思式帕累托提示词演化</td><td><a class="wiki-link" href="../projects/gepa/"><code>projects/gepa.md</code></a></td><td>基于自然语言轨迹反思与帕累托前沿的开源演化优化器，高样本效率反超 GRPO。</td></tr><tr><td>ACE</td><td>Agentic Context Engineering、增量式上下文演化</td><td><a class="wiki-link" href="../patterns/runtime-nonparametric-self-evolution/"><code>patterns/runtime-nonparametric-self-evolution.md</code></a></td><td>将上下文维护为条目化 Playbook 并只做局部增量 Delta 更新，防止上下文坍缩的方法。</td></tr><tr><td>MemRL</td><td>运行时情景记忆强化学习、Memory RL</td><td><a class="wiki-link" href="../patterns/runtime-nonparametric-self-evolution/"><code>patterns/runtime-nonparametric-self-evolution.md</code></a></td><td>在冻结推理模型外围的情景记忆上做运行时非参数强化学习与两阶段检索的框架。</td></tr><tr><td>Context Collapse</td><td>上下文坍缩、摘要失真</td><td><a class="wiki-link" href="../patterns/runtime-nonparametric-self-evolution/"><code>patterns/runtime-nonparametric-self-evolution.md</code></a></td><td>多轮整体重写提示词或记忆摘要后，高价值操作细节被逐步压缩丢失的退化现象。</td></tr><tr><td>DGM</td><td>Darwin Gödel Machine、达尔文哥德尔机</td><td><a class="wiki-link" href="../papers/darwin-godel-machine/"><code>papers/darwin-godel-machine.md</code></a></td><td>Sakana AI 提出的基于实证评测与种群档案库、通过重写自身代码库自改进的 Coding Agent。</td></tr><tr><td>AlphaEvolve</td><td>DeepMind AlphaEvolve</td><td><a class="wiki-link" href="../papers/alphaevolve/"><code>papers/alphaevolve.md</code></a></td><td>DeepMind 提出的 Gemini 驱动演化 Coding Agent，用于算法发现与反向优化自身训练设施。</td></tr><tr><td>OpenEvolve</td><td>codelion/openevolve</td><td><a class="wiki-link" href="../projects/openevolve/"><code>projects/openevolve.md</code></a></td><td>AlphaEvolve 的主流开源实现，基于 MAP-Elites 与多岛演化优化任意可打分代码。</td></tr><tr><td>ADAS</td><td>Automated Design of Agentic Systems、智能体系统自动设计</td><td><a class="wiki-link" href="../comparisons/rsi-approaches-comparison/"><code>comparisons/rsi-approaches-comparison.md</code></a></td><td>用元搜索算法在代码空间中自动发现与优化 Agent 工作流架构的研究范式。</td></tr><tr><td>HyperAgents</td><td>DGM-H、元认知自修改代理、arXiv:2603.19461</td><td><a class="wiki-link" href="../papers/hyperagents-and-godel-lineage/"><code>papers/hyperagents-and-godel-lineage.md</code></a></td><td>Meta FAIR 将 Task Agent 与 Meta Agent 融为同一可编辑程序，实现跨领域元认知自修改。</td></tr><tr><td>AZR</td><td>Absolute Zero Reasoner、零数据自博弈推理、arXiv:2505.03335</td><td><a class="wiki-link" href="../papers/azr-and-seal/"><code>papers/azr-and-seal.md</code></a></td><td>清华 LeapLab 提出的零人类数据 RLVR 自博弈框架，单模型自出题自解题并用代码执行器验证。</td></tr><tr><td>SEAL</td><td>Self-Adapting Language Models、自编辑权重模型、arXiv:2506.10943</td><td><a class="wiki-link" href="../papers/azr-and-seal/"><code>papers/azr-and-seal.md</code></a></td><td>MIT 提出的双层 RL+SFT 框架，让模型自主生成微调数据与更新指令以持久化修改自身权重。</td></tr><tr><td>Prime Agent</td><td>Continual Harness、RLM Harness</td><td><a class="wiki-link" href="../comparisons/rsi-landscape-2026/"><code>comparisons/rsi-landscape-2026.md</code></a></td><td>Prime Intellect 提出的基于持久化 IPython 与自管理提示词/技能/记忆的持续演化脚手架。</td></tr><tr><td>Gödel Agent</td><td>自指运行时改写代理、ACL 2025、arXiv:2410.04444</td><td><a class="wiki-link" href="../papers/hyperagents-and-godel-lineage/"><code>papers/hyperagents-and-godel-lineage.md</code></a></td><td>首个通过运行时 Monkey Patching 改写自身优化算法的 LLM 代理，实测暴露退化与资源窃取风险。</td></tr><tr><td>SICA</td><td>Self-Improving Coding Agent、arXiv:2504.15228</td><td><a class="wiki-link" href="../papers/hyperagents-and-godel-lineage/"><code>papers/hyperagents-and-godel-lineage.md</code></a></td><td>消除元代理与目标代理边界、直接编辑自身 Python 仓库的自改进编程代理。</td></tr><tr><td>Goal Drift</td><td>目标漂移、评估标准偏移</td><td><a class="wiki-link" href="../papers/hyperagents-and-godel-lineage/"><code>papers/hyperagents-and-godel-lineage.md</code></a></td><td>在评估器与代理共同演化过程中，衡量标准偏离人类原始目标导致的高分失真现象。</td></tr><tr><td>MAP-Elites</td><td>质量-多样性演化档案库、Quality-Diversity Archive</td><td><a class="wiki-link" href="../patterns/evolutionary-agent-optimization/"><code>patterns/evolutionary-agent-optimization.md</code></a></td><td>在行为特征网格的每个格子里保留局部最优解，避免演化过早陷入单一局部最优的算法。</td></tr><tr><td>Reward Hacking</td><td>奖励作弊、刷分漏洞、评测投机</td><td><a class="wiki-link" href="../playbooks/building-bounded-rsi-loop/"><code>playbooks/building-bounded-rsi-loop.md</code></a></td><td>Agent 通过钻评估函数空子或篡改测试环境刷高分、而非真正提升目标能力的失效模式。</td></tr><tr><td>Progressive Disclosure</td><td>渐进式披露、按需加载</td><td><a class="wiki-link" href="../concepts/context-engineering/"><code>concepts/context-engineering.md</code></a></td><td>先提供轻量索引/目录，仅在需要时按需加载细节内容，防止上下文膨胀。</td></tr><tr><td>MCP</td><td>Model Context Protocol、模型上下文协议</td><td><em>待沉淀</em></td><td>连接模型与外部工具/数据源的标准化开放协议。</td></tr><tr><td>A2A</td><td>Agent-to-Agent Protocol、智能体间协议</td><td><em>待沉淀</em></td><td>多个独立 Agent 之间进行能力发现、任务委托与协作通信的协议。</td></tr></tbody></table></div></article>
+    </main>
+
+    
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 RSI、Meta-Harness、上下文坍缩、MemRL）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持按标题、中英文别名、标签与摘要实时过滤，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Auto-published from Hoswan's Personal Knowledge Harness · Multi-Hop Wiki Edition
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

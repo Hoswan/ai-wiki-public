@@ -1,6 +1,7 @@
-# AI & Agent Frontier Wiki (Public)
+# Hoswan AI & Agent Frontier Wiki (Public)
 
-Hoswan 的 AI / Agent 前沿知识库公开发布站（由私有知识 Harness 沉淀并定期精选发布）。
+由私有知识 Harness 工程的 `harness/scripts/publish_site.py` 自动编译发布的多跳结构化 Wiki 站点。
 
-- **在线站点首页**：https://hoswan.github.io/ai-wiki-public/
-- **最新深度专题**：[一文讲懂 RSI（Recursive Self-Improvement / 递归自我改进）](https://hoswan.github.io/ai-wiki-public/rsi/)
+- **知识站首页**：https://hoswan.github.io/ai-wiki-public/
+- **RSI 6 站多跳学习地图**：https://hoswan.github.io/ai-wiki-public/rsi/
+- **中英文术语映射表**：https://hoswan.github.io/ai-wiki-public/glossary/

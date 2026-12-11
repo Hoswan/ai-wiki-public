@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026） · Hoswan AI Wiki</title>
+  <meta name="description" content="深度拆解 2026 年 Harness RSI 双标杆：Meta-Harness 通过挂载无损历史源码与 Trace 文件系统实现 10M Token 级诊断式优化；RRSI 引入信噪比门槛与正则化约束解决脚手架过拟合。" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 别名...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group">
+<p class="nav-group-title">核心入口</p>
+<ul class="nav-tree">
+<li><a class="" href="../../">🏠 知识站首页</a></li>
+<li><a class="" href="../../rsi/">🧭 RSI 多跳学习地图</a></li>
+<li><a class="" href="../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">概念原理 (3)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
+<li><a class="" href="../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）">Harness Engineering</a></li>
+<li><a class="" href="../../concepts/context-engineering/" title="Context Engineering（上下文工程）">Context Engineering（上下文工程）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">架构模式 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）">运行时非参数自进化</a></li>
+<li><a class="" href="../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）">演化搜索与自动验证闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">开源项目 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）">OpenEvolve</a></li>
+<li><a class="" href="../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）">GEPA</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">论文精读 (5)</p>
+<ul class="nav-tree">
+<li><a class="active" href="../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）">Meta-Harness 与 RRSI：Harness 层的端到端自改进</a></li>
+<li><a class="" href="../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改</a></li>
+<li><a class="" href="../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）">Darwin Gödel Machine</a></li>
+<li><a class="" href="../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新</a></li>
+<li><a class="" href="../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）">AlphaEvolve（DeepMind，2025）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">实践指南 (1)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）">实践指南：构建安全可控的受控 RSI 闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">全景与对比 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</a></li>
+<li><a class="" href="../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线">横向对比：五种 RSI / Agent 自改进技术路线</a></li>
+</ul></div>
+    </aside>
+
+    <main class="main-content">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="../../">首页</a> <span>/</span> <a href="../../rsi/">RSI 学习地图</a> <span>/</span> <span>论文精读</span> <span>/</span> <strong>Meta-Harness 与 RRSI：Harness 层的端到端自改进</strong></nav><header class="article-header"><div class="meta-row"><span class="badge">论文精读</span><span class="badge badge-status">成熟常青</span><span>更新于 2026-12-11</span><span class="tag-pill">#paper</span><span class="tag-pill">#rsi</span><span class="tag-pill">#harness</span><span class="tag-pill">#evolution</span><span class="tag-pill">#context-engineering</span></div><h1>Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）</h1><p class="article-summary">深度拆解 2026 年 Harness RSI 双标杆：Meta-Harness 通过挂载无损历史源码与 Trace 文件系统实现 10M Token 级诊断式优化；RRSI 引入信噪比门槛与正则化约束解决脚手架过拟合。</p><p class="aliases-row"><strong>别名：</strong>Meta-Harness · RRSI · Harness RSI · arXiv:2603.28052 · arXiv:2609.24972</p></header><article class="article-body"><ul><li><strong>论文 1（Meta-Harness）</strong>：<a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">arXiv:2603.28052</a> — <em>Meta-Harness: End-to-End Optimization of Model Harnesses</em>（Yoonho Lee, Omar Khattab 等，Stanford / KRAFTON / MIT，2026 年 3 月）</li><li><strong>论文 2（RRSI）</strong>：<a href="https://arxiv.org/abs/2609.24972" target="_blank" rel="noopener">arXiv:2609.24972</a> — <em>RRSI: Regularized Recursive Self-Improvement of Agent Harnesses</em>（Google Cloud AI Research / UNC，2026 年 9 月，开源：<a href="https://github.com/google-research/rrsi" target="_blank" rel="noopener">google-research/rrsi</a>）</li><li><strong>理论综述</strong>：Lilian Weng（2026.07）<a href="https://lilianweng.github.io/posts/2026-07-04-harness/" target="_blank" rel="noopener"><em>Harness Engineering for Self-Improvement</em></a></li></ul>
+<h2 id="sec-1">一、核心痛点：为什么过去的自动 Agent 优化器总是撞墙？</h2>
+<p>2026 年业界已经明确：<strong>决定一个 Agent 真实战力的，往往不是把模型从 A 换成 B，而是决定模型“存什么、查什么、看什么、怎么调用工具”的 Harness 代码</strong>。但在 Meta-Harness 与 RRSI 出现前，自动优化 Harness 卡在两道墙上：</p>
+<ol><li><strong>诊断信息瓶颈（Lossy Compression Bottleneck）</strong>：以往优化器把几十轮历史尝试压缩成“一个标量分数 + 一段不超过 26K Token 的摘要”塞进 Prompt，Proposer 看不到失败现场的真实调用栈，只能像瞎子摸象一样盲猜改法；</li><li><strong>脚手架过拟合（Harness Overfitting）</strong>：在有限测试题上迭代 20 轮后，优化器往往长出一堆针对特定题目的 <code>if-else</code> 补丁，训练集分数飙升、换到真实未见任务立刻崩盘。</li></ol>
+<hr />
+<h2 id="sec-2">二、Meta-Harness 深度拆解：用“无损实验文件系统”打破信息瓶颈</h2>
+<p>Meta-Harness 的名字极其贴切——它本身就是一个 <strong>“用来优化 Harness 的外层 Harness”</strong>。它不设计复杂的黑盒搜索公式，而是直接把<strong>完整的历史实验文件系统 $\mathcal{D}$</strong> 挂载给一个 Coding Agent Proposer：</p>
+<h3 id="sec-3">1. 持续增长的诊断文件系统结构 $\mathcal{D}$</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>experiment_workspace/                # Growing Filesystem D (只增不删，无损留存)
+├── leaderboard.json                 # 所有历史候选 Harness 的多维分数总表
+├── cand_001/
+│   ├── harness.py                   # 完整候选脚手架源码（存储/检索/上下文/工具编排）
+│   ├── scores.json                  # 分任务得分、延迟、Token 消耗
+│   └── traces/                      # 每个评测样本的完整原始执行日志（Prompt/工具返回/报错栈）
+│       ├── task_014_fail.jsonl
+│       └── ...
+├── cand_002/
+...</code></pre></div>
+<h3 id="sec-4">2. Algorithm 1：Meta-Harness 外循环伪代码</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code># Meta-Harness Outer Loop (Algorithm 1 概念还原)
+def meta_harness_search(tasks_dev, base_model_M, coding_proposer_P, seed_harnesses, N):
+    D = initialize_filesystem(seed_harnesses)
+    for h in seed_harnesses:
+        scores, traces = evaluate_in_sandbox(h, base_model_M, tasks_dev)
+        D.log_candidate(h.source, scores, traces)
+
+    for step in range(N):
+        # 关键创新：不强行把历史塞进 Prompt！
+        # 让 Coding Agent Proposer 自己用 grep / cat / ls 翻阅文件系统 D：
+        # 1) 对比高分与低分候选的源码差异
+        # 2) 深挖失败样本的原始 Trace，定位哪一行上下文/检索决策导致失败
+        # 3) 综合多个历史分支的优点，提出新候选代码 h_new
+        h_new = coding_proposer_P.inspect_and_propose(filesystem=D)
+
+        scores, traces = evaluate_in_sandbox(h_new, base_model_M, tasks_dev)
+        D.log_candidate(h_new.source, scores, traces)
+
+    # 最终仅在盲测留出集（Hold-out Test Set）上验收胜出 Harness
+    return select_best_harness(D)</code></pre></div>
+<h3 id="sec-5">3. 为什么这个设计威力如此惊人？</h3>
+<ul><li><strong>信息带宽跨越两个数量级</strong>：Proposer 可以按需触达高达 <strong>10M Token 级别的原始诊断上下文</strong>（而此前的自动优化方法最多仅约 26K Token 的有损摘要）；</li><li><strong>实证数据</strong>：<ul><li>在在线文本与上下文管理基准上，自动发现的 Harness 比当时最强手工上下文管理系统高出 <strong>+7.7 个百分点</strong>，同时<strong>上下文 Token 消耗降低 4 倍</strong>；</li><li>同一套自动搜出的 Harness 在 <strong>200 道 IMO 级别难题</strong>上，跨 <strong>5 个完全未见过的留出模型</strong>平均仍带来 <strong>+4.7 个百分点</strong> 的稳定提升，证明高质量 Harness 捕获的是通用信息组织规律，而不只是讨好单一模型；</li><li>在 Coding Agent 基准上，通过搜索 Harness 代码同样大幅拉升同一底座模型的表现（如在 Claude Haiku 4.5 上从 Claude Code 的 <code>27.5%</code> 拉升至 <code>37.6%</code>）。</li></ul></li></ul>
+<hr />
+<h2 id="sec-6">三、RRSI 深度拆解：给递归脚手架自改加上“正则化闸门”</h2>
+<p>Google Cloud AI Research 在半年后发表的 <strong>RRSI（<code>arXiv:2609.24972</code>）</strong> 瞄准了 Harness RSI 落地生产时最头疼的问题——<strong>评测噪声与过拟合</strong>。</p>
+<h3 id="sec-7">核心机制</h3>
+<ol><li><strong>显著性噪声门槛（Noise-Margin Acceptance）</strong>：LLM Agent 评测本身存在采样方差，RRSI 拒绝“涨了 0.5 分就盲目合入”，只接受<strong>统计增益显著超过评测噪声</strong>的改动；</li><li><strong>结构正则化（Regularization）</strong>：对脚手架改动施加复杂度与泛化约束，抑制代码越改越臃肿、越改越特化；</li><li><strong>强制配对可复现环境（RL Gym + Automatic Checks）</strong>：作者与业界复现（如 Toloka 的客服 Agent 实验）共同强调——优化器本身只是引擎，<strong>你搭建的仿真任务环境与自动校验器质量，直接封死了 RRSI 能挖出的收益上限</strong>。</li></ol>
+<h3 id="sec-8">关键实证与诚实边界</h3>
+<ul><li>在编程、Agentic Workspace 与工程设计等 <strong>8 个基准</strong>上均获得 <strong>+1.1 ~ +6.0 个百分点</strong>的留出集泛化增益；</li><li>在真实客服工单 Agent 实验中，RRSI 式闭环把较弱模型在盲测留出集上的通过率从 <strong>56% 提至 69%</strong>，直接抹平了它与更强旗舰模型之间一半的差距（增益主要来自更严谨的工单处理纪律）；</li><li><strong>极其重要的边界警告</strong>：客服域搜出来的 Harness 增益<strong>并不会自动迁移到第二个完全不同的业务域</strong>（虽然也没造成负面伤害）。换言之，<strong>通用推理/上下文 Harness 可以跨模型迁移，但垂直业务 Harness 仍需要按域独立优化</strong>。</li></ul>
+<hr />
+<h2 id="sec-9">四、给工程实践的核心启发</h2>
+<ol><li><strong>文件系统 + 原始 Trace 是最佳优化底座</strong>：千万不要把 Agent 运行日志只存成一个干巴巴的准确率数字！把每次评测的源码版本、分数、完整失败 Trace 按目录落盘，任何强 Coding Agent 用 <code>rg</code> 扫一遍就能直接定位根因——这与本私有知识库的 <a class="wiki-link" href="../../concepts/harness-engineering/">Harness Engineering</a> 理念完全同构。</li><li><strong>先投资 Eval Gym，再开自动优化循环</strong>：如果没有可复现沙箱、足够样本量来压低方差、以及严格的盲测留出集，跑 Meta-Harness / RRSI 只会把过拟合放大 10 倍。</li></ol>
+<h2 id="sec-10">关联条目</h2>
+<ul><li><a class="wiki-link" href="../../concepts/recursive-self-improvement/">Recursive Self-Improvement（RSI）</a></li><li><a class="wiki-link" href="../../concepts/harness-engineering/">Harness Engineering（智能体脚手架工程）</a></li><li><a class="wiki-link" href="../../patterns/evolutionary-agent-optimization/">演化搜索与自动验证闭环</a></li><li><a class="wiki-link" href="../../papers/darwin-godel-machine/">Darwin Gödel Machine（DGM）论文精读</a></li><li><a class="wiki-link" href="../../papers/hyperagents-and-godel-lineage/">Gödel 谱系与 HyperAgents 论文精读</a></li><li><a class="wiki-link" href="../../projects/gepa/">GEPA 开源项目拆解</a></li><li><a class="wiki-link" href="../../comparisons/rsi-approaches-comparison/">横向对比：五种 RSI / 自改进技术路线</a></li></ul></article><nav class="stepper" aria-label="学习路径导航"><a class="step-card" href="../../patterns/evolutionary-agent-optimization/"><span class="step-dir">← 学习路径上一站</span><span class="step-title">演化搜索与自动验证闭环（Evolutionary Agent Optimization）</span></a><a class="step-card next" href="../../papers/darwin-godel-machine/"><span class="step-dir">学习路径下一站 →</span><span class="step-title">Darwin Gödel Machine（DGM，2025）</span></a></nav><section class="graph-panel" aria-label="双向知识图谱"><div class="graph-section"><p class="graph-heading">🔗 延伸阅读 · 下一跳 (8)</p><div class="mini-grid"><a class="mini-card" href="../../comparisons/rsi-approaches-comparison/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">横向对比：五种 RSI / Agent 自改进技术路线</span><p class="mini-card-desc">全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。</p></a><a class="mini-card" href="../../concepts/harness-engineering/"><span class="mini-card-cat">概念原理</span><span class="mini-card-title">Harness Engineering（智能体脚手架工程）</span><p class="mini-card-desc">通过模型外围的目录结构、指令路由、工具约束与确定性验证闭环，让 AI Agent 稳定可靠地完成复杂任务的工程方法。</p></a><a class="mini-card" href="../../concepts/recursive-self-improvement/"><span class="mini-card-cat">概念原理</span><span class="mini-card-title">Recursive Self-Improvement（RSI / 递归自我改进）</span><p class="mini-card-desc">AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。</p></a><a class="mini-card" href="../../papers/darwin-godel-machine/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">Darwin Gödel Machine（DGM，2025）</span><p class="mini-card-desc">Sakana AI 提出用“达尔文式开放演化 + 实证基准验证”替代不可解的形式化证明，让 Coding Agent 通过重写自身代码库将 SWE-bench 从 20.0% 提升至 50.0%。</p></a><a class="mini-card" href="../../papers/hyperagents-and-godel-lineage/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）</span><p class="mini-card-desc">沿着 Schmidhuber 哥德尔机 → Gödel Agent → SICA → DGM → Meta FAIR HyperAgents 的演进主线，拆解“让 Agent 不仅改任务解法，还改写自己的改进算法”的核心机制与真实安全失控案例。</p></a><a class="mini-card" href="../../patterns/evolutionary-agent-optimization/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">演化搜索与自动验证闭环（Evolutionary Agent Optimization）</span><p class="mini-card-desc">将 LLM 代码/脚手架变异、种群档案库（Archive / MAP-Elites）与沙箱确定性验证器结合，实现受控递归自我改进的核心架构模式。</p></a><a class="mini-card" href="../../patterns/runtime-nonparametric-self-evolution/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">运行时非参数自进化（Runtime Non-Parametric Self-Evolution）</span><p class="mini-card-desc">冻结基础模型权重与主程序代码，通过在 Agent Runtime 层持续演化情景记忆（MemRL 两阶段效用检索）、增量式策略手册（ACE 三角色 Delta 更新）与技能编译，实现在线低成本自我改进。</p></a><a class="mini-card" href="../../projects/gepa/"><span class="mini-card-cat">开源项目</span><span class="mini-card-title">GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）</span><p class="mini-card-desc">基于自然语言轨迹反思与实例级帕累托前沿的开源演化优化器（已原生集成 dspy.GEPA），用高达 35 倍更少的 rollout 在多项任务上超越权重强化学习 GRPO。</p></a></div></div><div class="graph-section"><p class="graph-heading">↩ 被谁引用 · 反向链接 (8)</p><div class="mini-grid"><a class="mini-card" href="../../comparisons/rsi-approaches-comparison/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">横向对比：五种 RSI / Agent 自改进技术路线</span><p class="mini-card-desc">全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。</p></a><a class="mini-card" href="../../comparisons/rsi-landscape-2026/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</span><p class="mini-card-desc">系统盘点 2025–2026 年探索 RSI 的头部公司（Meta FAIR、DeepMind、Anthropic、OpenAI、Sakana AI、Prime Intellect）、代表开源项目与里程碑论文，逐一拆解其核心思想、实证阶段与暴露问题。</p></a><a class="mini-card" href="../../concepts/recursive-self-improvement/"><span class="mini-card-cat">概念原理</span><span class="mini-card-title">Recursive Self-Improvement（RSI / 递归自我改进）</span><p class="mini-card-desc">AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。</p></a><a class="mini-card" href="../../papers/azr-and-seal/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）</span><p class="mini-card-desc">深度拆解权重侧 RSI 的两条代表性学术路线：清华 LeapLab 的 Absolute Zero（零人类数据自博弈 RLVR）与 MIT 的 SEAL（双层 RL+SFT 让模型生成 Self-Edits 持久化更新自身权重）。</p></a><a class="mini-card" href="../../papers/darwin-godel-machine/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">Darwin Gödel Machine（DGM，2025）</span><p class="mini-card-desc">Sakana AI 提出用“达尔文式开放演化 + 实证基准验证”替代不可解的形式化证明，让 Coding Agent 通过重写自身代码库将 SWE-bench 从 20.0% 提升至 50.0%。</p></a><a class="mini-card" href="../../patterns/runtime-nonparametric-self-evolution/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">运行时非参数自进化（Runtime Non-Parametric Self-Evolution）</span><p class="mini-card-desc">冻结基础模型权重与主程序代码，通过在 Agent Runtime 层持续演化情景记忆（MemRL 两阶段效用检索）、增量式策略手册（ACE 三角色 Delta 更新）与技能编译，实现在线低成本自我改进。</p></a><a class="mini-card" href="../../projects/gepa/"><span class="mini-card-cat">开源项目</span><span class="mini-card-title">GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）</span><p class="mini-card-desc">基于自然语言轨迹反思与实例级帕累托前沿的开源演化优化器（已原生集成 dspy.GEPA），用高达 35 倍更少的 rollout 在多项任务上超越权重强化学习 GRPO。</p></a><a class="mini-card" href="../../projects/openevolve/"><span class="mini-card-cat">开源项目</span><span class="mini-card-title">OpenEvolve（AlphaEvolve 开源演化 Coding Agent）</span><p class="mini-card-desc">DeepMind AlphaEvolve 的主流开源实现（7,600+ Stars），内置 MAP-Elites、多岛演化、级联评估器与 EVOLVE-BLOCK 边界标记，支持任意 OpenAI 兼容模型自动演化可打分代码。</p></a></div></div></section>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本页目录"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a class="" href="#sec-1">一、核心痛点：为什么过去的自动 Agent 优化器总是撞墙？</a></li><li><a class="" href="#sec-2">二、Meta-Harness 深度拆解：用“无损实验文件系统”打破信息瓶颈</a></li><li><a class="toc-sub" href="#sec-3">1. 持续增长的诊断文件系统结构 $\mathcal{D}$</a></li><li><a class="toc-sub" href="#sec-4">2. Algorithm 1：Meta-Harness 外循环伪代码</a></li><li><a class="toc-sub" href="#sec-5">3. 为什么这个设计威力如此惊人？</a></li><li><a class="" href="#sec-6">三、RRSI 深度拆解：给递归脚手架自改加上“正则化闸门”</a></li><li><a class="toc-sub" href="#sec-7">核心机制</a></li><li><a class="toc-sub" href="#sec-8">关键实证与诚实边界</a></li><li><a class="" href="#sec-9">四、给工程实践的核心启发</a></li><li><a class="" href="#sec-10">关联条目</a></li></ul></aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 RSI、Meta-Harness、上下文坍缩、MemRL）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持按标题、中英文别名、标签与摘要实时过滤，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Auto-published from Hoswan's Personal Knowledge Harness · Multi-Hop Wiki Edition
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <script type="module" src="../../assets/app.js"></script>
+</body>
+</html>

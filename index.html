@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoswan AI &amp; Agent Frontier Wiki</title>
-  <meta name="description" content="关于 AI 与 Agent 前沿概念、架构模式、开源项目、学术论文与工程实践的结构化专题知识站。" />
+  <title>首页 · Hoswan AI Wiki</title>
+  <meta name="description" content="Hoswan 的 AI/Agent 前沿结构化多跳 Wiki 知识站。" />
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,69 +17,127 @@
     })();
   </script>
 </head>
-<body>
+<body data-root="./">
+  <div id="reading-progress"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./">
-        <span class="brand-dot"></span>
-        <span>Hoswan AI Wiki</span>
-      </a>
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="./">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
       <div class="topbar-actions">
-        <a class="nav-link" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色 / 浅色</button>
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 别名...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="./rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="./glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
       </div>
     </div>
   </header>
 
-  <main class="home-container">
-    <section class="hero">
-      <span class="hero-badge">AI &amp; Agent Frontier Notes</span>
-      <h1>AI / Agent 前沿知识精选发布站</h1>
-      <p>
-        整理沉淀关于大模型、Agent Harness、Runtime 自进化、架构模式、代表论文与开源生态的结构化专题长文。每篇均按“第一性原理 × 行业全景 × 工程落地”交叉核验后发布。
-      </p>
-    </section>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <section>
-      <p class="section-label">Published Guides · 已发布专题</p>
-      <div class="card-grid">
-        <a class="guide-card" href="./rsi/">
-          <div class="guide-card-meta">
-            <span>2026-12-09</span>
-            <span>·</span>
-            <span class="tag-pill">RSI</span>
-            <span class="tag-pill">Harness Engineering</span>
-            <span class="tag-pill">Agent Runtime</span>
-            <span class="tag-pill">行业全景</span>
-          </div>
-          <h2>一文讲懂 RSI（Recursive Self-Improvement / 递归自我改进）</h2>
-          <p>
-            系统拆解 RSI 的本质与四层工程光谱（Agent Runtime / Harness / AI R&amp;D 加速 / 权重自演化），全景盘点 DeepMind、Meta FAIR、Anthropic、OpenAI、Sakana AI、Prime Intellect、7 个代表开源项目及 4 条顶会论文脉络的核心思想、当前阶段与暴露问题，并给出工程落地顺序与 5 条安全红线。
-          </p>
-          <span class="guide-card-cta">阅读全文 →</span>
-        </a>
+  <div class="hub-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group">
+<p class="nav-group-title">核心入口</p>
+<ul class="nav-tree">
+<li><a class="active" href="./">🏠 知识站首页</a></li>
+<li><a class="" href="./rsi/">🧭 RSI 多跳学习地图</a></li>
+<li><a class="" href="./glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">概念原理 (3)</p>
+<ul class="nav-tree">
+<li><a class="" href="./concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
+<li><a class="" href="./concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）">Harness Engineering</a></li>
+<li><a class="" href="./concepts/context-engineering/" title="Context Engineering（上下文工程）">Context Engineering（上下文工程）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">架构模式 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="./patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）">运行时非参数自进化</a></li>
+<li><a class="" href="./patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）">演化搜索与自动验证闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">开源项目 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="./projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）">OpenEvolve</a></li>
+<li><a class="" href="./projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）">GEPA</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">论文精读 (5)</p>
+<ul class="nav-tree">
+<li><a class="" href="./papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）">Meta-Harness 与 RRSI：Harness 层的端到端自改进</a></li>
+<li><a class="" href="./papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改</a></li>
+<li><a class="" href="./papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）">Darwin Gödel Machine</a></li>
+<li><a class="" href="./papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新</a></li>
+<li><a class="" href="./papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）">AlphaEvolve（DeepMind，2025）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">实践指南 (1)</p>
+<ul class="nav-tree">
+<li><a class="" href="./playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）">实践指南：构建安全可控的受控 RSI 闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">全景与对比 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="./comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</a></li>
+<li><a class="" href="./comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线">横向对比：五种 RSI / Agent 自改进技术路线</a></li>
+</ul></div>
+    </aside>
+
+    <main class="main-content">
+      
+      <section class="hero-box">
+        <span class="badge">Multi-Hop AI &amp; Agent Knowledge Wiki · 15 篇互链词条</span>
+        <h1>Hoswan AI / Agent 前沿知识库</h1>
+        <p>
+          从私有知识 Harness 仓库自动编译发布的多跳结构化 Wiki。支持按专题学习路径层层深入，点击正文任意概念即可跳转到二级精读页，并可通过底部反向链接与全站中英文搜索（快捷键 <code>/</code>）自由穿梭。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="./rsi/">🧭 进入 RSI 6 站学习地图 →</a>
+          <a class="btn-secondary" href="./glossary/">📖 浏览中英文术语表</a>
+        </div>
+      </section>
+
+      <div class="station-list">
+        <section class="station-card"><div class="station-head"><span class="station-num">概念原理</span><h3>前沿概念与原理 (Concepts) (3)</h3></div><div class="mini-grid"><a class="mini-card" href="./concepts/recursive-self-improvement/"><span class="mini-card-cat">2026-12-11 · 持续完善</span><span class="mini-card-title">Recursive Self-Improvement（RSI / 递归自我改进）</span><p class="mini-card-desc">AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。</p></a><a class="mini-card" href="./concepts/harness-engineering/"><span class="mini-card-cat">2026-12-09 · 持续完善</span><span class="mini-card-title">Harness Engineering（智能体脚手架工程）</span><p class="mini-card-desc">通过模型外围的目录结构、指令路由、工具约束与确定性验证闭环，让 AI Agent 稳定可靠地完成复杂任务的工程方法。</p></a><a class="mini-card" href="./concepts/context-engineering/"><span class="mini-card-cat">2026-12-09 · 持续完善</span><span class="mini-card-title">Context Engineering（上下文工程）</span><p class="mini-card-desc">系统化设计、筛选、压缩与动态编排进入 LLM 上下文窗口的全部信息，以最小噪声最大化推理与工具调用准确率。</p></a></div></section><section class="station-card"><div class="station-head"><span class="station-num">架构模式</span><h3>架构模式与范式 (Patterns) (2)</h3></div><div class="mini-grid"><a class="mini-card" href="./patterns/runtime-nonparametric-self-evolution/"><span class="mini-card-cat">2026-12-11 · 持续完善</span><span class="mini-card-title">运行时非参数自进化（Runtime Non-Parametric Self-Evolution）</span><p class="mini-card-desc">冻结基础模型权重与主程序代码，通过在 Agent Runtime 层持续演化情景记忆（MemRL 两阶段效用检索）、增量式策略手册（ACE 三角色 Delta 更新）与技能编译，实现在线低成本自我改进。</p></a><a class="mini-card" href="./patterns/evolutionary-agent-optimization/"><span class="mini-card-cat">2026-12-09 · 持续完善</span><span class="mini-card-title">演化搜索与自动验证闭环（Evolutionary Agent Optimization）</span><p class="mini-card-desc">将 LLM 代码/脚手架变异、种群档案库（Archive / MAP-Elites）与沙箱确定性验证器结合，实现受控递归自我改进的核心架构模式。</p></a></div></section><section class="station-card"><div class="station-head"><span class="station-num">开源项目</span><h3>开源项目与框架 (Projects) (2)</h3></div><div class="mini-grid"><a class="mini-card" href="./projects/openevolve/"><span class="mini-card-cat">2026-12-11 · 持续完善</span><span class="mini-card-title">OpenEvolve（AlphaEvolve 开源演化 Coding Agent）</span><p class="mini-card-desc">DeepMind AlphaEvolve 的主流开源实现（7,600+ Stars），内置 MAP-Elites、多岛演化、级联评估器与 EVOLVE-BLOCK 边界标记，支持任意 OpenAI 兼容模型自动演化可打分代码。</p></a><a class="mini-card" href="./projects/gepa/"><span class="mini-card-cat">2026-12-11 · 持续完善</span><span class="mini-card-title">GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）</span><p class="mini-card-desc">基于自然语言轨迹反思与实例级帕累托前沿的开源演化优化器（已原生集成 dspy.GEPA），用高达 35 倍更少的 rollout 在多项任务上超越权重强化学习 GRPO。</p></a></div></section><section class="station-card"><div class="station-head"><span class="station-num">论文精读</span><h3>重点论文精读 (Papers) (5)</h3></div><div class="mini-grid"><a class="mini-card" href="./papers/meta-harness/"><span class="mini-card-cat">2026-12-11 · 成熟常青</span><span class="mini-card-title">Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）</span><p class="mini-card-desc">深度拆解 2026 年 Harness RSI 双标杆：Meta-Harness 通过挂载无损历史源码与 Trace 文件系统实现 10M Token 级诊断式优化；RRSI 引入信噪比门槛与正则化约束解决脚手架过拟合。</p></a><a class="mini-card" href="./papers/hyperagents-and-godel-lineage/"><span class="mini-card-cat">2026-12-11 · 成熟常青</span><span class="mini-card-title">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）</span><p class="mini-card-desc">沿着 Schmidhuber 哥德尔机 → Gödel Agent → SICA → DGM → Meta FAIR HyperAgents 的演进主线，拆解“让 Agent 不仅改任务解法，还改写自己的改进算法”的核心机制与真实安全失控案例。</p></a><a class="mini-card" href="./papers/darwin-godel-machine/"><span class="mini-card-cat">2026-12-11 · 成熟常青</span><span class="mini-card-title">Darwin Gödel Machine（DGM，2025）</span><p class="mini-card-desc">Sakana AI 提出用“达尔文式开放演化 + 实证基准验证”替代不可解的形式化证明，让 Coding Agent 通过重写自身代码库将 SWE-bench 从 20.0% 提升至 50.0%。</p></a><a class="mini-card" href="./papers/azr-and-seal/"><span class="mini-card-cat">2026-12-11 · 成熟常青</span><span class="mini-card-title">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）</span><p class="mini-card-desc">深度拆解权重侧 RSI 的两条代表性学术路线：清华 LeapLab 的 Absolute Zero（零人类数据自博弈 RLVR）与 MIT 的 SEAL（双层 RL+SFT 让模型生成 Self-Edits 持久化更新自身权重）。</p></a><a class="mini-card" href="./papers/alphaevolve/"><span class="mini-card-cat">2026-12-09 · 成熟常青</span><span class="mini-card-title">AlphaEvolve（DeepMind，2025）</span><p class="mini-card-desc">Google DeepMind 提出的通用演化 Coding Agent，通过 Gemini 模型集成 + 自动评估器持续进化代码，不仅打破 Strassen 矩阵乘法 56 年纪录，还直接优化了 Google 调度与 Gemini 自身训练核。</p></a></div></section><section class="station-card"><div class="station-head"><span class="station-num">实践指南</span><h3>工程实践与指南 (Playbooks) (1)</h3></div><div class="mini-grid"><a class="mini-card" href="./playbooks/building-bounded-rsi-loop/"><span class="mini-card-cat">2026-12-09 · 持续完善</span><span class="mini-card-title">实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）</span><p class="mini-card-desc">给出一套从 0 到 1 搭建受控 L1 级自改进闭环的标准工程步骤，涵盖可演化边界划定、防作弊级联评估、档案库搜索与人工上线闸门。</p></a></div></section><section class="station-card"><div class="station-head"><span class="station-num">全景与对比</span><h3>横向对比与选型 (Comparisons) (2)</h3></div><div class="mini-grid"><a class="mini-card" href="./comparisons/rsi-landscape-2026/"><span class="mini-card-cat">2026-12-11 · 持续完善</span><span class="mini-card-title">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</span><p class="mini-card-desc">系统盘点 2025–2026 年探索 RSI 的头部公司（Meta FAIR、DeepMind、Anthropic、OpenAI、Sakana AI、Prime Intellect）、代表开源项目与里程碑论文，逐一拆解其核心思想、实证阶段与暴露问题。</p></a><a class="mini-card" href="./comparisons/rsi-approaches-comparison/"><span class="mini-card-cat">2026-12-09 · 持续完善</span><span class="mini-card-title">横向对比：五种 RSI / Agent 自改进技术路线</span><p class="mini-card-desc">全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。</p></a></div></section>
       </div>
-    </section>
-  </main>
+    
+    </main>
+
+    
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 RSI、Meta-Harness、上下文坍缩、MemRL）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持按标题、中英文别名、标签与摘要实时过滤，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
-    Published from Hoswan's Personal Knowledge Harness · Hosted on GitHub Pages
+    Auto-published from Hoswan's Personal Knowledge Harness · Multi-Hop Wiki Edition
   </footer>
 
-  <script>
-    const btn = document.getElementById('theme-toggle');
-    function updateBtn() {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      btn.textContent = dark ? '切换浅色' : '切换深色';
-    }
-    updateBtn();
-    btn.addEventListener('click', () => {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const next = dark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateBtn();
-    });
-  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <script type="module" src="./assets/app.js"></script>
 </body>
 </html>

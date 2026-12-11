@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEPA（反思式帕累托演化优化器，ICLR 2026 Oral） · Hoswan AI Wiki</title>
+  <meta name="description" content="基于自然语言轨迹反思与实例级帕累托前沿的开源演化优化器（已原生集成 dspy.GEPA），用高达 35 倍更少的 rollout 在多项任务上超越权重强化学习 GRPO。" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 别名...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group">
+<p class="nav-group-title">核心入口</p>
+<ul class="nav-tree">
+<li><a class="" href="../../">🏠 知识站首页</a></li>
+<li><a class="" href="../../rsi/">🧭 RSI 多跳学习地图</a></li>
+<li><a class="" href="../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">概念原理 (3)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
+<li><a class="" href="../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）">Harness Engineering</a></li>
+<li><a class="" href="../../concepts/context-engineering/" title="Context Engineering（上下文工程）">Context Engineering（上下文工程）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">架构模式 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）">运行时非参数自进化</a></li>
+<li><a class="" href="../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）">演化搜索与自动验证闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">开源项目 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）">OpenEvolve</a></li>
+<li><a class="active" href="../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）">GEPA</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">论文精读 (5)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）">Meta-Harness 与 RRSI：Harness 层的端到端自改进</a></li>
+<li><a class="" href="../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）">Gödel 谱系与 HyperAgents：从自指代码到元认知自修改</a></li>
+<li><a class="" href="../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）">Darwin Gödel Machine</a></li>
+<li><a class="" href="../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新</a></li>
+<li><a class="" href="../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）">AlphaEvolve（DeepMind，2025）</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">实践指南 (1)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）">实践指南：构建安全可控的受控 RSI 闭环</a></li>
+</ul></div>
+<div class="nav-group">
+<p class="nav-group-title">全景与对比 (2)</p>
+<ul class="nav-tree">
+<li><a class="" href="../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</a></li>
+<li><a class="" href="../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线">横向对比：五种 RSI / Agent 自改进技术路线</a></li>
+</ul></div>
+    </aside>
+
+    <main class="main-content">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="../../">首页</a> <span>/</span> <a href="../../rsi/">RSI 学习地图</a> <span>/</span> <span>开源项目</span> <span>/</span> <strong>GEPA</strong></nav><header class="article-header"><div class="meta-row"><span class="badge">开源项目</span><span class="badge badge-status">持续完善</span><span>更新于 2026-12-11</span><span class="tag-pill">#open-source</span><span class="tag-pill">#rsi</span><span class="tag-pill">#harness</span><span class="tag-pill">#evolution</span><span class="tag-pill">#prompt-optimization</span></div><h1>GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）</h1><p class="article-summary">基于自然语言轨迹反思与实例级帕累托前沿的开源演化优化器（已原生集成 dspy.GEPA），用高达 35 倍更少的 rollout 在多项任务上超越权重强化学习 GRPO。</p><p class="aliases-row"><strong>别名：</strong>GEPA · Genetic-Pareto · gepa-ai/gepa · arXiv:2507.19457</p></header><article class="article-body"><ul><li><strong>仓库地址</strong>：<a href="https://github.com/gepa-ai/gepa" target="_blank" rel="noopener">github.com/gepa-ai/gepa</a>（已原生集成于 <a href="https://dspy.ai/current/api/optimizers/GEPA/overview/" target="_blank" rel="noopener"><code>dspy.GEPA</code></a>）</li><li><strong>对应论文</strong>：<a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">arXiv:2507.19457</a> — <em>GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning</em>（ICLR 2026 Oral）</li><li><strong>定位分类</strong>：非参数 Harness / Prompt / 文本策略演化优化框架</li><li><strong>开发语言 / 技术栈</strong>：Python（兼容 DSPy 与任意含 LLM 文本/代码组件的系统）</li></ul>
+<h2 id="sec-1">一、核心直觉：为什么“自然语言反思”能以 1/35 样本量反超权重 RL（GRPO）？</h2>
+<p>强化学习（如 GRPO）存在一个致命的<strong>信息带宽瓶颈</strong>：无论一个多步 Agent 在 15 轮推理、调了 6 个工具之后到底在哪一步理解错了字段格式，GRPO 最终都只能把整条几千 Token 的轨迹压缩成<strong>一个干巴巴的标量奖励 <code>r = 0</code> 或 <code>1</code></strong>，再靠数万次 rollout 的统计相关性去反向推梯度。</p>
+<p><strong>GEPA（Genetic-Pareto）</strong> 的核心洞察极其优雅：既然底层模型本身就懂自然语言，为什么不直接把<strong>完整执行轨迹 + 报错文本反馈</strong>喂给反思模型，让它一步定位根因并改写对应模块的指令/规则？这相当于把“1 比特标量梯度”升级成了“高带宽自然语言语义梯度”！</p>
+<h2 id="sec-2">二、核心算法流程（Reflective Mutation + Instance-Level Pareto）</h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>  Seed System (含多个可优化文本模块 M_1, M_2, ..., M_k)
+        |
+        v
+  [维护实例级 Pareto 前沿集合 P]
+  （不按平均分“一刀切”淘汰！只要候选系统 C 在某几个难题实例上得分独占鳌头，
+    就把它保留在 Pareto 前沿中作为基因库）
+        |
+        +---&gt; 1. 从 Pareto 前沿按频次采样父代候选 C
+        |     2. 在小批量样本上执行 rollout，收集完整轨迹 + 文本诊断反馈 (metric_with_feedback)
+        |     3. 挑选某一个模块 M_i，让反思 LLM 读轨迹后输出针对性改写 M_i&#x27;
+        |     4. 若新候选 C&#x27; 在小批量上严格提分 -&gt; 全量验证集评测并更新 Pareto 前沿
+        |     5. 定期执行【跨分支系统级杂交 (System-Aware Merge)】：
+        |        把在 A 类题最强的分支的模块 M_1，和在 B 类题最强的分支的模块 M_2 合并成更强后代！</code></pre></div>
+<h3 id="sec-3">在 <code>dspy.GEPA</code> 中的核心接入范式（一看就懂）</h3>
+<p>要发挥 GEPA 的威力，最关键的是<strong>评估函数除了返回 <code>score</code>，还要返回可读的 <code>feedback</code> 诊断文本</strong>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code>import dspy
+
+def metric_with_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    is_correct = (pred.answer == gold.answer)
+    if is_correct:
+        return dspy.Prediction(score=1.0, feedback=&quot;答案正确。&quot;)
+    # 关键：把具体错因（格式不对 / 漏查字段 / 推理跳步）直接写进 feedback！
+    return dspy.Prediction(
+        score=0.0,
+        feedback=f&quot;期望 {gold.answer}，实际输出 {pred.answer}；请检查工具返回字段解析是否遗漏单位换算。&quot;
+    )
+
+optimizer = dspy.GEPA(
+    metric=metric_with_feedback,
+    auto=&quot;medium&quot;,                  # 控制预算档位（light / medium / heavy）
+    reflection_lm=dspy.LM(&quot;...&quot;),   # 建议用强推理模型担任反思器
+)
+optimized_program = optimizer.compile(student_program, trainset=dev_set)</code></pre></div>
+<h2 id="sec-4">三、关键实验结论</h2>
+<ul><li><strong>样本效率全面碾压权重 RL</strong>：在 6 项基准任务（涵盖多跳问答、指令遵循、代码与推理）上，GEPA 平均超越 GRPO <strong>6%~10%</strong>（单项最高 <strong>+20%</strong>），同时所需 rollout 次数<strong>最多减少 35 倍</strong>；</li><li><strong>超越传统提示词优化器</strong>：相比 DSPy 先前的 SOTA 优化器 MIPROv2 平均提升超 <strong>10%</strong>（如 AIME-2025 提升 +12%），且产出的提示词更简洁紧凑（最高精简达 9 倍）。</li></ul>
+<h2 id="sec-5">四、优缺点与选型建议</h2>
+<ul><li><strong>优势</strong>：<ul><li>零 GPU 训练成本，纯推理 API 几十~几百次调用即可显效；</li><li>产物是完全人类可读的自然语言规则/指令，天然支持 Git Diff 与 Code Review；</li><li>不仅优化 Prompt，也能用来做推理时代码搜索与多模块 Agent 策略协同优化。</li></ul></li><li><strong>局限</strong>：<ul><li>属于<strong>声明式文本/策略层演化</strong>；如果你的 Agent 瓶颈在于底层 Python 工具实现缺陷、复杂的跨文件控制流或内存/检索算法，需要升级到 <a class="wiki-link" href="../../papers/meta-harness/">Meta-Harness</a> 或 <a class="wiki-link" href="../../projects/openevolve/">OpenEvolve</a>。</li></ul></li><li><strong>工程铁律</strong>：<strong>永远在启动 SFT / GRPO 微调模型之前，先拿 GEPA 跑一轮！</strong> 既省下 95% 算力，还能顺便照出 Eval 集本身的标注噪声与漏洞。</li></ul>
+<h2 id="sec-6">关联条目</h2>
+<ul><li><a class="wiki-link" href="../../concepts/recursive-self-improvement/">Recursive Self-Improvement（RSI）</a></li><li><a class="wiki-link" href="../../patterns/evolutionary-agent-optimization/">演化搜索与自动验证闭环</a></li><li><a class="wiki-link" href="../../patterns/runtime-nonparametric-self-evolution/">运行时非参数自进化</a></li><li><a class="wiki-link" href="../../papers/meta-harness/">Meta-Harness 与 RRSI 论文精读</a></li><li><a class="wiki-link" href="../../projects/openevolve/">OpenEvolve 开源项目拆解</a></li><li><a class="wiki-link" href="../../comparisons/rsi-approaches-comparison/">横向对比：五种 RSI / 自改进技术路线</a></li></ul></article><nav class="stepper" aria-label="学习路径导航"><a class="step-card" href="../../papers/azr-and-seal/"><span class="step-dir">← 学习路径上一站</span><span class="step-title">AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）</span></a><a class="step-card next" href="../../projects/openevolve/"><span class="step-dir">学习路径下一站 →</span><span class="step-title">OpenEvolve（AlphaEvolve 开源演化 Coding Agent）</span></a></nav><section class="graph-panel" aria-label="双向知识图谱"><div class="graph-section"><p class="graph-heading">🔗 延伸阅读 · 下一跳 (6)</p><div class="mini-grid"><a class="mini-card" href="../../comparisons/rsi-approaches-comparison/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">横向对比：五种 RSI / Agent 自改进技术路线</span><p class="mini-card-desc">全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。</p></a><a class="mini-card" href="../../concepts/recursive-self-improvement/"><span class="mini-card-cat">概念原理</span><span class="mini-card-title">Recursive Self-Improvement（RSI / 递归自我改进）</span><p class="mini-card-desc">AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。</p></a><a class="mini-card" href="../../papers/meta-harness/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）</span><p class="mini-card-desc">深度拆解 2026 年 Harness RSI 双标杆：Meta-Harness 通过挂载无损历史源码与 Trace 文件系统实现 10M Token 级诊断式优化；RRSI 引入信噪比门槛与正则化约束解决脚手架过拟合。</p></a><a class="mini-card" href="../../patterns/evolutionary-agent-optimization/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">演化搜索与自动验证闭环（Evolutionary Agent Optimization）</span><p class="mini-card-desc">将 LLM 代码/脚手架变异、种群档案库（Archive / MAP-Elites）与沙箱确定性验证器结合，实现受控递归自我改进的核心架构模式。</p></a><a class="mini-card" href="../../patterns/runtime-nonparametric-self-evolution/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">运行时非参数自进化（Runtime Non-Parametric Self-Evolution）</span><p class="mini-card-desc">冻结基础模型权重与主程序代码，通过在 Agent Runtime 层持续演化情景记忆（MemRL 两阶段效用检索）、增量式策略手册（ACE 三角色 Delta 更新）与技能编译，实现在线低成本自我改进。</p></a><a class="mini-card" href="../../projects/openevolve/"><span class="mini-card-cat">开源项目</span><span class="mini-card-title">OpenEvolve（AlphaEvolve 开源演化 Coding Agent）</span><p class="mini-card-desc">DeepMind AlphaEvolve 的主流开源实现（7,600+ Stars），内置 MAP-Elites、多岛演化、级联评估器与 EVOLVE-BLOCK 边界标记，支持任意 OpenAI 兼容模型自动演化可打分代码。</p></a></div></div><div class="graph-section"><p class="graph-heading">↩ 被谁引用 · 反向链接 (6)</p><div class="mini-grid"><a class="mini-card" href="../../comparisons/rsi-approaches-comparison/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">横向对比：五种 RSI / Agent 自改进技术路线</span><p class="mini-card-desc">全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。</p></a><a class="mini-card" href="../../comparisons/rsi-landscape-2026/"><span class="mini-card-cat">全景与对比</span><span class="mini-card-title">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</span><p class="mini-card-desc">系统盘点 2025–2026 年探索 RSI 的头部公司（Meta FAIR、DeepMind、Anthropic、OpenAI、Sakana AI、Prime Intellect）、代表开源项目与里程碑论文，逐一拆解其核心思想、实证阶段与暴露问题。</p></a><a class="mini-card" href="../../concepts/recursive-self-improvement/"><span class="mini-card-cat">概念原理</span><span class="mini-card-title">Recursive Self-Improvement（RSI / 递归自我改进）</span><p class="mini-card-desc">AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。</p></a><a class="mini-card" href="../../papers/meta-harness/"><span class="mini-card-cat">论文精读</span><span class="mini-card-title">Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）</span><p class="mini-card-desc">深度拆解 2026 年 Harness RSI 双标杆：Meta-Harness 通过挂载无损历史源码与 Trace 文件系统实现 10M Token 级诊断式优化；RRSI 引入信噪比门槛与正则化约束解决脚手架过拟合。</p></a><a class="mini-card" href="../../patterns/runtime-nonparametric-self-evolution/"><span class="mini-card-cat">架构模式</span><span class="mini-card-title">运行时非参数自进化（Runtime Non-Parametric Self-Evolution）</span><p class="mini-card-desc">冻结基础模型权重与主程序代码，通过在 Agent Runtime 层持续演化情景记忆（MemRL 两阶段效用检索）、增量式策略手册（ACE 三角色 Delta 更新）与技能编译，实现在线低成本自我改进。</p></a><a class="mini-card" href="../../projects/openevolve/"><span class="mini-card-cat">开源项目</span><span class="mini-card-title">OpenEvolve（AlphaEvolve 开源演化 Coding Agent）</span><p class="mini-card-desc">DeepMind AlphaEvolve 的主流开源实现（7,600+ Stars），内置 MAP-Elites、多岛演化、级联评估器与 EVOLVE-BLOCK 边界标记，支持任意 OpenAI 兼容模型自动演化可打分代码。</p></a></div></div></section>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本页目录"><p class="toc-title">本页目录</p><ul class="toc-list"><li><a class="" href="#sec-1">一、核心直觉：为什么“自然语言反思”能以 1/35 样本量反超权重 RL（GRPO）？</a></li><li><a class="" href="#sec-2">二、核心算法流程（Reflective Mutation + Instance-Level Pareto）</a></li><li><a class="toc-sub" href="#sec-3">在 dspy.GEPA 中的核心接入范式（一看就懂）</a></li><li><a class="" href="#sec-4">三、关键实验结论</a></li><li><a class="" href="#sec-5">四、优缺点与选型建议</a></li><li><a class="" href="#sec-6">关联条目</a></li></ul></aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 RSI、Meta-Harness、上下文坍缩、MemRL）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持按标题、中英文别名、标签与摘要实时过滤，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Auto-published from Hoswan's Personal Knowledge Harness · Multi-Hop Wiki Edition
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  <script type="module" src="../../assets/app.js"></script>
+</body>
+</html>
