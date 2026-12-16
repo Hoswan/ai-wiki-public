@@ -644,7 +644,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
   font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted);
 }
 
-/* Detail page header action bar & attribution */
 .detail-action-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem;
 }
@@ -655,7 +654,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
 }
 .source-notice strong { color: var(--text-secondary); }
 
-/* Overview compact rows */
 .overview-row {
   padding: 1rem 1.15rem; border-radius: 12px;
   border: 1px solid var(--border); background: var(--bg-elevated);
