@@ -50,25 +50,30 @@
 <p class="nav-group-title">核心入口</p>
 <ul class="nav-tree">
 <li><a class="" href="../../">🏠 知识站首页</a></li>
+<li><a class="" href="../../skydive/">🪂 Skydive / CUA 专题地图</a></li>
 <li><a class="" href="../../rsi/">🧭 RSI 多跳学习地图</a></li>
 <li><a class="" href="../../glossary/">📖 中英文术语表</a></li>
 </ul></div>
 <div class="nav-group">
-<p class="nav-group-title">概念原理 (3)</p>
+<p class="nav-group-title">概念原理 (4)</p>
 <ul class="nav-tree">
-<li><a class="" href="../../concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
+<li><a class="" href="../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）">Computer Use Agent</a></li>
 <li><a class="" href="../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）">Harness Engineering</a></li>
+<li><a class="" href="../../concepts/recursive-self-improvement/" title="Recursive Self-Improvement（RSI / 递归自我改进）">Recursive Self-Improvement</a></li>
 <li><a class="" href="../../concepts/context-engineering/" title="Context Engineering（上下文工程）">Context Engineering（上下文工程）</a></li>
 </ul></div>
 <div class="nav-group">
-<p class="nav-group-title">架构模式 (2)</p>
+<p class="nav-group-title">架构模式 (4)</p>
 <ul class="nav-tree">
+<li><a class="" href="../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）">流式多模态电脑操作运行时架构</a></li>
+<li><a class="" href="../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）">实时 Agent 同步两级安全闸门</a></li>
 <li><a class="" href="../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）">运行时非参数自进化</a></li>
 <li><a class="" href="../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）">演化搜索与自动验证闭环</a></li>
 </ul></div>
 <div class="nav-group">
-<p class="nav-group-title">开源项目 (2)</p>
+<p class="nav-group-title">开源项目 (3)</p>
 <ul class="nav-tree">
+<li><a class="" href="../../projects/openai-skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）">OpenAI Skydive</a></li>
 <li><a class="" href="../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）">OpenEvolve</a></li>
 <li><a class="" href="../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）">GEPA</a></li>
 </ul></div>
@@ -82,13 +87,15 @@
 <li><a class="active" href="../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）">AlphaEvolve（DeepMind，2025）</a></li>
 </ul></div>
 <div class="nav-group">
-<p class="nav-group-title">实践指南 (1)</p>
+<p class="nav-group-title">实践指南 (2)</p>
 <ul class="nav-tree">
+<li><a class="" href="../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）">实践指南：Computer Use Agent 安全治理与工程加固</a></li>
 <li><a class="" href="../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）">实践指南：构建安全可控的受控 RSI 闭环</a></li>
 </ul></div>
 <div class="nav-group">
-<p class="nav-group-title">全景与对比 (2)</p>
+<p class="nav-group-title">全景与对比 (3)</p>
 <ul class="nav-tree">
+<li><a class="" href="../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）">横向对比：Computer Use Agent 全景 2026</a></li>
 <li><a class="" href="../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文">行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文</a></li>
 <li><a class="" href="../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线">横向对比：五种 RSI / Agent 自改进技术路线</a></li>
 </ul></div>
@@ -101,6 +108,13 @@
 <p>DeepMind 希望构建一个<strong>通用算法发现与系统优化 Coding Agent</strong>，只要问题能写出自动化评估函数（Evaluator），系统就能在无人干预下持续进化出超越人类专家的算法实现。</p>
 <h2 id="sec-2">核心方法（Method）</h2>
 <p>AlphaEvolve 是 <a class="wiki-link" href="../../patterns/evolutionary-agent-optimization/">演化搜索与自动验证闭环</a> 在工业级规模上的标杆实现：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>[Program Database (MAP-Elites + Multi-Island)]
+   │  采样父代程序 + 高分/多样性灵感样本
+   ▼
+[Prompt Sampler] ──► [LLM Ensemble: Gemini Flash (广度高频探索) + Gemini Pro (关键架构突破)]
+   │  生成跨模块结构化 Code Diff（非单函数重写）
+   ▼
+[Automated Evaluator (沙箱正确性验证 + 多目标性能打分)] ──► 达标程序写回 Database</code></pre></div>
 <ol><li><strong>大范围代码 Diff 变异</strong>：不再局限于重写单个小函数，而是支持以结构化 Diff 形式演化数百行跨模块代码，同时可联合优化多目标指标。</li><li><strong>双模型协同集成（Ensemble of LLMs）</strong>：<ul><li><strong>Gemini Flash</strong>：高吞吐、低延迟，负责大批量高频探索与广度变异；</li><li><strong>Gemini Pro</strong>：强深度推理，负责在关键节点提出高质量架构级洞见与突破。</li></ul></li><li><strong>演化程序数据库（Program Database）</strong>：借鉴 MAP-Elites 与多岛种群思想，平衡“利用当前最优解”与“保留结构多样性”。</li><li><strong>全自动验证器（Automated Evaluator）</strong>：对每个候选程序执行严格正确性检验与性能打分，彻底消除 LLM 幻觉对最终产出的污染。</li></ol>
 <h2 id="sec-3">关键实验结论（Key Findings）</h2>
 <ul><li><strong>基础数学突破</strong>：发现了一种使用 48 次标量乘法计算 $4 \times 4$ 复数矩阵乘法的算法，<strong>首次打破了 Strassen 1969 年保持 56 年的纪录</strong>；并在 50+ 个开放数学问题中约 75% 追平已知最优、约 20% 超越人类已知最优。</li><li><strong>真实生产环境与“反向优化自身”的受控 RSI 闭环</strong>：<ul><li><strong>全球数据中心调度（Borg）</strong>：演化出的启发式调度规则，持续回收了 Google 全球算力资源的 <strong>0.7%</strong>；</li><li><strong>Gemini 训练核加速</strong>：将关键矩阵乘法 Kernel 提速 <strong>23%</strong>，直接把驱动 AlphaEvolve 自身的 <strong>Gemini 模型整体训练时间缩短了 1%</strong>；</li><li><strong>TPU 硬件电路优化</strong>：化简了新一代 TPU 算术电路的 Verilog 实现，去除冗余位并直接通过验证合入设计；</li><li><strong>FlashAttention 底层核优化</strong>：进一步提升了特定场景下的底层推理/训练效率。</li></ul></li></ul>

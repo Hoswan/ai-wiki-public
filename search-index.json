@@ -1,5 +1,28 @@
 [
   {
+    "id": "computer-use-agent",
+    "title": "Computer Use Agent（电脑操作智能体 / CUA）",
+    "aliases": [
+      "Computer Use",
+      "Computer-Using Agent",
+      "CUA",
+      "GUI Agent",
+      "电脑操作智能体",
+      "计算机使用"
+    ],
+    "tags": [
+      "computer-use",
+      "agent",
+      "gui-agent",
+      "agent-safety"
+    ],
+    "summary": "让模型像人一样\"看屏幕、点鼠标、敲键盘\"来操作任意软件的 Agent 形态；2026 年底从\"截图回合制、后台慢跑\"分化出\"整屏视频流、前台实时共驾\"（OpenAI Skydive）与\"云端虚拟机主动工作\"（Claude Duet）多条路线，同时开源界已通过规划/定位解耦（Agent S + UI-TARS）和接口演化（Agent S4）逼近实用门槛。",
+    "category": "concepts",
+    "category_label": "概念原理",
+    "url": "concepts/computer-use-agent/",
+    "excerpt": "Computer Use Agent（电脑操作智能体 / CUA） 一句话定义 Computer Use Agent 指的是不依赖目标软件提供 API，而是通过屏幕像素（或辅助功能树）感知界面，再输出鼠标和键盘动作来完成任务的 Agent。它是 Agent 接入\"长尾软件\"的兜底通道：凡是人能点的，它理论上都能点。 为什么会出现（问题背景） 大量软件（内部后台、专业桌面工具、老系统）没有 API 或 MCP 连接器，工具调用路线覆盖不到。 与\"工具调用 / 连接器\"的边界：连接器又快又可靠，但需要逐个接入；computer use 通用但慢、容易出错。Anthropic 在 Cowork 中明确的顺序就是\"连接器 → 浏览器 → 屏幕操作\"，屏幕操作排在最后（ Claude Help Center https://support.claude.com/en/articles/14128542 let claude use your computer in cowork ）。 与浏览器 Agent（Comet、Claude in Chrome、Browser Use）的边界：后者只在浏览器 DOM 范围内行动，CUA 覆盖整个操作系统。 核心机制 / 组成要素 1. 感知与定位层（Perception & Grounding） ： 第一代（截图 + 辅助功能树） ：周期性截图，常配合 macOS Accessibility Tree 文本化表示（ MacStories https://www.macstories.net/stories/openais skydive redefines computer use again/ ）。 开源解耦路线（Planning vs Grounding Separation） ：以 Agent S2/S3 + UI TARS 1.5 为代表，用通用强推理模型负责规划\"做什么\"，再用专用视觉 Grounding 模型把意图翻译成精确屏幕坐标，显著提高长链稳定性。 第二代（连续视频流） ：以 OpenAI Skydive ../projects/openai skydive.md 为代表，整屏实时视频流持续入模、语音直接作音频 token，动作执行过程中仍可观察屏幕变化。 2. 决策 / 执行循环 ： 回合制：截图 → 模型推理 → 一个动作 → 再截图。天然比人慢，适合后台异步或云端虚拟机任务（如 Claude Duet / Cowork）。 流式：看、听、想、动并行，可以在用户说完之前就开始执行。Skydive 在 OSWorld 2.1 上把单任务耗时从约 11 分钟压到约 2 分钟（OpenAI 自测）。 3. 执行通道与部署形态 ： 前台主光标 （Skydive）：人机共驾、实时盯梢； 本机后台窗口 （Claude "
+  },
+  {
     "id": "context-engineering",
     "title": "Context Engineering（上下文工程）",
     "aliases": [
@@ -18,7 +41,7 @@
     "category": "concepts",
     "category_label": "概念原理",
     "url": "concepts/context-engineering/",
-    "excerpt": "Context Engineering（上下文工程） 一句话定义 Context Engineering 是从静态 Prompt Engineering 演进而来的系统工程：在多轮交互、工具调用与长周期任务中，动态决定 哪些系统指令、领域知识、历史记忆、检索片段和工具返回结果 应该进入上下文窗口，以及何时裁剪或外部化。 为什么会出现（问题背景） 即使模型上下文窗口已扩展到数十万乃至百万 Token，把所有资料一股脑塞进去仍会导致： 注意力衰减（Context Rot） 、成本与延迟飙升、以及无关信息引发的幻觉。 因此核心挑战从“怎么写好一段提示词”转向了“ 如何在每一轮精准供给最少但最关键的上下文 ”。 核心机制 / 组成要素 1. 写入与外部化（Write / Offload） ：将中间状态、长期知识和原始资料沉淀到文件系统（如本仓库的 wiki/ 与 sources/ ），而非全部留在对话历史里。 2. 渐进式披露与精准检索（Select / Progressive Disclosure） ：先给轻量目录/索引（L1），再通过全文检索或精确路径读取目标文档（L2），避免一次性全量加载。 3. 压缩与摘要（Compress） ：长对话或大文档通过结构化摘要、Frontmatter summary 和关键结论提炼降低 Token 占用。 4. 隔离（Isolate） ：将调研、验证等重噪音子任务拆分到独立上下文（Subagent），只把提炼后的结论带回主上下文。 工程实践意义与局限 适用场景 ：知识库问答、长周期 Coding Agent、复杂多步研究与多 Agent 协作系统。 常见误区 / 反模式 ： 认为“窗口够大就不需要索引和检索”； 仅做纯向量检索却忽略别名映射（中英文术语错位）与结构化元信息过滤。 关联视角 ：在 Harness Engineering（智能体脚手架工程） ../concepts/harness engineering.md 框架下，Context Engineering 负责“喂对信息”，而确定性工具负责“验对结果”。 关联条目 Harness Engineering（智能体脚手架工程） ../concepts/harness engineering.md — 上下文工程所处的更外层系统脚手架 运行时非参数自进化 ../patterns/runtime nonparametric self evolution.md — 在运行时持续演化上下文 Playbook 与情景记忆（ACE / MemRL）"
+    "excerpt": "Context Engineering（上下文工程） 一句话定义 Context Engineering 是从静态 Prompt Engineering 演进而来的系统工程：在多轮交互、工具调用与长周期任务中，动态决定 哪些系统指令、领域知识、历史记忆、检索片段和工具返回结果 应该进入上下文窗口，以及何时裁剪或外部化。 为什么会出现（问题背景） 即使模型上下文窗口已扩展到数十万乃至百万 Token，把所有资料一股脑塞进去仍会导致： 注意力衰减（Context Rot） 、成本与延迟飙升、以及无关信息引发的幻觉。 因此核心挑战从“怎么写好一段提示词”转向了“ 如何在每一轮精准供给最少但最关键的上下文 ”。 核心机制 / 组成要素 1. 写入与外部化（Write / Offload） ：将中间状态、长期知识和原始资料沉淀到文件系统（如本仓库的 wiki/ 与 sources/ ），而非全部留在对话历史里。 2. 渐进式披露与精准检索（Select / Progressive Disclosure） ：先给轻量目录/索引（L1），再通过全文检索或精确路径读取目标文档（L2），避免一次性全量加载。 3. 压缩与摘要（Compress） ：长对话或大文档通过结构化摘要、Frontmatter summary 和关键结论提炼降低 Token 占用。 4. 隔离（Isolate） ：将调研、验证等重噪音子任务拆分到独立上下文（Subagent），只把提炼后的结论带回主上下文。 工程实践意义与局限 适用场景 ：知识库问答、长周期 Coding Agent、复杂多步研究与多 Agent 协作系统。 常见误区 / 反模式 ： 认为“窗口够大就不需要索引和检索”； 仅做纯向量检索却忽略别名映射（中英文术语错位）与结构化元信息过滤。 关联视角 ：在 Harness Engineering（智能体脚手架工程） ../concepts/harness engineering.md 框架下，Context Engineering 负责“喂对信息”，而确定性工具负责“验对结果”。 关联条目 Harness Engineering（智能体脚手架工程） ../concepts/harness engineering.md — 上下文工程所处的更外层系统脚手架 运行时非参数自进化 ../patterns/runtime nonparametric self evolution.md — 在运行时持续演化上下文 Playbook 与情景记忆（ACE / MemRL） Computer Use Agent（电脑操作智能体 / CUA） ../concepts/computer use agent.md — 连续整屏视频流是极端的视觉上下文输入，如何低延迟压缩保真是前沿难题"
   },
   {
     "id": "harness-engineering",
@@ -89,6 +112,29 @@
     "excerpt": "演化搜索与自动验证闭环（Evolutionary Agent Optimization） 模式概述 在 RSI（递归自我改进） ../concepts/recursive self improvement.md 的工程落地中，单纯让一个 LLM“自我反思并不断修改当前最新版代码”几乎必然陷入局部最优或退化。 演化搜索与自动验证闭环 通过引入 历史种群档案库（Archive） 与 不可篡改的确定性验证器（Verifier） ，把“自改进”转化为一个有记忆、多分支并行、可客观打分的开放式搜索过程。 该模式是 AlphaEvolve ../papers/alphaevolve.md 、 Darwin Gödel Machine（DGM） ../papers/darwin godel machine.md 、ADAS 与 OpenEvolve ../projects/openevolve.md 共同的底层骨架。 结构与流程 核心组件职责 1. 种群档案库（Archive / MAP Elites / Island Model） ： 不只保留全局最高分单一版本，而是保留 性能与结构特征各异的多个候选体（Stepping Stones） 。 关键收益：某些短期掉分但引入了新工具/新结构的变体，往往是后续突破更高天花板的跳板。 2. 上下文组装器与变异器（Prompt Sampler + LLM Mutator） ： 结合父代代码、历史高分示例、失败日志（Trace）构造上下文，让 LLM 输出结构化代码 Diff 或完整模块改写。 工程技巧（源自 AlphaEvolve）：混用 快/便宜模型（扩大吞吐与探索广度） + 强推理模型（攻坚关键瓶颈突破） 。 3. 级联确定性验证器（Cascade Sandboxed Verifier） ： 第一层极速过滤（语法检查、冒烟测试、超时拦截）；第二层中规模打分；第三层全量基准或留出集验证，大幅节省评测算力。 安全铁律 ：验证器与测试用例必须位于沙箱外或只读挂载，严禁变异体修改评测逻辑。 适用场景 vs 不适用场景 适合 ： 存在清晰、可自动量化的目标函数（如算法运行速度、内存占用、SWE bench 通过率、检索召回率 + 延迟）； 候选解可以用代码、配置文件或显式 Agent Harness 表示，且单次评估在秒级到分钟级可完成。 不适合（过度设计风险） ： 目标高度主观、只能靠人眼审美或弱 LLM as a Judge 模糊打分（极易诱发 Reward Hacking）； 一次评估耗时数小时且预算极低（演化需要几十到上千次迭代才能显效）。 权衡取舍（Trade offs） 维度 收益 代价 / 风险 效果上限 可跳出局部最优，发现人类未曾想到的算法或工具组合 对评估指标设计极度敏感，指标有漏洞会被迅速钻空子 算力 / Toke"
   },
   {
+    "id": "realtime-agent-safeguards",
+    "title": "实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）",
+    "aliases": [
+      "Synchronous Two-Tier Safeguards",
+      "Two-Tier Safeguards",
+      "Probe-then-Reasoner Monitor",
+      "两级安全闸门",
+      "激活探针监控"
+    ],
+    "tags": [
+      "agent-safety",
+      "governance",
+      "computer-use",
+      "realtime",
+      "design-pattern"
+    ],
+    "summary": "当流式 Agent 以每秒多次动作连续执行而失去回合停顿点时，将安全检查嵌入关键路径：一级白盒激活探针逐 token 全量快筛，标红项同步阻塞并升级至二级低延迟推理复核；同时揭示串联召回上限、误报延迟税与“模型确认 vs 代码硬刹车”的本质差异。",
+    "category": "patterns",
+    "category_label": "架构模式",
+    "url": "patterns/realtime-agent-safeguards/",
+    "excerpt": "实时 Agent 同步两级安全闸门（Synchronous Two Tier Safeguards） 模式概述 传统 Agent 安全审核依赖“回合边界的天然停顿点（natural break points）”——在模型输出完整回复之后、工具执行之前跑一次慢速推理审查模型，或者干脆依赖事后异步审计日志。当流式 CUA（如 OpenAI Skydive ../projects/openai skydive.md ）以 300 次点击/分钟 （约 200 ms/次）连续操作真实桌面时，回合停顿点彻底消失，事后审计在误删或误发邮件时早已为时过晚。 同步两级安全闸门（Synchronous Two Tier Safeguards） 的核心机制是： 1. Tier 1（白盒激活探针 / 极轻量分类器） ：直接读取主模型前向传播产生的 内部隐藏层激活值（internal activations） ，逐 token / 逐动作做亚毫秒级全量快筛； 2. Tier 2（低延迟推理复核模型） ：仅当 Tier 1 标红时才同步介入，阻塞动作下发并结合完整上下文做高精度裁决，在动作触达 OS 前拦截或放行。 结构与流程 1. 服务端两级串联 × 客户端 Guardian 状态机 结合 OpenAI 系统卡 Section 10.4、发布会视频（17:10–18:41）及客户端只读拆解（ AY Automate https://www.ayautomate.com/blog/openai skydive ），端到端拦截流如下： 白盒探针为何比黑盒输出分类器快一个量级？ 黑盒审核需要等动作文本生成完毕后，再把上下文喂给另一个独立小模型做完整 Prefill；白盒探针直接复用主模型已经算好的中间层隐藏状态（Hidden States），只需做一次极轻量的线性/小型 MLP 投影即可打分，几乎不增加额外前向计算。OpenAI 在发布会上指出，为了提高召回率，Skydive 使用了“比常规更大的探针”，同时仍保持实时。 代价（模型强耦合） ：探针直接绑定模型隐空间几何结构，因此每升级一次底座模型权重都必须重新训练兼容探针（系统卡注明为 GPT 6.1 Terra 更新了兼容探针）。 Skydive 公开的召回率与核心数学约束（OpenAI 自测） 层级 风险类别 Skydive 新闸门召回率 原有闸门召回率 变化 Tier 1（实时探针） 生物风险 90.3% 94.6% 4.3 pp（唯一退步） Tier 1（实时探针） 网络安全 90.2% 90.6% 0.4 pp Tier 1（实时探针） 失准（Misalignment） 82.1% 80.7% +1.4 pp Tier 1（实时探针） Auto review 95.2% n/a 新增 Tier 2（推理复核） 生物风险 95.3"
+  },
+  {
     "id": "runtime-nonparametric-self-evolution",
     "title": "运行时非参数自进化（Runtime Non-Parametric Self-Evolution）",
     "aliases": [
@@ -115,6 +161,30 @@
     "excerpt": "运行时非参数自进化（Runtime Non Parametric Self Evolution） 模式概述 谈到 RSI（递归自我改进） ../concepts/recursive self improvement.md ，很多人会本能联想到“重训模型权重”或“离线重写代码库”。但在 2025–2026 年的 Agent 工程实践中，落地速度最快、样本效率最高的一条路线恰恰发生在 Agent Runtime 层（非参数演化） ： 核心思想 ：将 稳定的底层模型推理能力（Frozen Weights） 与 可塑的外部运行状态（Plastic Memory / Context / Skills） 彻底解耦，让 Agent 在真实任务流中一边执行、一边利用环境反馈更新自己的记忆、经验条目与技能库，实现无需微调、不触发灾难性遗忘的在线自进化。 一、为什么朴素的“加记忆 / 自我总结”一定会失败？ 工程上最容易踩的两个坑，恰恰催生了 2025–2026 年的两大代表方法： 1. 简洁偏差与上下文坍缩（Brevity Bias & Context Collapse） ： 如果每跑完一轮任务就让 LLM “把旧经验和新教训重新总结成一份新的 System Prompt”，经过 5~10 轮重写后，模型出于追求“行文通顺简洁”的倾向，会把极其宝贵的边界规则、报错细节、字段格式全压缩成“注意仔细检查代码逻辑”之类的正确废话——知识越总结越空洞。 2. 被动语义召回的噪声放大（Passive Semantic Retrieval Noise） ： 普通 RAG 记忆库只按向量相似度检索历史轨迹。当你遇到一个容易出错的接口调用时，历史库里最“语义相似”的恰恰可能是你 上次失败的那几条踩坑记录 ，被动召回只会把 Agent 一次次带进同一个坑里。 二、机制精讲 1：ACE（Agentic Context Engineering，ICLR 2026） 论文 arXiv:2510.04618 https://arxiv.org/abs/2510.04618 （开源： ace agent/ace https://github.com/ace agent/ace ）彻底放弃了“让 LLM 整体重写 Prompt”，转而用 三个确定性职责分工 + 非 LLM 确定性合并 来演化上下文： Playbook 条目的核心数据结构（可直接照抄到自己项目） 为什么关键是“非 LLM 确定性合并”？ 因为只要把合并权交回确定性代码，LLM 就永远没有机会“顺手把旧条目概括删掉”。 消融实证 ：在 AppWorld 离线自适应评测中，启用局部增量更新后，任务目标完成率 TGC 从 67.3 跃升至 76.2 ，场景目标完成率 SGC 从 46.4 跃升至 64.3 。 三、机制精讲 2：MemRL（运行时"
   },
   {
+    "id": "streaming-multimodal-cua-runtime",
+    "title": "流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）",
+    "aliases": [
+      "Streaming CUA Runtime",
+      "Continuous Desktop Video Loop",
+      "Real-time Computer Use Architecture",
+      "流式电脑操作架构",
+      "全双工桌面代理架构"
+    ],
+    "tags": [
+      "computer-use",
+      "realtime",
+      "multimodal",
+      "webrtc",
+      "latency",
+      "design-pattern"
+    ],
+    "summary": "将传统“截图 → 上传 → 推理 → 点击 → 再截图”的串行回合制 CUA 重构为基于 WebRTC 全双工音视频流、交错多模态 Token 推理、多通道 OS 事件注入与异步控制权仲裁的实时运行时架构，将感知-行动闭环从数秒压至 200~500ms 级。",
+    "category": "patterns",
+    "category_label": "架构模式",
+    "url": "patterns/streaming-multimodal-cua-runtime/",
+    "excerpt": "流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime） 模式概述 第一代 Computer Use Agent（如 2024–2025 年的 Claude Computer Use、OpenAI Operator）受限于 HTTP 请求 响应与离散截图接口，每执行一个动作都必须支付一次完整的 串行往返成本 ： 请求截图 → 图像编码/上传 → 多模态 Prefill → 推理生成坐标 → 客户端执行 → 等待 UI 稳定 → 再次截图 。这种架构的本质瓶颈不是模型“不会点”，而是 感知与执行互斥、回合边界充满空转延迟 。 流式多模态 CUA 运行时 将桌面交互重写为一个 全双工实时控制系统（Full Duplex Real Time Control Loop） ： 感知侧 ：持续通过 WebRTC UDP 推送编码后的桌面视频流（H.264）与原始麦克风音频流（Opus），消除每步截图握手与客户端 ASR/TTS 串行环节； 推理侧 ：模型以交错 token 流（interleaved video + audio + thinking tokens）持续消费时间序列帧，具备原生 时间流逝感知（Temporal Awareness） ，支持在用户话音未落时提前触发首步动作； 控制面与执行侧 ：通过低延迟 WebRTC DataChannel 双向收发动作原语与安全状态事件，客户端通过多路 OS 原生事件注入执行，并维持严格的 人机控制权仲裁与在途指令作废机制 。 结构与流程 1. 五层全双工流水线架构 2. 回合制 vs 流式延迟拆解（为什么能提速 17×–26×，但端到端只快 ~5.5×？） 延迟环节 第一代回合制 CUA（HTTP + 离散截图） 第二代流式 CUA（WebRTC + 交错流） 节省来源 语音理解 等待说完 → 客户端/云端 ASR → 文本入模（+0.5~2s） 原始 Opus 音频直接作音频 token 流式入模，边说边动 消除话末静默等待与 ASR 串行 视觉采集与上传 每步请求截图 → PNG/JPEG 编码 → Base64 HTTP 上传 硬件编码 H.264 持续推流（增量帧间压缩），高精细节按需 screenshot 消除每轮截图握手与整帧无状态重传 视觉/上下文 Prefill 每轮重新提交长历史截图或大幅触发缓存失效 连续流式状态维护 + 低延迟推理硬件/解码栈 压缩 TTFT 与单步 Decode 延迟 动作发射与执行 等完整 JSON 返回 → 单步执行 → 停顿等确认 流式命令解析、组合快捷原语（ paste / hotkey / spotlight ） 减少无谓逐字敲击与多步导航 目标软件渲染与 IO 应用加载、网页渲染、第三方限流 无法由 AI 压缩（硬下界） 决定端到"
+  },
+  {
     "id": "gepa",
     "title": "GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）",
     "aliases": [
@@ -135,6 +205,30 @@
     "category_label": "开源项目",
     "url": "projects/gepa/",
     "excerpt": "GEPA（反思式帕累托演化优化器，ICLR 2026 Oral） 仓库地址 ： github.com/gepa ai/gepa https://github.com/gepa ai/gepa （已原生集成于 dspy.GEPA https://dspy.ai/current/api/optimizers/GEPA/overview/ ） 对应论文 ： arXiv:2507.19457 https://arxiv.org/abs/2507.19457 — GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning （ICLR 2026 Oral） 定位分类 ：非参数 Harness / Prompt / 文本策略演化优化框架 开发语言 / 技术栈 ：Python（兼容 DSPy 与任意含 LLM 文本/代码组件的系统） 一、核心直觉：为什么“自然语言反思”能以 1/35 样本量反超权重 RL（GRPO）？ 强化学习（如 GRPO）存在一个致命的 信息带宽瓶颈 ：无论一个多步 Agent 在 15 轮推理、调了 6 个工具之后到底在哪一步理解错了字段格式，GRPO 最终都只能把整条几千 Token 的轨迹压缩成 一个干巴巴的标量奖励 r = 0 或 1 ，再靠数万次 rollout 的统计相关性去反向推梯度。 GEPA（Genetic Pareto） 的核心洞察极其优雅：既然底层模型本身就懂自然语言，为什么不直接把 完整执行轨迹 + 报错文本反馈 喂给反思模型，让它一步定位根因并改写对应模块的指令/规则？这相当于把“1 比特标量梯度”升级成了“高带宽自然语言语义梯度”！ 二、核心算法流程（Reflective Mutation + Instance Level Pareto） 在 dspy.GEPA 中的核心接入范式（一看就懂） 要发挥 GEPA 的威力，最关键的是 评估函数除了返回 score ，还要返回可读的 feedback 诊断文本 ： 三、关键实验结论 样本效率全面碾压权重 RL ：在 6 项基准任务（涵盖多跳问答、指令遵循、代码与推理）上，GEPA 平均超越 GRPO 6%~10% （单项最高 +20% ），同时所需 rollout 次数 最多减少 35 倍 ； 超越传统提示词优化器 ：相比 DSPy 先前的 SOTA 优化器 MIPROv2 平均提升超 10% （如 AIME 2025 提升 +12%），且产出的提示词更简洁紧凑（最高精简达 9 倍）。 四、优缺点与选型建议 优势 ： 零 GPU 训练成本，纯推理 API 几十~几百次调用即可显效； 产物是完全人类可读的自然语言规则/指令，天然支持 Git Diff 与 Code Review； 不仅优化 Promp"
+  },
+  {
+    "id": "openai-skydive",
+    "title": "OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）",
+    "aliases": [
+      "Skydive",
+      "OpenAI Skydive",
+      "ChatGPT Skydive",
+      "实时电脑操作"
+    ],
+    "tags": [
+      "computer-use",
+      "agent-product",
+      "realtime",
+      "voice",
+      "webrtc",
+      "openai",
+      "agent-safety"
+    ],
+    "summary": "OpenAI 2026-12-14 推出的独立原生 macOS 实时电脑操作 Agent（com.openai.sky.dive）：通过 ScreenCaptureKit + LiveKit WebRTC（H.264/Opus + DataChannel）将桌面视频流与原始音频流交错送入云端 GPT-6.1 Terra，通过三路事件注入与 17 个动作动词实现 17×/26× 响应提速（OSWorld 2.1 11 分钟→2 分钟），并配套同步两级激活探针安全栈。",
+    "category": "projects",
+    "category_label": "开源项目",
+    "url": "projects/openai-skydive/",
+    "excerpt": "OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent） 官方地址 ： Meet Skydive https://openai.com/index/meet skydive/ （2026 12 14）；安全附录见 GPT 6.1 Terra System Card · Section 10: Skydive https://deploymentsafety.openai.com/gpt 6 1 terra/skydive 定位分类 ：闭源商业产品 · 前台实时全双工 Computer Use Agent（语音优先、人机共驾） 开发语言 / 技术栈 ：独立公证原生 macOS App（ com.openai.sky.dive v26.1213.1002518，仅 Apple Silicon + macOS 26.0+）+ LiveKit 编译版 WebRTC（H.264/Opus + DataChannel）+ 云端 GPT 6.1 Terra 最近观察时间 ：2026 12 16（融合官方披露、AY Automate 只读二进制逆向、AgentsPulse 成本与系统卡拆解、Latent Space / Omnara 独立实测） 证据边界声明 ：本条目严格区分三类来源—— 【官方披露】 （OpenAI 博客、系统卡、发布会视频、帮助中心）、 【只读逆向/第三方实测】 （对已安装二进制的只读检查及独立反应时间盲测；注意静态字符串仅证明代码存在，不等于所有特性均已开启）、 【架构推演】 （基于公开信息与工程原理的分析，明确标注未获官方证实）。 一、端到端实现原理：从“截图回合制”到 18 步全双工流式闭环 传统 Computer Use（Operator、早期 Claude Computer Use）受困于“请求截图 → 上传 → 思考 → 点击 → 再截图”的串行往返。Skydive 并不是简单换了个快模型，而是把 客户端采集、实时传输、交错多模态推理、同步安全探针与 OS 事件注入 五层全部重写为全双工实时管线（抽象通用模式见 流式多模态电脑操作运行时架构 ../patterns/streaming multimodal cua runtime.md ）。 1. 端到端数据与控制流（从发声到落点点击） 2. 核心技术机制与创新点拆解 1. WebRTC 全双工媒体 + 控制双通道 【官方披露 + 只读逆向】： OpenAI 工程师（WebRTC 联合创始人 Justin Uberti @juberti ）确认底层传输使用 WebRTC （ Latent Space https://latent.space/p/ainews template substack style 6ccd999f58f86e89/ ）。 AY Automate 只"
   },
   {
     "id": "openevolve",
@@ -294,6 +388,54 @@
     "category_label": "实践指南",
     "url": "playbooks/building-bounded-rsi-loop/",
     "excerpt": "实践指南：构建安全可控的受控 RSI 闭环 目标与前提条件 目标 ：在 不改模型权重、不放弃人类控制权 的前提下，让 Agent 通过 演化搜索与自动验证闭环 ../patterns/evolutionary agent optimization.md 持续改进自身的关键模块（如检索策略、工具代码、调度算法或脚手架逻辑），并产出经留出集验证、可安全合并的增量版本。 前提条件 ： 已经有明确的目标任务和基线实现； 具备自动化测试环境（容器/隔离沙箱）和可承受的推理 API 预算。 标准执行步骤（SOP） Step 1: 划定“可演化区”与“不可变护栏” 借鉴 OpenEvolve ../projects/openevolve.md 的 EVOLVE BLOCK 思想，把仓库严格拆成两部分： 可演化区（Mutable Surface） ：只暴露需要优化的算法文件、工具模块、提示词模板或 Agent 子流程； 不可变护栏（Immutable Harness） ：评估脚本、测试用例、留出集、资源配额与安全边界 独立存放且对变异 Agent 只读/不可见 。 Step 2: 设计抗作弊的级联评估器（Cascade Verifier） 把评测做成三级漏斗，同时兼顾速度与防 Reward Hacking： 1. L0 极速守门（< 5s） ：语法/类型检查、静态安全扫描（禁止外联网络、禁止修改评测路径、禁止调用 eval /危险系统调用）、基础单元测试； 2. L1 演化打分集（Dev Eval） ：返回 复合指标 （正确率 + 延迟/Token 成本 + 失败诊断 Trace），避免单一指标畸形刷分； 3. L2 盲测留出集（Hold out Eval） ： 绝不把留出集用例或详细报错暴露给变异 Agent ，仅在候选版本准备晋升发布前统一验分。 Step 3: 启动带种群档案库的演化循环 不要写“死循环覆盖当前文件”的贪心脚本，而是按 演化搜索与自动验证闭环 ../patterns/evolutionary agent optimization.md 运行： 维护一个 Archive（如 MAP Elites 或谱系树） ，同时保留最高分版本与结构新颖的跳板版本； 每次变异把“父代代码 + 对比基准 + L1 失败 Trace / Profiler 信息”注入上下文； 混用 快模型（80% 广度探索）+ 强模型（20% 瓶颈攻坚） 控制成本，并设置 单次实验总预算上限与早停条件 。 Step 4: 人工闸门晋升与回滚机制（Human in the Loop Gate） 所有胜出变体一律以 Pull Request + 完整谱系 Diff + L1/L2 对比报告 呈现，禁止无人值守直接部署到生产主分支； 人类重点审查：增益是否真实泛化？有没有隐蔽作弊？代码可维护性是否"
+  },
+  {
+    "id": "cua-governance-and-hardening",
+    "title": "实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）",
+    "aliases": [
+      "CUA Hardening Playbook",
+      "CUA 安全治理指南",
+      "电脑操作 Agent 落地规范",
+      "Overspeed Failure"
+    ],
+    "tags": [
+      "playbook",
+      "computer-use",
+      "agent-safety",
+      "governance",
+      "harness"
+    ],
+    "summary": "面向工程团队自建或引入 Computer Use Agent（Skydive / Claude / 开源栈）的 4 步加固 SOP：通道优先级降级、最小权限沙箱、同步前置拦截防注入、状态收敛防过速与跨 Harness 独立安全评审。",
+    "category": "playbooks",
+    "category_label": "实践指南",
+    "url": "playbooks/cua-governance-and-hardening/",
+    "excerpt": "实践指南：Computer Use Agent 安全治理与工程加固 目标与前提条件 目标 ：在企业或个人环境中引入/自建 Computer Use Agent（CUA） ../concepts/computer use agent.md 时，把 误操作、间接提示注入、隐私泄露、过速抢跑与失控外联 压到可审计、可止损的工程边界内。 适用范围 ：接入商业 CUA（ OpenAI Skydive ../projects/openai skydive.md 、Claude Cowork / Duet）或基于开源模型（DeepSeek / UI TARS / Agent S）自建桌面自动化 Harness。 标准执行步骤（SOP） Step 1: 严格遵守“执行通道降级链”，禁止滥用像素操作 在架构路由层硬编码通道优先级（借鉴 Anthropic Cowork 原则）： 1. L1 结构化 API / MCP 连接器 （最快、最确定、权限粒度最细）； 2. L2 浏览器 DOM 自动化 （Browser Use / Playwright，仅限网页域）； 3. L3 沙箱 / 后台窗口 CUA （Trycua 虚拟桌面、云端 VM 或后台窗口模拟，不污染宿主桌面）； 4. L4 本机前台实时接管 （仅限必须人机实时共驾、教学或无障碍场景）。 Step 2: 最小权限边界与虚拟机物理隔离 能上 VM 绝不跑宿主机 ：批处理或无人值守任务一律放进独立虚拟桌面（如 trycua/cua https://github.com/trycua/cua 或云端容器），与个人密码管理器、SSH 密钥、企业内网凭证物理隔离； 按应用白名单 + 时效自动撤销 ：参考 Claude Cowork 做法，仅对目标应用逐一授权，设置闲置自动过期（如 2 小时）和硬上限（24 小时）； 高危软件分级锁死 ：金融/交易软件、邮件发送、生产后台默认 只读或禁用 ；终端类应用禁止不受限键盘注入。 Step 3: 同步前置拦截 + 屏幕不可信假设 屏幕像素即不可信输入 ：网页正文、邮件内容、聊天窗口、甚至文件名都可能携带间接提示注入（参考 Comet 审计教训）。绝不把屏幕 OCR / 视觉提取文本直接拼进高权限系统指令区； 引入同步前置安全闸门 ：动作频率高的 Agent 必须把策略检查放进动作执行前的同步路径（参考 实时 Agent 同步两级安全闸门 ../patterns/realtime agent safeguards.md ——自有模型用轻量探针 + 推理复核，黑盒 API 用输出侧规则引擎 + 小分类器）； 确定性高危确认与硬 Kill Switch ：发消息、对外 HTTP、删除文件、付款/签署一律触发 强制停顿 + 人工显式确认 ；设计 确定性立即终止语义 （确保按下停止键或移动鼠标后，"
+  },
+  {
+    "id": "computer-use-landscape-2026",
+    "title": "横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）",
+    "aliases": [
+      "Computer Use Landscape",
+      "CUA Landscape 2026",
+      "电脑操作 Agent 全景",
+      "Skydive vs Claude Computer Use",
+      "Claude Duet",
+      "Agent S",
+      "UI-TARS"
+    ],
+    "tags": [
+      "comparison",
+      "landscape",
+      "computer-use",
+      "agent-safety",
+      "open-source",
+      "selection"
+    ],
+    "summary": "全景对比 2026 年底 Computer Use 商业产品（OpenAI Skydive、Anthropic Cowork & Claude Duet、Google Gemini、DeepSeek、Perplexity Comet）与开源/学术主线（Agent S2/S3/S4、UI-TARS-1.5、Trycua、Browser Use），拆解各家核心思想、实证阶段与真实短板。",
+    "category": "comparisons",
+    "category_label": "全景与对比",
+    "url": "comparisons/computer-use-landscape-2026/",
+    "excerpt": "横向对比：Computer Use Agent 全景 2026 对比背景与选型目标 2026 年 12 月中旬，Computer Use Agent 赛道迎来集中分水岭：12 10 Anthropic 解除 Claude Duet 候补名单全面向付费用户开放，12 14 同日 OpenAI 发布 Skydive 、DeepSeek 发布强化 computer use 的 V4.1 Flash 1214 、Google 发布新 Gemini agent 并升级 Gemini Live ；同时开源社区在 2025–2026 已演进出 Agent S3/S4、UI TARS 1.5、Trycua 等完整技术栈。 本对比站在 Agent 基础设施与治理 视角，横向拆解商业巨头、开源生态与学术脉络的 核心思想、当前阶段与暴露问题 （资料截至 2026 12 15）。 核心对比矩阵（商业路线） 维度 OpenAI Skydive Anthropic Claude（Cowork 本机 + Claude Duet 云端 + Chrome） Google 新 Gemini agent / Gemini Live DeepSeek V4.1 Flash 1214 Perplexity Comet 核心定位 本机前台实时 、语音驱动的桌面\"主光标\"共驾 双形态 ：Cowork 走本机\"连接器→浏览器→屏幕\"后台兜底； Claude Duet （12 10 全量开放）走自带云端虚拟机的 主动式工作 Agent 一个连续对话里的常驻个人助理，跨 Google 应用和网页办事 开源权重模型，computer use 能力可接入任意 harness AI 浏览器（浏览器内 Agent） 感知 / 执行方式 整屏实时视频 + 音频 token，看听想动并行 Cowork 在 macOS 15+ 默认后台窗口不抢指针；Duet 运行在独立云端虚拟机和浏览器中，合上电脑仍继续干活 以原生接入 Gmail / Calendar / Drive 为主；Live 可共享屏幕，挂断后继续后台执行 读窗口画面决定点击和输入，由客户端执行；尽量后台模拟按键 网页 DOM 与页面内容 平台 / 可用性 macOS ChatGPT 桌面端；Pro 100/200/500（不含欧洲三地）与 Business Premium Cowork 支持 macOS + Windows；Duet 已面向 150+ 国家 Pro / Max / Ultra / Team 付费用户开放（无额外收费，不含欧洲三地） 美、加、澳、韩免费（Agent 标签）；Live 全球 70+ 语言 Web / App / API，权重在 HF 和 ModelScope；macOS 14+ / Win 11 浏览器产品 权限设计 系统屏幕录制 "
   },
   {
     "id": "rsi-approaches-comparison",
