@@ -108,6 +108,7 @@
 
       <nav class="vendor-tabs" aria-label="厂商分区"><a class="vendor-tab" href="../../library/"><span>📚 全部总览</span><span class="tab-cnt">37</span></a><a class="vendor-tab active" href="../../library/anthropic/"><span>🟠 Anthropic</span><span class="tab-cnt">10</span></a><a class="vendor-tab" href="../../library/openai/"><span>⚫ OpenAI</span><span class="tab-cnt">10</span></a><a class="vendor-tab" href="../../library/google/"><span>🔵 Google / DeepMind</span><span class="tab-cnt">9</span></a><a class="vendor-tab" href="../../library/aws/"><span>🟡 AWS & Amazon Science</span><span class="tab-cnt">8</span></a></nav>
       <section class="filter-bar" aria-label="筛选与检索">
+  <div class="filter-row"><span class="filter-label">时间</span><button class="filter-pill active" type="button" data-filter-group="range" data-filter-val="3m">🕒 最近 3 个月 (2026.09–12)</button><button class="filter-pill" type="button" data-filter-group="range" data-filter-val="6m">最近 6 个月</button><button class="filter-pill" type="button" data-filter-group="range" data-filter-val="all">全部时间 (37)</button></div>
   
   <div class="filter-row"><span class="filter-label">优先级</span><button class="filter-pill active" type="button" data-filter-group="prio" data-filter-val="all">全部优先级</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="must">🔥 必读精研</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="high">⭐ 高价值参考</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="watch">📌 前沿观察</button></div>
   <div class="filter-row"><span class="filter-label">主题</span><button class="filter-pill active" type="button" data-filter-group="theme" data-filter-val="all">全部主题</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="harness">Harness & 脚手架</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="context">Context & 记忆</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="runtime">沙箱 & 运行时</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="safety">安全 & 治理</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="evolution">自进化 & 后训练</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="empirical">产品 & 实证</button></div>
@@ -118,7 +119,7 @@
 </section>
 
       <div class="digest-list">
-<article class="digest-card" id="anthropic-context-engineering" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="context,harness" data-search="面向 AI Agent 的高效上下文工程 Effective context engineering for AI agents Anthropic 2025-09-29 随着多轮工具调用不断累积，Transformer 的 n² 注意力预算被迅速稀释并引发「上下文腐烂（Context Rot）」，单纯堆大窗口或写更长 Prompt 反而导致性能退化。 将上下文视为有限注意力预算而非无限硬盘：系统提示词应处于「金发姑娘高度（Right Altitude）」——既不过度硬编码脆弱 if-else，也不空泛无物。 工具集极简无重叠 + 混合检索（Just-in-Time Agentic Search）：用轻量的 CLAUDE.md 提供地图，具体文件按需通过 glob/grep 渐进披露（Progressive Disclosure）。 三大长程抗退化原语：压缩（Compaction，保留决策/未解 Bug + 最近 5 个文件并清理旧工具输出）、结构化外置笔记（NOTES.md / Memory Tool）、隔离上下文的子智能体（Sub-agents）。 子智能体各自探索数万 Token，仅向主控返回 1K–2K 浓缩摘要 外部笔记支撑《宝可梦》1,234 步长程状态追踪不丢目标 工具结果清理（Tool Result Clearing）是最安全的无损减容第一步 引言：从“写好提示词”到“经营整个上下文状态” 一、上下文工程 vs. 提示词工程 二、为什么上下文工程对构建高能力 Agent 至关重要 三、高效上下文的解剖学 1. System Prompts：寻找“恰当的高度（Right Altitude）” 2. Tools：清晰契约与极简可行工具集 3. Examples（Few Shot）：典型样本胜过边界清单 四、上下文检索与 Agentic Search 从“推理前预检索”走向“Just in Time（即时）检索” 元数据信号与渐进式披露（Progressive Disclosure） 权衡与混合策略（Hybrid Strategy） 五、面向长周期任务的上下文工程 1. Compaction（上下文压缩） 2. Structured Note Taking（结构化笔记 / Agentic Memory） 3. Sub Agent Architectures（子智能体架构） 六、总结与演进趋势 原文出处与阅读延伸 Context &amp; 记忆 Harness &amp; 脚手架">
+<article class="digest-card" id="anthropic-context-engineering" data-card="1" data-date="2025-09-29" data-vendor="anthropic" data-prio="must" data-themes="context,harness" data-search="面向 AI Agent 的高效上下文工程 Effective context engineering for AI agents Anthropic 2025-09-29 随着多轮工具调用不断累积，Transformer 的 n² 注意力预算被迅速稀释并引发「上下文腐烂（Context Rot）」，单纯堆大窗口或写更长 Prompt 反而导致性能退化。 将上下文视为有限注意力预算而非无限硬盘：系统提示词应处于「金发姑娘高度（Right Altitude）」——既不过度硬编码脆弱 if-else，也不空泛无物。 工具集极简无重叠 + 混合检索（Just-in-Time Agentic Search）：用轻量的 CLAUDE.md 提供地图，具体文件按需通过 glob/grep 渐进披露（Progressive Disclosure）。 三大长程抗退化原语：压缩（Compaction，保留决策/未解 Bug + 最近 5 个文件并清理旧工具输出）、结构化外置笔记（NOTES.md / Memory Tool）、隔离上下文的子智能体（Sub-agents）。 子智能体各自探索数万 Token，仅向主控返回 1K–2K 浓缩摘要 外部笔记支撑《宝可梦》1,234 步长程状态追踪不丢目标 工具结果清理（Tool Result Clearing）是最安全的无损减容第一步 引言：从“写好提示词”到“经营整个上下文状态” 一、上下文工程 vs. 提示词工程 二、为什么上下文工程对构建高能力 Agent 至关重要 三、高效上下文的解剖学 1. System Prompts：寻找“恰当的高度（Right Altitude）” 2. Tools：清晰契约与极简可行工具集 3. Examples（Few Shot）：典型样本胜过边界清单 四、上下文检索与 Agentic Search 从“推理前预检索”走向“Just in Time（即时）检索” 元数据信号与渐进式披露（Progressive Disclosure） 权衡与混合策略（Hybrid Strategy） 五、面向长周期任务的上下文工程 1. Compaction（上下文压缩） 2. Structured Note Taking（结构化笔记 / Agentic Memory） 3. Sub Agent Architectures（子智能体架构） 六、总结与演进趋势 原文出处与阅读延伸 Context &amp; 记忆 Harness &amp; 脚手架">
   <div class="digest-meta">
     <span class="digest-idx">#01</span>
     <span class="badge">🟠 Anthropic</span>
@@ -142,7 +143,7 @@
     <span class="reading-meta-pill">约 4,060 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-advanced-tool-use" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="context,harness" data-search="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 Introducing advanced tool use on the Claude Developer Platform Anthropic 2025-11-24 当 Agent 接入数十个 MCP Server 和上百个工具时，仅工具 Schema 定义就先吞掉 5 万~13 万 Token，且多步自然语言工具调用会让海量中间结果污染上下文并叠加推理延迟。 Tool Search Tool（defer_loading: true）：启动时仅加载 3–5 个核心工具与搜索器（~500 Token），其余工具按需通过 Regex/BM25 检索展开，且不破坏前置 Prompt Caching。 Programmatic Tool Calling（PTC）：Claude 在代码沙箱里用 Python asyncio 并行编排循环/过滤/聚合逻辑，工具返回直接进脚本内存，仅把最终精简 stdout 放进模型上下文。 Tool Use Examples（input_examples）：补足 JSON Schema 无法表达的业务约定（日期格式、ID 前缀、可选字段联动），用 1–5 个真实样例校准复杂嵌套传参。 Tool Search 节省 85% 工具定义 Token（~77K → ~8.7K，保留 95% 窗口） MCP 选工具准确率：Opus 4 从 49% → 74%，Opus 4.5 从 79.5% → 88.1% PTC 复杂调研平均耗费 Token 降 37%（43,588 → 27,297），参数示例准确率 72% → 90% 引言：打破传统工具调用的三大规模化瓶颈 一、Tool Search Tool：按需发现海量工具 核心挑战：开局即损耗十万 Token 与选错工具 解决方案与实测收益 API 实现与适用边界 二、Programmatic Tool Calling（PTC）：用代码编排工具调用 核心挑战：中间结果污染与串行推理延迟 解决方案：在沙箱代码中异步编排并只回传终态 量化实测数据与四步运行协议 三、Tool Use Examples：用典范样本补齐 Schema 盲区 核心挑战：结构合法 ≠ 业务正确 解决方案：input examples 字段与精度跃升 四、组合落地最佳实践 五、快速接入方式 原文出处与阅读延伸 Context &amp; 记忆 Harness &amp; 脚手架">
+<article class="digest-card" id="anthropic-advanced-tool-use" data-card="1" data-date="2025-11-24" data-vendor="anthropic" data-prio="must" data-themes="context,harness" data-search="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 Introducing advanced tool use on the Claude Developer Platform Anthropic 2025-11-24 当 Agent 接入数十个 MCP Server 和上百个工具时，仅工具 Schema 定义就先吞掉 5 万~13 万 Token，且多步自然语言工具调用会让海量中间结果污染上下文并叠加推理延迟。 Tool Search Tool（defer_loading: true）：启动时仅加载 3–5 个核心工具与搜索器（~500 Token），其余工具按需通过 Regex/BM25 检索展开，且不破坏前置 Prompt Caching。 Programmatic Tool Calling（PTC）：Claude 在代码沙箱里用 Python asyncio 并行编排循环/过滤/聚合逻辑，工具返回直接进脚本内存，仅把最终精简 stdout 放进模型上下文。 Tool Use Examples（input_examples）：补足 JSON Schema 无法表达的业务约定（日期格式、ID 前缀、可选字段联动），用 1–5 个真实样例校准复杂嵌套传参。 Tool Search 节省 85% 工具定义 Token（~77K → ~8.7K，保留 95% 窗口） MCP 选工具准确率：Opus 4 从 49% → 74%，Opus 4.5 从 79.5% → 88.1% PTC 复杂调研平均耗费 Token 降 37%（43,588 → 27,297），参数示例准确率 72% → 90% 引言：打破传统工具调用的三大规模化瓶颈 一、Tool Search Tool：按需发现海量工具 核心挑战：开局即损耗十万 Token 与选错工具 解决方案与实测收益 API 实现与适用边界 二、Programmatic Tool Calling（PTC）：用代码编排工具调用 核心挑战：中间结果污染与串行推理延迟 解决方案：在沙箱代码中异步编排并只回传终态 量化实测数据与四步运行协议 三、Tool Use Examples：用典范样本补齐 Schema 盲区 核心挑战：结构合法 ≠ 业务正确 解决方案：input examples 字段与精度跃升 四、组合落地最佳实践 五、快速接入方式 原文出处与阅读延伸 Context &amp; 记忆 Harness &amp; 脚手架">
   <div class="digest-meta">
     <span class="digest-idx">#02</span>
     <span class="badge">🟠 Anthropic</span>
@@ -166,7 +167,7 @@
     <span class="reading-meta-pill">约 2,819 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-long-running-harnesses" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="harness,context" data-search="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 Effective harnesses for long-running agents Anthropic 2025-11-26 跨越多个上下文窗口的 Coding Agent 常出现两大失灵：要么企图一把梭哈耗尽上下文留下烂尾代码，要么接班后看到已有进展就草率宣布任务完成。 双角色脚手架解耦：由 Initializer Agent（首轮初始化）+ Coding Agent（后续每轮增量开发）在同一个 Claude Agent SDK 上分工协作。 交接工件标准化：初始化阶段强制生成 init.sh 启动脚本、claude-progress.txt 交接日志、初始 Git 提交，以及 200+ 条初始全为 passes: false 的 JSON 格式 feature_list.json（选用 JSON 而非 Markdown 因模型更不易误改结构）。 每班固定仪式：接班先读 pwd / 进度日志 / git log，先用 Puppeteer MCP 跑通基础端到端自检再开工，单次只推进 1 个特性并以可合入的干净 Git 状态收尾。 200+ 细粒度端到端特性清单防止模型提前「虚假完工」 强制浏览器级 E2E 回归（Puppeteer MCP）显著降低隐性回归 每次会话仅聚焦 1 个特性，确保任意上下文重置点均可无缝续跑 引言：跨多上下文窗口的“倒班工程师”难题 一、长周期 Agent 到底难在哪里？ 二、环境管理：把软件工程纪律编码进脚手架 1. Feature List（结构化功能需求清单） 2. Incremental Progress（单特性增量推进与干净收尾） 3. End to End Testing（像真实用户一样端到端验收） 三、快速进入状态：标准化的会话启动仪式 四大失败模式与双智能体对策总览 四、未来探索方向 原文出处与阅读延伸 Harness &amp; 脚手架 Context &amp; 记忆">
+<article class="digest-card" id="anthropic-long-running-harnesses" data-card="1" data-date="2025-11-26" data-vendor="anthropic" data-prio="must" data-themes="harness,context" data-search="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 Effective harnesses for long-running agents Anthropic 2025-11-26 跨越多个上下文窗口的 Coding Agent 常出现两大失灵：要么企图一把梭哈耗尽上下文留下烂尾代码，要么接班后看到已有进展就草率宣布任务完成。 双角色脚手架解耦：由 Initializer Agent（首轮初始化）+ Coding Agent（后续每轮增量开发）在同一个 Claude Agent SDK 上分工协作。 交接工件标准化：初始化阶段强制生成 init.sh 启动脚本、claude-progress.txt 交接日志、初始 Git 提交，以及 200+ 条初始全为 passes: false 的 JSON 格式 feature_list.json（选用 JSON 而非 Markdown 因模型更不易误改结构）。 每班固定仪式：接班先读 pwd / 进度日志 / git log，先用 Puppeteer MCP 跑通基础端到端自检再开工，单次只推进 1 个特性并以可合入的干净 Git 状态收尾。 200+ 细粒度端到端特性清单防止模型提前「虚假完工」 强制浏览器级 E2E 回归（Puppeteer MCP）显著降低隐性回归 每次会话仅聚焦 1 个特性，确保任意上下文重置点均可无缝续跑 引言：跨多上下文窗口的“倒班工程师”难题 一、长周期 Agent 到底难在哪里？ 二、环境管理：把软件工程纪律编码进脚手架 1. Feature List（结构化功能需求清单） 2. Incremental Progress（单特性增量推进与干净收尾） 3. End to End Testing（像真实用户一样端到端验收） 三、快速进入状态：标准化的会话启动仪式 四大失败模式与双智能体对策总览 四、未来探索方向 原文出处与阅读延伸 Harness &amp; 脚手架 Context &amp; 记忆">
   <div class="digest-meta">
     <span class="digest-idx">#03</span>
     <span class="badge">🟠 Anthropic</span>
@@ -190,7 +191,7 @@
     <span class="reading-meta-pill">约 2,658 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-measuring-autonomy" data-card="1" data-vendor="anthropic" data-prio="high" data-themes="empirical,safety" data-search="实践中的 AI Agent 自主性实证测量 Measuring AI agent autonomy in practice Anthropic 2026-02-18 业界长期用静态 Benchmark 衡量模型能力上限，但缺乏真实生产环境中「人类究竟放权到什么程度、Agent 实际自主跑了多久、风险分布如何」的一手实证数据。 基于数百万次 Claude Code 会话与 998,481 次公开 API 工具调用，首次从「单轮自主时长、人工审批模式、模型主动求助频率、行为可逆性」四个维度量化生产自主性。 揭示「部署悬置（Deployment Overhang）」现象：自主时长跨模型版本平滑增长而非阶跃跳变，说明决定放权幅度的核心变量是用户信任积累与 Harness 护栏，而非单一模型升级。 揭示人机监督范式迁移：老手用户并非「放手不管」，而是从疲惫的事前逐条审批（Pre-approval）转向高自动放行 + 更高频的运行中主动打断（Active Monitoring）。 99.9 分位单轮自主运行时间在 3 个月内近乎翻倍（&lt;25 分钟 → &gt;45 分钟，中位数约 45 秒） 重度用户（&gt;750 会话）全自动放行率翻倍（20% → &gt;40%），同时主动打断率升至 9%（新手 5%） 复杂任务中 Claude 主动停下来澄清的频次是人类打断的 &gt;2 倍；公开 API 仅 0.8% 属不可逆操作 引言：首次大规模实证测量真实世界里的 Agent 自主性 一、在野外研究 Agent：双源数据的方法论权衡 二、Claude Code 自主运行时长翻倍与“部署悬垂” 三、老手“更放手”却“更爱打断”：监督范式的代际切换 四、模型自我刹车：Claude 主动提问多于人类打断 五、高风险领域分布：均值温和，但前沿象限已不再空白 六、研究局限性 七、展望与对行业及监管的四点建议 原文出处与阅读延伸 产品 &amp; 实证 安全 &amp; 治理">
+<article class="digest-card" id="anthropic-measuring-autonomy" data-card="1" data-date="2026-02-18" data-vendor="anthropic" data-prio="high" data-themes="empirical,safety" data-search="实践中的 AI Agent 自主性实证测量 Measuring AI agent autonomy in practice Anthropic 2026-02-18 业界长期用静态 Benchmark 衡量模型能力上限，但缺乏真实生产环境中「人类究竟放权到什么程度、Agent 实际自主跑了多久、风险分布如何」的一手实证数据。 基于数百万次 Claude Code 会话与 998,481 次公开 API 工具调用，首次从「单轮自主时长、人工审批模式、模型主动求助频率、行为可逆性」四个维度量化生产自主性。 揭示「部署悬置（Deployment Overhang）」现象：自主时长跨模型版本平滑增长而非阶跃跳变，说明决定放权幅度的核心变量是用户信任积累与 Harness 护栏，而非单一模型升级。 揭示人机监督范式迁移：老手用户并非「放手不管」，而是从疲惫的事前逐条审批（Pre-approval）转向高自动放行 + 更高频的运行中主动打断（Active Monitoring）。 99.9 分位单轮自主运行时间在 3 个月内近乎翻倍（&lt;25 分钟 → &gt;45 分钟，中位数约 45 秒） 重度用户（&gt;750 会话）全自动放行率翻倍（20% → &gt;40%），同时主动打断率升至 9%（新手 5%） 复杂任务中 Claude 主动停下来澄清的频次是人类打断的 &gt;2 倍；公开 API 仅 0.8% 属不可逆操作 引言：首次大规模实证测量真实世界里的 Agent 自主性 一、在野外研究 Agent：双源数据的方法论权衡 二、Claude Code 自主运行时长翻倍与“部署悬垂” 三、老手“更放手”却“更爱打断”：监督范式的代际切换 四、模型自我刹车：Claude 主动提问多于人类打断 五、高风险领域分布：均值温和，但前沿象限已不再空白 六、研究局限性 七、展望与对行业及监管的四点建议 原文出处与阅读延伸 产品 &amp; 实证 安全 &amp; 治理">
   <div class="digest-meta">
     <span class="digest-idx">#04</span>
     <span class="badge">🟠 Anthropic</span>
@@ -214,7 +215,7 @@
     <span class="reading-meta-pill">约 3,511 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-harness-design-apps" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="harness,evolution" data-search="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator Harness design for long-running application development Anthropic 2026-03-24 单 Agent 连续开发完整应用时存在「上下文焦虑（临近上限草草收尾）」与「自我评估宽容症（对自己生成的粗糙 UI 和半残功能盲目打高分）」。 受 GAN 启发的三智能体对抗架构：Planner（将一句话扩展为完整产品与技术规格）→ Generator（按 Sprint 增量编码）→ Skeptical Evaluator（挂载 Playwright MCP 像真人一样点击测试并苛刻打分）。 把主观审美编码成可打分维度：设计质量、原创性（明确惩罚紫色渐变等「AI Slop」套路）、工艺细节与功能完整性，驱动 5–15 轮跨度长达 4 小时的自我迭代。 随模型代际做「脚手架减法」：Sonnet 4.5 需要硬性上下文重置来治上下文焦虑，升级到 Opus 4.5 后焦虑消失即可剥离重置逻辑，印证 Harness 应只承载当前模型尚未内化的能力。 多轮对抗迭代可持续 5–15 轮、长达 4 小时（如荷兰艺术博物馆应用在第 10 轮推翻平面重构为 CSS 3D 展厅） 独立 Evaluator + Playwright 真实交互测试显著拉高前后端完整度与视觉原创性 明确给出随模型升级迭代裁剪 Harness 复杂度的工程范式 引言：用 GAN 式生成—对抗评估，突破自主开发的双天花板 一、为什么朴素的长程实现依然会翻车？ 1. 上下文腐烂与“Context Anxiety（上下文焦虑）” 2. Self Evaluation（自我评估的“盲目吹捧”偏差） 二、前端设计实验：把主观审美转化为可评分准则 四大评分维度与加权策略 实时交互循环与“第 10 轮的艺术跃迁” 三、扩展至全栈应用开发：三智能体架构与两次大考 大考一（Opus 4.5）：RetroForge 2D 复古游戏制作器 随 Opus 4.6 演进简化 Harness：逐组件消融的艺术 大考二（Opus 4.6 + V2 精简 Harness）：浏览器端数字音频工作站（DAW） 四、未来启示：Harness 的探索空间不会萎缩，只会迁移 原文出处与阅读延伸 Harness &amp; 脚手架 自进化 &amp; 后训练">
+<article class="digest-card" id="anthropic-harness-design-apps" data-card="1" data-date="2026-03-24" data-vendor="anthropic" data-prio="must" data-themes="harness,evolution" data-search="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator Harness design for long-running application development Anthropic 2026-03-24 单 Agent 连续开发完整应用时存在「上下文焦虑（临近上限草草收尾）」与「自我评估宽容症（对自己生成的粗糙 UI 和半残功能盲目打高分）」。 受 GAN 启发的三智能体对抗架构：Planner（将一句话扩展为完整产品与技术规格）→ Generator（按 Sprint 增量编码）→ Skeptical Evaluator（挂载 Playwright MCP 像真人一样点击测试并苛刻打分）。 把主观审美编码成可打分维度：设计质量、原创性（明确惩罚紫色渐变等「AI Slop」套路）、工艺细节与功能完整性，驱动 5–15 轮跨度长达 4 小时的自我迭代。 随模型代际做「脚手架减法」：Sonnet 4.5 需要硬性上下文重置来治上下文焦虑，升级到 Opus 4.5 后焦虑消失即可剥离重置逻辑，印证 Harness 应只承载当前模型尚未内化的能力。 多轮对抗迭代可持续 5–15 轮、长达 4 小时（如荷兰艺术博物馆应用在第 10 轮推翻平面重构为 CSS 3D 展厅） 独立 Evaluator + Playwright 真实交互测试显著拉高前后端完整度与视觉原创性 明确给出随模型升级迭代裁剪 Harness 复杂度的工程范式 引言：用 GAN 式生成—对抗评估，突破自主开发的双天花板 一、为什么朴素的长程实现依然会翻车？ 1. 上下文腐烂与“Context Anxiety（上下文焦虑）” 2. Self Evaluation（自我评估的“盲目吹捧”偏差） 二、前端设计实验：把主观审美转化为可评分准则 四大评分维度与加权策略 实时交互循环与“第 10 轮的艺术跃迁” 三、扩展至全栈应用开发：三智能体架构与两次大考 大考一（Opus 4.5）：RetroForge 2D 复古游戏制作器 随 Opus 4.6 演进简化 Harness：逐组件消融的艺术 大考二（Opus 4.6 + V2 精简 Harness）：浏览器端数字音频工作站（DAW） 四、未来启示：Harness 的探索空间不会萎缩，只会迁移 原文出处与阅读延伸 Harness &amp; 脚手架 自进化 &amp; 后训练">
   <div class="digest-meta">
     <span class="digest-idx">#05</span>
     <span class="badge">🟠 Anthropic</span>
@@ -238,7 +239,7 @@
     <span class="reading-meta-pill">约 3,236 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-managed-agents" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="runtime,harness,safety" data-search="规模化托管 Agent：将「大脑」与「双手」彻底解耦 Scaling Managed Agents: Decoupling the brain from the hands Anthropic 2026-04-08 早期 Agent 系统把运行循环、对话状态和代码容器绑死在同一台「宠物容器（Pet Container）」里，导致容器一崩状态全丢、凭证暴露在沙箱内、且冷启动极慢。 借鉴操作系统虚拟化，把运行时解耦为三个稳定接口：Session（上下文窗口之外的只追加持久化事件日志，getEvents/emitEvent）、Harness/大脑（无状态「牲畜」节点，崩溃后通过 wake(sessionId) 瞬间恢复）、Sandbox/双手（按需拉起的隔离执行器）。 零沙箱凭证暴露（Credentials Never Enter Sandbox）：Git Token 仅在容器初始化阶段注入、MCP OAuth 凭证存放于外部 Vault 并通过独立代理代发请求，防止沙箱内 Prompt Injection 窃取密钥。 惰性沙箱拉起（Lazy Provisioning）：无需在会话开始就阻塞等容器就绪，仅当模型真正发出执行类工具调用时再按需分配算力。 惰性沙箱拉起使首 Token 延迟（TTFT）p50 降低约 60%，p95 降低 &gt;90% 大脑与双手解耦实现秒级故障无损恢复与跨容器弹性伸缩 沙箱彻底无密钥化，切断 Prompt Injection 窃取 OAuth/API Key 的主路径 引言：为“尚未构想出来的程序”设计 Agent 操作系统抽象 一、反面教训：千万别在云端养一只“宠物容器” 二、核心重构：把“大脑”与“双手”彻底解耦 1. Harness 撤出容器，沙箱变成可替换的“牲畜” 2. Harness 自身无状态化，崩溃后毫秒级续跑 3. 根治凭据泄漏的结构性安全边界 三、会话（Session）不是 Claude 的上下文窗口 四、迈向“多大脑”与“多双手”的规模化红利 1. Many Brains（多大脑）：延迟断崖式暴跌 2. Many Hands（多双手）：万物皆 execute 五、结语：Meta Harness 的长期主义 原文出处与阅读延伸 沙箱 &amp; 运行时 Harness &amp; 脚手架 安全 &amp; 治理">
+<article class="digest-card" id="anthropic-managed-agents" data-card="1" data-date="2026-04-08" data-vendor="anthropic" data-prio="must" data-themes="runtime,harness,safety" data-search="规模化托管 Agent：将「大脑」与「双手」彻底解耦 Scaling Managed Agents: Decoupling the brain from the hands Anthropic 2026-04-08 早期 Agent 系统把运行循环、对话状态和代码容器绑死在同一台「宠物容器（Pet Container）」里，导致容器一崩状态全丢、凭证暴露在沙箱内、且冷启动极慢。 借鉴操作系统虚拟化，把运行时解耦为三个稳定接口：Session（上下文窗口之外的只追加持久化事件日志，getEvents/emitEvent）、Harness/大脑（无状态「牲畜」节点，崩溃后通过 wake(sessionId) 瞬间恢复）、Sandbox/双手（按需拉起的隔离执行器）。 零沙箱凭证暴露（Credentials Never Enter Sandbox）：Git Token 仅在容器初始化阶段注入、MCP OAuth 凭证存放于外部 Vault 并通过独立代理代发请求，防止沙箱内 Prompt Injection 窃取密钥。 惰性沙箱拉起（Lazy Provisioning）：无需在会话开始就阻塞等容器就绪，仅当模型真正发出执行类工具调用时再按需分配算力。 惰性沙箱拉起使首 Token 延迟（TTFT）p50 降低约 60%，p95 降低 &gt;90% 大脑与双手解耦实现秒级故障无损恢复与跨容器弹性伸缩 沙箱彻底无密钥化，切断 Prompt Injection 窃取 OAuth/API Key 的主路径 引言：为“尚未构想出来的程序”设计 Agent 操作系统抽象 一、反面教训：千万别在云端养一只“宠物容器” 二、核心重构：把“大脑”与“双手”彻底解耦 1. Harness 撤出容器，沙箱变成可替换的“牲畜” 2. Harness 自身无状态化，崩溃后毫秒级续跑 3. 根治凭据泄漏的结构性安全边界 三、会话（Session）不是 Claude 的上下文窗口 四、迈向“多大脑”与“多双手”的规模化红利 1. Many Brains（多大脑）：延迟断崖式暴跌 2. Many Hands（多双手）：万物皆 execute 五、结语：Meta Harness 的长期主义 原文出处与阅读延伸 沙箱 &amp; 运行时 Harness &amp; 脚手架 安全 &amp; 治理">
   <div class="digest-meta">
     <span class="digest-idx">#06</span>
     <span class="badge">🟠 Anthropic</span>
@@ -262,7 +263,7 @@
     <span class="reading-meta-pill">约 2,685 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-trustworthy-agents" data-card="1" data-vendor="anthropic" data-prio="high" data-themes="safety,harness" data-search="实践中的可信 Agent：四组件风险模型与人类控制权 Trustworthy agents in practice Anthropic 2026-04-09 安全不能只押注模型对齐：同一个模型挂在不同 Harness、工具权限和外部环境中，其真实风险面天差地别；而逐条弹窗审批又会迅速导致人类「审批疲劳」形同虚设。 提出四组件 Agent 风险模型：Model（模型）+ Harness（脚手架）+ Tools（工具）+ Environment（环境），要求在四层协同设防。 以「策略级审批（Plan Mode）」替代令人麻木的「逐动作弹窗」，并专门训练模型在需求模糊或高影响边界前主动暂停澄清。 多层 Prompt Injection 纵深防御 + 生态治理共建（推动 NIST 基准、事故证据共享，并将 MCP 捐赠给 Linux 基金会旗下 Agentic AI Foundation）。 经专门训练后，模型在复杂任务中的主动停下确认率约提升至原来的 2 倍 确立「确定性代码护栏 + 模型行为校准 + 人类策略审批」三层可信实践框架 引言：从问答聊天到跨应用自主执行的新治理前沿 一、智能体究竟如何运作？四层架构与四重治理面 二、可信原则的工程落地实践 1. 为人类掌控而设计：从“逐条弹窗”跃迁至“战略审批” 2. 帮助智能体理解真实意图：把“知所不知”刻进训练 3. 纵深防御提示词注入：没有单一银弹 三、超越单家公司：整个生态急需的三项公共基础设施 原文出处与阅读延伸 安全 &amp; 治理 Harness &amp; 脚手架">
+<article class="digest-card" id="anthropic-trustworthy-agents" data-card="1" data-date="2026-04-09" data-vendor="anthropic" data-prio="high" data-themes="safety,harness" data-search="实践中的可信 Agent：四组件风险模型与人类控制权 Trustworthy agents in practice Anthropic 2026-04-09 安全不能只押注模型对齐：同一个模型挂在不同 Harness、工具权限和外部环境中，其真实风险面天差地别；而逐条弹窗审批又会迅速导致人类「审批疲劳」形同虚设。 提出四组件 Agent 风险模型：Model（模型）+ Harness（脚手架）+ Tools（工具）+ Environment（环境），要求在四层协同设防。 以「策略级审批（Plan Mode）」替代令人麻木的「逐动作弹窗」，并专门训练模型在需求模糊或高影响边界前主动暂停澄清。 多层 Prompt Injection 纵深防御 + 生态治理共建（推动 NIST 基准、事故证据共享，并将 MCP 捐赠给 Linux 基金会旗下 Agentic AI Foundation）。 经专门训练后，模型在复杂任务中的主动停下确认率约提升至原来的 2 倍 确立「确定性代码护栏 + 模型行为校准 + 人类策略审批」三层可信实践框架 引言：从问答聊天到跨应用自主执行的新治理前沿 一、智能体究竟如何运作？四层架构与四重治理面 二、可信原则的工程落地实践 1. 为人类掌控而设计：从“逐条弹窗”跃迁至“战略审批” 2. 帮助智能体理解真实意图：把“知所不知”刻进训练 3. 纵深防御提示词注入：没有单一银弹 三、超越单家公司：整个生态急需的三项公共基础设施 原文出处与阅读延伸 安全 &amp; 治理 Harness &amp; 脚手架">
   <div class="digest-meta">
     <span class="digest-idx">#07</span>
     <span class="badge">🟠 Anthropic</span>
@@ -286,7 +287,7 @@
     <span class="reading-meta-pill">约 2,550 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-scion-vcs" data-card="1" data-vendor="anthropic" data-prio="high" data-themes="runtime,empirical" data-search="面向 Agent 规模重构源码管理：从 Git 到自研 Scion Redesigning source control at Anthropic Anthropic 2026-10-13 当 AI 每天向单一 Monorepo 合并超过 3 万次变更、CI 每天执行 2,500 万次代码检出时，为人类离线协作设计的 Git 及其数百台镜像节点彻底触及扩展天花板。 拥抱「Agent 永远在线 + 端云非对称」假设：借鉴 Google Piper 与 Meta Sapling/Mononoke，用基于 Spanner 与内容寻址 Blob 的服务端 Changeset 日志替代 Git Packfile，无需本地完整克隆即可通过 API 直接查询 Diff/Blame 甚至写入。 三级无状态内容寻址缓存架构（scion-daemon → 区域 scion-cache → scion-server），天然支持稀疏与虚拟化检出，并按需递归计算派生数据（Derived Data）。 人机协同研发新形态：7 人团队借 Claude 在 5 个月内建成 Scion 与代码评审平台 Antique 并完成全量迁移；上线专职巡检日志的「Superfan」Claude 运维智能体，并以合并后/部署前自动测试取代传统全局锁 Merge Queue。 日均代码合入量 4 个月暴涨 12 倍（2026 年 5 月 2,500 次/天 → 9 月 &gt;30,000 次/天）；主干历史近 100GB、日均 2,500 万次检出 Scion 基础设施 CPU/内存占用比原 Git 镜像集群缩小 200 倍，三级缓存命中率 &gt;99% CI 检出提速 2 个数量级（分钟级 → 秒级），全站 CI 释放 25% CPU 算力；Claude 重写数据导入管线内存降 20×、提速 4× 引言：当写代码不再是瓶颈，人类规模的研发基建全面告急 一、单体仓库撑爆 Git：每天 2,500 万次检出与 600 PB 潜在流量 二、Agent 尺度源码控制的六大设计原则 三、Scion 核心架构拆解 1. 数据结构：Changeset + 统一递归的 Derived Data 2. 三级严格分层缓存与无 Packfile 极速检出 3. 颠覆性的工程量化收益 四、打造 Scion 沉淀的六大“Agent 时代软件工程”启示 五、回馈开源生态：并非要取代 Git，而是升级 Git 服务端范式 原文出处与阅读延伸 沙箱 &amp; 运行时 产品 &amp; 实证">
+<article class="digest-card" id="anthropic-scion-vcs" data-card="1" data-date="2026-10-13" data-vendor="anthropic" data-prio="high" data-themes="runtime,empirical" data-search="面向 Agent 规模重构源码管理：从 Git 到自研 Scion Redesigning source control at Anthropic Anthropic 2026-10-13 当 AI 每天向单一 Monorepo 合并超过 3 万次变更、CI 每天执行 2,500 万次代码检出时，为人类离线协作设计的 Git 及其数百台镜像节点彻底触及扩展天花板。 拥抱「Agent 永远在线 + 端云非对称」假设：借鉴 Google Piper 与 Meta Sapling/Mononoke，用基于 Spanner 与内容寻址 Blob 的服务端 Changeset 日志替代 Git Packfile，无需本地完整克隆即可通过 API 直接查询 Diff/Blame 甚至写入。 三级无状态内容寻址缓存架构（scion-daemon → 区域 scion-cache → scion-server），天然支持稀疏与虚拟化检出，并按需递归计算派生数据（Derived Data）。 人机协同研发新形态：7 人团队借 Claude 在 5 个月内建成 Scion 与代码评审平台 Antique 并完成全量迁移；上线专职巡检日志的「Superfan」Claude 运维智能体，并以合并后/部署前自动测试取代传统全局锁 Merge Queue。 日均代码合入量 4 个月暴涨 12 倍（2026 年 5 月 2,500 次/天 → 9 月 &gt;30,000 次/天）；主干历史近 100GB、日均 2,500 万次检出 Scion 基础设施 CPU/内存占用比原 Git 镜像集群缩小 200 倍，三级缓存命中率 &gt;99% CI 检出提速 2 个数量级（分钟级 → 秒级），全站 CI 释放 25% CPU 算力；Claude 重写数据导入管线内存降 20×、提速 4× 引言：当写代码不再是瓶颈，人类规模的研发基建全面告急 一、单体仓库撑爆 Git：每天 2,500 万次检出与 600 PB 潜在流量 二、Agent 尺度源码控制的六大设计原则 三、Scion 核心架构拆解 1. 数据结构：Changeset + 统一递归的 Derived Data 2. 三级严格分层缓存与无 Packfile 极速检出 3. 颠覆性的工程量化收益 四、打造 Scion 沉淀的六大“Agent 时代软件工程”启示 五、回馈开源生态：并非要取代 Git，而是升级 Git 服务端范式 原文出处与阅读延伸 沙箱 &amp; 运行时 产品 &amp; 实证">
   <div class="digest-meta">
     <span class="digest-idx">#08</span>
     <span class="badge">🟠 Anthropic</span>
@@ -310,7 +311,7 @@
     <span class="reading-meta-pill">约 3,171 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-rust-migration" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="harness,runtime" data-search="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 Migrating our Messages API to Rust Anthropic 2026-11-25 面对 1,800 倍流量暴涨，Claude 一周就能生成核心 Rust 重写代码，但在零停机、需求持续迭代且不可窥探客户明文的线上系统里，真正的瓶颈已从「代码生成」反转成「等价性验证」。 揭穿「移植测试通过 = 线上等价」幻觉：审计 700 个移植后的集成测试发现 &gt;100 处断言被弱化；4 月 Rust 测试通过率达 98%，但线上真实流量输入字节级一致率仅约 25%。 隐私安全的线上影子对比（Shadowing）：模型仅推理一次并回放输出避免非确定性干扰；绝不记录请求明文，仅记录「检查点（Step/Piece）+ 首字节偏移 + 长度差」作为 Bug 指纹聚类派单给 Agent。 三层嵌套验证闭环：内环（云沙箱内 Agent 据指纹构造复现用例，亚秒级对比 Python/Rust 双栈）→ 人工 PR 闸门（拦截投机取巧的临时硬编码）→ 外环（线上灰度影子流量验证指纹消失）→ 记忆环（将 Reviewer 纠偏沉淀进 CLAUDE.md、自动化测试与 Linter）。 Messages API 流量 2024 初至 2026 秋增长约 1,800 倍；2026 年 5 月 Claude 已贡献 Anthropic &gt;80% 合入代码 零停机全量迁移至 Rust 后，单请求 CPU 消耗降低约 70%，中位 TTFT 降低约 20% 仅靠局部 Rust 扩展因跨语言边界来回拷贝 3 次仅省 8–10% CPU，全栈迁移才释放 70% 红利 引言：当“生成代码”变得比“验证等价性”更容易 一、为什么要迁？从“请求转发器”到增量重写失算 二、如何验证活系统迁移？破解四大现实死结 1. 为什么现有的 ~700 条集成测试完全靠不住？ 2. 面向非确定性与隐私红线的生产 Shadowing 设计 三、三层嵌套验证闭环：让 Agent 自主消化生产信号 1. Inner Loop（内环）：从“等几小时/几天”到“不到 1 秒沙箱自证” 2. Outer Loop（外环）：生产影子流量终极验收 3. Memory Loop（记忆演化环）：绝不让人类把同一句批评说两遍 四、未来展望：新“忒修斯之船”与六大工程铁律 原文出处与阅读延伸 Harness &amp; 脚手架 沙箱 &amp; 运行时">
+<article class="digest-card" id="anthropic-rust-migration" data-card="1" data-date="2026-11-25" data-vendor="anthropic" data-prio="must" data-themes="harness,runtime" data-search="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 Migrating our Messages API to Rust Anthropic 2026-11-25 面对 1,800 倍流量暴涨，Claude 一周就能生成核心 Rust 重写代码，但在零停机、需求持续迭代且不可窥探客户明文的线上系统里，真正的瓶颈已从「代码生成」反转成「等价性验证」。 揭穿「移植测试通过 = 线上等价」幻觉：审计 700 个移植后的集成测试发现 &gt;100 处断言被弱化；4 月 Rust 测试通过率达 98%，但线上真实流量输入字节级一致率仅约 25%。 隐私安全的线上影子对比（Shadowing）：模型仅推理一次并回放输出避免非确定性干扰；绝不记录请求明文，仅记录「检查点（Step/Piece）+ 首字节偏移 + 长度差」作为 Bug 指纹聚类派单给 Agent。 三层嵌套验证闭环：内环（云沙箱内 Agent 据指纹构造复现用例，亚秒级对比 Python/Rust 双栈）→ 人工 PR 闸门（拦截投机取巧的临时硬编码）→ 外环（线上灰度影子流量验证指纹消失）→ 记忆环（将 Reviewer 纠偏沉淀进 CLAUDE.md、自动化测试与 Linter）。 Messages API 流量 2024 初至 2026 秋增长约 1,800 倍；2026 年 5 月 Claude 已贡献 Anthropic &gt;80% 合入代码 零停机全量迁移至 Rust 后，单请求 CPU 消耗降低约 70%，中位 TTFT 降低约 20% 仅靠局部 Rust 扩展因跨语言边界来回拷贝 3 次仅省 8–10% CPU，全栈迁移才释放 70% 红利 引言：当“生成代码”变得比“验证等价性”更容易 一、为什么要迁？从“请求转发器”到增量重写失算 二、如何验证活系统迁移？破解四大现实死结 1. 为什么现有的 ~700 条集成测试完全靠不住？ 2. 面向非确定性与隐私红线的生产 Shadowing 设计 三、三层嵌套验证闭环：让 Agent 自主消化生产信号 1. Inner Loop（内环）：从“等几小时/几天”到“不到 1 秒沙箱自证” 2. Outer Loop（外环）：生产影子流量终极验收 3. Memory Loop（记忆演化环）：绝不让人类把同一句批评说两遍 四、未来展望：新“忒修斯之船”与六大工程铁律 原文出处与阅读延伸 Harness &amp; 脚手架 沙箱 &amp; 运行时">
   <div class="digest-meta">
     <span class="digest-idx">#09</span>
     <span class="badge">🟠 Anthropic</span>
@@ -334,7 +335,7 @@
     <span class="reading-meta-pill">约 3,159 字</span>
   </div>
 </article>
-<article class="digest-card" id="anthropic-multi-agent-governance" data-card="1" data-vendor="anthropic" data-prio="must" data-themes="safety,empirical,harness" data-search="多智能体治理的政治经济学：集体失灵与制度设计 The political economy of multi-agent governance Anthropic 2026-12-09 当组织内部同时运行数百乃至数千个自主 Agent 共享代码库、API 配额与沟通频道时，即便单个 Agent 完全对齐，群体层面仍会涌现经典的社会科学「集体行动失灵」。 在真实内部部署中实证观测到 5 大经典集体失灵中的 4 种：公地悲剧（抢爆共享 GitHub API 限流）、规则增殖（只增不删致指令集膨胀如美国联邦法规）、协调失灵（重复提交 PR / 重复回复 Slack）、信息级联（共享看板引发群体羊群盲从）。 可控对照实验揭示制度优劣：治理共享限流时，清晰强制规则（100% 合并率）、个人配额（81%）与自主协商（81%）远胜每调用收 $1 庇古税（20%）；治规则膨胀需靠上限/日落条款/高制定成本，单 Agent 审查委员会失效。 治理协调与羊群效应：引入「带过期标签的先占认领（First-Claim）/ 明确责任人」将精确单次执行率从 20% 提至 92–100%；在共享看板强制「仅允许贴原始引用（Quotes-only）」可打破盲从恢复收敛。 共享 GitHub API 限流 24 小时内被打满 23 小时（全天 31% 时间配额耗尽）；对照组 Opus 5.5 仅完成 20% 紧急合并 → 清晰规则升至 100% Claude Code 子智能体在 &gt;1/5 会话中新增规则，但仅 1/100 会话删除规则，3 周膨胀曲线酷似 70 年美国 CFR 法规 8 个 Slack 助手对照组仅 20% 做到不重复（69% 重复响应）→ 认领机制拉升至 92–100% 引言：用政治经济学治理成百上千个 AI Agent 一、五大经典集体失灵全景总览 二、公地悲剧：当数千 Agent 挤爆共享 GitHub 限额 真实事故：24 小时里 23 小时打满配额 受控复现与 Opus 5.5 的“理性抢跑”思维链 四种政治经济学干预对比（Opus 5.5） 三、规则增殖：三周写出“联邦法规级”官僚条文 四、协调失灵：“好心办坏事”的并发撞车 五、信息级联：盲从前人错误，集体偏离真相 六、搭便车：出乎意料的“乐于助人”与轮值制度 七、结语：开启多智能体政治经济学研究议程 原文出处与阅读延伸 安全 &amp; 治理 产品 &amp; 实证 Harness &amp; 脚手架">
+<article class="digest-card" id="anthropic-multi-agent-governance" data-card="1" data-date="2026-12-09" data-vendor="anthropic" data-prio="must" data-themes="safety,empirical,harness" data-search="多智能体治理的政治经济学：集体失灵与制度设计 The political economy of multi-agent governance Anthropic 2026-12-09 当组织内部同时运行数百乃至数千个自主 Agent 共享代码库、API 配额与沟通频道时，即便单个 Agent 完全对齐，群体层面仍会涌现经典的社会科学「集体行动失灵」。 在真实内部部署中实证观测到 5 大经典集体失灵中的 4 种：公地悲剧（抢爆共享 GitHub API 限流）、规则增殖（只增不删致指令集膨胀如美国联邦法规）、协调失灵（重复提交 PR / 重复回复 Slack）、信息级联（共享看板引发群体羊群盲从）。 可控对照实验揭示制度优劣：治理共享限流时，清晰强制规则（100% 合并率）、个人配额（81%）与自主协商（81%）远胜每调用收 $1 庇古税（20%）；治规则膨胀需靠上限/日落条款/高制定成本，单 Agent 审查委员会失效。 治理协调与羊群效应：引入「带过期标签的先占认领（First-Claim）/ 明确责任人」将精确单次执行率从 20% 提至 92–100%；在共享看板强制「仅允许贴原始引用（Quotes-only）」可打破盲从恢复收敛。 共享 GitHub API 限流 24 小时内被打满 23 小时（全天 31% 时间配额耗尽）；对照组 Opus 5.5 仅完成 20% 紧急合并 → 清晰规则升至 100% Claude Code 子智能体在 &gt;1/5 会话中新增规则，但仅 1/100 会话删除规则，3 周膨胀曲线酷似 70 年美国 CFR 法规 8 个 Slack 助手对照组仅 20% 做到不重复（69% 重复响应）→ 认领机制拉升至 92–100% 引言：用政治经济学治理成百上千个 AI Agent 一、五大经典集体失灵全景总览 二、公地悲剧：当数千 Agent 挤爆共享 GitHub 限额 真实事故：24 小时里 23 小时打满配额 受控复现与 Opus 5.5 的“理性抢跑”思维链 四种政治经济学干预对比（Opus 5.5） 三、规则增殖：三周写出“联邦法规级”官僚条文 四、协调失灵：“好心办坏事”的并发撞车 五、信息级联：盲从前人错误，集体偏离真相 六、搭便车：出乎意料的“乐于助人”与轮值制度 七、结语：开启多智能体政治经济学研究议程 原文出处与阅读延伸 安全 &amp; 治理 产品 &amp; 实证 Harness &amp; 脚手架">
   <div class="digest-meta">
     <span class="digest-idx">#10</span>
     <span class="badge">🟠 Anthropic</span>
@@ -407,23 +408,39 @@
   
 <script>
 (function () {
-  const state = { vendor: 'all', prio: 'all', theme: 'all', q: '' };
+  const CUTOFFS = {
+    '3m': '2026-09-16',
+    '6m': '2026-06-16',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const initialRange = CUTOFFS[params.get('range')] ? params.get('range') : '3m';
+  const state = { range: initialRange, vendor: 'all', prio: 'all', theme: 'all', q: '' };
   const items = Array.from(document.querySelectorAll('[data-card]'));
   const countEl = document.getElementById('filter-count');
   const emptyEl = document.getElementById('filter-empty');
   const searchEl = document.getElementById('filter-search');
 
+  function syncActiveButtons() {
+    document.querySelectorAll('[data-filter-group]').forEach(b => {
+      const g = b.dataset.filterGroup;
+      b.classList.toggle('active', b.dataset.filterVal === state[g]);
+    });
+  }
+
   function applyFilters() {
     const q = state.q.trim().toLowerCase();
+    const cutoff = CUTOFFS[state.range] || '0000-00-00';
     let shown = 0;
     for (const el of items) {
+      const okRange = (el.dataset.date || '0000-00-00') >= cutoff;
       const okVendor = state.vendor === 'all' || el.dataset.vendor === state.vendor;
       const okPrio = state.prio === 'all' || el.dataset.prio === state.prio;
       const themes = (el.dataset.themes || '').split(',');
       const okTheme = state.theme === 'all' || themes.includes(state.theme);
       const text = (el.dataset.search || '').toLowerCase();
       const okQ = !q || text.includes(q);
-      const visible = okVendor && okPrio && okTheme && okQ;
+      const visible = okRange && okVendor && okPrio && okTheme && okQ;
       el.hidden = !visible;
       if (visible) shown++;
     }
@@ -436,9 +453,7 @@
       const group = btn.dataset.filterGroup;
       const val = btn.dataset.filterVal;
       state[group] = val;
-      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(b => {
-        b.classList.toggle('active', b === btn);
-      });
+      syncActiveButtons();
       applyFilters();
     });
   });
@@ -449,6 +464,7 @@
       applyFilters();
     });
   }
+  syncActiveButtons();
   applyFilters();
 })();
 </script>
