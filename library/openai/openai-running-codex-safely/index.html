@@ -276,11 +276,12 @@ protocol = &quot;binary&quot;</code></pre></div>
   }
 
   const cutoff = CUTOFFS[range] || '0000-00-00';
-  const attrKey = range === '3m' ? 'cnt3m' : (range === '6m' ? 'cnt6m' : 'cntAll');
+  const attrName = 'data-cnt-' + range;
 
   document.querySelectorAll('[data-cnt-3m]').forEach(el => {
-    if (el.dataset[attrKey] !== undefined) {
-      el.textContent = el.dataset[attrKey];
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
     }
   });
   document.querySelectorAll('[data-nav-date]').forEach(el => {

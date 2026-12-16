@@ -895,10 +895,11 @@
   }
 
   function syncRangeCountersAndNav(cutoff) {
-    const attrKey = state.range === '3m' ? 'cnt3m' : (state.range === '6m' ? 'cnt6m' : 'cntAll');
+    const attrName = 'data-cnt-' + state.range;
     document.querySelectorAll('[data-cnt-3m]').forEach(el => {
-      if (el.dataset[attrKey] !== undefined) {
-        el.textContent = el.dataset[attrKey];
+      const val = el.getAttribute(attrName);
+      if (val !== null) {
+        el.textContent = val;
       }
     });
     let visibleToc = 0;
