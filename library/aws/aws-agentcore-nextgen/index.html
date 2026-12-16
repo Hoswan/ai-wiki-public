@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="企业运行数千并发长时 Agent 面临「安全隔离 × 冷启动延迟 × 闲置等模型响应烧钱」的不可能三角，且传统隔离只隔算力不隔数据，导致上下文文件频繁跨边界泄露。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="active" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #03</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-11-12</span>
+          <span>约 2,745 字 · 7 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
+        </div>
+        <h1>下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Run agents securely and efficiently with the next generation AgentCore runtime</p>
+        <p class="article-summary">企业运行数千并发长时 Agent 面临「安全隔离 × 冷启动延迟 × 闲置等模型响应烧钱」的不可能三角，且传统隔离只隔算力不隔数据，导致上下文文件频繁跨边界泄露。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">背景洞察：当 Agent 进入“小时级自治”，安全隔离不能成为规模化瓶颈</h2>
+<p>AI Agent 早已走出“单次问答”的初级阶段，开始以小时为单位连续执行多步骤复杂任务。文章开篇援引了三组极具冲击力的行业基准数据，勾勒出企业级 Agent 基础设施正面临的结构性拐点：</p>
+<ul><li><strong>任务时长指数扩张</strong>：前沿 Agent 能够独立完成的任务长度大约<strong>每 4 个月翻一倍</strong>（METR）；</li><li><strong>企业规模化提速</strong>：<strong>40%</strong> 的大型企业正在规模化部署 AI Agent，较一年前的 27% 显著跃升（McKinsey）；</li><li><strong>治理与规模化的巨大落差</strong>：尽管意愿强烈，但只有 <strong>15%</strong> 的组织真正规模化落地了多 Agent 编排系统，而高达 <strong>70%</strong> 的组织坦言目前还无法信任并有效治理自己的 Agent（Deloitte）。</li></ul>
+<p>造成这一断层的根本原因在于：Agent 与传统软件的行为边界完全不同——它会自主执行代码、操控浏览器、读取敏感数据并代表用户采取真实行动。这意味着<strong>每一个 Agent 会话（session）都必须运行在强隔离的安全环境中</strong>。然而，在大规模并发下交付强隔离，传统方案一直深陷“不可能三角”的权衡：</p>
+<ul><li><strong>预置资源池（Pre-provisioned / Warm pools）</strong>：即便会话处于空闲等待状态也在持续消耗算力，导致云账单失控；</li><li><strong>按需冷启动（On-demand）</strong>：虽然削减了闲置浪费，却引入难以忍受的冷启动延迟，拖慢 Agent 交互响应。</li></ul>
+<p>当企业从试点几个 Agent 迈向同时运行数千个并发会话时，自建并运维定制沙箱变得既复杂昂贵又难以预测。AWS Bedrock AgentCore 总经理 Madhu Parthasarathy 在文中点明了下一代基础设施的北极星原则：</p>
+<div class="callout"><p>“规模化部署 Agent 不应当意味着在安全性、速度与成本之间做妥协。随着 AI Agent 迈向生产环境，安全执行不应成为瓶颈，而应成为支撑规模化的基石——通往生产的最快路径，也必须是最安全的路径。”</p></div>
+<h2 id="sec-2">新一代 AgentCore Runtime 核心升级总览</h2>
+<p><strong>Amazon Bedrock AgentCore Runtime</strong> 是 Amazon Bedrock AgentCore 平台的托管计算层，旨在让开发者无需自建或运维底层基础设施即可安全运行生产级 Agent。面对客户日益复杂的长时任务负载，本次发布的新一代 Runtime 坚守了一项不可妥协的底层安全承诺：<strong>每一个会话依然运行在专属的硬件级隔离 Firecracker MicroVM 中，拥有独立的身份（Identity）、访问策略（Policy）与完整审计轨迹（Audit trail）</strong>。</p>
+<p>在此隔离边界丝毫不放松的前提下，新一代 Runtime 实现了三项跨越式性能与效率突破：</p>
+<div class="table-wrap"><table><thead><tr><th>核心维度</th><th>新一代 AgentCore Runtime 能力指标</th><th>关键工程意义</th></tr></thead><tbody><tr><td><strong>启动速度</strong></td><td>启动速度提升高达 <strong>15×</strong>，会话启动时间 <strong>&lt; 2 秒</strong></td><td>启动耗时<strong>独立于容器镜像大小与并发规模</strong>，彻底告别预热池与预置集群</td></tr><tr><td><strong>单会话算力规格</strong></td><td>算力弹性扩展至上一代的 <strong>4×</strong>，最高支持 <strong>8 vCPUs + 32 GB 内存</strong></td><td>支持高达 <strong>10 GB 的容器镜像</strong>，轻松承接大型代码库编译、浏览器自动化与本地推理</td></tr><tr><td><strong>资源与成本效率</strong></td><td>运行效率提升高达 <strong>68%</strong>（多轮交互单会话内存消耗最高直降 68%）</td><td>空闲内存数分钟内回收、空闲 Agent 缩容至零，按实际做功计费</td></tr><tr><td><strong>数据隔离边界</strong></td><td>动态挂载持久化文件系统（支持 <strong>Amazon S3 + FUSE</strong>）</td><td>将安全信任边界从“计算层”完整延伸至“数据层”，由统一策略全程管控</td></tr></tbody></table></div>
+<h2 id="sec-3">特性一：承载更重工作负载，同时消除冷启动等待</h2>
+<p>随着 Agent 能力进阶，开发团队对单会话内算力与内存的弹性提出了更高要求——从编译庞大代码仓库、驱动复杂浏览器工作流，到在沙箱内部执行本地模型推理，轻量级函数容器已捉襟见肘。</p>
+<p>新一代 AgentCore Runtime 将单会话规格提升 <strong>4 倍</strong>至最高 <strong>8 vCPUs、32 GB 内存</strong>，并支持最大 <strong>10 GB 的容器镜像</strong>。更关键的是，无论容器镜像多大、并发请求激增到何种量级，新会话都能在 <strong>2 秒以内</strong>完成启动（最高较前代提速 <strong>15 倍</strong>）。团队再也不必为了压低冷启动延迟而维护昂贵的常驻预热池（warm pools）或预置计算集群。</p>
+<p>文章披露了四家早期标杆客户在真实生产与基准对比中的一手实证：</p>
+<div class="table-wrap"><table><thead><tr><th>客户</th><th>应用场景</th><th>核心实测数据与工程反馈</th></tr></thead><tbody><tr><td><strong>Coinbase</strong>（Siwei Shen, VP of Engineering）</td><td>AI 驱动的规模化软件开发（Coding Agent）</td><td>每个编码会话运行在专属硬件隔离环境，随需求弹性扩容且每次都能快速启动，工程师零运维负担</td></tr><tr><td><strong>Mission Cloud</strong>（Dr. Ryan Ries, Chief AI &amp; Data Scientist）</td><td>房产与销售洞察自然语言查询 Agent</td><td>对比两代 Runtime 同一负载：<strong>推理请求冷启动提速 35%，健康检查启动提速 77%，单次调用实测 Runtime 成本降低 17%</strong></td></tr><tr><td><strong>Zuora</strong>（Brad Ruppert, VP of Cloud and Security）</td><td>云自动化与平台级 AI Agent 运维</td><td>在稳定延迟下承载更高流量，同时多个用例的<strong>单次调用内存占用削减约 60%</strong>，大幅改善规模化成本结构</td></tr><tr><td><strong>Rescale</strong>（Mark Whitney, VP Engineering）</td><td>研发数字工程 Agent（仿真校验、作业排错、硬件选型）</td><td>无需自建或运维底层 Agent 基础设施即可在生产环境部署和扩展，加快新 Agent 上线交付速度</td></tr></tbody></table></div>
+<h2 id="sec-4">特性二：停止为“发呆等待”的 Agent 付费</h2>
+<p>当试点项目准备全面推向生产时，财务评审往往成为最后的拦路虎。传统计算计费模式与 Agent 的真实运行特征严重错配——<strong>Agent 生命周期中绝大部分时间其实都在“等待”</strong>：等待大语言模型返回响应、等待外部工具 API 调用结束，或等待人类审批决策。</p>
+<div class="callout"><p>“Agent 应当为它真正完成的工作付费，而不是为它原地等待的时间付费。”</p></div>
+<p>新一代 AgentCore Runtime 从底层重构了内存回收与弹性计费机制，精准匹配不同类型 Agent 的工作节律：</p>
+<ol><li><strong>交互式多轮 Agent（动态内存回收 + 缩容至零）</strong>：一旦 Agent 释放内存，Runtime 会在<strong>数分钟内</strong>将其回收；当会话进入空闲态，Agent 自动<strong>缩容至零（scale to zero）</strong>。对于在对话轮次间存在自然停顿的多轮 Agent，这一机制可使<strong>单会话内存消耗最高减少 68%</strong>。</li><li><strong>常驻型 Agent（Committed Baseline Pricing）</strong>：针对始终在线（always-on）的稳态负载，平台推出了<strong>承诺基线定价（committed baseline pricing）</strong>——为每个会话设定按最低保底计费的内存基线，同时允许按需瞬间突发扩容至基线的 <strong>4 倍</strong>，使稳态负载得以享受与 <strong>AWS Lambda MicroVM</strong> 相当的可预测费率。</li></ol>
+<p>Deloitte Consulting LLP（Principal Ashwin Patil）与 Caylent（CTO Randall Hunt）均指出，新一代 Runtime 通过<strong>恢复已初始化环境快照</strong>与<strong>自动回收闲置内存</strong>，让资源消耗与真实业务需求严丝合缝，极大消除了企业客户在财务审批与生产扩张中的顾虑。</p>
+<h2 id="sec-5">特性三：将安全隔离边界从计算延伸至数据</h2>
+<p>文中深刻指出了一项困扰无数企业安全团队的长期盲区：<strong>“只做到计算层隔离，其实只构建了半道防线。”</strong></p>
+<p>在现实场景中，Agent 虽然身处强隔离的沙箱会话内，但它处理的数据却往往散落在隔离边界之外。随着长时运行的 Agent 不断累积文件、凭证、工具输出与中间上下文，各个团队被迫为“数据如何进出沙箱”手写五花八门的临时规则，每多上线一个 Agent 就叠加一层架构复杂度与泄漏风险。</p>
+<p>新一代 AgentCore Runtime 通过原生存储集成彻底补齐了这半块拼图：在保留单会话专属 Firecracker MicroVM、独立身份、访问策略与审计日志的基础上，<strong>Agent 现在可以直接动态挂载持久化文件系统——例如启用 FUSE 支持的 Amazon S3 存储桶</strong>——将工作状态与中间产物全程留存在受控信任边界之内，由企业预先定义的一套统一策略一以贯之。</p>
+<p>三家高度受监管或大规模工程导向的头部客户分享了生产实践：</p>
+<ul><li><strong>Okta</strong>（Monica Bajaj, SVP Engineering）：将 AgentCore Runtime、Lambda MicroVM 与 Okta 自身的身份治理策略结合，使自主工程 Agent 能够在临时沙箱中安全检查代码、运行测试套件并提交 Pull Request，杜绝工作区泄漏与权限提升风险。</li><li><strong>Cox Automotive</strong>（Chris Dillon, VP, Product and Engineering）：依托单一受治理的 AgentCore 平台，跨旗下多个汽车品牌支撑数十个 Agentic 解决方案（涵盖二手车置换估值、经销商维保预约与交易方案设计），平稳跨越从试点到生产的鸿沟。</li><li><strong>Thomson Reuters</strong>（Danilo Tommasina, Distinguished Engineer）：在构建新一代法律智能体 <code>CoCounsel Legal</code> 时，将托管与弹性扩展完全交由 AgentCore Runtime 负责，研发团队得以保留自己偏好的 Agent 框架，并将精力全部投入法律推理质量与端到端可信成果交付。</li></ul>
+<h2 id="sec-6">演进承诺与可用性</h2>
+<p>文章在结尾强调：<strong>信任不是事后打补丁加上去的功能，而是你从第一天就赖以构建的运行时底座。</strong>本次发布只是演进路线的关键一步——在不削弱硬件级隔离的前提下，同时交付更大规格的会话算力、更极致的闲置资源回收以及边界内的数据持久化。作者同时预告，到 <strong>AWS re:Invent</strong> 期间，平台还将上线<strong>按会话粒度的存储作用域隔离（per-session scoping）</strong>，通过带会话标签的凭证（session-labeled credentials）将每个会话严格绑定到专属存储目录。</p>
+<p>新一代 Amazon Bedrock AgentCore Runtime 现已在北美、南美、欧洲和亚太多个 AWS 区域正式全面可用，开发者可通过 Amazon Bedrock 控制台直接启程构建。</p>
+<h2 id="sec-7">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：Run agents securely and efficiently with the next generation AgentCore runtime</li><li><strong>发布日期</strong>：2026 年 11 月 12 日</li><li><strong>作者与团队</strong>：Madhu Parthasarathy（GM of Amazon Bedrock AgentCore, AWS）</li><li><strong>原文直链</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-nki-agent/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a>
+        <a class="step-card next" href="../aws-sample-efficient-post-training/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（7 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">背景洞察：当 Agent 进入“小时级自治”，安全隔离不能成为规模化瓶颈</a></li><li><a href="#sec-2">新一代 AgentCore Runtime 核心升级总览</a></li><li><a href="#sec-3">特性一：承载更重工作负载，同时消除冷启动等待</a></li><li><a href="#sec-4">特性二：停止为“发呆等待”的 Agent 付费</a></li><li><a href="#sec-5">特性三：将安全隔离边界从计算延伸至数据</a></li><li><a href="#sec-6">演进承诺与可用性</a></li><li><a href="#sec-7">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

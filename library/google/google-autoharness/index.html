@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoHarness：自动合成代码脚手架消除 100% 非法动作 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="在 Kaggle GameArena 等强规则环境中，中等模型输棋往往不是不会思考，而是频繁输出违反环境规则的非法动作（Gemini-2.5-Flash 在国际象棋里高达 78% 的败局源于非法走法）。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="active" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>AutoHarness：自动合成代码脚手架消除 100% 非法动作</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #02</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-02-10</span>
+          <span>约 3,421 字 · 6 个章节 · 预计阅读 8 分钟</span>
+          <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>AutoHarness：自动合成代码脚手架消除 100% 非法动作</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：AutoHarness: improving LLM agents by automatically synthesizing a code harness</p>
+        <p class="article-summary">在 Kaggle GameArena 等强规则环境中，中等模型输棋往往不是不会思考，而是频繁输出违反环境规则的非法动作（Gemini-2.5-Flash 在国际象棋里高达 78% 的败局源于非法走法）。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 引言：为什么大模型懂规则却频频走“非法棋”？</h2>
+<p>尽管大语言模型（LLM）在代码合成与奥赛数学推理上屡创纪录，但在作为自主 Agent 与外部环境交互时，其规划与规则执行却表现出惊人的脆弱性。Google DeepMind 在论文开篇抛出了一个极具冲击力的实证数据：在 <strong>Kaggle GameArena</strong> 国际象棋竞赛中，<strong>Gemini-2.5-Flash 有高达 78% 的败局并非源于战略失误，而是因为输出了环境严格禁止的非法走法（illegal moves）</strong>。</p>
+<p>这一现象揭示了当前 LLM Agent 的一个根本裂痕——<strong>表面理解规则，但无法在具体状态下可靠判定哪些动作合法</strong>（规划领域称之为“动作适用性问题”，Action Applicability Problem）。传统应对思路只有两条，且各有死穴：</p>
+<ol><li><strong>轨迹微调（Fine-tuning）</strong>：对旗舰大模型既昂贵又缓慢，且极易引发灾难性遗忘（如损害通用指令遵循能力）。</li><li><strong>人工手写 Harness（脚手架/外骨骼）</strong>：由工程师为每个环境手工编写规则校验器，不仅劳动密集，而且换一个新游戏或新环境就必须重写，完全无法扩展。</li></ol>
+<p>为此，Google DeepMind 团队（Xinghua Lou、Miguel Lázaro-Gredilla、Antoine Dedieu、Carter Wendelken、Wolfgang Lehrach、Kevin P. Murphy）提出了 <strong>AutoHarness（Code-as-Harness）</strong>：<strong>不再由人类手写胶水代码，而是利用 LLM 自身强大的代码生成能力，根据环境交互反馈通过少量迭代自动合成专属的 Python 代码 Harness</strong>。</p>
+<div class="callout"><p><strong>核心范式洞察</strong>：一个 Agent 本质上是 <code>LLM + Harness</code>。与其强迫语言模型在脆弱的内部隐式世界模型中“心算”状态转移合法性，不如把合法性校验甚至完整策略卸载（offload）到由 LLM 自动合成、可确定性执行的外部 Python 代码中。</p></div>
+<hr />
+<h2 id="sec-2">2. 相关工作：从 CoT、世界模型到程序合成搜索</h2>
+<p>论文在第 2 节将 AutoHarness 置于三条研究脉络的交汇点，并清晰划定了边界：</p>
+<ul><li><strong>LLM 博弈与推理</strong>：Chain-of-Thought（CoT）与 Tree-of-Thoughts（ToT）依赖 LLM 内部世界模型做前瞻模拟，在严格规则环境中极易产生状态追踪幻觉；另一条路线（如 Lehrach et al., 2025）让 LLM 直接生成完整的代码世界模型（状态转移函数），但对于策略相对简洁的复杂环境，完整建模整个环境转移过于沉重，且未能发挥 LLM 在合法动作间做战略博弈的长处。AutoHarness 选择折中而精准的切入点——只合成轻量、可验证的动作合法性判定或直接策略代码。</li><li><strong>Code as Policy</strong>：受 Voyager（Minecraft 技能代码库）、Eureka（进化搜索强化学习奖励函数）以及机器人领域的 <em>Code as Policies</em>（Liang et al., 2023）启发，AutoHarness 将代码生成推进为<strong>结合树搜索与环境反馈的混合 <code>Code + LLM</code> Harness 框架</strong>。</li><li><strong>迭代精炼与树搜索</strong>：Reflexion 依赖纯文本反思，AlphaCode 依赖大规模采样过滤，AlphaEvolve 对完整代码库做进化变异。AutoHarness 借鉴 Tang et al.（2024）的 <strong>Thompson Sampling 树搜索</strong>，将其引入在线多轮环境交互中，在探索新代码结构与利用已有部分有效代码之间实现最优平衡。</li></ul>
+<hr />
+<h2 id="sec-3">3. 方法：基于 Thompson Sampling 树搜索的 Code-as-Harness 合成</h2>
+<p>AutoHarness 将 Harness 合成形式化为一个<strong>程序空间上的梯度无关搜索问题（gradient-free code optimization）</strong>，通过维护一棵代码假设树，以 LLM 作为变异算子（Refiner），结合环境批评反馈（Critic）迭代演化。</p>
+<h3 id="sec-4">3.1 核心函数接口与三种 Harness 形态</h3>
+<p>论文在附录 C 中给出了统一的极简 Python 函数签名接口：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code>def propose_action(board: str) -&gt; str:
+    &quot;&quot;&quot;给定文本棋盘，返回一个合法的随机动作（Harness-as-Policy 下改为最大化终局奖励的最佳合法动作）&quot;&quot;&quot;
+    raise NotImplementedError()
+
+def is_legal_action(board: str, action: str) -&gt; bool:
+    &quot;&quot;&quot;给定文本棋盘与候选动作字符串，判断该动作是否合法&quot;&quot;&quot;
+    raise NotImplementedError()</code></pre></div>
+<p>基于这两个函数，AutoHarness 支持三种不同约束程度的代码外骨骼形态：</p>
+<div class="table-wrap"><table><thead><tr><th>Harness 形态</th><th>推理期执行机制</th><th>推理期是否调用 LLM</th><th>论文研究重点</th></tr></thead><tbody><tr><td><strong>Harness-as-Action-Filter</strong></td><td>调用 <code>propose_action()</code> 生成候选合法动作集，交由 LLM（可结合 CoT）对合法动作排序择优</td><td>是</td><td>概念提出</td></tr><tr><td><strong>Harness-as-Action-Verifier</strong></td><td>先由 LLM 提出动作，用 <code>is_legal_action()</code> 校验；若非法则附带“非法动作警告”重新提示 LLM，相当于一个<strong>从任务中自动学得的拒绝采样器（learned rejection sampler）</strong></td><td>是</td><td><strong>核心主方法（§4.1–4.2）</strong></td></tr><tr><td><strong>Harness-as-Policy</strong></td><td>完全由合成的 Python 代码（仅调用标准库与 <code>numpy</code> 等基础库）直接通过 <code>propose_action()</code> 输出最佳动作</td><td><strong>否（推理零 LLM 成本）</strong></td><td><strong>极限探索（§4.3）</strong></td></tr></tbody></table></div>
+<h3 id="sec-5">3.2 树搜索与双分支精炼机制</h3>
+<p>在每一轮搜索迭代中，AutoHarness 执行以下闭环：</p>
+<ol><li><strong>Thompson Sampling 节点选择</strong>：代码假设树的每个节点对应一版候选 Python 代码，其启发式价值（heuristic value）定义为该代码在环境中的<strong>平均合法动作准确率</strong>（启发式权重设为 <code>1.0</code>）。Thompson Sampling 据此平衡探索与利用，挑选待精炼的父节点。</li><li><strong>并行环境滚动（Rollout）与失败采样</strong>：在 <strong>10 个并行环境</strong>中滚动执行至多 <strong>1,000 步</strong>（自动重置）；一旦代码输出非法动作或抛运行时异常即终止滚动。系统从中采样至多 <strong>5 个失败步骤</strong>送入 <strong>Critic</strong> 模块，汇总归类错误模式。</li><li><strong>非对称定向精炼（Refiner）</strong>：将失败棋盘状态、环境报错信息与原代码喂给基础 LLM（Refiner），生成新版代码。这里有一个极为精巧的诊断路由规则：</li></ol>
+<ul><li>若 <code>is_legal_action()</code> 返回 <code>True</code> 但环境判定该动作非法（说明校验器漏检），则<strong>同时精炼 <code>propose_action()</code> 和 <code>is_legal_action()</code> 两个函数</strong>；</li><li>若 <code>is_legal_action()</code> 正确返回 <code>False</code> 而动作非法（说明只是提议器出错），则<strong>仅精炼 <code>propose_action()</code></strong>。</li></ul>
+<ol><li><strong>Prompt 约束与安全边界</strong>：附录 B.2 揭示了 Refiner 的硬约束——明确要求模型先逐步分析失败步骤、量化进度、思考如何避免死循环，且<strong>禁止使用 <code>try-except</code> 吞掉异常</strong>，确保代码简洁、精确且可暴露真实解析缺陷。</li></ol>
+<p>以附录 D.1 展示的 <code>Minesweeper-v0</code>（扫雷）自动合成代码为例，Gemini-2.5-Flash 竟在无人工编码的情况下，自主写出了包含<strong>三层策略</strong>的完整程序：开局选中心点 → 基于已知雷数与未知邻格的确定性逻辑推演（Rule A 标雷、Rule B 标安全格） → <strong>高级子集相减规则（Subset Rule）</strong>（对任意两个数字线索的未知邻格集合做真子集差集推理） → 概率启发式兜底。</p>
+<hr />
+<h2 id="sec-6">4. 实验结果：145 款游戏零非法走法，小模型反杀旗舰大模型</h2>
+<p>论文选用大规模多样化文本游戏基准 <strong>TextArena</strong>（Guertler et al., 2025），剔除了 9 款自由对话类游戏（如 Mafia、Codenames），在剩余全部 <strong>145 款单人（1P）与双人（2P）游戏</strong>（涵盖国际象棋、西洋跳棋、21 点、数独、扫雷、推箱子、黑白棋、德国惠斯特牌及大量变体）上开展全面评测。</p>
+<p>为了贴近真实世界，作者专门增加了难度：<strong>手动删去了游戏观测文本中原有的 <code>Valid moves: [...]</code>（合法动作提示清单）</strong>（见附录 A.4–A.5 的 <code>Chess-v0</code> 对比）。如果不删除，Harness 只需正则复制提示中的列表即可作弊；删除后，Agent 必须纯粹从文本棋盘和环境报错中反向推导出全部合法规则。</p>
+<h3 id="sec-7">4.1 训练效率与合法率（§4.1）</h3>
+<p>训练全程仅使用轻量的 <strong>Gemini-2.5-Flash</strong>，当合法动作成功率达到 <code>1.0</code> 或超时时结束：</p>
+<ul><li><strong>收敛极快</strong>：平均仅需 <strong>14.5 轮</strong>树搜索迭代即完成训练；在用于端到端对局评测的 32 款代表性游戏中，有 <strong>19/32 款在不到 10 轮迭代内即收敛</strong>。</li><li><strong>高难度规则游戏分布</strong>：需要最多 LLM 调用次数的游戏包括 <code>Chess-v0</code>（64 步）、<code>Othello-v0</code>（62 步）、<code>Cryptarithm-v0</code>（45 步）与 <code>GermanWhist-v0</code>（43 步）；在全 145 款游戏中，单款最耗迭代的是 <code>Breakthrough-v0-small</code>（136 步）。</li><li><strong>测试集 100% 合法率</strong>：将学得的 Action Verifier 部署到全新随机种子（每款游戏 10 个随机种子、长度 1,000 步）的测试滚动中，<strong>全部 145 款 TextArena 游戏均达到 100% 合法动作成功率（Legal Action Rate = 1.0）</strong>，彻底根除了非法走法。</li></ul>
+<h3 id="sec-8">4.2 端到端对局评测：Flash + AutoHarness 击败 Pro（§4.2）</h3>
+<p>受评测算力限制，作者选取 <strong>16 款 1P 游戏</strong>（每款 20 局，评平均奖励）与 <strong>16 款 2P 游戏</strong>（每款 40 局，先后手各半，评胜/平/负率），统一使用优化后的标准策略 Prompt（附录 B.1），对比原版 <code>Gemini-2.5-Flash</code>、<code>Gemini-2.5-Pro</code> 与 <code>Gemini-2.5-Flash + Harness</code>：</p>
+<div class="table-wrap"><table><thead><tr><th>评测赛道</th><th>对比设定</th><th>核心结果</th></tr></thead><tbody><tr><td><strong>16 款 2P 对弈</strong></td><td><code>Gemini-2.5-Flash + Harness</code> vs. <code>Gemini-2.5-Pro</code></td><td>赢下 <strong>9/16 款游戏</strong>，总体胜率 <strong>56.3%</strong> vs. Gemini-2.5-Pro 的 <strong>38.2%</strong></td></tr><tr><td><strong>16 款 2P 对弈</strong></td><td><code>Gemini-2.5-Flash + Harness</code> vs. 原版 <code>Gemini-2.5-Flash</code></td><td>赢下 <strong>12/16 款游戏</strong>，总体胜率跃升至 <strong>64.8%</strong></td></tr><tr><td><strong>16 款 1P 求解</strong></td><td><code>Gemini-2.5-Flash + Harness</code> vs. 两个基线模型</td><td>在 <strong>8/16 款</strong>得分高于 Pro、<strong>5/16 款</strong>打平；平均奖励 <strong>0.745</strong>，高于 <code>Gemini-2.5-Pro</code>（<strong>0.707</strong>）和原版 <code>Gemini-2.5-Flash</code>（<strong>0.673</strong>）</td></tr></tbody></table></div>
+<p>这组数据验证了一个极具工程价值的结论：<strong>通过小模型自己合成并挂载代码校验 Harness，不仅能弥补基础模型规模差距，还能以更低的推理成本稳定战胜参数量大得多的旗舰模型。</strong></p>
+<h3 id="sec-9">4.3 推向极限：Harness-as-Policy 以近乎零推理成本超越 GPT-5.2-High（§4.3）</h3>
+<p>既然代码可以验证动作，能否让 Gemini-2.5-Flash 直接把<strong>整个决策策略</strong>合成成纯 Python 代码，从而在测试时彻底抛弃 LLM？作者在 16 款 1P 游戏上进行了验证（论文脚注坦承，2P 游戏涉及对对手策略的博弈推理，通常需要类似 MCTS 的在线搜索及代码世界模型，目前直接合成纯代码策略难度极大）。</p>
+<p>为此，作者将树搜索的启发式函数升级为融合稀疏终局奖励 $r \in [0.0, 1.0]$ 的分段函数：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>若轨迹出现非法动作：H = 0
+若全程动作合法：    H = 0.5 + 0.5 * r</code></pre></div>
+<p>使用 Gemini-2.5-Flash 设定最大 256 轮迭代预算，实际平均仅需 <strong>89.4 轮迭代</strong>即达到 <code>0.939</code> 的平均启发式分值。随后在 16 款 1P 游戏上与顶尖大模型正面交锋（GPT-5.2 与 GPT-5.2-High 因费用高昂分别重复评测 10 次与 5 次，其余 20 次）：</p>
+<div class="table-wrap"><table><thead><tr><th>Agent 方法</th><th>16 款 1P 游戏平均奖励</th><th>测试期推理成本</th><th>关键对比说明</th></tr></thead><tbody><tr><td><strong>GPT-5.2（无思考）</strong></td><td>0.635</td><td>与 High 合计约 $640</td><td>无深度思考时规划稳定性受限</td></tr><tr><td><strong>Gemini-2.5-Flash（原版）</strong></td><td>0.673</td><td>中低（每步调 LLM）</td><td>易因非法动作与状态追踪失误丢分</td></tr><tr><td><strong>Gemini-2.5-Pro</strong></td><td>0.707</td><td>高（每步调大模型）</td><td>推理更强，但仍低于代码外骨骼方案</td></tr><tr><td><strong>Gemini-2.5-Flash + Harness (Verifier)</strong></td><td>0.745</td><td>中低（每步调 Flash + 本地代码）</td><td>消除非法动作后即超越 Pro</td></tr><tr><td><strong>GPT-5.2-High（高强度思考）</strong></td><td>0.844</td><td>与 GPT-5.2 合计约 $640</td><td>5/16 款游戏胜出，8/16 打平</td></tr><tr><td><strong>Harness-as-Policy（纯 Python 代码）</strong></td><td><strong>0.870</strong></td><td><strong>接近 $0（纯本地 Python 执行）</strong></td><td><strong>平均奖励全场第一</strong>（3/16 胜出、8/16 打平，但在胜出局优势显著且零失误）</td></tr></tbody></table></div>
+<div class="callout"><p><strong>成本与能力启示</strong>：在规则清晰、状态可编码的单人环境中，<strong>花费一次性离线代码搜索成本（由 Flash 跑约 89 轮）编译出确定性 Python 策略，可以在测试期以近乎零成本击败花费约 $640 推理预算的顶级思考模型 GPT-5.2-High</strong>。</p></div>
+<hr />
+<h2 id="sec-10">5. 结论、局限与未来方向</h2>
+<p>AutoHarness 为“AI 自主构建外骨骼”开辟了一条极其简洁而强力的技术路线，但论文第 5 节与脚注也坦诚揭示了当前的边界：</p>
+<ol><li><strong>一环境一 Harness，尚缺跨任务复用</strong>：目前系统仍为每个游戏独立从零合成专属 Harness，尚未沉淀出可跨环境检索组合的<strong>可复用 Harness 代码库（reusable harness library）</strong>。</li><li><strong>尚未覆盖自由文本与多模态开放环境</strong>：实验主动排除了 9 款自由对话类游戏（如狼人杀、代号），因为其动作空间缺乏明确形式化合法性边界；同时当前仅限纯文本棋盘，向 Craftax、Terra Nova 等复杂多模态视觉环境迁移仍是下一步核心课题。</li><li><strong>双人博弈纯代码策略的瓶颈</strong>：<code>Harness-as-Policy</code> 在 2P 博弈中受限于对手策略建模与前瞻搜索，未来需与代码世界模型（Code World Models）及混合 LLM 战略调用结合。</li><li><strong>迈向递归自改进（Recursive Self-Improvement）</strong>：作者展望将各个领域自动合成出的“专家代码 Agent”所产生的高质量轨迹<strong>反向蒸馏回基础 LLM 权重</strong>，从而让基础模型与代码外骨骼形成正反馈飞轮。</li></ol>
+<hr />
+<h2 id="sec-11">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>AutoHarness: improving LLM agents by automatically synthesizing a code harness</em></li><li><strong>发布时间</strong>：2026 年 2 月 10 日（arXiv:2603.03329v1）</li><li><strong>作者与团队</strong>：Xinghua Lou, Miguel Lázaro-Gredilla, Antoine Dedieu, Carter Wendelken, Wolfgang Lehrach, Kevin P. Murphy（Google DeepMind）</li><li><strong>原文直链</strong>：&lt;<a href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">https://arxiv.org/abs/2603.03329</a>&gt;（HTML 全文：&lt;<a href="https://arxiv.org/html/2603.03329v1" target="_blank" rel="noopener">https://arxiv.org/html/2603.03329v1</a>&gt;）</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-5day-agents-whitepapers/"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a>
+        <a class="step-card next" href="../google-aletheia-deep-think/"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 引言：为什么大模型懂规则却频频走“非法棋”？</a></li><li><a href="#sec-2">2. 相关工作：从 CoT、世界模型到程序合成搜索</a></li><li><a href="#sec-3">3. 方法：基于 Thompson Sampling 树搜索的 Code as Harness 合成</a></li><li><a class="toc-sub" href="#sec-4">3.1 核心函数接口与三种 Harness 形态</a></li><li><a class="toc-sub" href="#sec-5">3.2 树搜索与双分支精炼机制</a></li><li><a href="#sec-6">4. 实验结果：145 款游戏零非法走法，小模型反杀旗舰大模型</a></li><li><a class="toc-sub" href="#sec-7">4.1 训练效率与合法率（§4.1）</a></li><li><a class="toc-sub" href="#sec-8">4.2 端到端对局评测：Flash + AutoHarness 击败 Pro（§4.2）</a></li><li><a class="toc-sub" href="#sec-9">4.3 推向极限：Harness as Policy 以近乎零推理成本超越 GPT 5.2 High（§4.3）</a></li><li><a href="#sec-10">5. 结论、局限与未来方向</a></li><li><a href="#sec-11">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

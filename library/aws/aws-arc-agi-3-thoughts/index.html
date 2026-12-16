@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="冻结模型仅靠读写文件系统笔记与脚本在连续未知抽象任务中做「无参数持续学习」时，其信念究竟如何演化、又为何会系统性翻车？" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="active" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #05</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-12-01</span>
+          <span>约 4,083 字 · 6 个章节 · 预计阅读 10 分钟</span>
+          <span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">自进化 &amp; 后训练</span>
+        </div>
+        <h1>追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Tracing the thoughts of a coding agent playing ARC-AGI-3: Lessons for continual learning</p>
+        <p class="article-summary">冻结模型仅靠读写文件系统笔记与脚本在连续未知抽象任务中做「无参数持续学习」时，其信念究竟如何演化、又为何会系统性翻车？</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="wiki-jump-btn" href="../../../patterns/runtime-nonparametric-self-evolution/">🔗 关联 Wiki：运行时非参数自进化 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 引言：当持续学习不再靠“改权重”，而是写在文件目录里</h2>
+<p>传统机器学习将<strong>持续学习（Continual Learning）</strong>定义为：在任务序列上不断更新参数化模型，同时抵抗对早期能力的灾难性遗忘（catastrophic forgetting），核心矛盾围绕<strong>稳定性—可塑性权衡（stability–plasticity trade-off）</strong>展开。然而，建立在<strong>冻结基座大模型（frozen foundation model）</strong>与固定 Harness 之上的 Coding Agent，正在以一种完全不同的非参数方式求解同一个难题——模型权重纹丝不动，它必须在运行中自主决定：<strong>把知识存在哪里？以及当任务突变时，如何处理旧知识？</strong></p>
+<p>AWS 研究团队（Chen Wu、Josh Passenger、Yin Song）在 NeurIPS 2026 CL4FMAgents Workshop 发表的这篇论文中，基于 <code>PRO-LONG</code>（Fox et al., 2026）的程序化记忆（programmatic memory）设计构建了一个 Coding Agent，让它在完全零说明的交互式抽象推理基准 <strong>ARC-AGI-3</strong> 上闯关。该 Agent 在轮次之间不保留任何隐式内存，全部状态仅存于一个游戏专属目录的 <strong>Python 脚本</strong>与<strong>文本笔记</strong>之中，而 Harness 负责把每一步动作与棋盘观察完整追加写入 <code>logs.txt</code>。</p>
+<p>这意味着：<strong>Agent 形成、沿用、修正或抛弃的每一个“想法（thought，即写入文件的任何信念、规则或计划）”，都会在文件系统中留下完全透明的白盒轨迹</strong>。论文提出了一套不依赖访问模型内部权重的<strong>任务边界度量协议（measurement protocol）</strong>，跨越来自两个模型家族、三个基座的 <strong>7 组评测运行</strong>、累计追踪 <strong>4,786 个脚本</strong>与 <strong>689 次关卡边界跃迁</strong>，首次将 Agent 持续学习中的知识保留、迁移、遗忘与负迁移转化为可直接计数的实证指标。</p>
+<h2 id="sec-2">2. 相关工作：无容量上限的文件系统记忆与白盒可解释性</h2>
+<p>论文从两条脉络定位自身的独特价值：</p>
+<ul><li><strong>持续学习机制演化</strong>：经典参数化持续学习分为正则化、经验回放（受限于固定缓冲区预算）与参数隔离三类；而在无任务边界提示的 Task-Free Continual Learning 中，系统必须自主判断何时遗忘。在 Agent 领域，现有路线涵盖：</li><li><em>上下文内学习（In-context learning）</em>：无持久化改变，受窗口限制（但 <code>CL-Bench</code> 发现保留完整上下文竟然胜过多种定制记忆系统，构成所有记忆架构必须跨过的基线）；</li><li><em>外部记忆系统（如 Generative Agents、MemGPT）</em>：消除了参数遗忘，却引入检索瓶颈与摘要整合误差；</li><li><em>技能库（Skill Libraries，如 Voyager、WikiSkill）</em>：隐含假设可复用过程库会“单调增长”——而本文的边界统计数据<strong>直接证伪了这一假设</strong>；</li><li><em>Harness/Loop 工程（如 Evo-Harness、GEPA）</em>：依赖预定义可编辑空间与历史轨迹语料，无法应对初次接触未知环境的冷启动；</li><li><em>测试时训练（TTT）</em>：以瞬时改权重适应新任务，而“代码记忆”正是其<strong>非参数对偶体</strong>——目录即状态，写代码即更新规则。</li><li><strong>从黑盒推理绩效到文件级白盒追踪</strong>：既有研究要么只能从最终得分间接推测知识迁移，要么像 Anthropic 神经电路追踪（Circuit Tracing）那样以极高算力成本剖析模型内部激活。而本文利用 Agent 外化在文件系统中的脚本与笔记，实现了零模型侵入的完整思考过程追踪。</li></ul>
+<h2 id="sec-3">3. 方法论：ARC-AGI-3、双轨记忆设计与边界度量协议</h2>
+<h3 id="sec-4">3.1 ARC-AGI-3：将每一个“关卡”视为一次无预警任务切换</h3>
+<p><strong>ARC-AGI-3</strong> 向 Agent 呈现一个 <code>64 × 64</code> 的彩色网格，仅提供 <code>ACTION1</code>–<code>ACTION7</code> 与 <code>RESET</code> 共 8 个未命名操作——<strong>没有任何玩法说明、没有目标定义、没有动作解释、没有颜色图例</strong>，唯一反馈是通关时增长的分数。公开测试集包含 <strong>25 款游戏</strong>（共 183 个关卡）。同一款游戏内虽然网格尺寸、动作名和计分方式不变，但进入下一关时，地图布局、实体对象与胜利条件往往发生剧变，导致上一关的“通关理论”瞬间失效（例如初代 Agent 靠“推箱子”理论通过 <code>wa30</code> 第 1 关，却在第 2 关盲目套用同一理论而彻底翻车）。因此，<strong>关卡边界（level boundary）本质上是同一回合内无预警降临的任务边界</strong>。</p>
+<h3 id="sec-5">3.2 散文式记忆（Memory as Prose）的惨痛教训</h3>
+<p>团队最初实现的初代 Agent 效仿 MemGPT 等做法，采用纯自然语言摘要维护记忆。结果暴露出两大致命缺陷：（1）<strong>摘要必然丢失关键细节</strong>；（2）<strong>散文写就的规则不可执行，无法针对历史记录做确定性核验</strong>。实测中，初代 Agent 历经上百轮整合把 2,416 条记忆压缩为 106 条，却把从屏幕进度条误判出的“移动步数预算”写进了名为 <code>CONFIRMED MECHANICS</code> 的章节并奉为铁律——倘若该规则是一段可执行的状态转移脚本，只需对历史日志跑一遍回放就能立刻证伪。</p>
+<h3 id="sec-6">3.3 可执行代码记忆（Memory as Executable Code）与运行闭环</h3>
+<p>后续 7 组实验采用 <code>PRO-LONG</code> 原封不动的运行闭环，并结合 <strong>Strands Agents SDK</strong> 将核心决策器 <code>analyzer</code> 构建为 ReAct 工具循环（每轮约 10 次工具调用，内置 6 个断网沙箱工具，写权限严格限定在当前游戏目录）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>[ARC-AGI-3 游戏环境] ──(棋盘+分数)──▶ [Runner 执行器] ──(完整追加)──▶ [logs.txt (最大达 24.9 MB)]
+        ▲                                    │                                      │
+        │ (逐条发出动作；分数变化则清空队列)     │ (队列清空触发下一轮)                  │ (仅传文件路径，迫使写脚本解析)
+        └───────── [actions.json 动作队列] ◀──┴──────────── [Analyzer (冻结大模型 + Strands ReAct)]
+                                                                 │
+                                                                 ▼ (唯一持久状态)
+                                                    [游戏目录：Python 脚本 + notes*.md 笔记]</code></pre></div>
+<p>这里有一个极其精妙的激励机制：ARC-AGI-3 的官方效率指标 <strong>RHAE（Relative Human Action Efficiency）</strong> 仅统计发给游戏的真实动作次数，<strong>思考、写脚本与反复读取 <code>logs.txt</code> 全部免费</strong>。且随着游戏推进，<code>logs.txt</code> 会膨胀至数十 MB（最大达 <strong>24.9 MB</strong>），而提示词窗口保持定长，从而倒逼 Agent 不断编写解析器、状态重构器和游戏模拟器，把探索结果沉淀为代码与笔记。</p>
+<h3 id="sec-7">3.4 实验矩阵与任务边界的四类脚本结局</h3>
+<p>团队刻意构造了涵盖不同基座、提示词、动作上限与运行模式的 <strong>7 组运行</strong>（明确声明不用于单一变量排名，而是检验哪些持续学习规律跨模型家族普适成立）：</p>
+<div class="table-wrap"><table><thead><tr><th>运行编号</th><th>基座模型与运行条件</th><th>RHAE 效率分</th><th>通关数 (/183)</th><th>观测边界数</th><th>生成脚本数</th><th>笔记体量</th></tr></thead><tbody><tr><td><strong>R1</strong></td><td>Claude Opus 4.7（动作上限 20）</td><td>46.82%</td><td>116</td><td>107</td><td>898</td><td>225 kB</td></tr><tr><td><strong>R2</strong></td><td>Claude Opus 5（online 模式）</td><td>98.33%</td><td>181</td><td>158</td><td>675</td><td>1,375 kB</td></tr><tr><td><strong>R3</strong></td><td>Claude Opus 5（competition 模式）</td><td>96.87%</td><td>179</td><td>156</td><td>680</td><td>1,313 kB</td></tr><tr><td><strong>R4</strong></td><td>Claude Opus 5（移除提示词先验）</td><td><strong>99.95%</strong></td><td><strong>183</strong></td><td>158</td><td>734</td><td>1,357 kB</td></tr><tr><td><strong>R5</strong></td><td>本地 Qwen3.8-27B-FP8（8×H100，变体 exp7）</td><td>8.39%</td><td>42</td><td>42</td><td>1,274</td><td>719 kB</td></tr><tr><td><strong>R6</strong></td><td>本地 Qwen3.8-27B-FP8（变体 v24）</td><td>6.78%</td><td>36</td><td>34</td><td>477</td><td>761 kB</td></tr><tr><td><strong>R7</strong></td><td>本地 Qwen3.8-27B-FP8（变体 v45）</td><td>6.84%</td><td>34</td><td>34</td><td>169</td><td>288 kB</td></tr></tbody></table></div>
+<p>根据脚本写入时间戳与关卡切换日志的对齐，任意一个写于边界之前的脚本，在跨越关卡边界后只会有以下 <strong>4 种可精确计数的结局</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>脚本结局</th><th>文件级判定规则</th><th>持续学习语义</th></tr></thead><tbody><tr><td><strong>引用复用（Reused by reference）</strong></td><td>边界后的新脚本通过 <code>import</code> 或 <code>exec</code>（如 <code>exec(open(&#x27;cur9.py&#x27;).read().split(&quot;sel=&quot;)[0])</code>）调用它</td><td>前向迁移（保留完整制品）</td></tr><tr><td><strong>复制复用（Reused by copying）</strong></td><td>边界后的不同脚本包含与它函数体完全一致的函数</td><td>前向迁移（仅携带单个函数）</td></tr><tr><td><strong>重写（Rewritten）</strong></td><td>边界后生成了该脚本的新版本文件</td><td>知识修订与重推导（可塑性）</td></tr><tr><td><strong>遗弃（Abandoned）</strong></td><td>既未被重写，也未被任何后续脚本引用或复制</td><td>选择性丢弃（Artifact 淘汰）</td></tr></tbody></table></div>
+<h2 id="sec-8">4. 实证发现：四大维度的持续学习真相</h2>
+<h3 id="sec-9">4.1 频繁重写：通过“重新推导”剥离通用规则与关卡细节</h3>
+<p>跨任务更新的核心形式不是修补旧文件，而是<strong>按单个脚本粒度整篇重写</strong>。三组 Opus 5 运行甚至<strong>从未调用过文件编辑工具</strong>，每次演化都直接新建版本文件（R4 中 734 个脚本里有 230 个是既有脚本的新版本，101 个演化至 2 个以上版本，最高达 <strong>12 个版本</strong>）。全库 7 组运行里，边界前写的 2,319 个脚本中有 <strong>523 个</strong>在边界后被重写（R4 为 565 中重写 117 个）。</p>
+<p>更重要的是，新版本绝非简单增量追加，而是大幅度重敲并瘦身——重写时丢弃旧脚本函数的比例在 R4 达 <strong>56%</strong>，R2/R3 达 <strong>62%/61%</strong>，R1 为 38%，Qwen 系列（R5–R7）高达 <strong>73%/74%/52%</strong>。论文以游戏 <code>su15</code> 为例给出了教科书级剖面：L6 模拟器一字未改地保留了 L5 模拟器的 <strong>5 个函数</strong>（编码游戏底层物理规则），却彻底替换了另外 <strong>4 个函数</strong>（玩家圆盘、棋盘棋子、追踪单位与 L5 胜利条件）。<strong>重写新脚本的那一刻，正是 Agent 把“游戏永恒定律”与“上一关临时布局”解耦剥离的时刻。</strong></p>
+<h3 id="sec-10">4.2 跨边界几乎不“引用”，74% 的旧脚本被果断遗弃</h3>
+<p>实验彻底颠覆了“Agent 会越积越厚构建起一座可复用技能库”的浪漫想象：</p>
+<ul><li><strong>引用复用被锁死在单关之内</strong>：全库共发生 <strong>630 次</strong> <code>import</code>/<code>exec</code> 调用，其中 <strong>597 次发生在同一关卡内部</strong>，真正跨越关卡边界的仅有 <strong>33 次</strong>！原因极其现实：被引用脚本根本不是纯函数库——273 个被引用脚本中有 <strong>263 个在导入瞬间即执行顶层代码</strong>，其中 <strong>229 个硬编码了 5 个以上当前关卡常数</strong>（例如 <code>sp80</code> 的 L5 模拟器开头直接写死 <code>ROWS=19; COLS=19</code>，到了棋盘尺寸改变的 L6 一 <code>import</code> 就当场失效）。</li><li><strong>跨关迁移靠“复制函数”而非“调用旧文件”</strong>：跨关卡的函数体复制共 <strong>72 次</strong>（多于引用的 33 次），且<strong>仅出现在三组 Opus 5 运行（R2–R4）中</strong>；R1 虽然在单关内复制了 137 个函数体，但 R1 与全部三组 Qwen 运行跨关卡的引用与复制均为 <strong>0</strong>。</li><li><strong>高达 74% 的旧脚本被直接抛弃</strong>：边界前生成的 2,319 个脚本中，有 <strong>1,726 个（74%）</strong>在过关后再未被重写、引用或复制（各运行抛弃率：R3 60%、R2 73%、R4 74%、R1 88%、R5 84%、R6 93%、R7 100%）。</li></ul>
+<h3 id="sec-11">4.3 笔记只增不改：不同基座自发演化出三种分区键</h3>
+<p>与面向执行器的脚本（4,907 个脚本中有 1,979 个直接打开 <code>logs.txt</code> 核验事实）不同，笔记 <code>notes*.md</code> 唯一的读者是模型本身。因此，<strong>笔记的唯一结局就是只增不删（Append-only growth）</strong>。所有基座在遭遇任务边界时都本能地选择了<strong>记忆分区（partitioning）而非全局融合修订</strong>，区别仅在于所选的分区索引键（Index Key）：</p>
+<div class="table-wrap"><table><thead><tr><th>模型基座</th><th>笔记分区策略</th><th>实证特征</th></tr></thead><tbody><tr><td><strong>Claude Opus 5 (R2–R4)</strong></td><td>单文件 + 按关卡标题分区</td><td>每游戏一份大笔记，<strong>93%–98%</strong> 的文本归属在明确的关卡标题（Level headings）之下</td></tr><tr><td><strong>Claude Opus 4.7 (R1)</strong></td><td>按关卡分文件</td><td>写出了 <strong>101 份</strong>独立笔记文件（如 <code>notes_lvl2.md</code> 至 <code>notes_lvl8.md</code>），且 898 个脚本中有 227 个以关卡命名</td></tr><tr><td><strong>Qwen3.8-27B (R5–R7)</strong></td><td>按自身思考轮次分区</td><td>笔记围绕轮次组织，如 R5 中 <strong>73%</strong> 的标题命名自 Turn、仅 13% 命名自 Level（对比 R4 的 12% vs 27%）</td></tr></tbody></table></div>
+<p>哪怕模型推翻了自己的早期结论，也<strong>绝不删除旧段落</strong>。在 R4 的 <code>wa30</code> 笔记中，模型先提出“双格玩家模型”，随后在 <code>KEY MECHANIC CORRECTION</code> 宣布其错误并改为“单格模型”，80 步后又在 <code>MAJOR REVISION</code> 中恢复“双格模型”——正确的原始模型与错误的更正条款在相距 65 行的同一文件里并排静坐，无一标注作废。之所以这种充满矛盾的“历史账本”依然能跑通，全赖外部不可篡改的事实真相源 <code>logs.txt</code> 负责在冲突时一锤定音。</p>
+<h3 id="sec-12">4.4 最昂贵的失败：陈旧记忆的负迁移，以及“常量参数化”修复</h3>
+<p>跨两大模型家族反复出现、代价最高的失败模式，是<strong>来自陈旧记忆的负迁移（Negative transfer from stale memory）</strong>：一条在任务 $N$ 中千真万确、因此根本无法被旧日志证伪的信念，被脚本重写与笔记复述一起带入任务 $N+1$，酿成惨剧。</p>
+<p>最经典的解剖样本是水平方向控制呈镜像翻转的游戏 <code>m0r0</code>：L4 让两个标记聚拢的动作，到了 L5 方向反转，到了 L6 再次反转。三组 Opus 5 运行无一例外都把 L4 的旧方向带进了 L5，但随后的修复方式决定了 L6 的命运：</p>
+<ul><li><strong>R2 与 R3（结构性修复成功）</strong>：改变了信念的存储形态——把脚本里写死的常量改造成运行时必须外部传入的<strong>函数参数或命令行参数</strong>（<code>def solve(polarity, ...)</code> 与 <code>S3 = int(sys.argv[1])</code>）。进入 L6 后，两者仅用寥寥数步试探两种参数取值便迅速确定新极性。</li><li><strong>R4（原地打补丁导致二次翻车）</strong>：仅仅把方向值存在字典里手动改了值，结果 L5 改完后又把 L5 的新死值原封不动带进 L6，再次重蹈覆辙！</li><li><strong>反面退化案例（Qwen R6）</strong>：在 <code>tu93</code> 中，L2 模拟器原本把步长留成了参数 <code>def move(r, c, mv, n=2, ...)</code>，结果 L3 重写时反而退化成了硬编码字典 <code>DIRS={&#x27;ACTION1&#x27;:(-2,0), ...}</code>（R6 脚本平均几乎每行代码都夹带一个硬编码数字）。</li></ul>
+<p>耐人寻味的是，即便 R2/R3 在代码里完成了参数化，三组运行的文本笔记依然只在每个关卡标题下把方向记录成静态事实，从未写下“方向需要在每关重新测定”。<strong>“将常量升级为待绑定参数”这种能够根治负迁移的抽象表示，只存在于可执行代码记忆里，而散文笔记天然缺乏这种结构化表达能力。</strong></p>
+<h2 id="sec-13">5. 结论：为什么这是“选择性遗忘”而非“灾难性遗忘”</h2>
+<p>这篇研究揭示了 Coding Agent 持续学习的深层工作机理：在没有任何显式指令的情况下，三大基座模型自发采用了持续学习分类学中的<strong>隔离策略（isolation strategy）</strong>——在单关内高强度复用脚本，跨越关卡边界时仅重写少数核心模拟器、零星复制纯函数，并毫不留恋地遗弃 74% 的过时脚本。</p>
+<p>最根本的洞见在于<strong>证据与信念的分离</strong>：由于不可篡改的 <code>logs.txt</code> 完整保留了全部原始交互证据，Agent 丢弃的永远只是“易腐的信念/假设”，而非“底层事实”。即便某次丢弃判断失误，付出的代价也仅仅是重新推导一次，而非永久丧失能力——因此这种遗忘是<strong>选择性遗忘（selective forgetting）</strong>，绝非参数化神经网络式的<strong>灾难性遗忘</strong>。通过把思考过程落盘为代码、笔记与只读日志的三层结构，Coding Agent 的持续学习第一次实现了从第一个任务到最后一个任务的端到端白盒可观测。</p>
+<h2 id="sec-14">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：Tracing the Thoughts of a Coding Agent Playing ARC-AGI-3: Lessons for Continual Learning</li><li><strong>发表信息</strong>：NeurIPS 2026 Workshop on Continual Learning in the Era of Foundation Models and Embodied Agents (CL4FMAgents)，arXiv:2610.11450（2026 年 10 月 8 日）</li><li><strong>作者与团队</strong>：Chen Wu、Josh Passenger、Yin Song（Amazon Web Services）</li><li><strong>原文直链</strong>：</li><li>Amazon Science：<a href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning</a></li><li>arXiv 原文：<a href="https://arxiv.org/abs/2610.11450" target="_blank" rel="noopener">https://arxiv.org/abs/2610.11450</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-sample-efficient-post-training/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a>
+        <a class="step-card next" href="../aws-strands-box-isolation/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 引言：当持续学习不再靠“改权重”，而是写在文件目录里</a></li><li><a href="#sec-2">2. 相关工作：无容量上限的文件系统记忆与白盒可解释性</a></li><li><a href="#sec-3">3. 方法论：ARC AGI 3、双轨记忆设计与边界度量协议</a></li><li><a class="toc-sub" href="#sec-4">3.1 ARC AGI 3：将每一个“关卡”视为一次无预警任务切换</a></li><li><a class="toc-sub" href="#sec-5">3.2 散文式记忆（Memory as Prose）的惨痛教训</a></li><li><a class="toc-sub" href="#sec-6">3.3 可执行代码记忆（Memory as Executable Code）与运行闭环</a></li><li><a class="toc-sub" href="#sec-7">3.4 实验矩阵与任务边界的四类脚本结局</a></li><li><a href="#sec-8">4. 实证发现：四大维度的持续学习真相</a></li><li><a class="toc-sub" href="#sec-9">4.1 频繁重写：通过“重新推导”剥离通用规则与关卡细节</a></li><li><a class="toc-sub" href="#sec-10">4.2 跨边界几乎不“引用”，74% 的旧脚本被果断遗弃</a></li><li><a class="toc-sub" href="#sec-11">4.3 笔记只增不改：不同基座自发演化出三种分区键</a></li><li><a class="toc-sub" href="#sec-12">4.4 最昂贵的失败：陈旧记忆的负迁移，以及“常量参数化”修复</a></li><li><a href="#sec-13">5. 结论：为什么这是“选择性遗忘”而非“灾难性遗忘”</a></li><li><a href="#sec-14">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

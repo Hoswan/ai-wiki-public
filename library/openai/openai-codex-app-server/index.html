@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (OpenAI 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="如何用同一套核心 Agent 运行时同时驱动 CLI/TUI、VS Code/Xcode/JetBrains IDE 插件、桌面 App 与云端容器，避免各端各自维护一套分叉循环？" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="active" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">OpenAI</a> <span>/</span>
+        <strong>解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">⚫ OpenAI · #02</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-02-04</span>
+          <span>约 3,136 字 · 7 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+        </div>
+        <h1>解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Unlocking the Codex harness: how we built the App Server</p>
+        <p class="article-summary">如何用同一套核心 Agent 运行时同时驱动 CLI/TUI、VS Code/Xcode/JetBrains IDE 插件、桌面 App 与云端容器，避免各端各自维护一套分叉循环？</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 OpenAI 列表</a>
+          <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener">OpenAI 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<div class="callout"><p>编者导读：本文为 OpenAI Codex 工程系列第二篇，由 Technical Staff 成员 Celia Chen 撰写。文章深度复盘了 OpenAI 如何用统一的双向 JSON-RPC 协议——<strong>Codex App Server</strong>，将同一套 Rust 编写的 Codex Harness 无缝驱动到 CLI、VS Code 扩展、macOS 桌面端、Codex Web 容器乃至 Xcode/JetBrains 等外部生态伙伴的 IDE 中，并给出了面向 Agent 交互的三原语（Item / Turn / Thread）建模与协议选型矩阵。</p></div>
+<p>OpenAI 的编程智能体 Codex 如今已覆盖 Web 应用、CLI 终端、IDE 扩展以及全新的 macOS 桌面应用等多种形态。在这些形态迥异的交互界面之下，运转的其实是同一套 <strong>Codex Harness</strong>，而把 Harness 与所有前端界面粘合在一起的关键桥梁，正是 <strong>Codex App Server</strong>——一个面向客户端友好设计、支持双向通信的 JSON-RPC（严格来说是 JSON-RPC lite）API 与常驻进程架构。</p>
+<h2 id="sec-1">App Server 的起源：从 TUI、MCP 试水到统一协议</h2>
+<p>Codex CLI 最初只是一个面向终端的 <strong>TUI（Terminal User Interface）</strong>。当团队着手开发 VS Code 扩展时，面临一个典型的架构复用难题：如何在不重写 Agent Loop 的前提下，让 IDE 界面支持比简单“请求/响应”复杂得多的交互形态——包括浏览工作区、流式展示模型推理进度、以及实时下发代码 Diff？</p>
+<p>团队最初曾尝试<strong>把 Codex 暴露为一个 MCP Server</strong>，但很快撞上了语义错配的墙：在 MCP 的工具调用模型中强行维持 VS Code 所需的复杂会话状态与流式交互非常别扭。于是，团队转而引入了一套直接映射 TUI 内部循环的 JSON-RPC 协议，这就是非正式的第一代 App Server。当时团队并未打算让外部客户端依赖它，因此没有按稳定公共 API 的标准来设计。</p>
+<p>但随着 Codex 在随后几个月迅速普及，内部产品和外部合作伙伴的需求接踵而至：</p>
+<ul><li><strong>JetBrains 与 Xcode</strong> 等 IDE 伙伴希望在自家编辑器中提供原生级的 Codex 智能体体验；</li><li><strong>Codex 桌面端应用</strong>需要同时并行编排多个 Codex Agent 实例。</li></ul>
+<p>这些需求倒逼团队将 App Server 重塑为一个<strong>易于集成且向后兼容</strong>的平台级接口层，确保协议能够持续演进而不破坏存量客户端。</p>
+<h2 id="sec-2">剖析 Codex Harness 与 App Server 进程架构</h2>
+<p>上一篇博客拆解了位于核心位置的 Agent Loop，但完整的 Codex Harness（在代码库中称为 <strong>Codex core</strong>）远不止循环本身，它还包含三大基础设施能力：</p>
+<ol><li><strong>线程生命周期与持久化（Thread lifecycle and persistence）</strong>：支持创建、恢复（resume）、分叉（fork）与归档（archive）对话线程，并持久化事件历史，保证客户端断线重连后仍可渲染出一致的时间线。</li><li><strong>配置与身份认证（Config and auth）</strong>：负责加载配置、管理默认值，并驱动诸如“Sign in with ChatGPT”等认证流程与凭证状态管理。</li><li><strong>工具执行与扩展治理（Tool execution and extensions）</strong>：在沙箱内执行 Shell 与文件工具，并在统一策略模型下挂载 MCP Server 与 Skills。</li></ol>
+<p>在代码实现上，<strong>Codex core</strong> 既是封装所有 Agent 逻辑的库，也是能够为单个 Thread 独立运行的运行时环境。而 <strong>App Server</strong> 则既是客户端与服务端之间的通信协议，也是一个托管多个 Codex core 线程的长生命周期常驻进程，内部由四大核心组件构成：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>Client (IDE / Desktop / Web Worker / TUI)
+   │  ▲  双向 JSON-RPC over stdio (JSONL)
+   ▼  │
+┌───────────────────────────────────────────────────────────┐
+│                    Codex App Server 进程                  │
+│  ┌──────────────┐     ┌───────────────────────┐           │
+│  │ stdio reader │ ──► │ Codex message processor│          │
+│  └──────────────┘     └──────────┬────────────┘           │
+│                                  │ 直接收发指令与事件流     │
+│  ┌────────────────┐              ▼                        │
+│  │ thread manager │ ──► [ Core Thread #1 ] [ Core Thread #2 ]
+│  └────────────────┘       (Codex core runtime instances)  │
+└───────────────────────────────────────────────────────────┘</code></pre></div>
+<ul><li><strong>stdio reader</strong> 与 <strong>Codex message processor</strong> 充当协议翻译层：将客户端发来的 JSON-RPC 请求翻译为 Codex core 操作，同时监听底层细碎的内部事件流，将其收敛、转换为少量稳定且 <strong>UI-ready</strong> 的 JSON-RPC 通知。</li><li><strong>thread manager</strong> 负责为每个 Thread 拉起独立的 <strong>core session</strong>，随后 message processor 直接与各 core session 双向对接。</li></ul>
+<div class="callout"><p><strong>架构关键点：真正的双向协议</strong> 一条客户端请求通常会触发大量服务端流式通知；更重要的是，<strong>服务端也可以主动向客户端发起 Request</strong>——例如当 Agent 准备执行敏感操作需要人工审批时，服务端发送审批请求并暂停当前 Turn，直到客户端回传 <code>allow</code> 或 <code>deny</code> 才继续执行。</p></div>
+<h2 id="sec-3">会话原语：Item、Turn 与 Thread 的完整生命周期</h2>
+<p>为 Agent Loop 设计 API 的最大难点在于：用户的一次提问往往会裂变成一连串包含推理、工具调用、审批暂停和 Diff 产物的结构化事件流。为了在所有 UI 表面保持高弹性与一致性，OpenAI 收敛出了三个边界清晰的核心原语：</p>
+<div class="table-wrap"><table><thead><tr><th>原语</th><th>定义与职责</th><th>关键生命周期事件</th></tr></thead><tbody><tr><td><strong>Item</strong></td><td>Codex 输入/输出的最小原子单元，具强类型（用户消息、Agent 消息、工具执行、审批请求、代码 Diff 等）</td><td><code>item/started</code> → 可选的 <code>item/*/delta</code> 流式增量 → <code>item/completed</code>（终态载荷）</td></tr><tr><td><strong>Turn</strong></td><td>由一次用户输入触发的单次智能体工作单元，内部包含产生的所有中间步骤与输出 Item</td><td><code>turn/started</code> → 多个 Item 序列 → <code>turn/completed</code></td></tr><tr><td><strong>Thread</strong></td><td>用户与智能体之间持续会话的持久化容器，包含多个 Turn，支持创建、恢复、分叉与归档</td><td><code>thread/started</code> 等，事件历史落盘以支撑断线重连与时间线还原</td></tr></tbody></table></div>
+<p>客户端与 App Server 的完整交互遵循严格的四阶段握手与流转：</p>
+<ol><li><strong>初始化握手（<code>initialize</code>）</strong>：任何会话开始前，客户端必须先发送且仅发送一次 <code>initialize</code> 请求，双方借此协商协议版本、特性开关（Feature Flags）与服务端能力声明：</li></ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button class="copy-btn" type="button">复制</button></div><pre><code>// 客户端（VS Code 扩展）发送
+{
+  &quot;method&quot;: &quot;initialize&quot;,
+  &quot;id&quot;: 0,
+  &quot;params&quot;: {
+    &quot;clientInfo&quot;: {
+      &quot;name&quot;: &quot;codex_vscode&quot;,
+      &quot;title&quot;: &quot;Codex VS Code Extension&quot;,
+      &quot;version&quot;: &quot;0.1.0&quot;
+    }
+  }
+}
+
+// 服务端响应
+{
+  &quot;id&quot;: 0,
+  &quot;result&quot;: {
+    &quot;userAgent&quot;: &quot;codex_vscode/0.94.0-alpha.7 (Mac OS 26.2.0; arm64) vscode/2.4.22 (codex_vscode; 0.1.0)&quot;
+  }
+}</code></pre></div>
+<ol><li><strong>创建 Thread 与 Turn</strong>：客户端依次发起创建 Thread 与 Turn 的请求，服务端返回 <code>thread/started</code>、<code>turn/started</code> 进度通知，并将已注册的用户输入作为 Item 回传。</li><li><strong>工具执行与可选审批</strong>：工具调用以 Item 形态流式上报；若命中审批策略，服务端主动发出 Request 挂起当前 Turn，待客户端弹窗确认并返回 <code>allow</code> / <code>deny</code> 后恢复。</li><li><strong>流式回复与 Turn 终结</strong>：服务端通过 <code>delta</code> 事件流式推送 Agent 最终消息，以 <code>item/completed</code> 定格内容，最后发送 <code>turn/completed</code> 宣告本轮结束。</li></ol>
+<p>开发者可以直接使用仓库自带的调试命令观测一整轮真实的 JSON-RPC 交互报文：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>codex debug app-server send-message-v2 &quot;run tests and summarize failures&quot;</code></pre></div>
+<h2 id="sec-4">多端客户端集成模式：本地 IDE、Web 容器与 TUI 重构</h2>
+<p>无论上层形态如何变化，客户端与 App Server 之间的底层传输统一采用 <strong>JSON-RPC over stdio（JSONL 帧格式）</strong>（注：协议采用 “JSON-RPC lite” 变体，保留请求/响应/通知结构，但省略 <code>&quot;jsonrpc&quot;: &quot;2.0&quot;</code> 字段）。得益于此，OpenAI 内部与外部伙伴已用 Go、Python、TypeScript、Swift 和 Kotlin 等多种语言实现了客户端绑定。为了进一步降低接入门槛，Codex CLI 内置了代码与 Schema 生成命令：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code># 直接从 Rust 协议定义生成 TypeScript 类型定义
+codex app-server generate-ts
+
+# 生成通用 JSON Schema Bundle，供任意语言的 Code Generator 使用
+codex app-server generate-json-schema</code></pre></div>
+<p>在具体部署上，形成了三大典型集成范式：</p>
+<h3 id="sec-5">1. 本地应用与 IDE（VS Code、Desktop App、Xcode）</h3>
+<p>本地客户端通常内置或拉取对应平台的 App Server 二进制文件，将其作为长驻子进程拉起，并保持双向 stdio 管道通信。</p>
+<ul><li><strong>锁定版本策略</strong>：OpenAI 自家的 VS Code 扩展与 macOS 桌面端会将经过验证的特定平台二进制直接打包发布，确保运行完全一致的构建产物。</li><li><strong>发布周期解耦策略</strong>：像 <strong>Xcode</strong> 这样无法高频发版的合作伙伴，则保持客户端稳定，允许用户指向更新版本的 App Server 二进制。依托 App Server 的<strong>向后兼容性</strong>，旧版客户端可以直接无缝享受新版 Codex core 的能力升级（如更优的自动压缩或新配置项）与 Bug 修复，无需等待 IDE 发版。</li></ul>
+<h3 id="sec-6">2. Codex Web 云端运行时</h3>
+<p>在 Web 形态下，后端 Worker 会为任务拉起一个检出好工作区的容器，并在容器内启动 App Server 二进制，通过持久化网络通道（如类 WebSocket 隧道）桥接容器内的 stdio 流。用户浏览器中的前端页面则仅通过常规 HTTP + SSE 与 Codex 后端通信。</p>
+<ul><li>这种设计让浏览器端保持极轻，同时解决了 Web 会话<strong>易失性（Ephemeral）</strong>的根本痛点：哪怕用户关掉标签页或断网，状态与执行进度都安全托管在服务端，任务照常推进；用户重新打开页面即可基于持久化 Thread 事件流无损续传。</li></ul>
+<h3 id="sec-7">3. TUI / Codex CLI 的自我重构</h3>
+<p>历史上，Codex TUI 是一个“特例原生客户端”，直接与 Rust 编写的 Agent Loop 运行在同一进程内并访问内部数据结构。随着 App Server 成熟，团队规划<strong>将 TUI 本身也重构为标准的 App Server 客户端</strong>。这一重构不仅消除了架构特例，更解锁了<strong>远程算力工作流</strong>：本地终端可以直接连接运行在远端服务器上的 Codex Server，即便笔记本合盖休眠或断网，远端 Agent 也能紧贴算力持续工作，本地随时重连查看实时流并介入审批。</p>
+<h2 id="sec-8">协议与嵌入方式选型：JSON-RPC 生态与轻量化替代方案</h2>
+<p>尽管 OpenAI 明确将 <strong>Codex App Server</strong> 定位为长期维护的一等集成方案，但针对不同研发场景，文章客观对比了五种接入方式的技术取舍：</p>
+<div class="table-wrap"><table><thead><tr><th>集成方式</th><th>协议 / 形态</th><th>最佳适用场景</th><th>核心优势</th><th>主要局限与成本</th></tr></thead><tbody><tr><td><strong>Codex App Server</strong>（首选）</td><td>双向 JSON-RPC lite (JSONL over stdio)</td><td>IDE 插件、桌面应用、多 Agent 编排平台、富交互产品</td><td>完整暴露 Codex Harness、UI 友好事件流、内置 ChatGPT 登录/模型发现/配置管理、向后兼容</td><td>需在目标语言中实现 JSON-RPC 客户端绑定（但实践中把 JSON Schema 与文档喂给 Codex 自身即可大幅代劳）</td></tr><tr><td><strong>Codex as MCP Server</strong></td><td><code>codex mcp-server</code> (MCP over stdio)</td><td>已有 MCP 编排流（如 OpenAI Agents SDK），仅需把 Codex 当作可调用工具</td><td>零额外协议成本，即插即用接入任何标准 MCP 客户端</td><td>受限于 MCP 语义上限，难以优雅表达 Diff 流式更新、富会话状态等 Codex 专属交互</td></tr><tr><td><strong>跨厂商 Agent Harness 协议</strong></td><td>第三方可移植统一协议</td><td>需要用单一抽象层同时调度多家模型厂商与运行时</td><td>多厂商可移植性高，一套代码对接多套 Agent</td><td>容易退化为各家能力的“最大公约数”，丢失厂商特有的工具与会话原语（如 <code>skills</code> 等仍在演进的标准）</td></tr><tr><td><strong>Codex Exec</strong></td><td>轻量化可脚本化 CLI 模式</td><td>CI/CD 流水线、一次性非交互式自动化脚本</td><td>单条命令跑到结束、输出结构化日志、返回明确退出码</td><td>不适合需要人工实时介入审批的长程富交互场景</td></tr><tr><td><strong>Codex SDK</strong></td><td>TypeScript 原生编程库</td><td>服务端 Node/TS 应用中直接以库函数形式控制本地 Codex</td><td>无需手写 JSON-RPC 客户端，开箱即用</td><td>发布早于 App Server，目前支持语言较少、暴露的 Harness 能力面较窄（未来可能基于 App Server 封装更多语言 SDK）</td></tr></tbody></table></div>
+<h2 id="sec-9">总结与生态展望</h2>
+<p>Codex App Server 的演进史，本质上是 AI Agent 从“终端里的单机工具”迈向“可嵌入一切软件表面的操作系统级底座”的缩影。通过把 Agent Loop、持久化 Thread、沙箱执行与鉴权能力收敛在 <code>Codex core</code> 内部，并以 <code>Item / Turn / Thread</code> 三个稳定原语加上双向 JSON-RPC 协议对外输出，OpenAI 成功避免了在 CLI、IDE、桌面端和 Web 端重复造轮子。目前 App Server 的全部源码均已开放于 Codex CLI 开源仓库中，开发者可以将其直接改造为代码审查机器人、SRE 运维智能体或定制化的垂直领域编程助手。</p>
+<h2 id="sec-10">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Unlocking the Codex harness: how we built the App Server</em></li><li><strong>发布日期</strong>：2026 年 2 月 4 日</li><li><strong>作者 / 团队</strong>：Celia Chen（Member of Technical Staff, OpenAI；致谢 Michael Bolin、Owen Lin、Eric Traut、Rasmus Rygaard 及 Codex 团队）</li><li><strong>原文直链</strong>：<a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank" rel="noopener">https://openai.com/index/unlocking-the-codex-harness/</a></li><li><strong>相关开源仓库</strong>：<a href="https://github.com/openai/codex" target="_blank" rel="noopener">https://github.com/openai/codex</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../openai-codex-loop/"><span class="step-dir">← 上一篇（OpenAI）</span><span class="step-title">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a>
+        <a class="step-card next" href="../openai-harness-engineering/"><span class="step-dir">下一篇（OpenAI） →</span><span class="step-title">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（7 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">App Server 的起源：从 TUI、MCP 试水到统一协议</a></li><li><a href="#sec-2">剖析 Codex Harness 与 App Server 进程架构</a></li><li><a href="#sec-3">会话原语：Item、Turn 与 Thread 的完整生命周期</a></li><li><a href="#sec-4">多端客户端集成模式：本地 IDE、Web 容器与 TUI 重构</a></li><li><a class="toc-sub" href="#sec-5">1. 本地应用与 IDE（VS Code、Desktop App、Xcode）</a></li><li><a class="toc-sub" href="#sec-6">2. Codex Web 云端运行时</a></li><li><a class="toc-sub" href="#sec-7">3. TUI / Codex CLI 的自我重构</a></li><li><a href="#sec-8">协议与嵌入方式选型：JSON RPC 生态与轻量化替代方案</a></li><li><a href="#sec-9">总结与生态展望</a></li><li><a href="#sec-10">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

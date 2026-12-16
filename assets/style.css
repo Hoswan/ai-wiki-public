@@ -585,6 +585,8 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
 .prio-watch { background: var(--bg-code); color: var(--text-muted); border: 1px solid var(--border); }
 
 .digest-title { margin: 0 0 0.22rem; font-size: 1.2rem; line-height: 1.35; color: var(--text); }
+.digest-title a { color: inherit; }
+.digest-title a:hover { color: var(--accent); text-decoration: none; }
 .digest-en { margin: 0 0 0.9rem; font-size: 0.83rem; color: var(--text-muted); font-family: var(--font-sans); }
 
 .digest-problem {
@@ -616,7 +618,14 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 0.6rem; padding-top: 0.8rem; border-top: 1px solid var(--border);
 }
-.digest-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+.digest-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.read-full-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.38rem 0.88rem; border-radius: 8px;
+  font-size: 0.82rem; font-weight: 650;
+  background: var(--accent); color: #fff; border: 1px solid var(--accent);
+}
+.read-full-btn:hover { text-decoration: none; filter: brightness(1.07); color: #fff; }
 .ext-btn {
   display: inline-flex; align-items: center; gap: 0.3rem;
   padding: 0.34rem 0.75rem; border-radius: 8px;
@@ -631,6 +640,20 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
   background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border);
 }
 .wiki-jump-btn:hover { text-decoration: none; filter: brightness(0.97); }
+.reading-meta-pill {
+  font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted);
+}
+
+/* Detail page header action bar & attribution */
+.detail-action-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem;
+}
+.source-notice {
+  margin: 0 0 1.6rem; padding: 0.75rem 1rem; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-subtle);
+  font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;
+}
+.source-notice strong { color: var(--text-secondary); }
 
 /* Overview compact rows */
 .overview-row {

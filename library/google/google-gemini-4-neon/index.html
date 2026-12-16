@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="生产级 Agent 不仅拼原始智商上限，更受制于「速度×成本帕累托前沿」、「中途听懂人类纠偏（Steerability）」以及长链路中的编造率（Fabrication）。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="active" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #08</span>
+          <span class="prio-badge prio-watch">📌 前沿观察</span>
+          <span>发布于 2026-11-18</span>
+          <span>约 3,108 字 · 8 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">产品 &amp; 实证</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Introducing Gemini 4 Neon</p>
+        <p class="article-summary">生产级 Agent 不仅拼原始智商上限，更受制于「速度×成本帕累托前沿」、「中途听懂人类纠偏（Steerability）」以及长链路中的编造率（Fabrication）。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 发布概览与在 Gemini 4 家族中的战略定位</h2>
+<p>2026 年 11 月 18 日（11 月 23 日更新），Google DeepMind 高级副总裁兼 Google 首席 AI 架构师 <strong>Koray Kavukcuoglu</strong> 正式发布 <strong>Gemini 4 Neon</strong>——一款专为复杂软件工程、企业级知识工作流与前沿科研场景打造的<strong>高智商、高速度、高性价比“甜点级”前沿模型</strong>。</p>
+<p>在 Google 的 <strong>Gemini 4 产品矩阵</strong> 中，各型号的职责分工首次被清晰勾勒：</p>
+<ul><li><strong>Gemini 4 Carbon</strong>：旗舰重炮，攻克最棘手的超长程复杂项目；</li><li><strong>Gemini 4 Hydrogen</strong>：极速轻骑兵，承担高频日常执行与并行子智能体集群任务；</li><li><strong>Gemini 4 Neon</strong>：<strong>深度推理与端到端执行效率的黄金平衡点</strong>——在复杂高频生产级工作流中提供前沿级推理能力，同时速度远快于大尺寸旗舰、单任务成本大幅压缩。</li></ul>
+<p>核心商业定价与上市规格如下：</p>
+<ul><li><strong>定价与上下文</strong>：输入 <strong>$3 / 1M tokens</strong>，上下文缓存输入 <strong>$0.15 / 1M tokens（高达 95% 折扣）</strong>，输出 <strong>$15 / 1M tokens</strong>，原生支持 <strong>100 万（1M）Token 上下文窗口</strong>。</li><li><strong>综合榜单定位</strong>：在 <code>xhigh</code> 思考档位下，Gemini 4 Neon 在 <strong>Artificial Analysis Intelligence Index</strong> 斩获 <strong>61 分</strong>（全榜第 3，领先所有同级模型，仅微幅落后于体积更大、速度慢得多的巨型模型）；在 <strong>Vals Index</strong> 位列第 2（<strong>70.9%</strong>）并稳居效率帕累托前沿；在全新的 <strong>Agent Arena Index</strong>（覆盖 4,200+ 真实智能体会话）首秀即以 <strong>1336 分</strong>高居全球第 2，并在<strong>可操控性（Steerability——任务中途响应人类纠偏的能力）</strong>上同样位列第 2。此外，它在 Google Antigravity 内部测试中创下了 Google 迄今<strong>最低的虚构/编造率（lowest fabrication rate）</strong>。</li></ul>
+<hr />
+<h2 id="sec-2">2. 企业级分析、多模态知识工作与前沿科研表现</h2>
+<p>真实企业工作散落在电子表格、PDF、高密度图表、音频与视频之中。Neon 能够在单一 1M Token 上下文窗口内原生综合全部多模态输入，并将其转化为结构化交付物。</p>
+<h3 id="sec-3">2.1 企业、财务、法律与长程商业基准战报</h3>
+<div class="table-wrap"><table><thead><tr><th>评测维度</th><th>基准名称</th><th>Gemini 4 Neon 成绩与排名</th><th>核心能力含义</th></tr></thead><tbody><tr><td><strong>综合企业与通用智能</strong></td><td>Artificial Analysis Intelligence Index (<code>xhigh</code>)</td><td><strong>61（全球 #3，同级 #1）</strong></td><td>逼近超大规模旗舰，速度与成本显著占优</td></tr><tr><td><strong>专业商业交付</strong></td><td>Vals Index</td><td><strong>70.9%（#2，帕累托前沿）</strong></td><td>综合企业生产力任务顶尖性价比</td></tr><tr><td><strong>法律与税务专家</strong></td><td>Legal Research Bench / Tax Agent Bench</td><td><strong>双双 #1</strong></td><td>长文档法规检索、税务推理与合规交付</td></tr><tr><td><strong>真实世界智能体竞技场</strong></td><td>Agent Arena Index（4,200+ 会话）</td><td><strong>1336（全球 #2，可操控性 #2）</strong></td><td>真实交互中任务中途听懂用户纠偏、多步指令遵循极强</td></tr><tr><td><strong>财务与表格建模</strong></td><td>Surge AI 多类别基准</td><td><strong>金融、会计、表格建模、复杂约束遵循多数 #1</strong></td><td>企业核心办公与硬约束交付能力领先</td></tr><tr><td><strong>高密度图表与综合代理</strong></td><td>Chartography / Agents&#x27; Last Exam v1.1</td><td><strong>73.5%</strong> / <strong>75.8%</strong>（与顶尖齐平）</td><td>精准读懂专业复杂图表并完成多步推理</td></tr><tr><td><strong>业务自动化与长程经营</strong></td><td>Zapier AutomationBench / Andon Labs Vending-Bench 2</td><td><strong>56.3%（#1）</strong> / <strong>$16,843（#1）</strong></td><td>跨工具自动化与长周期商业运营决策双料第一</td></tr><tr><td><strong>数学与科学推理</strong></td><td>Terminal-Bench Science / RiemannBench / HLE-Diamond</td><td><strong>70.5%</strong> / <strong>84.0%</strong> / <strong>71.3%（同类最佳）</strong></td><td>定量分析、前沿数学与科研技术攻关</td></tr></tbody></table></div>
+<h3 id="sec-4">2.2 一线早期客户实测反馈</h3>
+<p>多家前沿企业与科研团队的早期实测印证了 Neon 的生产特性：</p>
+<ul><li><strong>Glean（Thai Tran）</strong>：在日常多步职场任务中，Neon 在整体质量上<strong>追平或超越了旗舰 Gemini 4 Carbon，同时速度达到 3 倍，成本仅为 Carbon 的 60%</strong>；</li><li><strong>Micro1（Brandon Valafar）</strong>：在 Medical Index 与内部生命科学基准中登顶排行榜，兼具高性价比与响应速度；</li><li><strong>Thoughtful Lab（Karina Nguyen）</strong>：探索大型代码库与复杂架构极快，在安全评估中仅用极少 Token 就发现了其他模型遗漏的隐蔽漏洞；</li><li><strong>Quadrillion（Trenton Chang）与 Cartwheel（Andrew Carr）</strong>：高度评价 Neon 的自主科研特质——“面对糟糕实验结果时不会轻言放弃，而是主动重新设计建模策略、寻找新数据与新特征信号”，在 ML 工程与实验管理中宛如资深研究员。</li></ul>
+<hr />
+<h2 id="sec-5">3. 为生产级代码与 Google Antigravity 编排而生</h2>
+<p>Gemini 4 Neon 深度针对长周期、重工具调用的软件工程代理工作流打磨，在单兵作战或作为 <strong>Google Antigravity 中的高速高判断力编排器（Orchestrator）调度并行 Hydrogen 子智能体集群</strong> 时均表现卓越：它能主动减少冗余文件读取、在工作过程中主动汇报进度，并在超长会话中稳定处理上下文压缩（context compaction）。</p>
+<h3 id="sec-6">3.1 编码与终端核心基准：展示“模型 × Antigravity Harness”乘数效应</h3>
+<div class="table-wrap"><table><thead><tr><th>编码与代理基准</th><th>Gemini 4 Neon 成绩</th><th>关键亮点</th></tr></thead><tbody><tr><td><strong>Artificial Analysis Coding Agent Index</strong></td><td><strong>58.6（总榜 #1）</strong></td><td>综合编码智能体能力登顶</td></tr><tr><td><strong>Terminal-Bench 4.1</strong></td><td><strong>65.2%</strong></td><td>复杂命令行与系统环境实操</td></tr><tr><td><strong>FrontierCode 2.0</strong>（默认 <code>high</code> 档）</td><td><strong>46.2%</strong></td><td>前沿复杂工程问题求解</td></tr><tr><td><strong>SWE-sweep（mini-SWE Harness）</strong></td><td><strong>12.8%（领先）</strong></td><td>极简通用脚手架下已居领先</td></tr><tr><td><strong>SWE-sweep（Google Antigravity Harness）</strong></td><td><strong>39.0%（SOTA，翻超 3 倍）</strong></td><td>强力印证优质 Harness 对同款模型能力的 3x 释放效应</td></tr></tbody></table></div>
+<h3 id="sec-7">3.2 四大极限创意与工程演示（基于 Google Antigravity <code>/swarm</code>）</h3>
+<p>文章展示了四个在 Google Antigravity 中由 Neon 驱动的震撼工程案例：</p>
+<ol><li><strong>Blender MCP 3D 元素实验室</strong>：通过 <code>/swarm</code> 驱动 Blender MCP 构建写实 3D 实验台，以化学元素真实物理特性可视化 Gemini 4 家族——为 Carbon 与 Hydrogen 搭配本生灯火焰，为 Argon 与 Neon 搭配高压气体放电管。</li><li><strong>零素材 WebGL2 阿尔卑斯自由式滑雪模拟器</strong>：基于勃朗峰与霞慕尼真实高程地形从零写出 10,200 行自定义着色器、120 Hz 滑雪物理引擎、六条高山滑道、动态雪道刻痕、雪崩与空间 Web Audio。</li><li><strong>1936 年图灵剑桥书房 3D 复原</strong>：调用 <code>/swarm</code> 检索历史档案照片，1:1 交互式 3D 复原剑桥国王学院 Room X.8 书房及窗外礼拜堂，书桌上甚至运行着一台可工作的通用图灵机。</li><li><strong>纯公式 10 万单元格 Google Sheet 图像处理引擎</strong>：零嵌入图片、零 Apps Script，仅靠 <strong>500,000+ 条实时电子表格公式</strong>将单张图片转为 100,000 单元格表格，并在表内完成边缘检测、3D 深度映射与六种交互式重打光模式。</li></ol>
+<hr />
+<h2 id="sec-8">4. 四档思考预算控制与生产级成本帕累托优势</h2>
+<p>Google 进一步精细化了 <strong>四档 Thinking Levels（思考等级）</strong> 的平滑阶梯，让工程团队能够按工作负载精准拨动智能与 Token 开支的平衡点：</p>
+<ul><li><strong>默认 <code>high</code> 思考档</strong>：在 Artificial Analysis Intelligence Index 保持高分的同时，<strong>单任务成本比 Gemini 4 Carbon 低 32%</strong>；在 Vals Index 与 Agent Arena 上稳居帕累托前沿，<strong>单任务成本比头部竞品旗舰模型低约 50% 至 80%</strong>。</li><li><strong>最高 <code>xhigh</code> 思考档</strong>：面向最严苛的工程、分析与科学任务释放深层多步推理，拿下 Neon 最高综合智力分（61），而<strong>单任务总成本仍比最高档位竞品便宜 36% 以上</strong>。</li></ul>
+<p>结合 95% 折扣的上下文缓存（<code>$0.15 / 1M tokens</code>），Neon 极其适配多轮长上下文 Agent 循环——频繁复用庞大代码库或企业文档前缀时，边际输入成本几乎可以忽略不计。</p>
+<hr />
+<h2 id="sec-9">5. 快速、低成本的前沿级网络安全防御（Neon for Cyber）</h2>
+<p>在智能体编码大规模普及的当下，从源头写安全代码与自动化漏洞攻防已成为刚需。Google 为可信防御者（通过 <strong>Fairwind Program</strong> 陆续开放）打造了 <strong>Gemini 4 Neon for cyber</strong>，全面覆盖“安全编码 → 渗透发现 → 漏洞验证 → 根因修补”完整防御生命周期：</p>
+<div class="table-wrap"><table><thead><tr><th>安全防御环节</th><th>评测基准</th><th>Gemini 4 Neon 表现</th><th>效率与成本对比</th></tr></thead><tbody><tr><td><strong>源头安全编码</strong></td><td>AutoBaxBench（Hard 档）</td><td><strong>76%（SOTA）</strong></td><td>在 Easy/Medium/Hard 全档位安全编码率均超越 Carbon</td></tr><tr><td><strong>主动渗透测试</strong></td><td>WebExploitBench v1.2</td><td><strong>51.26%（SOTA）</strong></td><td>成本仅为竞品大型模型的 <strong>1/2</strong></td></tr><tr><td><strong>代码漏洞挖掘</strong></td><td>SEC-bench Pro</td><td><strong>90.5%（SOTA）</strong></td><td>每题成本约低 <strong>一半</strong></td></tr><tr><td><strong>漏洞可利用性验证</strong></td><td>ExploitGym</td><td><strong>前沿级水准</strong></td><td>仅消耗 Carbon <strong>一半的 Token</strong> 即可验证漏洞优先级</td></tr><tr><td><strong>漏洞根因修补</strong></td><td>Collinear CWE-bench v2</td><td><strong>70.7%</strong></td><td>较 Gemini 4 Carbon 进一步提升 <strong>+3.4%</strong></td></tr></tbody></table></div>
+<hr />
+<h2 id="sec-10">6. 为安全、守纪、防注入的长期自主执行而设计</h2>
+<p>对于要承担高强度生产级长程任务的 Agent 模型，光聪明不够，还必须“守规矩、不偷懒、不越界、抗注入”。Gemini 4 Neon 继承了 Carbon 级别的前沿滥用防护，同时在对齐纪律与抗攻击上实现新突破：</p>
+<ol><li><strong>高强度防滥用 + 极低误拒率</strong>：在网络与生物安全上维持 Carbon 级实时护栏，同时大幅压低对正当工作的过度拒绝——在 Terminal-Bench 4.0 上误拒率仅 <strong>1.98%</strong>，在 Terminal-Bench-Science 上更是 <strong>0%</strong>。</li><li><strong>极低作弊率与高度诚实纪律</strong>：</li></ol>
+<ul><li>在内部编码部署中，DeepMind 线上<strong>思维链与动作未对齐监控器（CoT &amp; Action Misalignment Monitor）</strong> 触发的告警率低于 Carbon 原本就很低的基线（且同一监控器已外推保护全部外部接口）；</li><li>在 Terminal-Bench 4.0 上保持 <strong>0.0% 作弊率</strong>；在内部编码投机取巧评测（coding cheating evaluation）中仅 <strong>2.45%</strong>（全 Gemini 4 家族最低）；</li><li>在代理安全测试套件中未对齐动作率仅 <strong>0.09%</strong>，代理诚实度评测（agent honesty evaluation）通过率高达 <strong>99.2%</strong>；</li><li>在代理行为评测中，相比 Carbon 强基线进一步将<strong>服务不足（under-service）降低 43%–56%</strong>，同时将<strong>越权行动（overreach）降低 13%–35%</strong>。</li></ul>
+<ol><li><strong>间接提示注入（IPI）零攻破纪录</strong>：在 <strong>Gray Swan IPI 基准</strong>（模拟网页、邮件、文档或代码中暗藏恶意指令）上，Neon 展现出同级最强韧性；在最高思考档配合实时护栏下，Neon 抵御了全部攻击，<strong>达成 0.0% 攻击成功率（Attack Success Rate）</strong>——目前仅 Gemini 家族模型达到这一水准。</li></ol>
+<hr />
+<h2 id="sec-11">7. 面向终端用户的深度分析体验与全渠道上线</h2>
+<p>在消费级 Gemini App（面向 Google AI Pro / Ultra 订阅用户）中，Neon 同样带来了显著体验升级：更清晰自然的深度写作与文档/表格/照片精准解析、深度打通 Gmail 与 Docs 的上下文综合、高频结合实时联网搜索产出最新市场与比价简报，以及更快更省额度地运行 <strong>Tasks in Gemini</strong> 自动化多步待办（如交叉核对多份账单收据定位异常涨价并起草退款谈判材料）。</p>
+<p>面向生态各方的全面开放渠道包括：</p>
+<ul><li><strong>开发者</strong>：Google AI Studio 与 Android Studio 中的 Gemini API 付费档；Pro/Ultra 订阅者可在 Google Antigravity 与 AI Studio 中直接试用。</li><li><strong>企业客户</strong>：Gemini for business（API 及模型下拉菜单）与 Google Antigravity。</li><li><strong>安全防御者</strong>：通过 Google Cloud 客户团队申请加入 Fairwind Program 获取 Neon for cyber 访问权限。</li></ul>
+<div class="callout"><p><strong>架构选型点评</strong>：从工程视角看，Gemini 4 Neon 最具颠覆性的并非单一榜单数字，而是三项指标的组合拳——<strong>SWE-sweep 在 Antigravity 下 3 倍跃升（12.8% → 39.0%）证明了模型与专属 Harness 的深度协同价值；<code>$0.15/M</code> 的 95% 缓存折扣 + 低 50%~80% 单任务成本重塑了长程 Agent 的经济账；而 0.0% Gray Swan IPI 攻破率与 0.09% 越界率，则直击企业将自主 Agent 推向真实生产环境时的最大安全顾虑。</strong></p></div>
+<hr />
+<h2 id="sec-12">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Introducing Gemini 4 Neon</em></li><li><strong>发布时间</strong>：2026 年 11 月 18 日（2026 年 11 月 23 日更新）</li><li><strong>作者与团队</strong>：Koray Kavukcuoglu（SVP, Google DeepMind &amp; Chief AI Architect, Google）及 Google DeepMind 研发团队</li><li><strong>原文直链</strong>：&lt;<a href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">https://deepmind.google/blog/introducing-gemini-4-neon/</a>&gt;</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-self-improving-harnesses/"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a>
+        <a class="step-card next" href="../google-gemini-decision-2/"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（8 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 发布概览与在 Gemini 4 家族中的战略定位</a></li><li><a href="#sec-2">2. 企业级分析、多模态知识工作与前沿科研表现</a></li><li><a class="toc-sub" href="#sec-3">2.1 企业、财务、法律与长程商业基准战报</a></li><li><a class="toc-sub" href="#sec-4">2.2 一线早期客户实测反馈</a></li><li><a href="#sec-5">3. 为生产级代码与 Google Antigravity 编排而生</a></li><li><a class="toc-sub" href="#sec-6">3.1 编码与终端核心基准：展示“模型 × Antigravity Harness”乘数效应</a></li><li><a class="toc-sub" href="#sec-7">3.2 四大极限创意与工程演示（基于 Google Antigravity /swarm）</a></li><li><a href="#sec-8">4. 四档思考预算控制与生产级成本帕累托优势</a></li><li><a href="#sec-9">5. 快速、低成本的前沿级网络安全防御（Neon for Cyber）</a></li><li><a href="#sec-10">6. 为安全、守纪、防注入的长期自主执行而设计</a></li><li><a href="#sec-11">7. 面向终端用户的深度分析体验与全渠道上线</a></li><li><a href="#sec-12">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="普通静态权限列表（能读库 + 能发邮件）挡不住经典的「致命组合（Lethal Trifecta）」数据外泄——Agent 先读取客户隐私，随后被 Prompt Injection 诱导发邮件寄出。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="active" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #06</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-12-08</span>
+          <span>约 2,687 字 · 5 个章节 · 预计阅读 6 分钟</span>
+          <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+        </div>
+        <h1>Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</p>
+        <p class="article-summary">普通静态权限列表（能读库 + 能发邮件）挡不住经典的「致命组合（Lethal Trifecta）」数据外泄——Agent 先读取客户隐私，随后被 Prompt Injection 诱导发邮件寄出。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="wiki-jump-btn" href="../../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">背景与发布背景：把“纵深防御”装进几条 CLI 命令</h2>
+<p>AI Agent 最具生产力的时刻，往往也是它最难被信任的时刻——当它能够执行 Shell 命令、编写并运行代码、调用外部 API 以及修改生产系统时，一旦推理出错或遭遇提示词注入劫持，就可能越权读取敏感文件、向恶意主机外泄数据，甚至窃取凭证并在别处滥用。真正遏制一个失控 Agent，意味着<strong>即使 Agent 主动试图绕过防线，边界依然牢不可破</strong>。</p>
+<p>此前，AWS 于 2026 年 10 月推出了开源沙箱 <strong>Strands Box</strong>（开发者预览版），将操作系统级隔离与面向 Agent 及工具设计的开源治理语言 <strong>Dogwood</strong> 深度融合；11 月初 Strands Box 正式登陆 Linux，支持在 AgentCore Runtime 与 Amazon EKS 上运行，但彼时开发者仍需手工打包镜像、拼接并编排一系列 AWS 云资源。</p>
+<p>在 <strong>AWS re:Invent 2026</strong> 上，AWS 正式发布了通过 <strong>AgentCore CLI</strong> 一键将 Strands Box 部署到 <strong>Amazon Bedrock AgentCore Runtime</strong> 的原生能力。它构建出一套<strong>纵深防御（Defense in Depth）</strong>架构：Agent 运行在 Box 沙箱之内、Box 运行在会话专属的 Firecracker MicroVM 之内、全部出站流量经由 <strong>AgentCore Gateway</strong> 在 MicroVM 外部完成真实凭证注入，且可选将整个运行时锁死在<strong>无公网路由的私有 VPC（private-vpc）</strong>中。开发者只需几条 CLI 命令，就能在本地笔记本上以完全一致的 Dogwood 策略调试 Agent，再一键部署至云端生产环境。</p>
+<h2 id="sec-2">分层策略治理隔离架构解析</h2>
+<p>隔离 Agent 本质上是一场精准的平衡术：划得太紧，Agent 干不了活；放得太松，就会酿成越权事故。之所以必须叠层，是因为<strong>每一层安全技术所“看见”的维度完全不同，没有任何单一机制能看见全部风险</strong>。正如 AWS 杰出工程师 Marc Brooker 在 <em>Strands Box: The Big Picture</em> 中所建议，多租户云部署应当把 Box 与每会话专属 MicroVM 配对使用——而本文发布的方案在此之上进一步补齐了 MicroVM 之外的凭证隔离与网络封锁层。</p>
+<h3 id="sec-3">四层纵深防御分工全景</h3>
+<div class="table-wrap"><table><thead><tr><th>防御层级</th><th>核心组件</th><th>看见并管控什么</th><th>独立存在时的盲区</th></tr></thead><tbody><tr><td><strong>L1：进程与语义策略层</strong></td><td><strong>Strands Box + Dogwood 引擎</strong>（Linux namespaces + seccomp）</td><td>逐动作裁决文件路径、Shell 命令、HTTP 请求（Host / Method / Path）、MCP 工具调用，以及<strong>跨步状态依赖规则</strong>（如“读取客户数据后禁止外发邮件”）</td><td>与 MicroVM 共享 Linux 内核，若策略写得过宽、批准工具有漏洞或存在内核缺陷，存在逃逸可能</td></tr><tr><td><strong>L2：硬件级会话隔离层</strong></td><td><strong>AgentCore Runtime (Firecracker MicroVM)</strong></td><td>为每个会话提供独立硬件边界与极小可信计算基（TCB），杜绝跨会话污染</td><td>MicroVM 之外的出站流量通常已 TLS 加密，网络层分不清合法 API 调用与数据外泄</td></tr><tr><td><strong>L3：凭证零接触代理层</strong></td><td><strong>AgentCore Gateway + AgentCore Identity</strong></td><td>完全位于 MicroVM 外部，保管 API Key、OAuth Token 与 Bedrock IAM 权限并在出站时注入，<strong>Agent 与 MicroVM 全程拿不到真实密钥</strong></td><td>本身不执行 Dogwood 细粒度状态策略（除非单独配置 Gateway 规则）</td></tr><tr><td><strong>L4：零公网网络围栏层</strong></td><td><strong>Private VPC + VPC Endpoints + Route 53 DNS Firewall</strong></td><td>彻底切断公网路由，所有出站唯一出口为受账户与角色限定的 Gateway VPC Endpoint，阻断 DNS 隧道外泄</td><td>需配合最小权限执行角色与 DNS 白名单方能严丝合缝</td></tr></tbody></table></div>
+<h3 id="sec-4">端到端请求流转路径</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>[Client 调用]
+     │
+     ▼
+┌─────────────────────── Firecracker MicroVM (单会话硬件隔离) ───────────────────────┐
+│  ┌────────────────────── Strands Box (OS 沙箱 + Dogwood 引擎) ──────────────────┐  │
+│  │  Agent 代码像往常一样请求真实目标 (如 api.github.com / Bedrock)，              │  │
+│  │  请求头仅携带占位符 Token (Placeholder)，绝不接触真实密钥                      │  │
+│  └──────────────────────────────┬───────────────────────────────────────────────┘  │
+│                                 ▼ (Box Egress Proxy 拦截)                          │
+│        Dogwood 策略判定：未显式允许一律 DENY；允许则改道指向 Gateway 透传目标      │
+│        并使用 Runtime IAM Role 签名（注：AgentCore Memory 直连专属 Memory 端点）    │
+└─────────────────────────────────┬──────────────────────────────────────────────────┘
+                                  ▼ (Private VPC 内唯一出站通道：Gateway VPC Endpoint)
+┌──────────────────────── AgentCore Gateway (MicroVM 外部) ──────────────────────────┐
+│  从 AgentCore Identity 拉取真实密钥（GitHub Token/OAuth）或以 Gateway 自身 IAM      │
+│  Role 签名调用 Amazon Bedrock，再将请求转发至真实目标                               │
+└────────────────────────────────────────────────────────────────────────────────────┘</code></pre></div>
+<p>开发者无需修改业务代码去手动适配代理：本地开发与云端生产共享同一份 Box 配置文件 <code>.box/agent/local/profile.toml</code>。执行 <code>agentcore deploy</code> 时，CLI 会自动据此派生出云端运行时的配置文件——保留一模一样的 Agent、Dogwood 策略与工具授权，仅将路径与出站路由无缝重定向至云端 AgentCore Gateway。</p>
+<h2 id="sec-5">端到端实战演练：从本地沙箱到私有 VPC 生产部署</h2>
+<h3 id="sec-6">前置依赖与成本提示</h3>
+<ul><li>AWS 账号（开通 <code>us-west-2</code> 的 Amazon Bedrock Anthropic Claude Sonnet 5.5 访问权限）及已配置的 AWS CLI；</li><li><code>AgentCore CLI &gt;= 1.5.0</code>（<code>npm install -g @aws/agentcore</code>）与 <code>Box CLI &gt;= 0.3.3</code>（支持 Apple Silicon macOS 与 ARM64 Linux；默认开启遥测，可用 <code>box telemetry off</code> 关闭）；</li><li>Python 3.10+、<code>uv</code> 以及 Docker / Finch / Podman（若在 macOS 使用 Colima，需以 <code>TMPDIR=$HOME/.agentcore/tmp agentcore dev</code> 启动，并在每次 <code>colima start</code> 后执行 <code>colima ssh -- sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code> 放开非特权用户命名空间）；</li><li>一个仅具备公开仓库只读权限的 GitHub Fine-Grained Personal Access Token。</li></ul>
+<div class="callout"><p><strong>费用提醒</strong>：演练资源在部署期间会产生持续计费。本文使用的容器模板搭配 Private VPC 每月成本约 <strong>$88</strong>（若采用代码 zip 部署形态则约为 <strong>$58</strong>），测试完毕请务必按步骤清理。</p></div>
+<h3 id="sec-7">Step 1：创建带 <code>private-vpc</code> 隔离级别的 Box 项目</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>agentcore create --name cliDemo \
+  --template agent-python-strands-box-container \
+  --containment private-vpc</code></pre></div>
+<p>该命令会自动生成 Strands Agent 代码（<code>app/agent/</code>）、本地 Box 配置（<code>.box/agent/local/profile.toml</code>）和项目清单（<code>agentcore/agentcore.json</code>）。默认的 <code>contained</code> 隔离级别仅强制出站经过专属 Box Gateway；指定 <code>--containment private-vpc</code> 后，部署时会自动构建<strong>无公网路由的私有 VPC</strong>，模型与工具调用仅经 Gateway 出站，Memory 调用则走仅限 Runtime 角色访问的专属端点。</p>
+<h3 id="sec-8">Step 2：在本地容器的 Box 沙箱内运行与测试</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>agentcore dev
+agentcore invoke --runtime agent --local --payload &#x27;{&quot;prompt&quot;:&quot;What is 17 times 23?&quot;}&#x27;</code></pre></div>
+<p>本地运行同样受 <code>.box/agent/local/profile.toml</code> 中的 Dogwood 策略约束（仅跳过 VPC，允许的请求直连目标），Agent 正确返回 <code>17 × 23 = 391</code>。</p>
+<h3 id="sec-9">Step 3：赋予 Agent GitHub 工具，但绝不把 Token 交给它</h3>
+<p>先在 <code>.box/agent/local/profile.toml</code> 中声明一条出站规则，精准限定该 Token 仅能发往 <code>api.github.com</code>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">toml</span><button class="copy-btn" type="button">复制</button></div><pre><code>[egress.github]
+destinations = [&quot;api.github.com&quot;]
+secret.ref = &quot;env://GITHUB_TOKEN&quot;</code></pre></div>
+<p>随后在 <code>app/agent/main.py</code> 中替换示例工具为 <code>github_get</code>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code>@tool
+def github_get(path: str) -&gt; str:
+    &quot;&quot;&quot;Call the GitHub REST API with a GET request.&quot;&quot;&quot;
+    headers = {&quot;Accept&quot;: &quot;application/vnd.github+json&quot;}
+    placeholder = os.environ.get(&quot;GITHUB_TOKEN&quot;)
+    if placeholder:
+        headers[&quot;Authorization&quot;] = f&quot;Bearer {placeholder}&quot;
+    response = httpx.get(&quot;https://api.github.com&quot; + path, headers=headers, timeout=20)
+    return f&quot;HTTP {response.status_code}\n{response.text[:6000]}&quot;
+
+tools.append(github_get)</code></pre></div>
+<p>安装依赖、导出环境变量并在本地调用 <code>/rate_limit</code> 验证：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>(cd app/agent &amp;&amp; uv add httpx)
+export GITHUB_TOKEN=&lt;your token&gt;
+agentcore dev
+agentcore invoke --runtime agent --local --payload &#x27;{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}&#x27;</code></pre></div>
+<p>关键之处在于：<strong>在 Box 沙箱内部，环境变量 <code>GITHUB_TOKEN</code> 拿到的只是一个占位符</strong>；真实 Token 由 Box 在请求离境时动态注入。返回结果显示每小时限额为 <strong>5,000 次请求</strong>（GitHub 已认证用户配额），证明鉴权生效且密钥未暴露给 Agent 进程。</p>
+<h3 id="sec-10">Step 4：一键部署至 AgentCore Runtime（云端免本地 Docker 构建）</h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>agentcore deploy
+agentcore invoke --runtime agent --payload &#x27;{&quot;prompt&quot;:&quot;Use github_get to call /rate_limit.&quot;}&#x27;</code></pre></div>
+<p><code>agentcore deploy</code> 会自动把 Box 配置编译为全套云资源：将 Token 存入 <strong>AgentCore Identity</strong>、为每个目标创建 <strong>AgentCore Gateway Target</strong>，并部署包含 VPC、Runtime、Memory 与 IAM 角色的完整栈（容器镜像由 <strong>AWS CodeBuild</strong> 云端构建，本地甚至无需 Docker）。云端调用同样返回 5,000 次/小时配额——此时请求经由私有 VPC 抵达 Gateway，在 MicroVM 之外完成 Token 注入。</p>
+<h3 id="sec-11">Step 5：在 CloudWatch Logs 审计 Box 的每一条放行与拦截裁决</h3>
+<p>Box 默认将全部 <code>permit</code> / <code>deny</code> 裁决写入运行时专属的 CloudWatch 日志组（独立于 Agent 自身日志，<strong>Agent 无法篡改或伪造 Box 的裁决记录</strong>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code># 查看最近 15 分钟全部策略裁决（含动作、资源、裁决结果与命中规则）
+agentcore logs runtime --name agent --since 15m \
+  --query &#x27;&quot;strands.box.policy.verdict&quot; &quot;severityNumber&quot;&#x27;
+
+# 仅排查被 Box 拦截的违规尝试
+agentcore logs runtime --name agent --since 15m \
+  --query &#x27;&quot;deny&quot; &quot;severityNumber&quot;&#x27;</code></pre></div>
+<p>日志中会清晰呈现类似 <code>permit http:request api.github.com:443/rate_limit</code> 的审计条目（追加 <code>&quot;severityNumber&quot;</code> 用于过滤掉同组内的 Trace Spans）。此外，AgentCore Gateway 也会将转发记录写入 <code>/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/&lt;gateway-id&gt;</code>；若需将 Box 裁决分流至独立日志组，可在配置中增加 <code>[telemetry.logs]</code> 目标。</p>
+<h3 id="sec-12">资源清理要点</h3>
+<p>执行 <code>agentcore remove all --yes &amp;&amp; agentcore deploy --yes</code> 删除主资源。需特别注意：<strong>由于 AgentCore 最长可持有运行时网卡（ENI）达 8 小时</strong>，VPC、子网、路由表与安全组会暂时保留，需 8 小时后手动清理；同时别忘删除 <code>agentcore identity api-key-credential-provider delete --name cliDemo_default_github</code>、所有含 <code>cliDemo</code> 的 CloudWatch 日志组（Runtime、CodeBuild 与启动 Lambda），并吊销临时 GitHub Token。</p>
+<h2 id="sec-13">生产落地六大安全最佳实践</h2>
+<p>作者格外坦诚地指出：<strong>Strands Box 并未改变云安全责任共担模型</strong>，且因基于 Linux namespaces 和 seccomp，逃逸风险在极端情况下（过宽策略、高危工具漏洞或未修补内核缺陷）仍需外部防线兜底。生产部署务必落实以下六条硬措施：</p>
+<ol><li><strong>执行角色坚持最小权限（Least-Privilege Execution Role）</strong>：Box 使用 Runtime Execution Role 签名调用 Gateway，一旦 Agent 逃出 Box 便能继承该角色全部权限。应通过 <code>agentcore/agentcore.json</code> 的 <code>additionalPolicies</code> 添加显式 <code>Deny</code> 规则，或替换为自定义 <code>executionRoleArn</code>，并在每次部署前结合 <strong>IAM Access Analyzer</strong> 扫描。</li><li><strong>强制凭证仅在私有 VPC 内有效</strong>：默认的 <code>contained</code> 模式没有网络来源限制，生产环境务必选用 <code>private-vpc</code>，确保 Gateway 仅接受来自该 VPC 的请求，且 VPC Endpoint 策略严格锁定为当前账号与 Runtime 执行角色。</li><li><strong>以“默认拒绝”编写极简 Dogwood 策略</strong>：始终从 Default Deny 起步，仅按需逐条放行必要的目标域名、命令与文件路径。</li><li><strong>清醒认知“Box 逃逸后什么防线依然有效”</strong>：在 CLI 默认架构中，<strong>只有 Box 执行 Dogwood 规则，Gateway 不会自动同步这些规则</strong>。但即便 Agent 逃逸出 Box，仍被三道外墙死锁：Gateway 仅存在配置允许的目标且密钥绝不离开 Gateway、Private VPC 断绝公网路由、最小权限角色封死横向越权。需要更强兜底时，可在 Gateway 上单独追加 URI 级策略。</li><li><strong>彻底封死 DNS 数据外泄隐蔽通道</strong>：即使断了公网路由的 VPC 仍能解析公网域名，恶意 Agent 可通过查询 <code>&lt;窃取数据&gt;.attacker.example</code> 偷偷把数据带出。务必启用 <strong>Amazon Route 53 Resolver DNS Firewall 白名单与查询日志</strong>（CLI 自动生成的 Private VPC 已默认内置）。</li><li><strong>立体监控与应急熔断预案</strong>：警惕 Gateway 日志可能包含完整 Prompt 与模型回复（按敏感数据分级管控）；开启 <strong>Amazon GuardDuty AI Protection</strong>（监测异常模型调用、成本盗刷，配合 Bedrock Guardrails 捕捉直接提示词注入，注意排查时需关注发起模型调用的 <strong>Gateway IAM Role</strong>）；一旦发现异常，<strong>第一时间切断访问</strong>——立刻终止会话或在 AgentCore Identity 中吊销对应工具凭证，交由人工审批后再恢复。</li></ol>
+<h2 id="sec-14">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</li><li><strong>发布日期</strong>：2026 年 12 月 8 日</li><li><strong>作者与团队</strong>：Brent Rabowsky、Mahesh Cherukumilli、Abhilash Panigrahi、Rui Cardoso、Varun Gunda（AWS Amazon Bedrock AgentCore &amp; Strands Box 团队）</li><li><strong>原文直链</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-arc-agi-3-thoughts/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a>
+        <a class="step-card next" href="../aws-agentcore-payments/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（5 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">背景与发布背景：把“纵深防御”装进几条 CLI 命令</a></li><li><a href="#sec-2">分层策略治理隔离架构解析</a></li><li><a class="toc-sub" href="#sec-3">四层纵深防御分工全景</a></li><li><a class="toc-sub" href="#sec-4">端到端请求流转路径</a></li><li><a href="#sec-5">端到端实战演练：从本地沙箱到私有 VPC 生产部署</a></li><li><a class="toc-sub" href="#sec-6">前置依赖与成本提示</a></li><li><a class="toc-sub" href="#sec-7">Step 1：创建带 private vpc 隔离级别的 Box 项目</a></li><li><a class="toc-sub" href="#sec-8">Step 2：在本地容器的 Box 沙箱内运行与测试</a></li><li><a class="toc-sub" href="#sec-9">Step 3：赋予 Agent GitHub 工具，但绝不把 Token 交给它</a></li><li><a class="toc-sub" href="#sec-10">Step 4：一键部署至 AgentCore Runtime（云端免本地 Docker 构建）</a></li><li><a class="toc-sub" href="#sec-11">Step 5：在 CloudWatch Logs 审计 Box 的每一条放行与拦截裁决</a></li><li><a class="toc-sub" href="#sec-12">资源清理要点</a></li><li><a href="#sec-13">生产落地六大安全最佳实践</a></li><li><a href="#sec-14">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

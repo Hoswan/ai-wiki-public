@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="标准 GRPO 在多步 Agent 强化学习中只看最终成败发同一份奖励——导致「找到 Bug 的搜索」与「改坏构建的误编辑」拿到完全相同的梯度信号，样本效率极低。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="active" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #04</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-11-30</span>
+          <span>约 3,496 字 · 10 个章节 · 预计阅读 8 分钟</span>
+          <span class="tag-pill">自进化 &amp; 后训练</span>
+        </div>
+        <h1>迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Toward sample-efficient agentic post-training</p>
+        <p class="article-summary">标准 GRPO 在多步 Agent 强化学习中只看最终成败发同一份奖励——导致「找到 Bug 的搜索」与「改坏构建的误编辑」拿到完全相同的梯度信号，样本效率极低。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="wiki-jump-btn" href="../../../papers/azr-and-seal/">🔗 关联 Wiki：AZR 与 SEAL →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">问题引入：稀疏终局奖励下的信用分配困境</h2>
+<p>大语言模型正越来越多地作为多步决策 Agent 部署到真实软件工程场景中——例如通过阅读代码文件、运行测试、反复编辑来修复一个复杂 Bug。在海量文本预训练之后，当前最主流的能力精调路径是<strong>基于可验证奖励的强化学习（RL with verifiable rewards）</strong>：让 Agent 尝试解题，由外部程序（如单元测试）给出最终判定，再依据该分数更新模型。</p>
+<p>然而，这种范式面临一个致命的样本效率瓶颈：<strong>评分往往只在整个长链路任务彻底结束时才会出现</strong>。在当前标准的优化算法 <strong>GRPO（Group-Relative Policy Optimization）</strong> 中，一次尝试（rollout）里的每一个动作都被迫平摊同一个终局奖励——精准定位到 Bug 的那次搜索，和随后不小心把构建搞崩的那次错误编辑，最终拿到的是<strong>完全相同的信用信号</strong>。为了分辨不同步骤的真实贡献，传统做法只能靠砸算力生成海量额外 rollout，成本极其高昂。</p>
+<p>AWS 高级应用科学家 Vijay Lingam 与 Aditya Golatkar 在这篇综述性深度博客中，围绕一个核心追问——<strong>“如何从已有的 rollout 中榨取出远超终局对错的稠密学习信号？”</strong>——系统串联了 Amazon 团队在 EACL 2026、ICLR 2026 与 NeurIPS 2026 发表的 <strong>7 篇最新后训练论文</strong>，并用同一个贯穿全文的编程示例提炼出 <strong>5 条黄金工程法则</strong>。</p>
+<h2 id="sec-2">贯穿全文的运行示例：<code>nth_prime(n)</code> 的差一索引陷阱</h2>
+<p>设想一个后训练编程任务：要求 Agent 编写函数 <code>nth_prime(n)</code>，在限定时间内返回第 $n$ 个素数。高效实现通常采用埃拉托斯特尼筛法（Sieve of Eratosthenes）及其变体，通过辅助函数生成素数并存入数组 <code>primes</code>。</p>
+<p>这个任务极易暴露两类典型错误：</p>
+<ol><li><strong>性能超时</strong>：算法复杂度太高，大输入下超时；</li><li><strong>差一索引错误（Off-by-one bug）</strong>：数组首元素位于 <code>primes[0]</code>，但 <code>nth_prime</code> 从 1 开始计数，Agent 极易错写成 <code>return primes[n]</code> 而非 <code>return primes[n - 1]</code>。</li></ol>
+<p>这 7 种方法将围绕这一示例，展示如何把稀疏的“通过/失败”二元终局判定，转化为精准的步骤级（step-level）甚至 Token 级训练信号。</p>
+<h2 id="sec-3">法则一：成功轨迹里藏着坏步骤，失败轨迹里也藏着好步骤</h2>
+<p>在标准 GRPO 下，不同 rollout 之间共享的前置动作（如每次尝试开局都去阅读同一份任务说明书）会陷入信号撕裂：在最终通过的那条轨迹里，“读说明书”被奖励；在最终失败的轨迹里，同一个动作却被惩罚。</p>
+<h3 id="sec-4">1. SALT：基于轨迹图的步骤级优势分配</h3>
+<p><strong>SALT</strong>（<em>Step-level Advantage Assignment for Long-horizon Agents via Trajectory Graph</em>，EACL 2026 Findings）通过构建<strong>轨迹图（Trajectory Graph）</strong>解决这一噪声问题：将跨 rollout 中具有等价起始状态、动作与结果状态的步骤合并为同一节点，每个合并节点获得流经该节点的所有尝试的<strong>平均优势（average advantage）</strong>。如此一来，不同尝试间共享的常规动作（如读取规范）其正负信号自然抵消，而真正造成成败分化的差异化代码编辑则完整保留了各自独立的信用。</p>
+<h3 id="sec-5">2. MURPHY：面向多轮纠错的回溯信用分配</h3>
+<p>再看另一种常见情形：Agent 第一版 <code>nth_prime</code> 找对了所有素数，却因大输入超时而失败；随后它读到超时报错文本，借此改写出一版更快的筛法并通过测试。如果把两次尝试割裂评分，第一版代码因为超时拿不到任何正向激励，它在“正确找到素数”上的功劳被一笔勾销。</p>
+<p><strong>MURPHY</strong>（<em>Feedback-Aware GRPO with Retrospective Credit Assignment for Multi-Turn Code Generation</em>，NeurIPS 2026）引入<strong>回溯信用分配（retrospective credit assignment）</strong>，利用后续成功修订版本的得分反向为先前的失败尝试赋权，从而让模型学会珍视那些“虽然未一步到位，却为成功纠偏铺平道路”的高价值中间探索。</p>
+<h2 id="sec-6">法则二：教师模型只有在建议指向更高奖励时才有用</h2>
+<p>从单一终局评分中提取稠密信号的常见既有方案是<strong>在线策略蒸馏（On-Policy Distillation, OPD）</strong>：由学生模型自己生成轨迹，再由更强的教师模型为每一个 Token 打分，从而把一句终局判词变成稠密的逐 Token 反馈。</p>
+<p>但教师模型并非永远正确。回到 <code>nth_prime</code> 示例，假设教师模型在指导学生时，一边正确地把索引推向 <code>n - 1</code>，另一边却因为自身偏好，试图把学生原本高效的筛法替换成某种更慢的朴素实现。此时，<strong>盲目迎合教师分布并不等于产出更好的代码</strong>。</p>
+<h3 id="sec-7">3. RAD：奖励对齐蒸馏（Reward-Aligned Distillation）</h3>
+<p><strong>RAD</strong>（NeurIPS 2026 Workshop）通过审视每个输出 Token 引发的参数更新<strong>梯度方向（gradients）</strong>，动态估计该 Token 的蒸馏信号对最终任务奖励究竟是正向推动还是负向拉扯：</p>
+<ul><li>当教师建议与奖励提升方向一致（如提示修正索引 <code>n - 1</code>），给予<strong>正向权重</strong>予以强化；</li><li>当教师建议预测会损害最终奖励（如诱导替换高效筛法关键词 <code>sieve</code>），则动态施加<strong>抑制甚至负向权重</strong>直接反转有害引导。</li></ul>
+<div class="callout"><p>核心洞察：蒸馏不该是“唯教师马首是瞻”的分布模仿，而应以最终任务奖励的梯度对齐度作为每个 Token 的门控准绳。</p></div>
+<h2 id="sec-8">法则三：当所有尝试都失败时，向“离自己最近的正确目标”学习</h2>
+<p>在面对高难度题目时，RL 经常遭遇“全军覆没”的零奖励僵局：假设学生生成的所有版本都完美实现了素数筛选，唯独最后一行全写成了 <code>primes[n]</code> 而不是 <code>primes[n - 1]</code>。此时所有 rollout 全部失败，GRPO 失去梯度；如果转而直接用人类编写的标准参考答案做监督微调（SFT），由于参考答案的编码风格与算法结构与学生相去甚远，强行拟合反而会<strong>破坏学生原本已经掌握的正确筛法技能（技能退化/遗忘）</strong>。</p>
+<h3 id="sec-9">4. Projected Distillation（投影蒸馏）</h3>
+<p><strong>Projected Distillation</strong>（NeurIPS 2026 Workshop）给出了极其优雅的破局方案：调用一个辅助模型，在学生“几乎正确”的自身代码基础上，寻找<strong>能通过真实测试验证的最小幅编辑（small verified edit）</strong>——在本例中仅仅是将 <code>primes[n]</code> 改为 <code>primes[n - 1]</code>。随后，训练损失<strong>只计算在这些被编辑的局部片段（edited spans）上</strong>，并且随着学生能力演进持续刷新这些近邻目标。这样既打破了零奖励死锁，又最大限度保住了学生已有的编程能力。</p>
+<h2 id="sec-10">法则四：后见之明（Hindsight）能让 Agent 自我教学，但必须谨防信息错位</h2>
+<p>在线策略蒸馏的一个热门变体是<strong>在线策略自蒸馏（On-Policy Self-Distillation）</strong>：不再依赖更强的外部大模型，而是让<strong>同一个模型</strong>充当教师，只不过在教师的上下文中额外注入了特权提示（privileged information），例如告诉它<em>“第一个素数位于索引 0”</em>。</p>
+<p>但这种看似巧妙的做法在后训练中暗藏隐患：<strong>教师打分所依赖的特权提示，在学生看到的真实输入里根本不存在！</strong>学生为了强行解释教师为什么给某些 Token 打高分，可能会在输入表面挖掘出毫无泛化能力的伪相关（spurious correlations）或脆弱启发式。</p>
+<h3 id="sec-11">5. PINT：特权信息内化（Privileged Information Internalization）</h3>
+<p><strong>PINT</strong>（NeurIPS 2026 Workshop）的解决思路是将特权信息<strong>从教师的上下文中剥离，转而内化进教师的模型权重里</strong>：</p>
+<ol><li>先同时采集“带特权提示”与“不带特权提示”两批 rollout；</li><li>从中精选出两类来源里的成功轨迹子集，用来微调出一个<strong>“临时教师（temporary teacher）”</strong>；</li><li>此后，该临时教师在为学生输出打分时，看到的输入上下文与学生<strong>完全一致</strong>，彻底消除了信息不对称带来的伪相关偏移。</li></ol>
+<h3 id="sec-12">6. AHEAD：环境增强的自适应后见之明蒸馏</h3>
+<p>此外，当代码执行失败并返回具体报错（如 <code>expected 2, got 3</code>）时，这条环境反馈不仅宣告了索引出错，更精确指出了<strong>病灶位于哪一步动作</strong>（写下 <code>return primes[n]</code> 的那一步）。</p>
+<p><strong>AHEAD</strong>（<em>Adaptive Hindsight with Environment-Augmented Distillation for Agentic RL</em>，NeurIPS 2026 Workshop）正是将这一步骤级定位落到实处：先用学生模型运行 rollout 拿到环境反馈，再结合后见之明信息对教师计算出的<strong>步骤级优势进行动态重加权（reweight）</strong>——精准放大错误动作处的惩罚力度，同时保持整条失败轨迹优势符号的一致性，避免盲目误伤前面正确的步骤。</p>
+<h2 id="sec-13">法则五：当执行模型权重不可更改时，去训练那个“出谋划策”的向导模型</h2>
+<p>在真实企业生产环境中，团队常常直接调用闭源黑盒 API（如前沿商业编码 Agent），根本无法访问或微调其模型权重。此时后训练是否就束手无策了？</p>
+<h3 id="sec-14">7. ExecTune：基于执行反馈训练轻量级向导模型（Guide Model）</h3>
+<p><strong>ExecTune</strong>（<em>Effective Steering of Black-Box LLMs with Guide Models</em>，ICLR 2026 Workshop）将优化对象从“执行者”转向“军师”——训练一个轻量级的<strong>向导模型（Guide Model）</strong>，由它在任务前为冻结的黑盒 Agent 输出高层策略建议（例如：<em>“高效生成素数、选用索引 <code>n-1</code>、并检查边界条件”</em>）。训练分两步完成：</p>
+<ol><li><strong>筛选式 SFT</strong>：先让更强的教师模型撰写策略，仅保留那些<strong>黑盒 Agent 采纳后真正执行成功</strong>的策略来微调向导模型；</li><li><strong>执行反馈 RL</strong>：以冻结黑盒 Agent 在真实环境中的执行成败作为奖励，继续用强化学习优化向导模型。</li></ol>
+<p>如此一来，向导模型就能摸清“什么样的提示与策略是这个特定黑盒模型真正听得懂、用得好的”，在不改动一行黑盒权重的前提下显著拔高任务成功率。</p>
+<h2 id="sec-15">全局拼图：统一视域下的 7 种方法与算力预算权衡</h2>
+<p>作者用一张统一的 RL 与蒸馏公式框架将上述全部 7 种方法与传统 <code>GRPO</code>、<code>OPD</code> 映射在了一起，清晰标明了各自改造的数学环节与适用边界：</p>
+<div class="table-wrap"><table><thead><tr><th>方法名</th><th>对应法则</th><th>解决的核心痛点</th><th>核心机制</th><th>发表去向</th></tr></thead><tbody><tr><td><strong>SALT</strong></td><td>法则 1</td><td>跨 rollout 共享动作获得矛盾信用</td><td>轨迹图合并等价状态-动作，共享步平均优势抵消噪声</td><td>Findings of EACL 2026</td></tr><tr><td><strong>MURPHY</strong></td><td>法则 1</td><td>失败但有价值的初版代码零信用</td><td>用多轮修订后的成功得分回溯赋权给早期失败尝试</td><td>NeurIPS 2026</td></tr><tr><td><strong>RAD</strong></td><td>法则 2</td><td>教师 Token 建议未必指向更高奖励</td><td>基于梯度方向估计每个 Token 对奖励的影响并正负重加权</td><td>NeurIPS 2026 Workshop</td></tr><tr><td><strong>Projected Distillation</strong></td><td>法则 3</td><td>全员失败且标准答案距学生太远</td><td>辅助模型对学生代码做最小验证编辑，仅在编辑片段计算损失</td><td>NeurIPS 2026 Workshop</td></tr><tr><td><strong>PINT</strong></td><td>法则 4</td><td>自蒸馏中师生上下文特权信息不对称</td><td>用成功轨迹将特权提示内化为“临时教师”权重，对齐师生输入</td><td>NeurIPS 2026 Workshop</td></tr><tr><td><strong>AHEAD</strong></td><td>法则 4</td><td>后见之明提示未精准落位到出错步骤</td><td>利用执行报错与后见之明重加权步骤级优势，强化错步惩罚</td><td>NeurIPS 2026 Workshop</td></tr><tr><td><strong>ExecTune</strong></td><td>法则 5</td><td>闭源黑盒执行模型权重完全冻结</td><td>SFT + 执行奖励 RL 训练轻量级 Guide Model 实时策略引导</td><td>ICLR 2026 Workshop</td></tr></tbody></table></div>
+<p>作者同时提醒工程团队务必理性权衡<strong>预算维度（relevant budget）</strong>：环境交互次数、生成 Token 数、教师模型调用费、参数更新开销与端到端墙钟时间（wall-clock time）在不同方法间差异显著——对比既有 rollout（如 SALT）与额外生成修订版或调用教师（如 MURPHY、RAD）有着截然不同的成本账，任何精度增益都必须放在实现与训练总成本的坐标系下综合评估。</p>
+<h2 id="sec-16">展望：终局判词虽稀疏，过程经验却无比丰饶</h2>
+<p>在动辄数十次工具调用的长周期编码任务中，一个关键动作的回报可能在几十步之后才显现。Amazon 团队正继续深挖如何让 Agent 更高效地从完整执行轨迹（execution traces）中学习、跨越超长链路完成精准信用分配，以及动态判断“何时值得花代价请求向导模型的建议”。正如文章收尾的那句点睛之笔：</p>
+<div class="callout"><p>“最终的成败判词或许是稀疏的，但孕育出这一结果的全部过程经验绝不稀疏。”</p></div>
+<h2 id="sec-17">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：Toward sample-efficient agentic post-training</li><li><strong>发布日期</strong>：2026 年 11 月 30 日</li><li><strong>作者与团队</strong>：Vijay Lingam、Aditya Golatkar（Senior Applied Scientists, AWS），及来自 AWS、MIT、Purdue、UCSD、UConn、UMass 等机构的 7 篇论文合著者</li><li><strong>原文直链</strong>：<a href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-agentcore-nextgen/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a>
+        <a class="step-card next" href="../aws-arc-agi-3-thoughts/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（10 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">问题引入：稀疏终局奖励下的信用分配困境</a></li><li><a href="#sec-2">贯穿全文的运行示例：nth prime(n) 的差一索引陷阱</a></li><li><a href="#sec-3">法则一：成功轨迹里藏着坏步骤，失败轨迹里也藏着好步骤</a></li><li><a class="toc-sub" href="#sec-4">1. SALT：基于轨迹图的步骤级优势分配</a></li><li><a class="toc-sub" href="#sec-5">2. MURPHY：面向多轮纠错的回溯信用分配</a></li><li><a href="#sec-6">法则二：教师模型只有在建议指向更高奖励时才有用</a></li><li><a class="toc-sub" href="#sec-7">3. RAD：奖励对齐蒸馏（Reward Aligned Distillation）</a></li><li><a href="#sec-8">法则三：当所有尝试都失败时，向“离自己最近的正确目标”学习</a></li><li><a class="toc-sub" href="#sec-9">4. Projected Distillation（投影蒸馏）</a></li><li><a href="#sec-10">法则四：后见之明（Hindsight）能让 Agent 自我教学，但必须谨防信息错位</a></li><li><a class="toc-sub" href="#sec-11">5. PINT：特权信息内化（Privileged Information Internalization）</a></li><li><a class="toc-sub" href="#sec-12">6. AHEAD：环境增强的自适应后见之明蒸馏</a></li><li><a href="#sec-13">法则五：当执行模型权重不可更改时，去训练那个“出谋划策”的向导模型</a></li><li><a class="toc-sub" href="#sec-14">7. ExecTune：基于执行反馈训练轻量级向导模型（Guide Model）</a></li><li><a href="#sec-15">全局拼图：统一视域下的 7 种方法与算力预算权衡</a></li><li><a href="#sec-16">展望：终局判词虽稀疏，过程经验却无比丰饶</a></li><li><a href="#sec-17">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

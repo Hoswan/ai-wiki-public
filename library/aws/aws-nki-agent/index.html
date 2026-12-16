@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="LLM 写 CUDA 核已有不少进展，但面向 AWS Trainium/Inferentia 等非主流多引擎 AI 芯片（NKI 固定 128 分区维度 + 显式片上内存管理），既缺训练语料也缺基准，单次生成几乎全军覆没。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="active" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #02</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-07-01</span>
+          <span>约 3,815 字 · 7 个章节 · 预计阅读 9 分钟</span>
+          <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：NKI-Agent: Domain-specific fine-tuning and agentic tool use for neuron kernel generation</p>
+        <p class="article-summary">LLM 写 CUDA 核已有不少进展，但面向 AWS Trainium/Inferentia 等非主流多引擎 AI 芯片（NKI 固定 128 分区维度 + 显式片上内存管理），既缺训练语料也缺基准，单次生成几乎全军覆没。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="wiki-jump-btn" href="../../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 引言：从 CUDA 到 AWS Trainium/Inferentia 的内核生成鸿沟</h2>
+<p>大模型规模的持续膨胀推高了对硬件原生算子内核（Kernel）的极致优化需求。NVIDIA GPU 依托数十年的 CUDA 生态积淀与成熟编译器，已经孕育出 <code>KernelBench</code> 和 <code>CUDA-Agent</code>（Wu/Dai et al., 2026）等前沿 Agent 化算子生成方案——后者在 6,000 个合成 CUDA 任务上采用 PPO 训练执行反馈 Agent，在 KernelBench 上取得相对 <code>torch.compile</code> 高达 92%–100% 的加速胜率。</p>
+<p>然而，对于 <strong>AWS Trainium</strong> 和 <strong>Inferentia</strong> 等新兴 AI 专用加速器，自动化内核生成领域几乎处于空白状态。虽然 AWS 提供了基于 Python 的底层编程接口 <strong>Neuron Kernel Interface（NKI）</strong>，但直接编写正确且高效的 NKI 内核面临四重迥异于 CUDA 的硬核门槛：</p>
+<ol><li><strong>多引擎异构架构</strong>：芯片内置 Tensor（矩阵运算）、Vector（逐元素与归约）、Scalar（控制流）与 GpSimd（通用计算）四大专用计算引擎；</li><li><strong>固定分块（Tile）编程范式</strong>：程序直接操作二维 Tile，且 Partition 维度固定约束为 <strong>128 元素</strong>；</li><li><strong>显式多级存储管理</strong>：开发者必须手动编排数据在 <strong>HBM</strong>（高带宽片外显存）、<strong>SBUF</strong>（24 MB 片上暂存区 Scratchpad）与 <strong>PSUM</strong>（部分和累加器）之间的搬运；</li><li><strong>快速演进的 SDK 生态</strong>：不同版本间 API 存在变动，且领域内缺乏公开的训练数据集、评测基准与工具增强 Agent。</li></ol>
+<p>为此，AWS 研究团队在 ICML 2026（DL4C Workshop）发表了 <strong>NKI-Agent</strong>，首次将<strong>领域专属监督微调（SFT）</strong>与<strong>基于真实 Trn1 硬件的“编译-验证-修复”多轮 Agent 工具闭环</strong>引入 Neuron 算子生成。论文核心贡献涵盖四方面：构建 <code>NKI-Agent</code> 框架与 Rank-Aware 系统提示词；发布包含 6,000 个训练任务的 <code>NKI-Agent-Ops-6K</code> 与 250 个评测任务的 <code>NKIGen-Bench</code>；通过四代数据清洗迭代实证“数据质量远胜超参调优”；以及坦诚报告“二值编译奖励下的 GRPO 强化学习未能超越 SFT”这一关键负结果。</p>
+<h2 id="sec-2">2. 相关工作定位：算子生成、代码 RL 与 Neuron 生态</h2>
+<p>论文从三条研究脉络界定了 <code>NKI-Agent</code> 的学术坐标：</p>
+<ul><li><strong>LLM 驱动的内核生成</strong>：从 <code>KernelBench</code>、<code>CUDA-Agent</code>、<code>TritonBench</code> 到 <code>AlphaCode</code> 式搜索与跨语言算子翻译（<code>TransCoder</code>、<code>BabelTower</code>、<code>CodeRosetta</code>），以及启发本研究工具闭环设计的 <code>SWE-bench</code> / <code>SWE-agent</code> 范式，执行反馈已被证明是代码 Agent 的核心驱动力。</li><li><strong>代码生成中的强化学习</strong>：<code>CodeRL</code>、<code>PPOCoder</code> 探索了执行奖励，<code>DeepSeek-R1</code> 验证了无 Critic 网络的 <code>GRPO</code> 范式。<code>CUDA-Agent</code> 证明了<strong>分层连续奖励（graded reward，如真实加速比）</strong>下 RL 可显著超越 SFT，而本文恰恰揭示了反面结论——<strong>仅有二值对错奖励时，RL 反而会损害性能</strong>。</li><li><strong>Neuron 硬件与 NKI 生态</strong>：此前 NKI 领域仅有少量官方参考算子（<code>nki-samples</code>）；同期工作 <code>AccelOpt</code>（Zhang et al., 2026）侧重已有 NKI 内核的性能加速优化（<code>NKIBench</code>），而本文的 <code>NKI-Agent</code> 与 <code>NKIGen-Bench</code> 聚焦于更前置的<strong>从零生成与功能正确性保障（correctness-first generation）</strong>，二者形成互补。</li></ul>
+<h2 id="sec-3">3. 方法论：NKI 编程模型、数据合成、Agent 闭环与两阶段训练</h2>
+<p><code>NKI-Agent</code> 由四大组件构成：（1）合成 6,000 任务的训练数据管线；（2）挂载真实 Trn1 编译与验证工具的多轮 Agent；（3）二值奖励函数；（4）<code>SFT → GRPO</code> 两阶段训练流水线。</p>
+<h3 id="sec-4">3.1 NKI 编程模型</h3>
+<p>与 CUDA 的线程块（Thread-Block）模型本质不同，Neuron 芯片要求代码围绕四大专用计算引擎，严格遵循 <strong><code>load → compute → store</code></strong> 的显式数据流：数据需先从 HBM 加载至 24 MB 的片上 SBUF，在保持 128 维固定 Partition 约束的二维 Tile 上调度至对应引擎计算（矩阵乘中间结果写入 PSUM），再显式写回 HBM。这种高度硬件耦合的约束使得通用代码模型几乎无法靠“记忆”一次写对。</p>
+<h3 id="sec-5">3.2 <code>NKI-Agent-Ops-6K</code> 三阶段数据合成管线</h3>
+<p>为了打破 NKI 数据荒，团队构建了三阶段合成管线：</p>
+<ol><li><strong>种子爬取</strong>：从 PyTorch <code>torch.nn</code>（约 180 个算子）、<code>nki-samples</code>（约 30 个内核）与 <code>KernelBench</code>（约 250 个任务）提取约 400 个原始种子；</li><li><strong>组合扩展</strong>：通过张量形状（5×）、数据类型（3×）和算子融合模式（约 200 种融合模板）进行组合扩增，生成约 15,000 个候选任务；</li><li><strong>严格过滤与平衡</strong>：依次通过编译检查、执行检查、数值稳定性检查（变异系数 CV &lt; 10%）及基线核验，剔除保留给 <code>NKIGen-Bench</code> 的 250 个评测任务后，最终平衡筛出 <strong>6,000 个训练任务</strong>。针对 SFT 阶段，团队进一步历经四轮清洗精选出 <strong>647 条高质量轨迹（episodes）</strong>。</li></ol>
+<h3 id="sec-6">3.3 多轮 Agent 架构与 Rank-Aware 系统提示词</h3>
+<p><code>NKI-Agent</code> 在真实 <strong>Trn1 硬件</strong>上为模型配备了两个核心工具，并运行最多 $T = 10$ 轮的 <strong><code>generate → compile → verify → fix</code></strong> 循环：</p>
+<ul><li><code>compile_kernel</code>：调用真实 <code>neuronx-cc</code> 编译器（120 秒超时），返回编译成功/失败状态及原始报错信息；</li><li><code>verify_kernel</code>：在 Trn1 上以随机输入执行编译后的内核，通过 <code>torch.allclose</code>（<code>atol = rtol = 1e-3</code>，3 次独立测试）比对 PyTorch 参考实现。</li></ul>
+<p>之所以经验性地将轮次上限设为 $T = 10$，是因为评测显示绝大多数最终成功的任务都在前几轮收敛，超过 10 轮后边际收益微乎其微，而每轮 Trn1 编译验证成本呈线性增长。</p>
+<div class="callout"><p><strong>关键工程技巧：Rank-Aware 系统提示词（Rank-Aware System Prompt）</strong> 基准输入涵盖 2-D、3-D 和 4-D 张量（如 Batched Attention 与 <code>N,C,H,W</code> 卷积），但朴素提示词往往默认 2-D <code>(M, N)</code> 布局。团队设计的 Rank-Aware 提示词要求模型显式读取每个任务的 <code>input-shape</code> 信息，内置 2-D / 3-D / 4-D 内核编程模板，并明确提醒“所有输出元素必须经由 <code>nl.store</code> 显式写回”。这一<strong>纯提示词级改动（零重训、零额外工具调用）</strong>成为了前沿大模型在 Level 2 / Level 3 难题上大幅跃升的主要推手。</p></div>
+<h3 id="sec-7">3.4 模型选型与两阶段训练管线</h3>
+<p>在评估了从 1.1B 到 30B 的多个开源基座后（TinyLlama 1.1B、Mistral 7B 即便 SFT 后仍无法生成语法合法的 NKI 代码），团队选定 MoE 架构的 <strong>Qwen3-Coder-30B-A3B</strong>（总参 30B、激活参数 3B），兼顾能力与多轮交互推理速度（<strong>7.1 tok/s</strong>），通过 vLLM 张量并行与原生 Function Calling 部署。</p>
+<ul><li><strong>阶段 1（SFT）</strong>：在 647 条精选轨迹上使用 LoRA（<code>rank=32, alpha=64</code>，可训练参数 26.7M，仅占 0.09%）微调 2 个 Epoch，<code>lr = 2e-4</code>，<code>batch_size = 4</code>，BF16 精度，硬件为 8×A100 40GB。</li><li><strong>阶段 2（GRPO）</strong>：从 SFT 检查点出发，每个 Prompt 采样 $G = 4$ 个内核，采用二值奖励（编译且数值验证通过得 <code>+1.0</code>，失败得 <code>-0.5</code>）计算组内相对优势，训练 200 步（<code>lr = 5e-7, β = 0.1</code>，8×A100 40GB 约耗时 18 小时）。</li></ul>
+<h2 id="sec-8">4. 实验评估：NKIGen-Bench、工具闭环鸿沟与百倍性价比权衡</h2>
+<h3 id="sec-9">4.1 <code>NKIGen-Bench</code> 与评测设置</h3>
+<p><code>NKIGen-Bench</code> 共含 <strong>250 个任务</strong>，划分为三个难度层级（其中约 150 题改编自 KernelBench，60 题需要算子拆解，40 题为 NKI 原生任务）：</p>
+<ul><li><strong>Level 1（100 题）</strong>：单算子（MatMul、激活函数、归约、卷积等）；</li><li><strong>Level 2（100 题）</strong>：融合算子（Conv+ReLU+Bias、Attention 块、MLP 组件等）；</li><li><strong>Level 3（50 题）</strong>：完整模型组件（Transformer 层、ResNet Bottleneck、Mamba 块等）。</li></ul>
+<p>评测在真实 Trn1 硬件上进行，采用<strong>均衡 150 题子集</strong>（每级 50 题，单次完整 NKIAgent 评测耗时约 20 小时）与<strong>60 题消融子集</strong>，对比 5 个模型（Base Qwen3-30B-A3B、SFT v4、GRPO、Claude Sonnet 4、Claude Opus 4.8）与 3 种模式：<strong>Single-Shot（SS，单次无工具）</strong>、<strong>MT-5（5 轮纯文本错误回传，模型不能主动调工具）</strong>和 <strong>NKIAgent（≤10 轮工具闭环）</strong>。</p>
+<h3 id="sec-10">4.2 主实验结果与分难度拆解</h3>
+<div class="table-wrap"><table><thead><tr><th>模型配置</th><th>150 题 SS（单次）</th><th>150 题 NKIAgent（10 轮）</th><th>L1 (SS / Agent)</th><th>L2 (SS / Agent)</th><th>L3 (SS / Agent)</th></tr></thead><tbody><tr><td><strong>Base (Qwen3-30B-A3B)</strong></td><td>14.0% (21/150)</td><td>20.0% (30/150)</td><td>34% / 26%</td><td>8% / 18%</td><td>0% / 16%</td></tr><tr><td><strong>SFT v4</strong></td><td>19.3% (29/150)</td><td>20.7% (31/150)</td><td><strong>50%</strong> / 30%</td><td>8% / 16%</td><td>0% / 16%</td></tr><tr><td><strong>GRPO (SFT+200步)</strong></td><td>15.3% (23/150)</td><td>17.3% (26/150)</td><td>44% / 22%</td><td>2% / 18%</td><td>0% / 12%</td></tr><tr><td><strong>Claude Opus 4.8†</strong></td><td>6.0% (9/150)</td><td><strong>77.3% (116/150)</strong></td><td>10% / <strong>84%</strong></td><td>8% / <strong>74%</strong></td><td>0% / <strong>74%</strong></td></tr></tbody></table></div>
+<p><em>注：† 表示使用 Rank-Aware 系统提示词；在 150 题规模下 1–2 题（约 0.7pp）差异处于统计噪声内，需结合分难度与 60 题消融结果综合判断。</em></p>
+<h3 id="sec-11">4.3 60 题消融对比与核心发现</h3>
+<div class="table-wrap"><table><thead><tr><th>配置</th><th>60 题通过率</th><th>150 题通过率</th><th>关键结论</th></tr></thead><tbody><tr><td>Base SS</td><td>10.0% (6/60)</td><td>14.0% (21/150)</td><td>基座单次基线</td></tr><tr><td>SFT v4 SS</td><td>15.0% (9/60)</td><td>19.3% (29/150)</td><td>领域 SFT 独立增益 +5.0pp</td></tr><tr><td>SFT v4 MT-5（无工具）</td><td>15.0% (9/60)</td><td>—</td><td><strong>无工具多轮反馈零增益</strong>（与 SS 持平）</td></tr><tr><td>Base NKIAgent</td><td>16.7% (10/60)</td><td>20.0% (30/150)</td><td>工具闭环独立增益 +6.7pp</td></tr><tr><td><strong>SFT v4 NKIAgent</strong></td><td><strong>25.0% (15/60)</strong></td><td><strong>20.7% (31/150)</strong></td><td><strong>SFT 与工具呈现超加性（+15.0pp），反超 Sonnet 4</strong></td></tr><tr><td>GRPO NKIAgent</td><td>16.7% (10/60)</td><td>17.3% (26/150)</td><td>二值奖励 GRPO 全面退化</td></tr><tr><td>Claude Sonnet 4 NKIAgent</td><td>15.0% (9/60)</td><td>—</td><td>同等工具下落后于 3B 激活参数的领域 SFT 模型</td></tr><tr><td>Claude Opus 4.8 SS</td><td>0.0% (0/60)</td><td>6.0% (9/150)</td><td>即使顶配前沿模型在无工具时也几乎归零</td></tr><tr><td><strong>Claude Opus 4.8 NKIAgent</strong></td><td><strong>63.3% (38/60)</strong></td><td><strong>77.3% (116/150)</strong></td><td>确立框架上限，L3 完整组件通过率高达 74%</td></tr></tbody></table></div>
+<p>实验揭示了四个极富反直觉色彩的工程规律：</p>
+<ol><li><strong>工具闭环对复杂内核是“从 0 到 1”的决定性因素</strong>：没有任何模型能在单次模式下解出哪怕 1 道 L3 题（0/50）。最震撼的鸿沟出现在 Opus 4.8 身上——60 题子集从单次 <strong>0.0% 飙升至 63.3%</strong>，150 题从 <strong>6.0% 跃升至 77.3%</strong>（L3 达到 74%）。而仅把报错文本塞回对话框、不让模型主动调工具的 <code>MT-5</code> 毫无收益（15.0% vs 15.0%），印证了 Reflexion 关于“缺乏接地执行信号的口头反思效果有限”的论断。</li><li><strong>SFT 与工具闭环具有超加性（Super-additivity）</strong>：在 60 题子集上，单独 SFT 带来 +5.0pp，单独工具带来 +6.7pp，二者结合却跃升 +15.0pp（至 25.0%）。</li><li><strong>简单任务上的“过度调试退化”（L1 NKIAgent &lt; L1 SS）</strong>：在 L1 简单算子上，SFT 单次通过率高达 50%，接入多轮 Agent 后反而跌至 30%。原因在于 Agent 看到无关的编译器警告后，有时会去“画蛇添足地修改”原本已正确的代码，或把轮次耗尽在多余探索上。<strong>工具闭环仅在真正需要迭代排错的 L2/L3 任务上呈现净正收益</strong>。</li><li><strong>百倍成本性价比权衡</strong>：仅 3B 激活参数的 <code>SFT v4</code>（7.1 tok/s）在约 1/100 的单 Token 成本下，拿到了 Opus 4.8 约 <strong>40%</strong> 的性能（25.0% vs 63.3%），并在 NKI 训练数据比 CUDA 少约 300 倍的前提下，以 25.0% 击败了使用同等工具的 Claude Sonnet 4（15.0%）。</li></ol>
+<h2 id="sec-12">5. 深度分析：数据清洗、GRPO 负结果与真实排错轨迹</h2>
+<h3 id="sec-13">5.1 SFT 数据质量演进：清洗胜过一切调参</h3>
+<div class="table-wrap"><table><thead><tr><th>数据版本</th><th>修复的系统性缺陷</th><th>60 题 SS 通过率</th><th>相对变化</th></tr></thead><tbody><tr><td>Base（无 SFT）</td><td>—</td><td>10.0%</td><td>—</td></tr><tr><td>v1</td><td>消息格式错误（抽检即淘汰）</td><td>—</td><td>—</td></tr><tr><td>v2</td><td>存在 64% 函数名错误与过拟合</td><td>8.3%</td><td>baseline（<strong>低于基座</strong>）</td></tr><tr><td>v3</td><td>存在 48% 误用 3D 张量形状（应为 2D，抽检淘汰）</td><td>—</td><td>—</td></tr><tr><td><strong>v4</strong></td><td><strong>全部修复：标准 2D 形状 + 准确函数命名</strong></td><td><strong>15.0%</strong></td><td><strong>+81% 相对提升</strong></td></tr></tbody></table></div>
+<p>v2 的脏数据甚至让微调后的模型比裸基座更差（8.3% vs 10.0%）；而逐一清除格式、命名和张量维度缺陷后，v4 相对 v2 暴涨 81%。这有力证明：<strong>在低资源领域微调中，每一次系统性数据纠偏带来的收益都远大于超参数搜索</strong>。</p>
+<h3 id="sec-14">5.2 坦诚的负结果：为什么二值奖励 GRPO 全面翻车？</h3>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>SS (60)</th><th>NKIAgent (60)</th><th>SS (150)</th><th>NKIAgent (150)</th></tr></thead><tbody><tr><td>SFT v4</td><td>15.0%</td><td>25.0%</td><td>19.3%</td><td>20.7%</td></tr><tr><td>GRPO (200 steps)</td><td>13.3%</td><td>16.7%</td><td>15.3%</td><td>17.3%</td></tr><tr><td><strong>变化幅度 (Δ)</strong></td><td><strong>-11%</strong></td><td><strong>-33%</strong></td><td><strong>-21%</strong></td><td><strong>-16%</strong></td></tr></tbody></table></div>
+<p>经过 200 步二值奖励 GRPO 训练，平均编译率始终停滞在 10%–15% 徘徊，所有评测维度全面下滑 11%–33%。作者剖析了三大根因：（1）<strong>奖励过于稀疏</strong>，二值信号完全无法区分“差一行就编译通过”与“满篇胡言乱语”；（2）<strong>代码对微小改动极度敏感</strong>，导致奖励剧烈跳变；（3）当约 <strong>75%</strong> 的采样轨迹都失败时，组内相对排序实际上是在“矮子里面拔将军”，迫使模型在错误输出间做无效拟合。对比 <code>CUDA-Agent</code> 采用的连续加速比分级奖励，结论非常明确：<strong>二值奖励不足以支撑内核生成任务的 RL 后训练</strong>。</p>
+<h3 id="sec-15">5.3 错误分类分析与真实多轮调试轨迹</h3>
+<p>分品类统计显示，SFT 模型在逐元素算子（87.5%）与激活函数（90.0%）上表现极佳，能够稳定输出符合 128 维 Partition 约束的 <code>load → compute → store</code> 模板；但在卷积、Attention 及全部 L3 组件上单次通过率为 0%。高频错误高度系统化——集中在 <strong>Partition 维度 ≠ 128</strong>、不支持的操作组合、<strong>SBUF/PSUM 显存越界</strong>以及 Tensor Engine 矩阵乘与多引擎流水线编排上。由于失败呈整类齐刷刷报错的形态，<strong>扩充高质量训练数据覆盖面比盲目上 RL 更有希望</strong>。</p>
+<p>下面这段浓缩自真实评测日志的矩阵乘排错轨迹（Paper Figure 4），直观展示了为什么没有真实编译器反馈就不可能写对 NKI 内核：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>Turn 1: Agent 生成初版内核，调用 nl.matmul(a_tile, b_tile)
+   ↪ compile_kernel: FAIL — nl.matmul 不存在；请使用 nisa.nc_matmul
+
+Turn 2: Agent 改用 nisa.nc_matmul，但传入错误的 tile 形状 (128, 512)
+   ↪ compile_kernel: FAIL — lhs 的 free 维度必须等于 rhs 的 partition 维度
+
+Turn 3: Agent 转置 RHS，并沿 K 维度添加分块循环（tiling loop）
+   ↪ compile_kernel: OK
+   ↪ verify_kernel:  FAIL — allclose (atol=1e-3) 数值校验失败
+
+Turn 4: Agent 补充基于 PSUM 的累加逻辑 nisa.nc_matmul(..., mask=...)
+   ↪ compile_kernel: OK
+   ↪ verify_kernel:  PASS</code></pre></div>
+<h2 id="sec-16">6. 局限性与未来方向</h2>
+<p>作者客观指出了当前研究的五项边界：（1）目前仅评测<strong>功能正确性</strong>，尚未衡量运行时吞吐与延迟（与 <code>AccelOpt</code> 互补）；（2）二值奖励已证实不适配 GRPO，基于编译阶段得分与性能加速比的<strong>分级奖励（graded rewards）</strong>留待后续探索；（3）受 Trn1 算力耗时制约，实验均为单次运行（无置信区间）；（4）自研 SFT 模型激活参数仅 3B，而 Opus 4.8 的 77.3% 已证明放大基座能力可在同一框架内带来巨幅收益；（5）全部结果绑定于 <strong>Neuron SDK 2.24</strong>。</p>
+<h2 id="sec-17">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：NKI-Agent: Domain-Specific Fine-Tuning and Agentic Tool Use for Neuron Kernel Generation</li><li><strong>发表信息</strong>：ICML 2026（DL4C @ ICML 2026 Workshop / PMLR 306），arXiv:2607.04395（2026 年 7 月 5 日）</li><li><strong>作者与团队</strong>：Junjie Tang、Jun Huan、Hao Zhou、Yuhao Zhang、Lin Wang（Amazon Web Services）</li><li><strong>原文直链</strong>：</li><li>Amazon Science：<a href="https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation" target="_blank" rel="noopener">https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation</a></li><li>arXiv 原文：<a href="https://arxiv.org/abs/2607.04395" target="_blank" rel="noopener">https://arxiv.org/abs/2607.04395</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-step-back-agents/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a>
+        <a class="step-card next" href="../aws-agentcore-nextgen/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（7 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 引言：从 CUDA 到 AWS Trainium/Inferentia 的内核生成鸿沟</a></li><li><a href="#sec-2">2. 相关工作定位：算子生成、代码 RL 与 Neuron 生态</a></li><li><a href="#sec-3">3. 方法论：NKI 编程模型、数据合成、Agent 闭环与两阶段训练</a></li><li><a class="toc-sub" href="#sec-4">3.1 NKI 编程模型</a></li><li><a class="toc-sub" href="#sec-5">3.2 NKI Agent Ops 6K 三阶段数据合成管线</a></li><li><a class="toc-sub" href="#sec-6">3.3 多轮 Agent 架构与 Rank Aware 系统提示词</a></li><li><a class="toc-sub" href="#sec-7">3.4 模型选型与两阶段训练管线</a></li><li><a href="#sec-8">4. 实验评估：NKIGen Bench、工具闭环鸿沟与百倍性价比权衡</a></li><li><a class="toc-sub" href="#sec-9">4.1 NKIGen Bench 与评测设置</a></li><li><a class="toc-sub" href="#sec-10">4.2 主实验结果与分难度拆解</a></li><li><a class="toc-sub" href="#sec-11">4.3 60 题消融对比与核心发现</a></li><li><a href="#sec-12">5. 深度分析：数据清洗、GRPO 负结果与真实排错轨迹</a></li><li><a class="toc-sub" href="#sec-13">5.1 SFT 数据质量演进：清洗胜过一切调参</a></li><li><a class="toc-sub" href="#sec-14">5.2 坦诚的负结果：为什么二值奖励 GRPO 全面翻车？</a></li><li><a class="toc-sub" href="#sec-15">5.3 错误分类分析与真实多轮调试轨迹</a></li><li><a href="#sec-16">6. 局限性与未来方向</a></li><li><a href="#sec-17">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

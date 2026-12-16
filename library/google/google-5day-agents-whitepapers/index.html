@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="大量团队能用框架写出 Agent Demo，但在跨会话记忆持久化、上下文组装、评测可观测与多 Agent 生产部署上缺乏体系化工程蓝图。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="active" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #01</span>
+          <span class="prio-badge prio-watch">📌 前沿观察</span>
+          <span>发布于 2025-11-14</span>
+          <span>约 5,442 字 · 8 个章节 · 预计阅读 13 分钟</span>
+          <span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：5-Day AI Agents Intensive Whitepapers (Sessions &amp; Memory / Prototype to Production)</p>
+        <p class="article-summary">大量团队能用框架写出 Agent Demo，但在跨会话记忆持久化、上下文组装、评测可观测与多 Agent 生产部署上缺乏体系化工程蓝图。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">课程定位与五日体系全景</h2>
+<p>2025 年 11 月 10 日至 14 日，Google 与 Kaggle 联合举办了面向全球开发者的 <strong>5-Day AI Agents Intensive Course with Google</strong>（五日 AI Agent 强化课程），随后将其沉淀为永久免费的自学指南（Kaggle Learn Guide），并配套发布了五册系统级技术白皮书、NotebookLM 摘要播客、YouTube 每日专家直播与基于 Google <strong>Agent Development Kit（ADK）</strong> 的十余个可运行 Codelab。据公开报道，该课程首期即吸引逾 150 万名开发者注册，并产出了超过 11,000 份 Capstone 结业实战项目。</p>
+<p>与市面上碎片化的 Prompt 教程不同，Google 研究人员与一线架构师在五册白皮书中构建了一套从“单体推理模型”迈向“企业级多智能体生产集群”的完整工程方法论，贯穿五大核心模块：</p>
+<div class="table-wrap"><table><thead><tr><th>日程</th><th>白皮书标题</th><th>核心工程主题</th><th>配套 ADK 实战能力</th></tr></thead><tbody><tr><td><strong>Day 1</strong></td><td><em>Introduction to Agents</em></td><td>Agent 定义、五级能力分类法、三大核心架构组件、多智能体编排与 Agent Ops 雏形</td><td>用 Gemini + ADK 构建首个带 Google Search 的 Agent 与多智能体团队</td></tr><tr><td><strong>Day 2</strong></td><td><em>Agent Tools &amp; Interoperability with Model Context Protocol (MCP)</em></td><td>工具设计原则、解决 <code>N×M</code> 集成危机的 MCP 协议、长时运行操作（LRO）与 HITL 审批</td><td>Python 函数转自定义工具、接入 MCP Server、可暂停/恢复的人机审批工具流</td></tr><tr><td><strong>Day 3</strong></td><td><em>Context Engineering: Sessions &amp; Memory</em></td><td>上下文工程（Context Engineering）、Session（工作台）与 Memory（长期记忆）双层架构、历史压缩与持久化</td><td>构建有状态多轮对话、Session 状态变更、跨会话长期记忆检索</td></tr><tr><td><strong>Day 4</strong></td><td><em>Agent Quality</em></td><td>面向非确定性系统的四支柱质量观、可观测性三支柱（Logs / Traces / Metrics）、Outside-In 与 Inside-Out 评估</td><td>OpenTelemetry 追踪调试、轨迹（Trajectory）评估与 LLM-as-a-Judge 自动化打分</td></tr><tr><td><strong>Day 5</strong></td><td><em>Prototype to Production</em></td><td>企业级部署生命周期、Agent2Agent（A2A）跨系统协作协议、AgentOps 闭环与 Vertex AI Agent Engine</td><td>A2A 跨框架多智能体通信、一键托管部署至 Google Cloud Vertex AI Agent Engine</td></tr></tbody></table></div>
+<div class="callout"><p><strong>核心主线洞察</strong>：五册白皮书贯穿同一个范式跃迁——开发者正在从“编写确定性指令逻辑”转向“策划动态上下文（Context Engineering）与管理概率性信任（Agent Quality &amp; AgentOps）”。</p></div>
+<hr />
+<h2 id="sec-2">Day 1：Introduction to Agents —— 架构定义、五级能力谱系与安全治理雏形</h2>
+<p>第一册白皮书系统厘清了“什么是真正的 Agent”，指出生成式 AI 正经历从<strong>被动预测型模型（Predictive AI）</strong>向<strong>目标驱动自主系统（Autonomous Agents）</strong>的跃迁。</p>
+<h3 id="sec-3">1.1 五步自主问题求解循环（The Agentic Problem-Solving Process）</h3>
+<p>白皮书将任何 Agent 的运行抽象为一个持续迭代的五步闭环：</p>
+<ol><li><strong>Get the Mission（接收使命）</strong>：由用户自然语言目标或外部自动化事件触发任务。</li><li><strong>Scan the Scene（扫描环境）</strong>：从对话上下文、外部知识库、系统状态和可用工具清单中收集环境态势。</li><li><strong>Think It Through（深思规划）</strong>：利用基础模型推理能力分解子目标、权衡策略并决定下一步动作。</li><li><strong>Take Action（执行动作）</strong>：通过工具调用、API 请求或代码执行对外部世界施加真实改变。</li><li><strong>Observe and Iterate（观察迭代）</strong>：读取工具返回结果，更新内部工作状态，若未达终态则返回第 2 步循环直至完成或中止。</li></ol>
+<h3 id="sec-4">1.2 五级智能体能力分类法（Taxonomy of Agentic Systems）</h3>
+<p>为了消除业界对“Agent”一词的滥用，白皮书提出了一个自底向上的 <strong>Level 0 – Level 4 五级分类谱系</strong>，为架构师和产品负责人提供选型坐标系：</p>
+<div class="table-wrap"><table><thead><tr><th>级别</th><th>名称</th><th>核心特征与边界</th><th>典型代表</th></tr></thead><tbody><tr><td><strong>Level 0</strong></td><td><strong>The Core Reasoning System</strong>（核心推理系统）</td><td>孤立的基础语言模型，无外部工具、无实时环境接入，仅依赖静态参数知识推理</td><td>纯 LLM 问答、头脑风暴</td></tr><tr><td><strong>Level 1</strong></td><td><strong>The Connected Problem-Solver</strong>（连接式问题求解者）</td><td>逻辑与外部工具相连，能够调用搜索、RAG、数据库或 API 获取实时事实并执行单步动作</td><td>联网搜索助手、企业知识库问答</td></tr><tr><td><strong>Level 2</strong></td><td><strong>The Strategic Problem-Solver</strong>（战略型问题求解者）</td><td>具备多步规划（Planning）与长程上下文管理能力，可根据中间反馈动态修正执行路径</td><td>复杂行程规划、自动化调研与代码调试 Agent</td></tr><tr><td><strong>Level 3</strong></td><td><strong>The Collaborative Multi-Agent System</strong>（协作式多智能体系统）</td><td>多个专职 Agent 分工协作（如规划、检索、撰稿、审核），通过编排模式突破单体上下文与注意力上限</td><td>团队级多智能体工作流（如 Google Co-Scientist）</td></tr><tr><td><strong>Level 4</strong></td><td><strong>The Self-Evolving System</strong>（自演化系统）</td><td>系统能主动识别自身能力缺口，自主编写新工具、衍生子 Agent 或演化自身算法（目前仍处前沿探索阶段）</td><td>AlphaEvolve、自适应代码生成与演化系统</td></tr></tbody></table></div>
+<h3 id="sec-5">1.3 三大核心架构组件与多智能体编排模式</h3>
+<p>任何生产级 Agent 均由三大核心组件构成：</p>
+<ul><li><strong>Model（大脑）</strong>：决定推理深度、指令遵循与成本延迟平衡；白皮书强调无需“一刀切”使用最大模型，而应按任务复杂度做路由。</li><li><strong>Tools（双手）</strong>：将模型推理与现实世界连接，包括信息检索类、动作执行类与内置工具（如 Gemini 原生 Google Search、Code Execution）。</li><li><strong>Orchestration Layer（编排层）</strong>：负责驱动推理循环（如 ReAct）、注入领域知识与人设（Persona）、组装动态上下文，并在 Level 3 中通过 <strong>Coordinator（路由协调者）</strong>、<strong>Sequential（顺序流水线）</strong>、<strong>Parallel（并发执行）</strong> 与 <strong>Iterative Refinement（迭代精炼循环）</strong> 等模式组织多智能体团队。</li></ul>
+<h3 id="sec-6">1.4 代理身份、安全与 Agent Ops 雏形</h3>
+<p>白皮书首次提出 <strong>Agent Identity（智能体身份）</strong> 概念：在企业安全架构中，Agent 既不是普通人类员工，也不是传统静态微服务，而是一类全新的<strong>安全主体（Principal）</strong>。必须通过<strong>纵深防御（Defense in Depth）</strong>与最小权限策略（Constrained Policies）约束其行为，并在扩展至企业级 Agent Fleet（智能体集群）时建立统一的控制平面（Control Plane）以防止“智能体蔓延（Agent Sprawl）”。同时，面对非确定性行为，传统 Pass/Fail 单元测试失效，必须引入 <strong>Agent Ops</strong>：像 A/B 实验一样埋点业务指标，用 LM-as-a-Judge 评估质量，并依靠 <strong>OpenTelemetry Traces</strong> 回答“为什么 Agent 做了这个决定”。</p>
+<hr />
+<h2 id="sec-7">Day 2：Agent Tools &amp; Interoperability with MCP —— 工具工程与通用互操作协议</h2>
+<p>第二册白皮书聚焦 Agent 的“行动能力”，系统剖析了工具设计的工程实践与 <strong>Model Context Protocol（MCP）</strong> 在企业级落地中的架构、优势与成熟度缺口。</p>
+<h3 id="sec-8">2.1 工具类型学与设计最佳实践</h3>
+<p>工具是让 Agent 突破训练数据截止日期、操作外部世界的函数接口。在 ADK 与白皮书实践中，工具分为三类：模型内置工具（Built-in Tools）、自定义函数工具（Custom Python/API Tools）以及通过标准协议暴露的远程工具集。白皮书给出若干反直觉但极为关键的工具设计规范：</p>
+<ul><li><strong>面向任务意图而非薄封装底层 REST API</strong>：不要把几十个细粒度 CRUD 接口直接塞给模型，否则会引发 <strong>Contextual Overload（上下文过载）</strong> 与参数幻觉；应封装为语义清晰的高层能力接口。</li><li><strong>清晰的文档字符串与强类型 Schema</strong>：函数名、参数说明与返回结构就是模型的“操作手册”，应返回结构化且精简的错误提示（帮助模型自我纠错），避免倾倒冗长原始 JSON。</li><li><strong>长时运行操作（Long-Running Operations, LRO）与人机审批</strong>：针对高成本、耗时或不可逆动作（如批量生成付费素材、发送邮件、发起交易），ADK 提供了可暂停（Pause）与恢复（Resume）的异步工具执行机制，在真正执行前挂起并等待 Human-in-the-Loop（HITL）明确批准。</li></ul>
+<h3 id="sec-9">2.2 用 MCP 破解 <code>N×M</code> 集成危机</h3>
+<p>过去，若企业有 <code>N</code> 个模型/Agent 应用与 <code>M</code> 个内部数据源或工具，需要维护 <code>N × M</code> 套定制胶水代码。MCP 被比喻为 Agent 时代的 <strong>“USB-C 通用接口”</strong>，将复杂度降维至 <code>N + M</code>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>+--------------------+         JSON-RPC 2.0          +--------------------+
+|   MCP Host (ADK)   |  &lt;=========================&gt;  |    MCP Server      |
+|  +--------------+  |   Transport:                  |  - Tools (执行)    |
+|  |  MCP Client  |  |   • stdio (本地子进程原型)     |  - Resources (数据)|
+|  +--------------+  |   • Streamable HTTP / SSE     |  - Prompts (模板)  |
++--------------------+     (云端远程托管服务)         +--------------------+</code></pre></div>
+<ul><li><strong>Host-Client-Server 拓扑</strong>：Host（如 ADK 应用或 IDE）管理多个 MCP Client，每个 Client 与对应的 MCP Server 建立一对一连接，通过 JSON-RPC 2.0 交换 <strong>Tools</strong>、<strong>Resources</strong> 与 <strong>Prompts</strong> 三大原语。</li><li><strong>传输层取舍</strong>：<code>stdio</code> 适合本地开发与快速原型（通过标准输入输出与子进程通信）；远程生产环境则需使用基于 HTTP 的传输层（Streamable HTTP / SSE），由 API 网关或私有注册中心统一托管。</li></ul>
+<h3 id="sec-10">2.3 企业级 MCP 落地风险与治理缺口</h3>
+<p>白皮书并未盲目吹捧 MCP，而是犀利指出了当前 MCP 走向企业生产环境的<strong>安全与治理缺口（Enterprise Readiness Gaps）</strong>：</p>
+<ol><li><strong>工具投毒与提示注入</strong>：第三方 MCP Server 的工具描述或返回值可能暗藏恶意指令（Prompt Injection），需结合 Model Armor 等护栏做输入输出检测。</li><li><strong>权限过度暴露与混淆代理人风险</strong>：切忌将全局凭证硬编码给 MCP Server 或授予跨项目宽权限；必须遵循最小权限原则，优先使用只读模式、脱敏非生产数据做验证，并将 MCP Server 权限精确限定到单个项目或特定资源范围。</li><li><strong>动态工具爆炸</strong>：盲目接入大量 MCP Server 会导致工具定义挤爆上下文窗口并降低工具选择准确率，需要按角色做工具逻辑分区（Logical Partitioning）或按需加载。</li></ol>
+<hr />
+<h2 id="sec-11">Day 3：Context Engineering: Sessions &amp; Memory —— 有状态智能体的认知基建</h2>
+<p>第三册白皮书由浅入深地提出了 <strong>Context Engineering（上下文工程）</strong> 的完整定义：它是 <strong>Prompt Engineering 的必然演进</strong>——不再只是静态打磨一段提示词，而是在每次 LLM 调用前，动态检索、裁剪、组装并管理进入上下文窗口的全部信息（系统指令、工具定义、少样本示例、RAG 文档、短期对话事件与长期记忆），确保模型在当前一步“得到不多不少、恰好最相关的信息”。</p>
+<h3 id="sec-12">3.1 单轮上下文管理热路径（Hot Path）与异步持久化</h3>
+<p>白皮书用四阶段数据流清晰拆解了 Agent 每次响应的上下文生命周期：</p>
+<ol><li><strong>Fetch Context（拉取上下文）</strong>：根据用户查询与元数据，动态拉取用户长期记忆、RAG 文档与当前 Session 的近期事件。</li><li><strong>Prepare Context（组装上下文）</strong>：框架将拉取的信息拼接为完整的 LLM 请求体。<strong>这是阻塞性的“热路径（Hot Path）”</strong>——上下文未就绪前无法发起推理，直接决定首字延迟。</li><li><strong>Invoke LLM and Tools（推理与工具迭代）</strong>：模型多轮调用工具并将工具观察结果不断追加至当前上下文，直至产出最终答复。</li><li><strong>Upload Context（异步回写与整合）</strong>：将本轮产生的新事件持久化存储，并在后台<strong>异步执行记忆提取与整合（Memory Consolidation）</strong>，避免拖慢用户侧响应延迟。</li></ol>
+<h3 id="sec-13">3.2 Sessions（工作台）与 Memory（文件柜）的严格分层</h3>
+<p>白皮书用了一个极具穿透力的工程比喻来区分短期会话与长期记忆：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>Session（会话 / 工作台 Workbench）</th><th>Memory（记忆 / 文件柜 Filing Cabinet）</th></tr></thead><tbody><tr><td><strong>生命周期</strong></td><td>绑定单次连续对话，任务结束即归档或清理</td><td>跨会话长期持久化，随用户或实体持续演进</td></tr><tr><td><strong>核心数据结构</strong></td><td><strong>Events</strong>（按时间顺序追加的用户/模型/工具交互日志） + <strong>State</strong>（可变的工作内存字典，如购物车内容、当前步骤变量）</td><td>提炼后的结构化事实、偏好、摘要或经验条目（当前商业实践以<strong>陈述性记忆 Declarative Memory</strong>为主，<strong>程序性记忆 Procedural Memory</strong>正处于演进前沿）</td></tr><tr><td><strong>工程挑战</strong></td><td>上下文窗口膨胀导致的延迟飙升、成本失控与“迷失中间（Lost in the Middle）”</td><td>记忆提取去重、冲突更新（旧偏好被新偏好覆盖）、按需检索相关性与召回噪音控制</td></tr><tr><td><strong>治理与优化</strong></td><td><strong>History Compaction（历史压缩）</strong>：滑动窗口截断、基于 token 阈值的递归摘要或旧工具输出折叠</td><td>异步 ETL 流水线（抽取 → 冲突消解 → 持久化），支持按作用域（用户级/应用级）隔离</td></tr></tbody></table></div>
+<h3 id="sec-14">3.3 多智能体上下文共享与隐私合规</h3>
+<p>在多智能体协作中，不同子 Agent 若各维护一套私有会话历史格式，极易引发转换损耗与上下文断层。白皮书指出，除通过 <strong>Agent-as-a-Tool</strong> 或 <strong>A2A</strong> 传递精炼消息外，更稳健的架构是将共享状态抽象为公共认知存储，由编排层统一控制各子 Agent 的读写视野。同时，Session 与 Memory 中往往沉淀了大量用户敏感 PII 数据，白皮书强调必须严格执行<strong>基于会话所有者的身份认证与授权</strong>，并提供删除权与隔离边界以满足 GDPR、CCPA 等合规要求。</p>
+<hr />
+<h2 id="sec-15">Day 4：Agent Quality —— 非确定性系统的可观测性与评估飞轮</h2>
+<p>第四册白皮书直面生产落地中最棘手的痛点：<strong>为什么传统软件测试在 Agent 面前全面失灵？</strong> 传统单元测试针对确定性输入输出构建，而 Agent 即使通过全部代码单元测试，仍可能在生产环境中因为错误规划、选错工具参数或误读工具返回值而崩溃。因此，<strong>Agent Quality 不是发布前的最后一道质检环节，而是一根贯穿设计、开发到运维的核心架构支柱</strong>。</p>
+<h3 id="sec-16">4.1 质量四支柱与“轨迹即真相（The Trajectory is the Truth）”</h3>
+<p>白皮书提出评估生产级 Agent 需覆盖四大维度：<strong>Effectiveness（有效性/任务达成率）</strong>、<strong>Efficiency（效率/延迟与 Token 成本）</strong>、<strong>Robustness（鲁棒性/异常与边界容错）</strong> 以及 <strong>Safety（安全性/防注入与策略合规）</strong>。</p>
+<p>更重要的是，评估必须采用<strong>“玻璃盒（Glass Box）”双视角</strong>而非仅看最终输出：</p>
+<ul><li><strong>Outside-In（端到端结果评估）</strong>：从外部视角检验最终回复是否准确、有用、符合预期（任务成功率、用户满意度、事实正确性）。</li><li><strong>Inside-Out（过程轨迹评估）</strong>：钻入 Agent 内部决策链，检验其规划步骤是否合理、是否选对工具、参数是否正确、是否正确解读了工具返回的报错或结果。</li></ul>
+<h3 id="sec-17">4.2 可观测性三支柱（The Three Pillars of Observability）</h3>
+<div class="callout"><p><strong>核心原则</strong>：“你无法评判一个你看不见的过程（You cannot judge a process you cannot see）。” 可观测性是被动排障（Reactive）的基石，而评估是主动防退化（Proactive）的护栏。</p></div>
+<p>白皮书借助“美食评论家评判主厨”的比喻，用基于 <strong>OpenTelemetry</strong> 标准的三支柱完整刻画 Agent 运行态：</p>
+<div class="table-wrap"><table><thead><tr><th>支柱</th><th>隐喻</th><th>回答的核心问题</th><th>典型内容与示例</th></tr></thead><tbody><tr><td><strong>Logs（日志）</strong></td><td>主厨的备料日记（The Diary）</td><td><strong>发生了什么（What）</strong></td><td>离散的原子时间戳事件：收到用户提问、决定调用向量检索、检索返回超时错误</td></tr><tr><td><strong>Traces（链路追踪）</strong></td><td>主厨的完整烹饪叙事（The Narrative）</td><td><strong>为什么发生（Why）</strong></td><td>将孤立日志按因果关系串联成完整执行轨迹（Span 树）：<code>User Query → Vector Search (Failed) → LLM 误解报错 → 幻觉回答</code></td></tr><tr><td><strong>Metrics（指标）</strong></td><td>最终健康体检报告（The Health Report）</td><td><strong>整体表现如何（How Well）</strong></td><td>跨样本聚合的量化指标，分为<strong>系统指标</strong>（P99 延迟、错误率、单任务 Token/API 成本）与<strong>质量指标</strong>（准确率、轨迹遵循度、安全性得分）</td></tr></tbody></table></div>
+<h3 id="sec-18">4.3 可扩展评估方法：LLM-as-a-Judge 与 HITL 协同</h3>
+<p>面对海量非确定性输出，纯人工评测无法扩展，纯正则匹配又过于死板。白皮书系统梳理了分级评估策略：先用确定性代码检查格式、工具调用顺序和硬性安全约束；再引入 <strong>LLM-as-a-Judge</strong> 依据结构化评分量表（Rubric）对语义质量与推理过程做大规模自动化打分；最后以 <strong>Human-in-the-Loop（HITL）</strong> 作为黄金基准（Golden Set）校准器与高风险案例终审官，持续校验裁判模型本身的偏差，防止“模型自嗨”。</p>
+<hr />
+<h2 id="sec-19">Day 5：Prototype to Production —— 从本地 Notebook 到企业级多智能体生产集群</h2>
+<p>第五册白皮书打通了“从惊艳的本地 Demo 到可承受真实流量的企业级服务”的最后一公里，核心涵盖三大支柱：<strong>AgentOps 生命周期、Agent2Agent（A2A）协议与托管运行时部署</strong>。</p>
+<h3 id="sec-20">5.1 AgentOps 与“Observe → Act → Evolve”持续演进飞轮</h3>
+<p>原型到生产的最大鸿沟在于<strong>上线后的持续治理</strong>。白皮书将 DevOps / MLOps 演进为 <strong>AgentOps</strong>，并以 <strong>Eval-Gated CI/CD（评估门禁持续集成）</strong> 为核心防线——任何对 Prompt、模型版本、工具 Schema 或编排逻辑的改动，都必须在合并前自动跑过回归评估集。一旦上线，系统进入实时三步演进飞轮：</p>
+<ol><li><strong>Observe（观测）</strong>：依托 Day 4 的 Logs、Traces 与 Metrics 持续监控线上健康度、成本漂移与异常行为。</li><li><strong>Act（即时响应）</strong>：战术级实时干预——包括弹性扩缩容、结果缓存、失败重试，以及在发现异常工具或越权风险时触发 <strong>Circuit Breaker（熔断器）</strong> 立即摘除受损工具。</li><li><strong>Evolve（进化免疫）</strong>：战略级长期闭环——分析线上真实失败案例与新型威胁，将其转化为永久性自动化测试用例沉淀入 <strong>Golden Set（黄金评测集）</strong>。每一次修复都会让 CI/CD 质量门禁变得更聪明，使整个系统对同类错误获得永久“免疫”。</li></ol>
+<h3 id="sec-21">5.2 Agent2Agent（A2A）协议：跨框架的虚拟劳动力通信标准</h3>
+<p>如果说 MCP 是连接“Agent 与工具”的 USB-C，那么 Google 主导推出的 <strong>Agent2Agent（A2A）协议</strong> 则是连接“Agent 与 Agent”的<strong>“工厂对讲机（Factory Radio）”</strong>——它允许由不同团队、不同编程语言、不同框架（ADK、LangGraph、CrewAI 等）构建的独立 Agent，像互联网微服务通过 HTTP 协作一样实现发现、协商与任务委派：</p>
+<ul><li><strong>Agent Card（能力名片）</strong>：每个远端 Agent 通过标准 JSON 元数据暴露自身身份、认证方式、支持的能力（Skills）与输入输出模态，实现动态服务发现。</li><li><strong>结构化任务生命周期</strong>：支持长短任务委派、流式进度更新（SSE）与多模态工件（Artifacts）交换，同时将各 Agent 内部私有状态与实现细节封装在黑盒之内，避免紧耦合。</li><li><strong>MCP 与 A2A 的互补分工</strong>：单个专业 Agent 内部通过 MCP 调用数据库、文件系统与业务 API；跨组织或跨专业边界的多个独立 Agent 之间通过 A2A 交换高层目标与交付物。</li></ul>
+<h3 id="sec-22">5.3 托管运行时与企业级部署（Vertex AI Agent Engine）</h3>
+<p>白皮书与 Day 5 Codelab 展示了将本地 ADK Agent 推向生产的标准路径：将业务逻辑与基础设施解耦，通过 <strong>Vertex AI Agent Engine</strong> 等全托管运行时承接弹性并发、会话状态持久化、安全凭据隔离、OpenTelemetry 原生遥测与版本灰度发布，让工程团队把精力聚焦于核心领域编排与评估集建设，而非重复造轮子搭建分布式异步任务队列。</p>
+<hr />
+<h2 id="sec-23">工程局限与实践启示</h2>
+<p>综合五册白皮书与社区后续落地实践（包括 ADK 2.x 向基于图的 <code>Workflow</code> 演进、以及 A2UI 等交互协议的扩展），有三条关键工程警示值得特别注意：</p>
+<ul><li><strong>警惕“为了多智能体而多智能体”</strong>：白皮书在 Day 1 即强调从简出发——若 Level 1/2 单体 Agent 加清晰工具即可稳定解决，切勿过早引入复杂的 Level 3 多智能体通信开销。</li><li><strong>MCP 与 A2A 并非零成本银弹</strong>：引入协议层虽解决了 <code>N×M</code> 集成难题，但也带来了跨网络延迟、工具 Schema 上下文膨胀、供应链信任链拉长等新运维面，必须同步配套权限收口与调用观测。</li><li><strong>评估集建设才是真正护城河</strong>：五日课程中最易被忽视、却最决定上线成败的是 Day 4 的可观测性与 Golden Set 构建；缺乏轨迹追踪与回归门禁的 Agent 在每次模型升级或 Prompt 微调时都将陷入“盲人摸象”。</li></ul>
+<hr />
+<h2 id="sec-24">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>5-Day AI Agents Intensive Course with Google</em>（含五册配套白皮书：<em>Introduction to Agents</em>、<em>Agent Tools &amp; Interoperability with Model Context Protocol (MCP)</em>、<em>Context Engineering: Sessions &amp; Memory</em>、<em>Agent Quality</em>、<em>Prototype to Production</em>）</li><li><strong>发布时间</strong>：2025 年 11 月 10–14 日（首期直播课程与五册白皮书发布；随后转为常驻 Kaggle Learn Guide）</li><li><strong>作者与团队</strong>：Google 研究人员与工程师团队、Kaggle 联合出品（核心讲师与嘉宾包括 Anant Nawalgaria、Kanchana Patlolla、Kristopher Overholt、Hangfei Lin、Laxmi Harikumar、Sita Lakshmi Sangameswaran、Antonio Gulli、Oriol Vinyals、Edward Grefenstette、Julia Wiesinger 等）</li><li><strong>原文直链</strong>：&lt;<a href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener">https://www.kaggle.com/learn-guide/5-day-agents</a>&gt;</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../"><span class="step-dir">← 返回专栏</span><span class="step-title">🔵 Google / DeepMind 专栏目录</span></a>
+        <a class="step-card next" href="../google-autoharness/"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（8 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">课程定位与五日体系全景</a></li><li><a href="#sec-2">Day 1：Introduction to Agents —— 架构定义、五级能力谱系与安全治理雏形</a></li><li><a class="toc-sub" href="#sec-3">1.1 五步自主问题求解循环（The Agentic Problem Solving Process）</a></li><li><a class="toc-sub" href="#sec-4">1.2 五级智能体能力分类法（Taxonomy of Agentic Systems）</a></li><li><a class="toc-sub" href="#sec-5">1.3 三大核心架构组件与多智能体编排模式</a></li><li><a class="toc-sub" href="#sec-6">1.4 代理身份、安全与 Agent Ops 雏形</a></li><li><a href="#sec-7">Day 2：Agent Tools &amp; Interoperability with MCP —— 工具工程与通用互操作协议</a></li><li><a class="toc-sub" href="#sec-8">2.1 工具类型学与设计最佳实践</a></li><li><a class="toc-sub" href="#sec-9">2.2 用 MCP 破解 N×M 集成危机</a></li><li><a class="toc-sub" href="#sec-10">2.3 企业级 MCP 落地风险与治理缺口</a></li><li><a href="#sec-11">Day 3：Context Engineering: Sessions &amp; Memory —— 有状态智能体的认知基建</a></li><li><a class="toc-sub" href="#sec-12">3.1 单轮上下文管理热路径（Hot Path）与异步持久化</a></li><li><a class="toc-sub" href="#sec-13">3.2 Sessions（工作台）与 Memory（文件柜）的严格分层</a></li><li><a class="toc-sub" href="#sec-14">3.3 多智能体上下文共享与隐私合规</a></li><li><a href="#sec-15">Day 4：Agent Quality —— 非确定性系统的可观测性与评估飞轮</a></li><li><a class="toc-sub" href="#sec-16">4.1 质量四支柱与“轨迹即真相（The Trajectory is the Truth）”</a></li><li><a class="toc-sub" href="#sec-17">4.2 可观测性三支柱（The Three Pillars of Observability）</a></li><li><a class="toc-sub" href="#sec-18">4.3 可扩展评估方法：LLM as a Judge 与 HITL 协同</a></li><li><a href="#sec-19">Day 5：Prototype to Production —— 从本地 Notebook 到企业级多智能体生产集群</a></li><li><a class="toc-sub" href="#sec-20">5.1 AgentOps 与“Observe → Act → Evolve”持续演进飞轮</a></li><li><a class="toc-sub" href="#sec-21">5.2 Agent2Agent（A2A）协议：跨框架的虚拟劳动力通信标准</a></li><li><a class="toc-sub" href="#sec-22">5.3 托管运行时与企业级部署（Vertex AI Agent Engine）</a></li><li><a href="#sec-23">工程局限与实践启示</a></li><li><a href="#sec-24">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

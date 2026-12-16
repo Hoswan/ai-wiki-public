@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness²：开放世界下的双层递归 Agent 脚手架优化 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="现有自动脚手架优化大多依赖人工写好的离线标准答案（Ground-Truth Verifier），一旦进入没有标答的真实开放世界便无法持续自我进化。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="active" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Harness²：开放世界下的双层递归 Agent 脚手架优化</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #06</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-10-09</span>
+          <span>约 4,060 字 · 6 个章节 · 预计阅读 10 分钟</span>
+          <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>Harness²：开放世界下的双层递归 Agent 脚手架优化</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Harness²: Recursive Agent Harnessing for an Open World</p>
+        <p class="article-summary">现有自动脚手架优化大多依赖人工写好的离线标准答案（Ground-Truth Verifier），一旦进入没有标答的真实开放世界便无法持续自我进化。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://arxiv.org/abs/2610.14224" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://arxiv.org/abs/2610.14224" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 引言：开放世界 Harness 递归自改进面临的“两堵高墙”</h2>
+<p>在 <code>Agent = Model + Harness</code> 的现代范式下，即便底层大语言模型权重完全冻结，外围执行脚手架（Harness——包括提示词、护栏、记忆、技能、工具指南、确定性脚本、子智能体与中间件）的优劣也足以决定任务成败。当 Agent 从封闭的代码仓库迈向多文件财务对账、复杂办公交付与高风险法律审查等<strong>开放世界（open-world）</strong>任务流时，靠工程师手工针对每个新场景微调 Harness 早已难以为继，由此催生了 <strong>Harness 递归自改进（Recursive Self-Improvement, RSI）</strong> 赛道。</p>
+<p>然而，Google Cloud AI Research 与西北大学团队（Ruiyao Xu、Yanfei Chen、Zhongying CuiZhu、Bhavana Dalvi Mishra、Yifei Ming、Han Yu、Rujun Han、Chen-Yu Lee、Tomas Pfister）在论文开篇一针见血地指出，现有 Harness RSI 方法一走出封闭测试集就会撞上两堵紧耦合的高墙：</p>
+<ol><li><strong>测试时缺乏真值验证器（No Ground-Truth Verifiers）</strong>：离线搜索法（如 Meta-Harness）依赖固定训练集与单元测试产出单一静态 Harness，一旦遭遇开放世界分布偏移立刻退化；而在线盲目编辑 Harness 则更加危险（实验显示无库直接盲改甚至会把 WorkBuddy-Bench Code 分数从 73.4 拉垮至 63.2）。</li><li><strong>任务专属 RSI 无法跨任务泛化（Task-Specific RSI Fails to Generalize）</strong>：无状态测试时缩放法（如 Harness Scaling）每做完一题就把经验丢弃，反复踩同一个坑；而直接把上一题改好的执行 Harness 继承给下一题的做法，又会让针对单题打的补丁沦为干扰后续任务的噪声。</li></ol>
+<p>由此，论文提出了核心科学问题：<strong>递归自改进能否同时改进“当前任务的执行 Harness”，以及“改进未来 Harness 的能力本身”？</strong> 答案正是 <strong>Harness²</strong>（论文标题作 Harness²，代码与主页见 <code>github.com/google-research/harness2</code>）。</p>
+<hr />
+<h2 id="sec-2">2. Harness² 架构设计：双层耦合递归（Two-Level Recursion）</h2>
+<h3 id="sec-3">2.1 递归智能体脚手架化定义与 8 大可编辑文件组件（§2.1）</h3>
+<p>对于冻结权重的基座模型 $\mathcal{M}$，执行脚手架 $\mathcal{H} = (c^1, \dots, c^K)$ 与其组合形成智能体 $\mathcal{A}(\cdot; \mathcal{M}, \mathcal{H})$。Harness² 在 AHE 的文件级解耦基础上扩展为 <strong>$K = 8$ 个以文件形式挂载的可编辑组件</strong>，天然兼容 OpenCode 与 Codex 等主流运行时：</p>
+<div class="table-wrap"><table><thead><tr><th>类别与 Token 开销</th><th>组件名称</th><th>运行时角色与触发方式</th></tr></thead><tbody><tr><td><strong>常驻上下文层</strong>（每次调用均注入）</td><td><code>C1</code> System Prompt、<code>C2</code> Guardrails、<code>C3</code> Memory、<code>C4</code> Tool Guidance</td><td>定义顶层角色流程、硬性安全/格式约束、领域事实与工具使用手册</td></tr><tr><td><strong>按需加载层</strong>（零闲置 Token 税）</td><td><code>C5</code> Subagents、<code>C6</code> Skills（<code>skills/&lt;name&gt;/SKILL.md</code>）、<code>C7</code> Scripts</td><td>独立上下文窗口子智能体、按需调用的领域 SOP 技能包、通过 Bash 执行的确定性脚本</td></tr><tr><td><strong>运行时拦截层</strong>（硬钩子）</td><td><code>C8</code> Middleware Plugin</td><td>嵌入工具调用主循环的中间件插件</td></tr></tbody></table></div>
+<p>Harness² 正式定义了 <strong>Recursive Agent Harnessing（递归脚手架化）</strong> 的双层解耦思想——把<strong>“执行脚手架（Execution Harness $\mathcal{H}$）”</strong>与<strong>“持续改进脚手架（Improvement Harness $\mathcal{R}_t$）”</strong>彻底拆开：</p>
+<ul><li>形象地说，不再试图把所有规则硬塞进一把臃肿冲突的“瑞士军刀”，而是培养一位<strong>“工匠 + 经过验证的工具墙（Improvement Library）”</strong>。</li><li><strong>每当新任务 $q_t$ 到来，执行脚手架一律重置为干净的公共基线 $\mathcal{H}_0$</strong>，绝不盲目继承上一题的定制补丁；但在改进当前任务时，由持续进化的改进脚手架 $\mathcal{R}_t$ 指导复用与适配。</li></ul>
+<h3 id="sec-4">2.2 任务级递归（Task-Level Recursion）：无真值下的对比式 Propose–Probe–Compose（§2.2）</h3>
+<p>为解决开放世界没有 Ground-Truth 评分器的死局，Harness² 提出单步对比改进算子 $\Phi$：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>(H&#x27;, e&#x27;, xi) = Phi(q_t, H, E; R_t)</code></pre></div>
+<p>其中 $e = (\tau, y)$ 为包含完整执行轨迹 $\tau$ 与最终交付物 $y$ 的执行记录，$\mathcal{E}$ 为当前任务的局部历史，$\xi$ 为本步全部证据与决策记录。单步 $\Phi$ 包含三个严密阶段：</p>
+<ol><li><strong>Propose（双视角定向提议）</strong>：先运行当前 Harness 获取基准参考轨迹 $e^0 \sim \mathcal{A}(q_t; \mathcal{M}, \mathcal{H})$（它不告诉你答案对错，但充分暴露了执行瓶颈）。随后结合 $\mathcal{R}_t$ 经验库，分别由两个限定作用域的编辑器提出两个可执行候选 Harness：</li></ol>
+<ul><li><strong>Invariant Candidate（跨领域不变候选）</strong>：专攻通用智能体缺陷（如规划失误、工具调用失败、上下文管理混乱、委派不当）；</li><li><strong>Domain-Specific Candidate（领域专属候选）</strong>：专攻当前任务特有的领域知识、业务规程与环境约束。</li></ul>
+<ol><li><strong>Probe（受控对比探测）</strong>：在完全相同的模型与环境配置下实际运行两个候选 Harness。将它们的轨迹与交付物与参考执行 $e^0$ 进行<strong>行为对比（behavioral contrast）</strong>，获得第一手实证证据：某项改动究竟缓解了目标缺陷、毫无作用，还是引入了新退化？</li><li><strong>Compose（证据驱动选择性合成）</strong>：合成器同时审阅参考执行、两个候选 Harness 的文件 diff 及探测轨迹，<strong>强制每一条采纳决定都锚定具体观察证据</strong>——可以融合两者互补改动、修正冲突编辑、只选其一，或保守维持原状，随后执行合成出的继任脚手架 $\mathcal{H}&#x27;$ 产出 $e&#x27;$。</li></ol>
+<p>在此基础上，Harness² 通过预算超参 $k$ 支持两种可扩展的任务级递归拓扑：</p>
+<ul><li><strong>并行递归（Parallel Recursion）</strong>：收集 $k$ 次参考执行 $\mathcal{B}$，并行提议并探测 $k$ 个不变候选与 $k$ 个领域候选组成证据池 $\mathcal{P}$，再由 $k$ 个独立合成会话基于全池证据并行合成继任脚手架 $\mathcal{H}&#x27;_1, \dots, \mathcal{H}&#x27;_k$ 并执行（宽探索，易并发）。</li><li><strong>串行递归（Sequential Recursion）</strong>：从 $\mathcal{H}^{(0)}=\mathcal{H}_0$ 出发，串联 $k$ 步对比改进 $(\mathcal{H}^{(r)}, e^{(r)}, \xi^{(r)}) = \Phi(q_t, \mathcal{H}^{(r-1)}, \mathcal{E}^{(r-1)}; \mathcal{R}_t)$，每步基于前序累积证据迭代修正。</li><li><strong>盲选终审（Final Selection）</strong>：当 $k &gt; 1$ 时，一个智能体选择器在不看来源 Harness 身份的前提下，将匿名化后的交付物与原始任务需求及源材料比对，择优交付对应结果并记其脚手架为采纳版 $\mathcal{H}_t^\star$。</li></ul>
+<h3 id="sec-5">2.3 脚手架化级递归（Harnessing-Level Recursion）：沉淀“改进的技艺”（§2.3）</h3>
+<p>任务交付后，Harness² 才启动第二层递归，更新持续改进脚手架 $\mathcal{R}_t$：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>R_{t+1} = Update(R_t, H_t*, D_t)</code></pre></div>
+<ol><li><strong>反思改进全过程（Reflect）</strong>：审查包含参考执行、候选探测、合成决策与最终选定结果的完整记录 $\mathcal{D}_t$，提炼“什么改动在什么条件下解决了哪类缺陷、产生了什么副作用”。<strong>硬性准入门槛：只有得到探测行为对比实证支持的教训才允许保留</strong>，仅凭交付物被选中不足以证明可迁移性。</li><li><strong>更新改进库（Harness Improvement Library）</strong>：每条入库资产由<strong>可执行 Harness 文件</strong> + <strong><code>EXPERIENCE.md</code>（适用场景、教训与支撑证据）</strong> 构成，并维护轻量索引供后续任务按需检索；证据不足时宁可不入库。</li><li><strong>安全复用</strong>：下一题从干净的 $\mathcal{H}_0$ 起步，但 Propose、Probe 与 Compose 均可查阅演化后的 $\mathcal{R}_{t+1}$，选择性复用或改编库中久经考验的组件，实现越用越精明且绝不互相污染。</li></ol>
+<hr />
+<h2 id="sec-6">3. 实验设置与主结果：弱模型配 Harness² 反超强模型基线</h2>
+<h3 id="sec-7">3.1 评测基准、基线与配置（§3.1）</h3>
+<p>团队在三大高难度真实专业基准上全面评测（每个配置打乱任务顺序跑 3 轮取均值与标准差，并同步汇报执行步数 <code>#Steps</code>）：</p>
+<ul><li><strong>WorkBuddy-Bench</strong>：覆盖 Code、Web、Office 三大办公交付领域；</li><li><strong>JobBench</strong>：长程端到端真实职业工作流任务；</li><li><strong>LAB（Harvey&#x27;s Legal Agent Benchmark）</strong>：高风险法律实务基准，采用按标准逐条通过率 <code>Partial</code>。</li></ul>
+<p>冻结执行器选用 <strong>Gemini 3.5 Flash</strong> 与 <strong>GLM-5</strong>，分别运行在开源基线脚手架 <strong>OpenCode</strong> 与 <strong>Codex</strong> 上（共 4 种“模型 × 初始脚手架”组合）；默认编辑器为运行在 OpenCode 上的 <strong>Claude Opus 4.8</strong>；对比基线包括原版 Base Harness、检索策略记忆库 <strong>ReasoningBank</strong>、离线在训练集优化代码后冻结部署的 <strong>Meta-Harness</strong>，以及无跨任务状态的单题在线修改法 <strong>Harness Scaling</strong>。</p>
+<h3 id="sec-8">3.2 主实验结果详表（§3.2，Table 1 &amp; Table 2）</h3>
+<p><strong>表 1：WorkBuddy-Bench 三领域与宏平均得分（Harness² 为单步 $k=1$；<code>+ Rec.</code> 为 $k=5$ 并行递归增量）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>执行模型</th><th>初始脚手架 / 方法</th><th>Code</th><th>Web</th><th>Office</th><th><strong>Avg. 均值</strong></th><th>Avg. <code>#Steps</code></th></tr></thead><tbody><tr><td><strong>Gemini 3.5 Flash</strong></td><td>OpenCode (Base)</td><td>73.4</td><td>69.9</td><td>74.0</td><td>72.4</td><td>25.4</td></tr><tr><td></td><td>ReasoningBank</td><td>72.6</td><td>70.7</td><td>76.8</td><td>73.4</td><td>24.9</td></tr><tr><td></td><td>Meta-Harness†（离线训练）</td><td>75.5</td><td>75.1</td><td>78.6</td><td>76.4</td><td>28.8</td></tr><tr><td></td><td>Harness Scaling</td><td>74.0</td><td>74.0</td><td>77.9</td><td>75.3</td><td>22.3</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td><strong>76.5</strong></td><td><strong>76.4</strong></td><td><strong>79.5</strong></td><td><strong>77.5</strong></td><td><strong>21.9</strong></td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td><strong>+4.3 (80.8)</strong></td><td><strong>+1.9 (78.3)</strong></td><td><strong>+3.9 (83.4)</strong></td><td><strong>+3.3 (80.8)</strong></td><td>-0.8</td></tr><tr><td><strong>Gemini 3.5 Flash</strong></td><td>Codex (Base)</td><td>74.0</td><td>72.5</td><td>77.0</td><td>74.5</td><td>28.3</td></tr><tr><td></td><td>Meta-Harness†</td><td>74.6</td><td>67.8</td><td>77.6</td><td>73.3</td><td>28.6</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td><strong>79.4</strong></td><td><strong>74.7</strong></td><td><strong>78.5</strong></td><td><strong>77.5</strong></td><td><strong>23.9</strong></td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td>+1.6</td><td>+2.6</td><td>+4.3</td><td><strong>+2.9 (80.4)</strong></td><td>-0.2</td></tr><tr><td><strong>GLM-5</strong></td><td>OpenCode (Base)</td><td>58.4</td><td>59.2</td><td>75.1</td><td>64.2</td><td>13.5</td></tr><tr><td></td><td>Meta-Harness†</td><td>69.0</td><td>61.9</td><td>78.1</td><td>69.7</td><td>15.3</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td><strong>77.1</strong></td><td><strong>69.1</strong></td><td><strong>80.8</strong></td><td><strong>75.7 (+11.5)</strong></td><td>13.7</td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td>+4.8</td><td>+5.3</td><td>+1.7</td><td><strong>+3.9 (79.6)</strong></td><td>-2.7</td></tr><tr><td><strong>GLM-5</strong></td><td>Codex (Base)</td><td>56.8</td><td>59.6</td><td>76.9</td><td>64.4</td><td>23.3</td></tr><tr><td></td><td>Meta-Harness†</td><td>76.8</td><td>67.8</td><td>77.9</td><td>74.2</td><td>29.7</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td>74.9</td><td><strong>70.0</strong></td><td><strong>81.1</strong></td><td><strong>75.3 (+10.9)</strong></td><td><strong>21.3</strong></td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td>+2.3</td><td>+3.3</td><td>+3.2</td><td><strong>+3.0 (78.3)</strong></td><td>-1.3</td></tr></tbody></table></div>
+<p><strong>表 2：JobBench 与 Harvey LAB（Partial 通过率）主结果</strong></p>
+<div class="table-wrap"><table><thead><tr><th>执行模型</th><th>方法</th><th>OpenCode JobBench</th><th>OpenCode LAB</th><th>Codex JobBench</th><th>Codex LAB</th></tr></thead><tbody><tr><td><strong>Gemini 3.5 Flash</strong></td><td>Base Harness</td><td>31.5</td><td>79.9</td><td>33.9</td><td>71.6</td></tr><tr><td></td><td>Meta-Harness†</td><td>35.8</td><td>81.6</td><td>34.8</td><td><strong>76.5</strong></td></tr><tr><td></td><td>Harness Scaling</td><td>32.9</td><td>78.9</td><td>33.6</td><td>67.9</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td><strong>36.0 (+4.5)</strong></td><td><strong>81.9</strong></td><td><strong>35.3</strong></td><td>75.6</td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td><strong>+3.0 (39.0)</strong></td><td><strong>+2.6 (84.5)</strong></td><td><strong>+4.2 (39.5)</strong></td><td><strong>+2.9 (78.5)</strong></td></tr><tr><td><strong>GLM-5</strong></td><td>Base Harness</td><td>20.6</td><td>59.6</td><td>23.6</td><td>58.1</td></tr><tr><td></td><td>Meta-Harness†</td><td>20.9</td><td>60.0</td><td>23.9</td><td>59.0</td></tr><tr><td></td><td>Harness Scaling</td><td>19.3</td><td>67.8</td><td>17.5</td><td>63.7</td></tr><tr><td></td><td><strong>Harness² ($k=1$)</strong></td><td><strong>24.2 (+3.6)</strong></td><td><strong>71.4 (+11.8pp)</strong></td><td><strong>24.8</strong></td><td><strong>65.9 (+7.8pp)</strong></td></tr><tr><td></td><td><strong>+ Parallel Rec. ($k=5$)</strong></td><td><strong>+4.2 (28.4)</strong></td><td><strong>+6.7 (78.1)</strong></td><td><strong>+3.1 (27.9)</strong></td><td><strong>+4.8 (70.7)</strong></td></tr></tbody></table></div>
+<p>三大关键实验发现尤为震撼：</p>
+<ol><li><strong>稳定全面碾压基线且执行步数更精简</strong>：单步 Harness²（$k=1$）在全部 4 组配置、3 大基准上全线正收益（最高 WorkBuddy <strong>+11.5</strong>、JobBench <strong>+4.5</strong>、LAB <strong>+11.8pp</strong>），且多数情况下反而减少了最终执行步数 <code>#Steps</code>；反观 Harness Scaling 在 12 个组合中竟有 7 个倒退，ReasoningBank 在代码任务上最高暴跌 6.6 分。</li><li><strong>“好脚手架胜过强模型”实证</strong>：在 WorkBuddy-Bench 上，仅一步 Harness² 就把较弱的 <strong>GLM-5 推升至 75.7（OpenCode）和 75.3（Codex）</strong>，直接反超了原版更强的 <strong>Gemini 3.5 Flash 基线（72.4 与 74.5）</strong>。</li><li><strong>并行递归进一步放大收益</strong>：$k=5$ 并行递归在 $k=1$ 之上再度追加 WorkBuddy <code>+2.9~3.9</code>、JobBench <code>+3.0~4.2</code>、LAB <code>+2.6~6.7pp</code>。</li></ol>
+<hr />
+<h2 id="sec-9">4. 深度消融与机制剖析（§4 &amp; Appendix E）</h2>
+<h3 id="sec-10">4.1 并行 vs. 串行缩放曲线与算力帕累托前沿</h3>
+<p>在 WB-code 与 WB-office 上从 $k=1$ 扩展至 $k=5$，Harness² 的并行与串行递归均呈<strong>单调稳步上升</strong>（并行递归在 Code 上从 76.5 升至 80.8，在 Office 上从 79.5 升至 83.4），且 <strong><code>k=2</code> 时的两种递归均已超越所有基线在 <code>k=5</code> 时的表现</strong>；而 Harness Scaling 在 $k=2 \to 3$ 出现倒退。更重要的是，即便把提议、探测、合成与执行的<strong>全部 Token 算力计入总账</strong>，Harness² 在 $k=1$ 和 $k=5$ 均稳居 <strong>Compute–Performance 经验帕累托前沿</strong>——离线搜索的 Meta-Harness 甚至花费了比 Harness²（$k=5$）更多的总算力，得分却更低。</p>
+<h3 id="sec-11">4.2 机制消融与组件消融：Skills 与 Scripts 远胜堆砌 Prompt</h3>
+<p><strong>表 3：三大核心机制消融（Gemini 3.5 Flash + OpenCode，$k=1$）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>消融配置</th><th>WorkBuddy-Bench</th><th>降幅</th><th>JobBench</th><th>降幅</th></tr></thead><tbody><tr><td><strong>完整 Harness²</strong></td><td><strong>77.5</strong></td><td>—</td><td><strong>36.0</strong></td><td>—</td></tr><tr><td><code>w/o library</code>（不读写改进库）</td><td>74.4</td><td><strong>-3.1</strong></td><td>34.2</td><td>-1.8</td></tr><tr><td><code>w/o scoping</code>（移除不变/领域双视角，改用两个通用编辑器）</td><td>74.6</td><td>-2.9</td><td>32.3</td><td><strong>-3.7</strong></td></tr><tr><td><code>w/o composition</code>（跳过合成，仅二选一）</td><td>75.9</td><td>-1.6</td><td>34.1</td><td>-1.9</td></tr></tbody></table></div>
+<p>三项设计缺一不可：去掉经验库在 WorkBuddy 上掉分最多（-3.1），去掉双视角编辑器在复杂长程 JobBench 上伤筋动骨（-3.7）。而在附录 E.1（Table 6，$k=5$）的<strong>8 组件价值消融</strong>中更浮现出一条极具工程指导意义的反直觉铁律：<strong>移除按需调用的 <code>Skills (C6)</code> 造成全场最大暴跌（-5.3 分），而一次性移除全部常驻 Prompt 类组件（C1–C4）仅下降 -1.5 分</strong>——这证明高杠杆的 Harness 演化应当优先沉淀结构化的按需技能（Skills）与确定性脚本（Scripts），而非无休止地往常驻 System Prompt 里塞文字。</p>
+<h3 id="sec-12">4.3 打破“强模型蒸馏”质疑：同模型自编辑与跨任务/跨模型迁移</h3>
+<p>为排除“只是因为编辑器 Claude Opus 4.8 比执行器强”的质疑，团队专门测试了<strong>同模型同时担任执行器与编辑器（Same-Model Self-Editing，$k=2$）</strong>：包括 GLM-5 乃至最顶尖的 <strong>Claude Opus 5</strong> 在内的五款模型均在全部三大基准上取得正收益（如 GLM-5 在 LAB 提升 <strong>+13.7</strong>，Claude Opus 5 在 JobBench 上自我编辑从 62.4 提升至 67.9，净增 <strong>+5.5</strong>）。</p>
+<p>此外，脚手架化级递归展现出真正的跨分布与跨模型迁移价值：</p>
+<ul><li>在 JobBench 上积累的改进经验库直接零迁移至 WorkBuddy-Bench，即可显著提升单步表现；</li><li>更高递归预算积累的库，甚至在后续任务<strong>不做额外探测（zero probing）</strong>时也能产出更优改进；</li><li>为 Gemini 3.5 Flash 精炼的脚手架可直接迁移给 GLM-5，在 WB-code 上带来高达 <strong>+17.3 分</strong>的跃升。</li></ul>
+<hr />
+<h2 id="sec-13">5. 局限性与工程落地警示（Appendix F）</h2>
+<p>尽管 Harness² 为开放世界递归自改进树立了新标杆，论文与工程剖析也明确点出了其现实约束：</p>
+<ol><li><strong>在线全量递归的超高 Token 与延迟成本</strong>：虽然在帕累托前沿优于 Meta-Harness，但全在线 $k=5$ 递归需要多次完整执行与探测（如 $k=3$ 时并行与串行均消耗 12 次完整 rollout；$k=5$ 在 WorkBuddy 上单题超千万 Token、长程 JobBench 上甚至破亿 Token），完全不适用于低延迟实时对话，更适合高价值异步任务或作为“离线/准离线技能墙孵化器”。</li><li><strong>共享模型偏差与盲选盲区</strong>：当任务彻底缺乏外部确定性验证器时，探测对比与最终盲选仍受限于编辑/评审模型自身的视觉渲染盲区或领域认知盲区；若所有候选犯了同样的隐蔽错误，对比机制将无法察觉。</li><li><strong>非均匀缩小初始脚手架差距</strong>：实验表明递归能大幅缩窄 OpenCode 与 Codex 在多数场景的基线差距（如 JobBench 上从 2.4/3.0 缩至 0.5），但并非处处一致（GLM-5 在 WorkBuddy 上差距反而从 0.2 略增至 1.3）。</li></ol>
+<hr />
+<h2 id="sec-14">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Harness²: Recursive Agent Harnessing for an Open World</em></li><li><strong>发布时间</strong>：2026 年 10 月 9 日（arXiv:2610.14224v1）</li><li><strong>作者与团队</strong>：Ruiyao Xu（Northwestern University）, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, Tomas Pfister（Google Cloud AI Research）</li><li><strong>原文直链</strong>：&lt;<a href="https://arxiv.org/abs/2610.14224" target="_blank" rel="noopener">https://arxiv.org/abs/2610.14224</a>&gt;（HTML 全文：&lt;<a href="https://arxiv.org/html/2610.14224v1" target="_blank" rel="noopener">https://arxiv.org/html/2610.14224v1</a>&gt;；开源仓库：&lt;<a href="https://github.com/google-research/harness2" target="_blank" rel="noopener">https://github.com/google-research/harness2</a>&gt;）</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-securing-agents/"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a>
+        <a class="step-card next" href="../google-self-improving-harnesses/"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 引言：开放世界 Harness 递归自改进面临的“两堵高墙”</a></li><li><a href="#sec-2">2. Harness² 架构设计：双层耦合递归（Two Level Recursion）</a></li><li><a class="toc-sub" href="#sec-3">2.1 递归智能体脚手架化定义与 8 大可编辑文件组件（§2.1）</a></li><li><a class="toc-sub" href="#sec-4">2.2 任务级递归（Task Level Recursion）：无真值下的对比式 Propose–Probe–Compose（§2.2）</a></li><li><a class="toc-sub" href="#sec-5">2.3 脚手架化级递归（Harnessing Level Recursion）：沉淀“改进的技艺”（§2.3）</a></li><li><a href="#sec-6">3. 实验设置与主结果：弱模型配 Harness² 反超强模型基线</a></li><li><a class="toc-sub" href="#sec-7">3.1 评测基准、基线与配置（§3.1）</a></li><li><a class="toc-sub" href="#sec-8">3.2 主实验结果详表（§3.2，Table 1 &amp; Table 2）</a></li><li><a href="#sec-9">4. 深度消融与机制剖析（§4 &amp; Appendix E）</a></li><li><a class="toc-sub" href="#sec-10">4.1 并行 vs. 串行缩放曲线与算力帕累托前沿</a></li><li><a class="toc-sub" href="#sec-11">4.2 机制消融与组件消融：Skills 与 Scripts 远胜堆砌 Prompt</a></li><li><a class="toc-sub" href="#sec-12">4.3 打破“强模型蒸馏”质疑：同模型自编辑与跨任务/跨模型迁移</a></li><li><a href="#sec-13">5. 局限性与工程落地警示（Appendix F）</a></li><li><a href="#sec-14">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

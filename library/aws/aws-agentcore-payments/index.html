@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentCore Payments：面向智能体商业的零凭证接触支付协议 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="让购物或采购 Agent 自主结账时，如何避免把信用卡号与商户密钥暴露给 LLM 上下文，同时防止 Agent 在用户批准后暗中篡改金额或收款方？" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="active" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>AgentCore Payments：面向智能体商业的零凭证接触支付协议</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #07</span>
+          <span class="prio-badge prio-watch">📌 前沿观察</span>
+          <span>发布于 2026-12-09</span>
+          <span>约 2,528 字 · 7 个章节 · 预计阅读 6 分钟</span>
+          <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+        </div>
+        <h1>AgentCore Payments：面向智能体商业的零凭证接触支付协议</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：AgentCore payments now supports agentic commerce with Stripe, PayPal, and Amazon Pay</p>
+        <p class="article-summary">让购物或采购 Agent 自主结账时，如何避免把信用卡号与商户密钥暴露给 LLM 上下文，同时防止 Agent 在用户批准后暗中篡改金额或收款方？</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">背景痛点：为什么大多数导购 Agent 只能“种草”，不敢“结账”</h2>
+<p>线上购物正在加速演变为一场自然对话。消费者不再耐着性子在层层筛选条件里翻找网页，而是直接向 AI 说出需求——例如“一盏 $80 以下的落地灯”或“两张周五晚上的电影票”——由购物 Agent 精准匹配商品或座位。零售商正在自家网站与 App 内上线导购助手，票务平台开始支持语音或聊天选座，Forrester 更是预测 <strong>2027 年将有三分之一的电商服务提供商推出 Agentic Commerce（智能体商务）平台</strong>。</p>
+<p>然而，今天绝大多数购物 Agent 在推荐完商品后都卡在了临门一脚：一旦买家决定下单，Agent 只能丢出一个外部支付链接，把用户赶回传统的结账表单页面，要求重新填写各类信息。这恰恰发生在电商转化最脆弱的瞬间——Baymard Institute 的统计显示，<strong>约 70% 的在线购物车在支付前被弃单</strong>，结账链路每多一道跳转，都会让刚刚建立的顺畅对话体验瞬间崩塌。</p>
+<p>但商家迟迟不敢放手让 Agent 直接收款，背后有四个极其硬核的金融与工程难题：</p>
+<ol><li><strong>授权归属</strong>：如何证明是真实买家——而非产生幻觉的 Agent——同意了这笔扣款？</li><li><strong>凭证隔离</strong>：如何确保银行卡号等支付敏感凭证全程不进入 Agent 的上下文与触及范围？</li><li><strong>消费越权</strong>：如何从底层硬性阻止 Agent 花超预算或篡改订单？</li><li><strong>多通道集成成本</strong>：如何跨越商家已接入的多家支付服务商（每对接一家动辄数月）统一兑现上述安全保证？</li></ol>
+<p>早在 2026 年 8 月，<strong>Amazon Bedrock AgentCore Payments</strong> 已正式面向“Agent 自主采购 API、MCP 服务器与内容”的 B2A/工具支付场景全面可用。在 <strong>AWS re:Invent 2026</strong> 上，AWS 进一步将其能力扩展至面向消费者的 <strong>Agentic Commerce</strong>：商家与软件开发商现在可以依托 <strong>Stripe、PayPal 与 Amazon Pay</strong>，让购物 Agent 在同一个对话窗口内闭环完成真实交易，且保证<strong>每一笔扣款都经过买家显式审批、Agent 无法事后篡改一分钱</strong>。</p>
+<h2 id="sec-2">从“找好货的 Agent”到“完成闭环成交的 Agent”</h2>
+<p>借助 AgentCore Payments 的新能力，对话流不再在结账处断裂：商家的 Agent 负责导购选品并组装购物车；买家直接在对话内审阅精确的购物车明细、点击批准，并通过 <strong>Stripe、PayPal 或 Amazon Pay</strong> 完成支付（全面支持银行卡、数字钱包以及 <strong>PayPal Pay Later</strong> 等消费者熟悉的先买后付方式）；最后由 Agent 在同一会话线程中确认订单。</p>
+<h3 id="sec-3">三种灵活扣款（Capture）策略</h3>
+<p>商业交易并非总是“一手交钱一手交货”。AgentCore Payments 允许商家灵活选择扣款时机，并由平台硬性担保<strong>总扣款额绝不会超出买家批准的上限</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>扣款策略</th><th>工作机制</th><th>典型适用场景与首发支持</th></tr></thead><tbody><tr><td><strong>即时扣款（At checkout）</strong></td><td>买家审批通过后，商家立即发起扣款</td><td>常规实物电商、即时数字商品交付</td></tr><tr><td><strong>发货时扣款（As items ship）</strong></td><td>买家一次性批准完整订单总额，商家在履约发货节点按实际履约分批或整单扣款</td><td>拆单发货（split shipments）、预售（pre-orders）、缺货补发（back-ordered）与演出票务</td></tr><tr><td><strong>预授权后续扣款（Later, within a pre-approved amount）</strong></td><td>买家预先批准一个最高金额上限并保存支付方式，满足条件时商家可自动完成扣款而无需再次打扰买家</td><td>商品降价自动抢购、周期性自动补货等（<strong>首发支持 Stripe</strong>）</td></tr></tbody></table></div>
+<h3 id="sec-4">开发者集成机制：统一 API、托管审批与 Payment Intent</h3>
+<p>无论购物 Agent 部署在 AWS 还是商家自有基础设施上，开发者均可通过 <strong>AgentCore Python SDK、CLI 或控制台</strong>绑定自有支付商账号凭证。核心交易流转高度标准化：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>1. 对话选品与加购：Agent 组装购物车，调用 Checkout Tool
+        │
+        ▼
+2. 创建支付意图：底层生成统一的 Payment Intent，全链路跟踪从购物车到扣款
+        │
+        ▼
+3. 托管审批 + 支付商原生安全表单：
+   - 买家在托管审批步骤核对并批准精确购物车（生成密码学签名存证）
+   - 买家在 Stripe / PayPal / Amazon Pay 各自原生安全表单输入卡号
+   → 卡片敏感信息全程不接触 Agent，也不触碰商家系统
+        │
+        ▼
+4. 策略校验与扣款：按预设策略即时/履约/后续扣款，AgentCore Gateway + Policy
+   对工具调用强制执行商家自定义限额规则，最后在同一聊天窗口返回订单确认</code></pre></div>
+<p>最显著的工程收益在于<strong>跨支付商 API 统一化</strong>：开发者调用同一套 AgentCore Payments API 即可同时编排 Stripe、PayPal 与 Amazon Pay，新增一家支付商只需在既有集成上增量配置，无需重造轮子。</p>
+<h2 id="sec-5">平台级纵深信任：Agent 无法绕过的基础设施防线</h2>
+<p>AgentCore Payments 并非外挂插件，而是原生内置于 Amazon Bedrock AgentCore 平台之中。这意味着<strong>每一笔交易与 Agent 执行的其他所有操作一样，都在基础设施层受到统一的身份、策略与可观测性强制治理——Agent 无论如何推理或被提示词注入，都无法绕过</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>信任层级</th><th>核心原则</th><th>基础设施层落地机制</th></tr></thead><tbody><tr><td><strong>1. 身份与密钥零接触（Know &amp; Isolate Secrets）</strong></td><td>明确谁在行动，彻底隔离商户与买家密钥</td><td>每个 Agent 拥有独立身份且仅持有购买引用 ID；商家支付凭证加密托管在由 <strong>AWS Secrets Manager</strong> 支撑的 <strong>AgentCore Identity</strong> 中，由平台代调支付商接口（密钥永不流经 Agent 或买家浏览器）；买家卡片信息直入支付商托管表单</td></tr><tr><td><strong>2. 权限与金额硬围栏（Bound）</strong></td><td>严格框定 Agent 动作与花销边界</td><td>Agent 只能提议购物车，只有买家能批准；<strong>购物车只要有任何改动，必须重新触发买家审批</strong>；商家可设单笔上限，并借助 <strong>AgentCore Policy</strong> 在每次支付动作前通过 Gateway 强制拦截超额结账</td></tr><tr><td><strong>3. 零插桩全链路观测（Observe）</strong></td><td>交易漏斗与异常全程可视</td><td>指标、日志与追踪无需额外埋点即自动流入 <strong>AgentCore Observability</strong>，团队可端到端回溯从加购到成单的完整链路，精准定位买家在哪一步批准、拒绝或流失</td></tr><tr><td><strong>4. 密码学签名不可抵赖存证（Prove）</strong></td><td>让每一笔成交都有据可查</td><td>买家确认后，AgentCore Payments 自动签发一份<strong>数字签名记录</strong>，精确锁定<strong>商户身份、商品件数与总金额</strong>；没有匹配的签名存证，任何支付都无法启动，全程日志形成从审批到扣款的完整审计链</td></tr></tbody></table></div>
+<h2 id="sec-6">携手头部支付生态：保留商家既有账务与风控关系</h2>
+<p>AWS 与消费者最信赖的三大支付巨头深度共创了这一能力：</p>
+<ul><li><strong>Stripe</strong>（Head of Payments and Risk, Kevin Miller）：此前推出面向 Agent 的 <strong>Link Wallet for Agents</strong>，覆盖 Link 生态逾 <strong>3 亿用户</strong>与超过 <strong>100 万商家</strong>，且其针对 Agentic Checkout 的专项优化带来了高达 <strong>42% 的 Token 消耗削减</strong>；</li><li><strong>PayPal</strong>（VP of Agentic Commerce, Mike Edmonds）：将 <strong>PayPal Agentic Commerce Services</strong> 深度接入 AgentCore Payments，以清晰的授权控制助力将 AI 对话转化为可信成交；</li><li><strong>Amazon Pay</strong>（VP, Sandeep Gupta）：为构建购物 Agent 的商家带来数百万消费者习以为常的安心结账体验。</li></ul>
+<p>对商家而言，这一架构最大的商业友好度在于<strong>“零颠覆接入”</strong>：商家完全保留原有的支付商合作关系与<strong>登记商户（Merchant of Record）</strong>身份，继续沿用既有的反欺诈、退款与拒付争议处理流程——唯一的变化是，现在手里多了一份来自 AgentCore Payments 的<strong>买家签名批准存证</strong>作为强有力凭证。</p>
+<h2 id="sec-7">真实企业落地案例：为所有规模的商家普惠 Agentic Checkout</h2>
+<p>完整自研一套支持多渠道接入、安全托管凭证、签名存证、限额风控与审计的 Agent 支付底座，绝大多数零售品牌并不具备相应工程团队。AgentCore Payments 将这套重型基础设施产品化，使电商软件商、建站平台与咨询伙伴能够迅速赋能从全球零售巨头到中小品牌的各类客户。文章披露了两家先锋企业的真实成效：</p>
+<ul><li><strong>Elevate × Quantiphi</strong>（Jim Caruso, CIO, Elevate）：联合实施伙伴 Quantiphi，基于 AgentCore Payments 实现了 <strong>“1 套统一 API、3 种支付策略、6 个标准化生命周期阶段”</strong>的支付编排，融合安全凭证委托、自动交易管理与内置幂等性（built-in idempotency），<strong>预计将支付集成与日常运维工作量削减 30%–40%</strong>，为自主商务奠定可扩展底座。</li><li><strong>LoanPro</strong>（Colin Terry, Chief Product Officer）：LoanPro 原本就面向放贷机构提供规则清晰、全程留痕的贷款管理系统，与 AgentCore Payments 的安全支付层天然契合。接入后，其金融 Agent 能够在同一对话中从“解释还款方案”直接推进到“由借款人审批并完成安全支付”，卡片信息全程不触及 Agent，且<strong>开发团队在不到一天（less than a day）内就完成了上线跑通</strong>。</li></ul>
+<h2 id="sec-8">演进路线与区域可用性</h2>
+<p>2026 年早些时候，AgentCore Payments 先赋予了 Agent“为自己所用的工具、数据和内容付费”的能力；如今，Agent 正式具备了“代表品牌向真实消费者完成收款成交”的闭环能力。下一步，AWS 将继续拓展更多支付服务商与地理区域，并持续加码 AgentCore Identity、Policy 与 Payments 的协同能力。</p>
+<p>AgentCore Payments 面向 Agentic Commerce 的新能力现已在 <strong>5 个 AWS 区域</strong>正式上线：<strong>美国东部（弗吉尼亚北部）、美国东部（俄亥俄）、美国西部（俄勒冈）、欧洲（爱尔兰）与欧洲（巴黎）</strong>，开发者可通过 AgentCore 控制台及 Stripe / PayPal / Amazon Pay 快速上手指南立即集成。</p>
+<h2 id="sec-9">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</li><li><strong>发布日期</strong>：2026 年 12 月 9 日</li><li><strong>作者与团队</strong>：Preethi C N（Director of AgentCore, AWS）、Phoebe Do（Sr. Technical Product Marketing Manager, AWS）</li><li><strong>原文直链</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-strands-box-isolation/"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a>
+        <a class="step-card next" href="../aws-reinvent-2026-fleets/"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（7 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">背景痛点：为什么大多数导购 Agent 只能“种草”，不敢“结账”</a></li><li><a href="#sec-2">从“找好货的 Agent”到“完成闭环成交的 Agent”</a></li><li><a class="toc-sub" href="#sec-3">三种灵活扣款（Capture）策略</a></li><li><a class="toc-sub" href="#sec-4">开发者集成机制：统一 API、托管审批与 Payment Intent</a></li><li><a href="#sec-5">平台级纵深信任：Agent 无法绕过的基础设施防线</a></li><li><a href="#sec-6">携手头部支付生态：保留商家既有账务与风控关系</a></li><li><a href="#sec-7">真实企业落地案例：为所有规模的商家普惠 Agentic Checkout</a></li><li><a href="#sec-8">演进路线与区域可用性</a></li><li><a href="#sec-9">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

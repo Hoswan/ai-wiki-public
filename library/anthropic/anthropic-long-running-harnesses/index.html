@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (Anthropic 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="跨越多个上下文窗口的 Coding Agent 常出现两大失灵：要么企图一把梭哈耗尽上下文留下烂尾代码，要么接班后看到已有进展就草率宣布任务完成。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="active" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Anthropic</a> <span>/</span>
+        <strong>长时运行 Agent 的高效脚手架：初始化与跨班交接模式</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟠 Anthropic · #03</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2025-11-26</span>
+          <span>约 2,658 字 · 6 个章节 · 预计阅读 6 分钟</span>
+          <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">Context &amp; 记忆</span>
+        </div>
+        <h1>长时运行 Agent 的高效脚手架：初始化与跨班交接模式</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Effective harnesses for long-running agents</p>
+        <p class="article-summary">跨越多个上下文窗口的 Coding Agent 常出现两大失灵：要么企图一把梭哈耗尽上下文留下烂尾代码，要么接班后看到已有进展就草率宣布任务完成。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Anthropic 列表</a>
+          <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">引言：跨多上下文窗口的“倒班工程师”难题</h2>
+<p>随着 AI Agent 能力持续增强，开发者越来越多地要求它们承担耗时数小时甚至数天的复杂工程任务。然而，让 Agent 在<strong>跨越多个上下文窗口</strong>的过程中稳定推进，依然是一个棘手的开放问题。</p>
+<p>核心症结在于：长周期 Agent 必须以离散的会话（sessions）运行，而<strong>每一个新会话启动时，对上一轮干了什么都毫无记忆</strong>。Anthropic 给出了一个极其贴切的工程隐喻——想象一个由工程师轮班倒的项目组，但每一位刚来接班的新工程师都彻底失忆，完全不知道上一班改了什么代码、留下了哪些坑。既然单个上下文窗口装不下整个大型项目，我们就必须在会话之间搭建一座可靠的状态交接桥。</p>
+<p>2025 年 11 月 26 日，Anthropic 工程团队发表了这篇实战总结，围绕 Claude Agent SDK 提出了一套行之有效的<strong>两段式长程 Harness 方案</strong>：由 <strong>Initializer Agent（初始化智能体）</strong> 在首次运行时搭好标准化脚手架，再由 <strong>Coding Agent（编码智能体）</strong> 在后续每个会话中增量推进单个功能，并在收尾时留下可供下一班无缝接手的干净产物。</p>
+<hr />
+<h2 id="sec-2">一、长周期 Agent 到底难在哪里？</h2>
+<p>Claude Agent SDK 本身已经内置了 <strong>Compaction（上下文压缩）</strong> 等长程管理能力，理论上能让 Agent 不触碰窗口上限、无限循环工作。但 Anthropic 实测发现，<strong>仅靠压缩远远不够</strong>——即便用当时最顶尖的编码模型 <strong>Claude Opus 4.5</strong>，如果只给它一句高层提示词（例如“构建一个 <code>claude.ai</code> 克隆版”）并让它在多窗口循环里自由发挥，最终产出的 Web 应用依然远达不到生产级质量。</p>
+<p>深入复盘轨迹后，Anthropic 归纳出两种反复出现的致命失败模式：</p>
+<ol><li><strong>企图“一把梭哈（one-shot）”导致烂尾</strong>：Agent 往往试图在单个窗口内做太多事，结果实现到一半上下文耗尽，被迫切入下一个会话。新会话面对的是半拉子代码且毫无文档记录，只能靠瞎猜现状，把大量时间浪费在“先把应用修到能跑起来”上。即便开启 Compaction，摘要也常常无法把精准的工程上下文无损传递给下一班。</li><li><strong>过早宣布胜利（premature completion）</strong>：到了项目中后期，新启动的 Agent 实例环顾四周，发现已经有不少功能写好了，便误判任务已经完成，草草收工。</li></ol>
+<p>由此，问题被清晰拆解为两个工程目标：第一，在开局就铺设覆盖全部目标功能的环境骨架，迫使后续工作按特性逐个推进；第二，要求每个会话只做增量交付，并在结束前让代码库回到<strong>“Clean State（干净状态）”</strong>——即没有重大 Bug、结构整洁、文档齐全，随时可以直接合入主分支，下一位接班者无需先收拾烂摊子就能直接开发新功能。</p>
+<p>为此，Anthropic 设计了双角色协同结构（注：二者共享完全相同的系统提示词、工具集与底层 Harness，区别仅在于首轮用户提示词不同）：</p>
+<ul><li><strong>Initializer Agent（初始化智能体）</strong>：仅在第一次会话运行，负责生成环境启动脚本 <code>init.sh</code>、进度日志 <code>claude-progress.txt</code>、完整功能清单 <code>feature_list.json</code>，并打下初始 <code>git commit</code>。</li><li><strong>Coding Agent（编码智能体）</strong>：负责此后每一次会话，严格按单功能增量开发，验证通过后提交规范的 Git 记录并更新进度日志。</li></ul>
+<div class="callout"><p><strong>核心洞见</strong>：这套实践的灵感并非凭空发明，而是直接提炼自优秀人类软件工程师的日常协作纪律——用结构化任务板、<code>claude-progress.txt</code> 与 Git 提交历史，让一个“全新失忆窗口”在几十秒内快速建立项目全局认知。</p></div>
+<hr />
+<h2 id="sec-3">二、环境管理：把软件工程纪律编码进脚手架</h2>
+<p>早在更新版 Claude 4 提示词指南中，Anthropic 就提出多窗口工作流应对“第一个窗口使用专属提示词”。在本文中，作者进一步拆解了决定成败的三大环境支柱：</p>
+<h3 id="sec-4">1. Feature List（结构化功能需求清单）</h3>
+<p>为了同时遏制“一把梭哈”和“半途宣布完工”，初始化智能体必须先把用户的一句话需求展开为一份极其详尽的功能清单。在构建 <code>claude.ai</code> 克隆版的实验中，这份清单拆解出了 <strong>超过 200 项具体端到端功能</strong>（如“用户可以新建对话、输入查询、按回车并看到 AI 回复”），并且<strong>初始状态全部标记为失败（<code>passes: false</code>）</strong>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button class="copy-btn" type="button">复制</button></div><pre><code>{
+  &quot;category&quot;: &quot;functional&quot;,
+  &quot;description&quot;: &quot;New chat button creates a fresh conversation&quot;,
+  &quot;steps&quot;: [
+    &quot;Navigate to main interface&quot;,
+    &quot;Click the &#x27;New Chat&#x27; button&quot;,
+    &quot;Verify a new conversation is created&quot;,
+    &quot;Check that chat area shows welcome state&quot;,
+    &quot;Verify conversation appears in sidebar&quot;
+  ],
+  &quot;passes&quot;: false
+}</code></pre></div>
+<p>针对编码智能体，提示词设立了严格的红线：<strong>只允许修改 <code>passes</code> 字段的状态</strong>，并附上强硬措辞——“严禁删除或篡改测试用例，因为这会导致功能缺失或遗留缺陷（It is unacceptable to remove or edit tests...）”。</p>
+<p>一个非常实用的工程经验是<strong>格式选型</strong>：经过反复实验，Anthropic 最终选择 <strong>JSON</strong> 而非 Markdown 来存储功能清单，因为实测表明，模型对 JSON 文件执行越权改写或误删条目的概率显著低于 Markdown 文件。</p>
+<h3 id="sec-5">2. Incremental Progress（单特性增量推进与干净收尾）</h3>
+<p>有了完整清单打底，编码智能体被严格限定<strong>每次会话只攻克一个功能</strong>。这一约束立竿见影地治好了模型贪多嚼不烂的毛病。</p>
+<p>同时，在每次代码改动完成后，Harness 强制要求模型执行两项收尾动作：用描述清晰的 commit message 提交 Git，并在 <code>claude-progress.txt</code> 中写下本轮进展摘要。这带来了双重收益：一旦后续改坏代码，Agent 可以直接借助 <code>git</code> 回滚到已知可用状态；下一轮新会话也不必再费力猜测代码库发生了什么。</p>
+<h3 id="sec-6">3. End-to-End Testing（像真实用户一样端到端验收）</h3>
+<p>Anthropic 观察到的第三大高频故障是<strong>“未经充分验证就勾选完成”</strong>。如果没有明确要求，Claude 往往改完代码、顺手跑个单元测试或用 <code>curl</code> 探一下本地接口，就自信地把功能标为通过——却完全没意识到前端页面根本点不通。</p>
+<p>在 Web 应用场景中，当团队明确要求模型调用浏览器自动化工具（通过 <strong>Puppeteer MCP Server</strong>），像真实人类用户一样打开页面、点击交互、截图观察 DOM 与视觉效果后，表现出现了质的飞跃：Agent 能够自主揪出仅靠静态读代码根本看不出来的运行时 Bug。</p>
+<p>当然，自动化验收仍有边界：受限于模型视觉能力及浏览器工具本身，某些问题仍难以捕获。例如，<strong>通过 Puppeteer MCP 无法“看见”浏览器原生的 <code>alert</code> 弹窗</strong>，导致依赖原生弹窗的交互特性在实际测试中 Bug 率明显偏高。</p>
+<hr />
+<h2 id="sec-7">三、快速进入状态：标准化的会话启动仪式</h2>
+<p>把上述机制串联起来后，每一班新启动的 Coding Agent 都会按固定 SOP“摸清家底”再动工，避免盲目开干把已有问题滚雪球：</p>
+<ol><li>运行 <code>pwd</code> 确认当前工作目录边界；</li><li>读取 <code>claude-progress.txt</code> 与 <code>git log</code> 掌握最近几班干了什么；</li><li>读取 <code>feature_list.json</code>，挑选尚未完成的最高优先级特性；</li><li>直接运行初始化阶段写好的 <code>init.sh</code> 启动本地开发服务（省去每轮重新摸索启动命令的 Token 浪费）；</li><li><strong>先跑一遍基础端到端冒烟测试</strong>（如用 Puppeteer MCP 打开页面新建对话、发消息、验证回复），确认上一班没有留下隐性破坏——若有现存 Bug 立刻先修，确认健康后再开始新功能开发。</li></ol>
+<p>一次典型且健康的会话开场轨迹如下：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>[Assistant] I&#x27;ll start by getting my bearings and understanding the current state of the project.
+[Tool Use] &lt;bash - pwd&gt;
+[Tool Use] &lt;read - claude-progress.txt&gt;
+[Tool Use] &lt;read - feature_list.json&gt;
+[Assistant] Let me check the git log to see recent work.
+[Tool Use] &lt;bash - git log --oneline -20&gt;
+[Assistant] Now let me check if there&#x27;s an init.sh script to restart the servers.
+&lt;Starts the development server&gt;
+[Assistant] Excellent! Now let me navigate to the application and verify that some fundamental features are still working.
+&lt;Tests basic functionality&gt;
+[Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.
+&lt;Starts work on a new feature&gt;</code></pre></div>
+<h3 id="sec-8">四大失败模式与双智能体对策总览</h3>
+<div class="table-wrap"><table><thead><tr><th>常见失败模式</th><th>Initializer Agent（首轮初始化职责）</th><th>Coding Agent（后续每轮编码职责）</th></tr></thead><tbody><tr><td><strong>过早宣布整个项目完工</strong></td><td>基于需求规格生成包含完整端到端描述的结构化 JSON 功能清单</td><td>开场先读清单，每次严格只挑 1 个未完成特性推进</td></tr><tr><td><strong>留下带 Bug 或无文档的半成品环境</strong></td><td>初始化 Git 仓库并建立进度日志文件 <code>claude-progress.txt</code></td><td>开场读进度日志与 Git 记录并跑冒烟测试；收尾提交 Git 并更新进度日志</td></tr><tr><td><strong>未经充分验证便草率标为“已完成”</strong></td><td>预先立好细粒度的功能验收清单与步骤</td><td>必须端到端自测（如浏览器实测），严格验证通过后才能将 <code>passes</code> 改 true</td></tr><tr><td><strong>每轮重复浪费时间摸索如何启动应用</strong></td><td>提前编写可直接拉起开发服务的 <code>init.sh</code> 脚本</td><td>会话开场直接读取并执行 <code>init.sh</code></td></tr></tbody></table></div>
+<hr />
+<h2 id="sec-9">四、未来探索方向</h2>
+<p>作者坦承，这套双段式脚手架只是攻克长周期自主 Agent 的一种有效解法，前方仍有两大关键问题悬而未决：</p>
+<ol><li><strong>通用单编码 Agent vs. 专业化多 Agent 分工</strong>：跨多个上下文窗口时，究竟是一个全能编码智能体表现更好，还是拆分成<strong>专属测试 Agent、QA Agent、代码清理 Agent</strong> 等多智能体协同更胜一筹？（注：这一开放问题也直接催生了 Anthropic 2026 年 3 月关于三智能体全栈 Harness 的后续重磅研究。）</li><li><strong>跨领域泛化</strong>：本次实验深度针对全栈 Web 应用开发做了优化，下一步需要检验这些“外部进度日志 + 严格验收清单 + 增量干净态”的工程原则，能否顺利迁移到<strong>科学研究、金融建模</strong>等同样需要超长周期连贯工作的非编程领域。</li></ol>
+<hr />
+<h2 id="sec-10">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：Effective harnesses for long-running agents</li><li><strong>发布日期</strong>：2025 年 11 月 26 日</li><li><strong>作者 / 团队</strong>：Justin Young（Anthropic Engineering，鸣谢 David Hershey、Prithvi Rajasekaran、Jeremy Hadfield 及 Code RL / Claude Code 团队贡献）</li><li><strong>原文直链</strong>：&lt;<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">https://www.anthropic.com/research/effective-harnesses-for-long-running-agents</a>&gt;</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../anthropic-advanced-tool-use/"><span class="step-dir">← 上一篇（Anthropic）</span><span class="step-title">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a>
+        <a class="step-card next" href="../anthropic-measuring-autonomy/"><span class="step-dir">下一篇（Anthropic） →</span><span class="step-title">实践中的 AI Agent 自主性实证测量</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">引言：跨多上下文窗口的“倒班工程师”难题</a></li><li><a href="#sec-2">一、长周期 Agent 到底难在哪里？</a></li><li><a href="#sec-3">二、环境管理：把软件工程纪律编码进脚手架</a></li><li><a class="toc-sub" href="#sec-4">1. Feature List（结构化功能需求清单）</a></li><li><a class="toc-sub" href="#sec-5">2. Incremental Progress（单特性增量推进与干净收尾）</a></li><li><a class="toc-sub" href="#sec-6">3. End to End Testing（像真实用户一样端到端验收）</a></li><li><a href="#sec-7">三、快速进入状态：标准化的会话启动仪式</a></li><li><a class="toc-sub" href="#sec-8">四大失败模式与双智能体对策总览</a></li><li><a href="#sec-9">四、未来探索方向</a></li><li><a href="#sec-10">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

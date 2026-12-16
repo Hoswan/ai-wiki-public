@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="竞赛题级推理与真正开放式科研之间存在巨大鸿沟：前沿数学研究往往没有现成标准答案，且模型极易在似是而非的推理中编造不存在的引理。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="active" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #03</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-02-11</span>
+          <span>约 3,091 字 · 5 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">产品 &amp; 实证</span>
+        </div>
+        <h1>Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Accelerating Mathematical and Scientific Discovery with Gemini Deep Think</p>
+        <p class="article-summary">竞赛题级推理与真正开放式科研之间存在巨大鸿沟：前沿数学研究往往没有现成标准答案，且模型极易在似是而非的推理中编造不存在的引理。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 背景：从竞赛金牌迈向专业科学研究</h2>
+<p>2025 年夏天，Google DeepMind 推出的高级版 <strong>Gemini Deep Think</strong> 在国际数学奥林匹克（IMO）上达到金牌标准；随后在 2025 年 9 月，更新版本又在国际大学生程序设计竞赛（ICPC）全球总决赛中取得同等金牌级水准。这些里程碑证明了大模型已经能够攻克为顶尖学生设计的封闭式竞赛难题。</p>
+<p>然而，真正的科学前沿远比竞赛残酷。2026 年 2 月 11 日，Google DeepMind 与 Google Research 负责人 <strong>Thang Luong</strong> 与 <strong>Vahab Mirrokni</strong> 联合发文，正式公布了两篇跨学科重磅论文的成果——第一篇聚焦纯粹数学研究（<em>Towards Autonomous Mathematics Research</em>，推出数学研究智能体 <strong>Aletheia</strong>），第二篇聚焦理论计算机科学与物理学协作（<em>Accelerating Scientific Research with Gemini: Case Studies and Common Techniques</em>）。文章系统展示了在人类数学家、物理学家和计算机科学家的指导下，Gemini Deep Think 如何跨越“奥赛解题”与“前沿原创科研”之间的鸿沟。</p>
+<hr />
+<h2 id="sec-2">2. 纯粹数学前沿：Aletheia 数学研究智能体</h2>
+<p>与 IMO 竞赛题不同，研究级纯粹数学没有现成的封闭题面和标准套路，需要从浩如烟海的专业文献中调用前沿工具；而基础模型在高度冷门的前沿领域极易因训练数据稀缺而陷入肤浅理解、编造引文（spurious citations）和逻辑幻觉。</p>
+<h3 id="sec-3">2.1 三子智能体闭环与自然语言端到端验证</h3>
+<p>为此，DeepMind 基于 Gemini Deep Think 构建了内部代号为 <strong>Aletheia</strong> 的数学研究智能体。与此前依赖 Lean 等形式化证明语言的 AlphaGeometry 和 AlphaProof 不同，<strong>Aletheia 全程在自然语言下端到端运作</strong>，由三个协同循环的子智能体构成：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>                +-------------------+
+                |   研究级数学问题   |
+                +---------+---------+
+                          |
+                          v
+                +-------------------+
+                |     Generator     | &lt;---+
+                |  (生成候选证明)    |     |
+                +---------+---------+     |
+                          |               | 未通过且未达步数上限
+                          v               |
+                +-------------------+     |     +-------------------+
+                |  Natural Language | ----+---&gt; |      Reviser      |
+                |     Verifier      |           | (结合缺陷修订证明) |
+                | (检索+审查缺陷)    |           +-------------------+
+                +---------+---------+
+                          |
+           +--------------+--------------+
+           | 通过验证                     | 超出预算/无法解决
+           v                             v
+  +------------------+         +-------------------+
+  | 输出高质量候选解  |         | 主动承认失败/弃权  |
+  +------------------+         +-------------------+</code></pre></div>
+<p>Aletheia 的三项关键工程设计决定了其科研实用性：</p>
+<ol><li><strong>自然语言验证器（Natural Language Verifier）</strong>：专门负责挑刺、识别候选证明中的逻辑跳跃与计算瑕疵，驱动 Generator → Verifier → Reviser 持续迭代。</li><li><strong>主动承认失败（Admitting Failure）</strong>：当超出预设迭代上限仍无法通过验证器审查时，Aletheia 会坦诚承认“解不出来”，而非硬凑一段似是而非的“假证明”。<strong>由于人类专家的审稿带宽极其宝贵，这种“宁缺毋滥”的弃权机制极大提升了人机协作效率。</strong></li><li><strong>联网工具增强文献导航</strong>：接入 Google Search 与网页浏览工具，在综合已发表文献时交叉核对定理条件与出处，有效遏制伪造引用和细节计算错误。</li></ol>
+<h3 id="sec-4">2.2 推理时缩放律跨过奥赛、延伸至博士级数学</h3>
+<p>博客与配套论文展示了推理时算力缩放（Inference-Time Compute Scaling）在两大由人类专家人工批改的高难基准上的表现：</p>
+<ul><li><strong>IMO-ProofBench Advanced（奥赛证明级）</strong>：自 2025 年 7 月 IMO 金牌版之后，2026 年 1 月版 Deep Think 随着推理算力增加得分攀升至 <strong>90%</strong>；而叠加了生成-验证-修订循环的 <strong>Aletheia</strong> 在同等甚至<strong>更低的推理算力预算</strong>下，进一步跃升至 <strong>93%</strong>（无工具调用；配套论文后续披露基于 2026 年 2 月 Gemini 3 基座可达 <strong>95%</strong>，在返回解答的 29/30 题上条件准确率高达 <strong>96%</strong>）。</li><li><strong>FutureMath Basic（博士级专业习题）</strong>：推理时缩放律同样成立，Aletheia 在各算力档位均全面领先同基座的裸 Deep Think。更值得注意的是，Aletheia 主动对超过 40% 的题目选择“承认无法解决”（仅对不到 60% 的题目返回解答），而在其提交的解答子集上，<strong>条件准确率超过 82%</strong>——用覆盖率换取了极高的科研可信度。</li></ul>
+<h3 id="sec-5">2.3 不同自主程度下的研究级数学突破</h3>
+<p>Aletheia 已在真实研究级数学中产出多项成果，并横跨不同自主程度：</p>
+<ul><li><strong>可靠的全自主研究（Autonomous Research）</strong>：AI 在<strong>无人类干预</strong>的情况下独立产出了一篇研究论文（<code>Feng26</code>），计算了算术几何中被称为 <strong>eigenweights</strong> 的特定结构常数。</li><li><strong>AI 引导的人机协作（AI-Guided Collaboration）</strong>：在 <code>LeeSeo26</code> 论文中，人类研究者与 Aletheia 深度协作，证明了相互作用粒子系统中的独立集（independent sets）新界限。</li><li><strong>大规模半自主 Erdős 猜想评估</strong>：在 <code>Feng et al., 2026b</code> 中，对 Thomas Bloom 维护的 <strong>Erdős Conjectures 数据库中 700 道公开未解问题</strong>开展了系统半自主评测，<strong>自主解决了其中 4 道开放问题</strong>。其中在 <strong>Erdős-1051</strong> 上，模型不仅自主给出解答，还启发合作团队将其推广为正式研究论文 <code>BKKKZ26</code>。</li><li><strong>中间命题贡献</strong>：Aletheia 还在另外两篇前沿论文（<code>FYZ26</code> 与 <code>ACGKMP26</code>）中贡献了关键中间命题（intermediate propositions）。</li></ul>
+<h3 id="sec-6">2.4 负责任的科研透明度：AI 辅助数学分级分类法与交互卡</h3>
+<p>为了避免媒体炒作“AI 解决世纪难题”引发数学界反感，DeepMind 与陶哲轩（Terence Tao）、Thomas Bloom、Ravi Vakil 等数十位数学家深入讨论后，提出了一套<strong>按科学重要性（Significance）与 AI 自主贡献度（Autonomy）双维标注的分类框架</strong>，并配套提出 <strong>“Human-AI Interaction Card（人机交互卡）”</strong> 及全量 Prompt 与模型输出公开机制：</p>
+<div class="table-wrap"><table><thead><tr><th>重要性级别</th><th>定义说明</th><th>DeepMind 当前声明状态</th></tr></thead><tbody><tr><td><strong>Level 0</strong></td><td>微不足道的新意（Negligible Novelty，如部分技术性清理的 Erdős 题）</td><td>有对应公开透明记录</td></tr><tr><td><strong>Level 1</strong></td><td>具备一定独立价值的小型进展</td><td>有对应结果</td></tr><tr><td><strong>Level 2</strong></td><td><strong>达到可发表质量（Publishable Quality）</strong>（如 <code>FYZ26</code>、<code>LeeSeo26</code> 等）</td><td><strong>已投稿至权威同行评审期刊</strong></td></tr><tr><td><strong>Level 3</strong></td><td><strong>重大突破（Major Advance）</strong></td><td><strong>明确声明目前尚无（0 项）</strong></td></tr><tr><td><strong>Level 4</strong></td><td><strong>里程碑式颠覆（Landmark Breakthrough）</strong></td><td><strong>明确声明目前尚无（0 项）</strong></td></tr></tbody></table></div>
+<div class="callout"><p><strong>审慎克制的学术标杆</strong>：DeepMind 明确划定红线——当前成果最高处于 Level 2（可发表级研究），不宣称任何 Level 3 或 Level 4 级颠覆性突破，并将全部 Prompt 与原始对话轨迹开源供学界核验。</p></div>
+<hr />
+<h2 id="sec-7">3. 拓展至理论计算机科学与物理学：18 项科研攻坚与协作方法论</h2>
+<p>由 <strong>David P. Woodruff</strong>、<strong>Vahab Mirrokni</strong> 等人与外部高校专家合作完成的第二篇论文（<em>Accelerating Scientific Research with Gemini: Case Studies and Common Techniques</em>），将这套智能体推理范式推广到了算法、机器学习理论、组合优化、信息论、经济学与理论物理，并在 <strong>18 个长期卡壳的专业研究问题</strong>上取得实质突破（此前该团队还已将高级版 Gemini Deep Think 部署用于辅助 <strong>STOC&#x27;26</strong> 顶会理论计算机论文审稿）。</p>
+<h3 id="sec-8">3.1 人机科研协作的“配方（Recipes）”</h3>
+<p>论文系统提炼了可复制的高级科研协作工作流：</p>
+<ul><li><strong>“导师模式（Advisor Model）”与“Vibe-Proving”循环</strong>：人类科学家扮演博士生导师，提供直觉方向、拆解引理并提出批判，引导 AI 在多轮迭代的 <strong>Vibe-Proving</strong> 循环中探索庞大解空间、验证直觉并打磨严谨证明。</li><li><strong>平衡提示（Balanced Prompting）</strong>：为防止模型迎合人类假设产生确认偏差（confirmation bias），刻意要求模型<strong>同时尝试“证明该命题”与“构造反例推翻该命题”</strong>。</li><li><strong>代码辅助验证（Code-Assisted Verification）</strong>：在推导组合不等式或复杂解析解时，让模型编写验证脚本进行数值检验或小规模穷举搜索，将网络层广度探索漏斗式收束为经过自动化与人类双重检验的严谨定理。</li></ul>
+<h3 id="sec-9">3.2 五大跨学科代表性突破案例</h3>
+<div class="table-wrap"><table><thead><tr><th>领域</th><th>论文对应章节</th><th>长期瓶颈</th><th>Gemini Deep Think 的破局机制</th></tr></thead><tbody><tr><td><strong>图论与组合算法</strong></td><td>§4.1, §4.2</td><td><strong>Max-Cut（最大割）</strong> 与高维 <strong>Steiner Tree（斯坦纳树）</strong> 等经典离散网络难题进展缓慢</td><td><strong>跨领域借用连续数学重器</strong>：跳出离散思维定式，引入毫不相干的连续数学定理——包括 <strong>Kirszbraun 定理</strong>、<strong>测度论（Measure Theory）</strong> 与 <strong>Stone-Weierstrass 定理</strong>——成功打破僵局</td></tr><tr><td><strong>在线子模优化</strong></td><td>§3.1</td><td>2015 年一篇理论论文提出看似显然的数据流猜想：“复制一个到达元素总比直接移动原元素价值更低”，学界苦证十年无果</td><td><strong>反直觉反例证伪</strong>：构造出一个极其精巧的<strong>三元素组合反例（three-item combinatorial counterexample）</strong>，严谨证明了延续十年的学界直觉实际上是错的</td></tr><tr><td><strong>机器学习优化</strong></td><td>§8.3</td><td>去噪训练通常需手工调参设置数学惩罚项；研究者发明了自动去噪新技术，却无法从数学上解释其为何有效</td><td><strong>发现隐式自适应机制</strong>：解析方程组并证明，该方法在运行中实质上<strong>暗中动态生成了一种“自适应惩罚项（adaptive penalty）”</strong></td></tr><tr><td><strong>AI 经济机制设计</strong></td><td>§8.4</td><td>近期针对 AI 生成 Token 拍卖的“显示原理（Revelation Principle）”仅在出价限于有理数时成立，推广到连续实数域即导致原证明崩塌</td><td><strong>引入高级拓扑与序理论</strong>：运用拓扑学与序理论（order theory）将定理严谨推广至连续实数空间，适配真实世界的连续拍卖动态</td></tr><tr><td><strong>理论物理（宇宙弦）</strong></td><td>§6.1</td><td>计算宇宙弦（cosmic strings）引力辐射时，涉及含“奇点（singularities）”的棘手积分，难以求得解析解</td><td><strong>特殊函数闭式化简</strong>：发现利用 <strong>Gegenbauer 多项式</strong> 可以自然吸收积分奇点，将原本的无穷级数坍缩为一个<strong>闭式有限和（closed-form, finite sum）</strong></td></tr></tbody></table></div>
+<p>在学术发表路径上，鉴于计算机科学以顶会为主的快节奏生态，论文按学术去向而非死板等级归类：这 18 项成果中<strong>约一半瞄准顶级会议（含 1 篇已被 ICLR &#x27;26 录用）</strong>，其余大部分将整理为期刊投稿；此外即便只是帮学界纠偏（如 §3.2 发现已有文献错误、§3.1 证伪十年旧猜想），也凸显了 AI 作为高水平科研协作者的独特价值。</p>
+<hr />
+<h2 id="sec-10">4. 人机科研协作的范式演进与边界反思</h2>
+<p>从整篇文章与两篇配套论文的机制拆解中，可以提炼出三个对 AI 科研与工程界极具启发性的判断：</p>
+<ol><li><strong>跨学科联想成为大模型最具差异化的“超能力”</strong>：人类专家往往深耕单一子领域，难以瞬间联想到 Kirszbraun 定理或 Gegenbauer 多项式在陌生赛道中的结构同构性；而基础模型凭借全学科预训练知识面加上 Deep Think 的长程检索推理，恰恰最擅长扮演“跨界桥梁”。</li><li><strong>自然语言验证器 + 主动弃权是科研 Agent 落地的分水岭</strong>：过去形式化语言（如 Lean）转化成本极高，覆盖不了绝大多数前沿科研；而纯自然语言模型又饱受幻觉之苦。Aletheia 证明“独立自然语言验证子智能体 + 联网文献核查 + 超过预算主动承认失败”能够以更低推理成本大幅抬升条件准确率。</li><li><strong>当前边界依然清晰</strong>：无论 Aletheia 还是 CS/物理协作案例，核心定位仍是人类智力的<strong>“力量倍增器（force multiplier）”</strong>——人类把握问题品味、研究议程与终审把关，AI 承接广度试错、反例搜寻、跨界工具检索与初稿严谨化。离真正独立提出范式级新理论（Level 3–4），仍有漫长距离。</li></ol>
+<hr />
+<h2 id="sec-11">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Accelerating Mathematical and Scientific Discovery with Gemini Deep Think</em></li><li><strong>发布时间</strong>：2026 年 2 月 11 日</li><li><strong>作者与团队</strong>：Thang Luong, Vahab Mirrokni（Google DeepMind &amp; Google Research；配套论文一《<em>Towards Autonomous Mathematics Research</em>》领衔作者 Tony Feng 等；配套论文二《<em>Accelerating Scientific Research with Gemini: Case Studies and Common Techniques</em>》领衔作者 David P. Woodruff 等）</li><li><strong>原文直链</strong>：&lt;<a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener">https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/</a>&gt;（Aletheia 论文与全部 Prompt/输出存档：&lt;<a href="https://arxiv.org/abs/2602.10177" target="_blank" rel="noopener">https://arxiv.org/abs/2602.10177</a>&gt;）</li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-autoharness/"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a>
+        <a class="step-card next" href="../google-alphaevolve-impact/"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（5 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 背景：从竞赛金牌迈向专业科学研究</a></li><li><a href="#sec-2">2. 纯粹数学前沿：Aletheia 数学研究智能体</a></li><li><a class="toc-sub" href="#sec-3">2.1 三子智能体闭环与自然语言端到端验证</a></li><li><a class="toc-sub" href="#sec-4">2.2 推理时缩放律跨过奥赛、延伸至博士级数学</a></li><li><a class="toc-sub" href="#sec-5">2.3 不同自主程度下的研究级数学突破</a></li><li><a class="toc-sub" href="#sec-6">2.4 负责任的科研透明度：AI 辅助数学分级分类法与交互卡</a></li><li><a href="#sec-7">3. 拓展至理论计算机科学与物理学：18 项科研攻坚与协作方法论</a></li><li><a class="toc-sub" href="#sec-8">3.1 人机科研协作的“配方（Recipes）”</a></li><li><a class="toc-sub" href="#sec-9">3.2 五大跨学科代表性突破案例</a></li><li><a href="#sec-10">4. 人机科研协作的范式演进与边界反思</a></li><li><a href="#sec-11">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>

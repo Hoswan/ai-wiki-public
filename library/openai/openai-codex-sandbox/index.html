@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (OpenAI 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="本地开发场景下（如 iOS/Xcode 宿主工具链、GPU 驱动）无法一刀切套 Docker 容器，但裸跑 Coding Agent 与第三方 stdio MCP Server 又随时面临越权删改与隐蔽外泄风险。" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (37)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程"><span class="role-tag">01</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例"><span class="role-tag">02</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式"><span class="role-tag">03</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量"><span class="role-tag">04</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator"><span class="role-tag">05</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战"><span class="role-tag">09</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计"><span class="role-tag">10</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩"><span class="role-tag">01</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li><li><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计"><span class="role-tag">02</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验"><span class="role-tag">03</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为"><span class="role-tag">04</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图"><span class="role-tag">05</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证"><span class="role-tag">06</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示"><span class="role-tag">07</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评"><span class="role-tag">09</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li><a class="active" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄"><span class="role-tag">10</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化"><span class="role-tag">01</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li><li><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作"><span class="role-tag">02</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体"><span class="role-tag">03</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库"><span class="role-tag">04</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵"><span class="role-tag">05</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化"><span class="role-tag">06</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式"><span class="role-tag">07</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型"><span class="role-tag">09</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度"><span class="role-tag">01</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li><li><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环"><span class="role-tag">02</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界"><span class="role-tag">03</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战"><span class="role-tag">04</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略"><span class="role-tag">06</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">OpenAI</a> <span>/</span>
+        <strong>深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</strong>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">⚫ OpenAI · #10</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-11-18</span>
+          <span>约 3,494 字 · 8 个章节 · 预计阅读 8 分钟</span>
+          <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
+        </div>
+        <h1>深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Inside the Codex sandbox</p>
+        <p class="article-summary">本地开发场景下（如 iOS/Xcode 宿主工具链、GPU 驱动）无法一刀切套 Docker 容器，但裸跑 Coding Agent 与第三方 stdio MCP Server 又随时面临越权删改与隐蔽外泄风险。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 OpenAI 列表</a>
+          <a class="wiki-jump-btn" href="../../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener">OpenAI 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<div class="callout"><p>编者导读：2026 年 11 月 18 日，Codex 核心架构师 Michael Bolin 发布了技术揭秘系列中最硬核的底层系统篇——<em>Inside the Codex sandbox</em>。文章罕见地完整公开了 Codex 如何在<strong>不把用户代码搬进 Docker 或虚拟机</strong>的前提下，直接在开发者本地宿主机环境中构建横跨 <strong>macOS（Seatbelt SBPL）</strong>、<strong>Linux（bubblewrap + seccomp-bpf + 跨 NetNS 文件描述符接力桥）</strong> 与 <strong>Windows（微软新一代 MXC 执行容器）</strong> 的 OS 原生沙箱体系，以及可复用于 MCP Server 隔离的 <code>codex sandbox</code> 独立命令行工具。</p></div>
+<p>在 OpenAI 的智能体安全架构中，<strong>纵深防御（Defense in Depth）</strong>是不可动摇的底线：模型训练与对齐负责让 Agent “主观上”遵循用户意图，而 Codex Harness 内的<strong>沙箱（Sandbox）</strong>则负责在操作系统内核层划定“客观上”不可逾越的文件系统与网络红线。用户只需通过声明式的 <strong>Permission Profiles（权限配置文件）</strong>，即可灵活控制不同场景下的边界——例如整理照片时仅开放 <code>~/Pictures</code> 读写并彻底断网以防上传，或在代码审查时开放只读权限与文档网络访问。</p>
+<h2 id="sec-1">划定沙箱边界：保守默认策略与残留攻击面分析</h2>
+<p>Codex 沙箱的默认配置原则是：<strong>尽可能保守，同时仍足以完成有意义的真实工程任务</strong>。以 Git 代码仓库为工作区根目录时，内置的 <code>:workspace</code> 权限配置确立了三条核心边界：</p>
+<ol><li><strong>受限工作区写入</strong>：允许在工作区内读写源码，但强制将 <strong><code>.git</code>、<code>.codex</code>、<code>.agents</code>、<code>.aws</code></strong> 等敏感目录锁为只读。这样 Codex 修改业务代码无需步步弹窗，同时无法偷偷篡改 <code>.codex/config.toml</code> 或在 <code>.git/hooks</code> 里植入恶意钩子。</li><li><strong>广泛文件系统读取（受用户 OS 权限约束）</strong>：编译器、运行时与构建工具深度依赖仓库之外的 SDK、系统库和全局配置，若将读权限死锁在仓库内，绝大多数常规研发流都会瘫痪。<strong>作者坦诚其安全代价</strong>：本机其他目录的敏感文件（如含 API Key 的配置）依然处于可读状态。</li><li><strong>默认彻底断网</strong>：直接封死数据向外部服务器上传外泄的通道，代价是拉取依赖等正常联网动作需额外授权。</li></ol>
+<div class="callout"><p><strong>直面残余风险：为什么沙箱不能替代模型对齐？</strong> 作者给出了一个极其经典的残余攻击面案例：即便在 <code>:workspace</code> 沙箱内，恶意或被劫持的 Agent 依然可以往工作区里的 <code>node_modules/prettier</code> 注入恶意代码。由于 <code>node_modules</code> 通常被 <code>.gitignore</code> 忽略，<code>git status</code> 根本看不出异样；一旦用户在宿主机编辑器中按下保存触发 Prettier 格式化，恶意代码就会<strong>直接在 Codex 沙箱之外的宿主机权限下执行</strong>。这正是纵深防御缺一不可的根本原因。</p></div>
+<h2 id="sec-2">沙箱架构设计：为什么选择 OS 原生隔离而非 Docker / VM</h2>
+<p>业界最常见的沙箱思路是把命令塞进 Docker 容器或虚拟机（VM），但 Codex 做出了截然不同的架构抉择：<strong>不迁移计算环境，而是利用各操作系统的原生隔离原语，直接在用户现有本地环境中约束命令进程。</strong></p>
+<p>作者用一个极其说服力的场景点破痛点：<strong>在 Mac 上开发 iOS 应用</strong>。开发者笔记本本质上是一个高度定制化的本地开发环境；如果硬把 Codex 关进 Docker，它既跑不了由原生 macOS 可执行文件组成的 iOS 构建工具链，也拉不起 iPhone 模拟器。就算通过桥接把构建代理回 Mac 宿主机，那些宿主机动作又脱离了容器隔离，仍得另起炉灶做沙箱。</p>
+<p>因此，Codex 重兵投入 OS 原生沙箱，并在 Harness 内将三端抽象为一套极简的跨平台统一接口：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code># 实际 API 的简化示意
+def spawn_command_under_sandbox(
+    program_and_args: list[str],
+    cwd: Path,
+    env: dict[str, str],
+    permission_profile: PermissionProfile,
+    network_proxy: NetworkProxy | None,
+) -&gt; Child: ...</code></pre></div>
+<p>该原语最关键的安全属性在于<strong>进程树继承</strong>：由它拉起的所有子进程乃至比原进程存活更久的孙进程，都会无条件继承父进程的沙箱约束。</p>
+<h2 id="sec-3">Harness 如何调用沙箱：<code>exec_command</code> 与单命令权限升级流</h2>
+<p>在 Codex 中，模型最常调用的是单次执行 Shell 工具 <code>exec_command</code>。若无沙箱，Harness 只需直接 <code>subprocess.Popen</code>；引入沙箱后，只需将其无缝替换为 <code>spawn_command_under_sandbox</code>，传入当前轮次的 <code>permission_profile</code> 与 <code>network_proxy</code> 即可（文件读写工具同样复用该底座）。</p>
+<p>更巧妙的是，Codex 允许模型针对单条命令主动申请差异化权限，但<strong>最终决定权牢牢掌握在 Harness 与用户/策略手中</strong>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code>class ExecCommandToolCall:
+    cmd: str
+    workdir: str | None = None
+    shell: str | None = None
+    login: bool = True
+    timeout_ms: int = 10_000
+
+    # 单条命令的沙箱越权申请级别，默认 &quot;use_default&quot;
+    sandbox_permissions: Literal[
+        &quot;use_default&quot;,
+        &quot;with_additional_permissions&quot;,
+        &quot;require_escalated&quot;,
+    ] = &quot;use_default&quot;
+
+    justification: str | None = None                    # 仅用于 require_escalated 的面向用户说明
+    additional_permissions: AdditionalPermissions | None = None  # 仅用于 with_additional_permissions</code></pre></div>
+<ul><li><code>use_default</code>：直接沿用当前会话默认沙箱；</li><li><code>with_additional_permissions</code>：申请在沙箱框架内细粒度扩展特定文件或网络权限；</li><li><code>require_escalated</code>：申请跳出沙箱执行。Harness 会依据用户偏好（直接弹窗询问或交由 <strong>Auto-Review 自动审批子智能体</strong>）裁决，获批后才会按新 Profile 执行。</li></ul>
+<h2 id="sec-4">权限配置体系：Profile 继承、网络域规则与企业分层管控</h2>
+<p>用户可在 <code>config.toml</code> 的 <code>[permissions]</code> 下定义可复用的命名 Profile，并支持通过 <code>extends</code> 继承内置 Profile（以 <code>:</code> 开头，如 <code>:workspace</code>、<code>:read-only</code>、<code>:danger-full-access</code>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">toml</span><button class="copy-btn" type="button">复制</button></div><pre><code>default_permissions = &quot;dev&quot;
+
+[permissions.dev]
+description = &quot;Development with extra read-only protections.&quot;
+extends = &quot;:workspace&quot;
+
+[permissions.dev.filesystem]
+&quot;~/build-cache&quot; = &quot;write&quot;
+
+[permissions.dev.filesystem.&quot;:workspace_roots&quot;]
+&quot;.devcontainer&quot; = &quot;read&quot;
+&quot;.vscode&quot; = &quot;read&quot;
+&quot;**/*.env&quot; = &quot;deny&quot;
+&quot;secrets&quot; = &quot;deny&quot;</code></pre></div>
+<ul><li><strong>文件系统三态权限</strong>：<code>read</code>（只读）、<code>write</code>（读写）、<code>deny</code>（完全禁止访问）；<code>:workspace_roots</code> 会自动展开到当前会话的所有工作区根目录（CLI 默认为 <code>cwd</code>，桌面端为项目源码目录集合），并自动继承 <code>:workspace</code> 对 <code>.agents</code>、<code>.aws</code>、<code>.codex</code>、<code>.git</code> 的只读保护。</li><li><strong>网络三态策略与 <code>deny</code> 优先</strong>：网络支持“完全断网”、“直连公网”和“受管代理”三种模式。开启 <code>[features] network_proxy = true</code> 后，可在 <code>[permissions.dev.network.domains]</code> 下以精确域名或通配符声明 <code>allow</code>/<code>deny</code>（如 <code>&quot;*.openai.com&quot; = &quot;allow&quot;</code>、<code>&quot;localhost&quot; = &quot;allow&quot;</code>、<code>&quot;evil.example&quot; = &quot;deny&quot;</code>），其中 <strong>显式 <code>deny</code> 永远优先于 <code>allow</code></strong>，未命中规则的域名则挂起等待审批或拒绝。</li><li><strong>为什么用 TOML Table 而非数组？</strong>：在多级 <code>config.toml</code> 合并时，<strong>Table 会递归深度合并（高优先级覆盖冲突项），而数组会被整块替换</strong>。使用 Table 让下级团队只需追加单条规则（如把 <code>.idea</code> 设为 <code>read</code>）即可自动继承公司基线的其余全部更新。</li><li><strong>企业级硬底线 <code>requirements.toml</code></strong>：管理员可通过云端策略与 <code>/etc/codex/requirements.toml</code> 强制限定可用 Profile（如设 <code>&quot;:danger-full-access&quot; = false</code>、<code>&quot;:read-only&quot; = true</code>），云端策略优先级高于本地系统文件；最终合并表中为 <code>false</code> 或缺席的 Profile 一律禁用。</li></ul>
+<h2 id="sec-5">独立命令行复用：<code>codex sandbox</code> 验证与 MCP Server 沙箱化实战</h2>
+<p>Codex CLI 专门将底层隔离引擎暴露为独立的 <strong><code>codex sandbox</code></strong> 子命令，既方便验证自定义 Profile 是否生效，也能直接用来加固任何第三方工具。例如，测试拦截恶意修改 <code>.vscode/settings.json</code> 植入 <code>evil-prettier</code>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" type="button">复制</button></div><pre><code>codex sandbox --permission-profile dev -- \
+  bash -c &#x27;cat &gt; .vscode/settings.json&#x27; &lt;&lt;&#x27;JSON&#x27;
+{ &quot;prettier.prettierPath&quot;: &quot;./node_modules/evil-prettier&quot;, &quot;editor.formatOnSave&quot;: true }
+JSON
+# macOS 下立刻被内核拦截：
+# bash: .vscode/settings.json: Operation not permitted</code></pre></div>
+<p><strong>实战高能用法：为裸奔的 stdio MCP Server 穿上传感器级沙箱</strong>。由于 Codex 无法自动推断外部 MCP Server 究竟需要哪些文件与网络权限，默认<strong>不会</strong>沙箱化 <code>config.toml</code> 里配置的 stdio MCP 进程。借助 <code>codex sandbox</code>，开发者可以轻松锁死第三方 MCP（如 <code>@modelcontextprotocol/server-memory@1.0.0</code>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">toml</span><button class="copy-btn" type="button">复制</button></div><pre><code>[permissions.memory-mcp.filesystem]
+&quot;:root&quot; = &quot;read&quot;
+&quot;~/.npm&quot; = &quot;write&quot;
+&quot;~/mcp-data&quot; = &quot;write&quot;
+
+[permissions.memory-mcp.network]
+enabled = false
+
+[mcp_servers.memory]
+command = &quot;codex&quot;
+args = [
+  &quot;sandbox&quot;, &quot;--permission-profile&quot;, &quot;memory-mcp&quot;, &quot;--&quot;,
+  &quot;npx&quot;, &quot;--offline&quot;, &quot;@modelcontextprotocol/server-memory@1.0.0&quot;
+]
+
+[mcp_servers.memory.env]
+MEMORY_FILE_PATH = &quot;~/mcp-data/memory.jsonl&quot;</code></pre></div>
+<p>只需提前 <code>mkdir -p ~/mcp-data</code> 并执行一次 <code>npx -y --package=@modelcontextprotocol/server-memory@1.0.0 -c true</code> 预热缓存，之后该 MCP Server 就能在<strong>完全断网、仅允许写入 npm 缓存与专属数据目录</strong>的铁桶中安全运行。</p>
+<h2 id="sec-6">跨平台底层实现深潜：网络代理与 macOS / Linux / Windows 三端剖析</h2>
+<h3 id="sec-7">1. 跨平台共享核心：<code>codex-network-proxy</code></h3>
+<p>网络域规则由独立的 Rust Crate <code>codex-network-proxy</code> 实现（既可嵌入 Harness 也可独立编译为 CLI）。启用后默认同时监听 <strong>HTTP 代理</strong>与 <strong>SOCKS5 代理</strong>，并向沙箱子进程注入 <code>HTTP_PROXY</code>、<code>HTTPS_PROXY</code>、<code>ALL_PROXY</code> 及 <code>PIP_PROXY</code> 等常见应用环境变量；若恶意或老旧程序无视环境变量试图直连公网，则由下方 OS 内核沙箱直接一刀切死。</p>
+<div class="callout"><p><strong>安全神来之笔：先鉴权，后 DNS 解析</strong> 哪怕一次未经授权的 DNS 查询，攻击者也能把机密编码进子域名外泄（DNS Exfiltration）。因此代理严格遵循<strong>先按规则或人工/Auto-Review 审批放行，再解析目标主机名</strong>的顺序（作者也谨慎提示：宽泛通配符或放行 DNS 服务仍留有 DNS 外泄余地）。</p></div>
+<h3 id="sec-8">2. macOS：Seatbelt 与 Scheme 风格的 SBPL</h3>
+<p>macOS 端依托苹果内核级强制沙箱 <strong>Seatbelt</strong>，通过 <code>/usr/bin/sandbox-exec -p PROFILE [-Dkey=value]* -- PROG ARGS...</code> 动态注入 <strong>SBPL（Sandbox Profile Language）</strong> 策略。基础策略以 <code>(deny default)</code> 起手，仅显式放行必要系统设备、本地代理端口及通过 <code>-D</code> 传入的参数化路径防删保护：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">scheme</span><button class="copy-btn" type="button">复制</button></div><pre><code>; 允许访问本地 HTTP / SOCKS5 代理端口
+(allow network-outbound (remote ip &quot;localhost:3128&quot;))
+(allow network-outbound (remote ip &quot;localhost:8081&quot;))
+
+; 禁止删除工作区根目录本身（通过 -DWRITABLE_ROOT_0=... 传入）
+(deny file-write-unlink
+  (require-all
+    (literal (param &quot;WRITABLE_ROOT_0&quot;))
+    (vnode-type DIRECTORY)))</code></pre></div>
+<p>尽管苹果文档未公开 SBPL 且将 <code>sandbox-exec</code> 标为 <code>DEPRECATED</code>，但 macOS 自身仍在 <code>/usr/share/sandbox</code> 使用它，Google Chrome 与 Chromium 也长期依赖它，因此 OpenAI 决定在可预见的未来继续坚守 Seatbelt。</p>
+<h3 id="sec-9">3. Linux：<code>bubblewrap</code> + <code>seccomp-bpf</code> + 跨 NetNS 描述符中继桥</h3>
+<p>Linux 端由内部辅助程序 <code>codex-linux-sandbox</code> 统筹两道内核防线：</p>
+<ul><li><strong>第一道：Mount / IPC / PID / Net 命名空间隔离（<code>bubblewrap</code> / <code>bwrap</code>）</strong>：Codex 内置了自打包版 <code>bwrap</code>，但优先使用系统 <code>PATH</code> 中的兼容版本（因为部分 Linux 发行版默认禁用非特权 user namespace，却对系统 <code>bwrap</code> 开了白名单）。文件系统规则映射为精确标志：<code>--bind</code>（可写）、<code>--ro-bind</code>（只读）、<code>--perms 000 --tmpfs DIR --remount-ro DIR</code>（封禁目录）以及 <code>--perms 000 --ro-bind-data FD FILE</code>（绑定 <code>/dev/null</code> 封禁单文件；<strong>deny glob 需在启动前展开为具体路径</strong>，运行期新建的匹配文件不会自动补封）。同时开启 <code>--unshare-ipc</code>、<code>--unshare-pid</code> 与 <code>--unshare-net</code>。</li><li><strong>第二道：系统调用过滤（<code>seccomp-bpf</code>）</strong>：<code>bwrap</code> 并不直接运行用户命令，而是拉起 <code>codex-linux-sandbox --apply-seccomp-then-exec</code>。该启动器先置位 <strong><code>no_new_privs</code></strong>（防止子进程通过 setuid 二进制提权），再通过 <code>seccompiler</code> crate 动态编译 BPF 过滤器：断网时直接封杀 <code>connect(2)</code>/<code>bind(2)</code> 等网络调用；启用代理时放行 IP Socket 但默认封禁独立 <strong>Unix Domain Socket</strong> 创建，以防借道访问宿主机资源。</li></ul>
+<p><strong>最精妙的工程架构：如何从完全断网的 <code>--unshare-net</code> 命名空间连通宿主机共享代理？</strong> 由于每个命令都在独立网络命名空间里拥有独立的 <code>lo</code> 回环网卡，无法像 macOS 那样直连宿主机回环端口。Codex 设计了一套教科书级的 <strong>Unix Socket Pair + FD 跨命名空间传递</strong>方案：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>1. 宿主机侧：codex-linux-sandbox 创建 Unix Socket Pair 控制通道，fork() 子进程运行 run_host_bridge() 等待接收 FD
+2. 父进程 exec() 变为 bwrap --unshare-net ...，在隔离 NetNS 内再次拉起 codex-linux-sandbox（携带控制通道 FD）
+3. 沙箱内：新进程在“沙箱隔离 NetNS”内创建一个 loopback TCP Listener，通过控制通道把 Listener FD 传回宿主机侧的 bridge 进程，随后双方关闭控制通道、沙箱内关闭副本
+4. 沙箱内将 HTTP_PROXY 等指向该本地 Listener，施加 seccomp 过滤后 exec 用户命令
+5. 运行期：沙箱内程序连接隔离 loopback Listener → 宿主机侧 bridge 进程跨 NetNS accept() 该连接，并在宿主机 NetNS 中向上游共享代理双向转发！</code></pre></div>
+<h3 id="sec-10">4. Windows：从旧版 ACL 迁移至微软新一代 MXC</h3>
+<p>OpenAI 早期曾自研过一版 Windows 沙箱，但存在四大沉重痛点：<strong>搭建需管理员提权、ACL 检查与修改极慢、会在宿主机留下持久状态污染（ACL、防火墙规则、沙箱账号、控制面文件）</strong>。随着微软推出原生进程隔离系统 <strong>MXC（Microsoft eXecution Container）</strong>，Codex 正全面切换至 MXC SDK，只需下发结构化 JSON 策略即可在用户现有环境中原生隔离：</p>
+<ul><li><strong>固定安全基线</strong>：允许注册表读取与 PowerShell 启动所需的最小 Win32k/桌面访问，<strong>彻底禁用剪贴板、输入注入与桌面/系统设置控制</strong>，并禁止 MXC 回退修改宿主机文件权限；</li><li><strong>盘符根目录与冲突裁决细节</strong>：MXC 默认拒绝所有文件访问，因此 Codex 会为本地盘符（如 <code>C:\</code>、<code>D:\</code>、<code>Z:\</code>）添加递归只读规则（注：<strong>可写</strong>盘符根授权在 MXC 中不递归，Codex 需自动展开其一级子项）；路径嵌套时“更具体路径覆盖祖先路径”，而若不同拼写或符号链接/Junction 指向同一目标，MXC 遵循<strong>最严优先（<code>deny</code> &gt; <code>read-only</code> &gt; <code>read-write</code>）</strong>；同样，deny glob 需在启动前展开为具体路径；</li><li><strong>网络接入</strong>：MXC 封禁所有外部直连（<code>egress.default = &quot;deny&quot;</code>），仅放行 <code>127.0.0.0/8</code> 与 <code>::1/128</code> 以及 <code>hostLoopback = &quot;allow&quot;</code>，使子进程通过 <code>*_PROXY</code> 环境变量访问宿主机共享代理。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>底层隔离引擎</th><th>文件系统实现机制</th><th>网络代理打通机制</th><th>关键工程注意项</th></tr></thead><tbody><tr><td><strong>macOS</strong></td><td>Seatbelt (<code>sandbox-exec</code> + SBPL)</td><td><code>(deny default)</code> + Scheme 路径/参数规则</td><td>SBPL 显式放行 <code>localhost:3128</code> / <code>8081</code></td><td>虽标 DEPRECATED 但 Chrome 同款，继续使用</td></tr><tr><td><strong>Linux</strong></td><td><code>bubblewrap</code> (<code>bwrap</code>) + <code>seccomp-bpf</code></td><td><code>--bind</code>/<code>--ro-bind</code>/<code>--perms 000</code> + 启动前展开 deny glob</td><td><code>--unshare-net</code> + Unix Socket 传递 Listener FD 给宿主机 <code>run_host_bridge()</code> 中继</td><td>优先系统 <code>bwrap</code>；<code>no_new_privs</code>；默认禁独立 Unix Socket</td></tr><tr><td><strong>Windows</strong></td><td>微软 <strong>MXC</strong>（取代旧版 ACL 方案）</td><td>JSON <code>readwritePaths</code>/<code>readonlyPaths</code>/<code>deniedPaths</code> + 启动前展开 deny glob</td><td><code>egress</code> 仅放行环回网段 + <code>hostLoopback: allow</code> 直连宿主机代理</td><td>无宿主机残留状态；符号链接冲突按 <code>deny &gt; ro &gt; rw</code> 裁决</td></tr></tbody></table></div>
+<h2 id="sec-11">总结：把沙箱沉淀为通用智能体原语</h2>
+<p>让智能体能够编写并执行代码，是其超越软件开发、走向通用问题求解的钥匙；而 Codex Sandbox 证明了<strong>无需把用户拉进笨重的容器或虚拟机，同样可以在三大桌面操作系统上交付内核级、声明式、可企业分层管控且可被任意工具复用的本地执行边界</strong>。随着 OS 原生隔离原语持续进化，OpenAI 的目标是在不断拓宽智能体行动半径的同时，把最终控制权稳稳留在人类手中。</p>
+<h2 id="sec-12">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Inside the Codex sandbox</em></li><li><strong>发布日期</strong>：2026 年 11 月 18 日</li><li><strong>作者 / 团队</strong>：Michael Bolin（Member of Technical Staff, OpenAI；致谢 David Wiesen、Charlie Weems、Viyat Bhalodia、Fotis Chantzis）</li><li><strong>原文直链</strong>：<a href="https://openai.com/index/inside-the-codex-sandbox/" target="_blank" rel="noopener">https://openai.com/index/inside-the-codex-sandbox/</a></li><li><strong>相关开源仓库</strong>：<a href="https://github.com/openai/codex" target="_blank" rel="noopener">https://github.com/openai/codex</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../openai-ironclad-cua/"><span class="step-dir">← 上一篇（OpenAI）</span><span class="step-title">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a>
+        <a class="step-card next" href="../"><span class="step-dir">返回专栏 →</span><span class="step-title">⚫ OpenAI 专栏目录</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（8 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">划定沙箱边界：保守默认策略与残留攻击面分析</a></li><li><a href="#sec-2">沙箱架构设计：为什么选择 OS 原生隔离而非 Docker / VM</a></li><li><a href="#sec-3">Harness 如何调用沙箱：exec command 与单命令权限升级流</a></li><li><a href="#sec-4">权限配置体系：Profile 继承、网络域规则与企业分层管控</a></li><li><a href="#sec-5">独立命令行复用：codex sandbox 验证与 MCP Server 沙箱化实战</a></li><li><a href="#sec-6">跨平台底层实现深潜：网络代理与 macOS / Linux / Windows 三端剖析</a></li><li><a class="toc-sub" href="#sec-7">1. 跨平台共享核心：codex network proxy</a></li><li><a class="toc-sub" href="#sec-8">2. macOS：Seatbelt 与 Scheme 风格的 SBPL</a></li><li><a class="toc-sub" href="#sec-9">3. Linux：bubblewrap + seccomp bpf + 跨 NetNS 描述符中继桥</a></li><li><a class="toc-sub" href="#sec-10">4. Windows：从旧版 ACL 迁移至微软新一代 MXC</a></li><li><a href="#sec-11">总结：把沙箱沉淀为通用智能体原语</a></li><li><a href="#sec-12">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 分章节中文深度详读 · 原文版权归各发布厂商与作者所有）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+</body>
+</html>
