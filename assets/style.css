@@ -144,14 +144,91 @@ a.wiki-link:hover {
 .nav-tree { list-style: none; margin: 0; padding: 0; }
 .nav-tree li { margin: 0.12rem 0; }
 .nav-tree a {
-  display: block; padding: 0.34rem 0.55rem; border-radius: 7px;
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.34rem 0.55rem; border-radius: 7px;
   font-size: 0.84rem; line-height: 1.4; color: var(--text-secondary);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .nav-tree a:hover { background: var(--bg-subtle); color: var(--text); text-decoration: none; }
 .nav-tree a.active {
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
 }
+.nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nav-top { margin-bottom: 0.85rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border); }
+.nav-section-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 0.5rem 0.45rem;
+}
+
+/* Topic-First Collapsible Accordion */
+.topic-accordion { margin-bottom: 0.45rem; border-radius: 9px; }
+.topic-summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+  padding: 0.44rem 0.55rem; border-radius: 8px;
+  font-size: 0.85rem; font-weight: 650; color: var(--text);
+  user-select: none;
+}
+.topic-summary::-webkit-details-marker { display: none; }
+.topic-summary:hover { background: var(--bg-subtle); }
+.topic-summary-left { display: flex; align-items: center; gap: 0.42rem; min-width: 0; }
+.topic-summary-left::before {
+  content: "▸"; font-size: 0.72rem; color: var(--text-muted); transition: transform 0.15s ease;
+}
+.topic-accordion[open] > .topic-summary .topic-summary-left::before { transform: rotate(90deg); }
+.topic-icon { font-size: 0.9rem; flex-shrink: 0; }
+.topic-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topic-count {
+  font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+  background: var(--bg-subtle); border: 1px solid var(--border);
+  padding: 0.04rem 0.4rem; border-radius: 999px; flex-shrink: 0;
+}
+.topic-items { margin: 0.2rem 0 0.45rem 0.45rem; padding-left: 0.45rem; border-left: 1px solid var(--border); }
+.topic-items a.is-flagship { font-weight: 600; color: var(--text); }
+.role-tag {
+  font-size: 0.67rem; font-weight: 600; padding: 0.06rem 0.34rem; border-radius: 4px;
+  background: var(--bg-code); color: var(--text-muted); flex-shrink: 0; line-height: 1.3;
+}
+.role-tag.role-main {
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+}
+
+/* Topic Portal Cards on Home */
+.topic-portal-grid { display: grid; gap: 1.15rem; margin-bottom: 1.75rem; }
+.topic-portal-card {
+  border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem 1.5rem;
+  background: var(--bg-elevated); transition: border-color 0.15s, box-shadow 0.15s;
+}
+.topic-portal-card:hover { border-color: var(--accent-border); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+.topic-portal-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.topic-portal-title { font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+.topic-portal-desc { font-size: 0.94rem; color: var(--text-secondary); margin: 0 0 1rem; line-height: 1.65; }
+.companion-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding-top: 0.85rem; border-top: 1px solid var(--border); }
+.companion-chips-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-right: 0.2rem; }
+.companion-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.79rem; padding: 0.24rem 0.62rem; border-radius: 999px;
+  background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
+}
+.companion-chip:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.all-docs-drawer { border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1.15rem; background: var(--bg-subtle); }
+.all-docs-drawer > summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.all-docs-drawer > summary::-webkit-details-marker { display: none; }
+.all-docs-drawer[open] > summary { margin-bottom: 1rem; color: var(--text); }
+
+/* Wikipedia-style Inline Hover Preview Popover */
+.wiki-hover-card {
+  position: fixed; z-index: 950; width: min(340px, calc(100vw - 24px));
+  padding: 0.85rem 1rem; border-radius: 12px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  pointer-events: none; opacity: 0; transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.wiki-hover-card.visible { opacity: 1; transform: translateY(0); }
+.wiki-hover-meta { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem; }
+.wiki-hover-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 0 0 0.3rem; line-height: 1.35; }
+.wiki-hover-summary { font-size: 0.8rem; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.wiki-hover-hint { font-size: 0.72rem; color: var(--accent); margin: 0.45rem 0 0; font-weight: 600; }
 
 /* Right On-Page TOC */
 .toc-sidebar {

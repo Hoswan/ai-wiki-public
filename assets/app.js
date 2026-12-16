@@ -128,7 +128,7 @@ function renderHits(raw) {
   if (!resultsEl || !searchIndex) return;
   const q = raw.trim().toLowerCase();
   if (!q) {
-    resultsEl.innerHTML = '<p class="search-hint">输入关键词即时检索全部词条、别名与摘要（如：RSI、Meta-Harness、MemRL、上下文坍缩、GEPA）。</p>';
+    resultsEl.innerHTML = '<p class="search-hint">输入关键词即时检索全部词条、别名与摘要（如：Skydive、WebRTC、白盒探针、RSI、Meta-Harness、GEPA）。</p>';
     return;
   }
   const terms = q.split(/\s+/).filter(Boolean);
@@ -178,3 +178,47 @@ window.addEventListener('keydown', e => {
     closeDrawer();
   }
 });
+
+// 8. Wikipedia-style inline hover preview card for internal wiki links
+const hoverCard = document.createElement('div');
+hoverCard.className = 'wiki-hover-card';
+hoverCard.setAttribute('role', 'tooltip');
+document.body.appendChild(hoverCard);
+
+let hideTimer = null;
+function showPreview(link) {
+  const title = link.dataset.previewTitle;
+  const summary = link.dataset.previewSummary;
+  const cat = link.dataset.previewCat || '词条';
+  if (!title || !summary) return;
+  clearTimeout(hideTimer);
+  hoverCard.innerHTML = `
+    <div class="wiki-hover-meta"><span class="badge">${cat}</span></div>
+    <p class="wiki-hover-title"></p>
+    <p class="wiki-hover-summary"></p>
+    <p class="wiki-hover-hint">点击直达配套精读 →</p>
+  `;
+  hoverCard.querySelector('.wiki-hover-title').textContent = title;
+  hoverCard.querySelector('.wiki-hover-summary').textContent = summary;
+  const rect = link.getBoundingClientRect();
+  hoverCard.classList.add('visible');
+  const cardW = hoverCard.offsetWidth || 320;
+  const cardH = hoverCard.offsetHeight || 130;
+  let left = rect.left;
+  if (left + cardW > window.innerWidth - 12) left = window.innerWidth - cardW - 12;
+  if (left < 12) left = 12;
+  let top = rect.bottom + 8;
+  if (top + cardH > window.innerHeight - 12) top = Math.max(12, rect.top - cardH - 8);
+  hoverCard.style.left = `${left}px`;
+  hoverCard.style.top = `${top}px`;
+}
+function hidePreview() {
+  hideTimer = setTimeout(() => hoverCard.classList.remove('visible'), 90);
+}
+document.querySelectorAll('a.wiki-link[data-preview-title]').forEach(link => {
+  link.addEventListener('mouseenter', () => showPreview(link));
+  link.addEventListener('mouseleave', hidePreview);
+  link.addEventListener('focus', () => showPreview(link));
+  link.addEventListener('blur', hidePreview);
+});
+window.addEventListener('scroll', () => hoverCard.classList.remove('visible'), { passive: true });
