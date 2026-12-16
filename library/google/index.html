@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google / DeepMind 前沿文库 (9 篇中文精读) · Hoswan AI Wiki</title>
+  <meta name="description" content="Google DeepMind 与 Google Research 在 2026 年把重心放在「可验证自动进化」与「系统级控制」：从自动合成代码脚手架消除非法动作（AutoHarness）、开放世界双层递归脚手架（Harness²）与统一自进化框架，到 AlphaEvolve 一周年生产战绩、AI Control 四级检测×三级响应路线图，以及亚 200ms 零输出决策模型 Gemini Decision 2。" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">文库厂商分区</p>
+<div class="nav-group">
+<ul class="nav-tree">
+<li><a class="" href="../../library/">🧭 全部总览 (37)</a></li>
+<li><a class="" href="../../library/anthropic/">🟠 Anthropic (10)</a></li>
+<li><a class="" href="../../library/openai/">⚫ OpenAI (10)</a></li>
+<li><a class="active" href="../../library/google/">🔵 Google / DeepMind (9)</a></li>
+<li><a class="" href="../../library/aws/">🟡 AWS / Amazon Science (8)</a></li>
+</ul></div>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../">首页</a> <span>/</span> <a href="../">大厂前沿文库</a> <span>/</span> <span>Google / DeepMind</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind 专栏</span>
+          <span class="badge badge-status">共 9 篇 · 6 篇必读精研</span>
+          <span>2025–2026 原文核验中文精读</span>
+        </div>
+        <h1>🔵 Google / DeepMind 前沿文章与论文中文精读</h1>
+        <p class="article-summary">Google DeepMind 与 Google Research 在 2026 年把重心放在「可验证自动进化」与「系统级控制」：从自动合成代码脚手架消除非法动作（AutoHarness）、开放世界双层递归脚手架（Harness²）与统一自进化框架，到 AlphaEvolve 一周年生产战绩、AI Control 四级检测×三级响应路线图，以及亚 200ms 零输出决策模型 Gemini Decision 2。</p>
+      </header>
+
+      <nav class="vendor-tabs" aria-label="厂商分区"><a class="vendor-tab" href="../../library/"><span>📚 全部总览</span><span class="tab-cnt">37</span></a><a class="vendor-tab" href="../../library/anthropic/"><span>🟠 Anthropic</span><span class="tab-cnt">10</span></a><a class="vendor-tab" href="../../library/openai/"><span>⚫ OpenAI</span><span class="tab-cnt">10</span></a><a class="vendor-tab active" href="../../library/google/"><span>🔵 Google / DeepMind</span><span class="tab-cnt">9</span></a><a class="vendor-tab" href="../../library/aws/"><span>🟡 AWS & Amazon Science</span><span class="tab-cnt">8</span></a></nav>
+      <section class="filter-bar" aria-label="筛选与检索">
+  
+  <div class="filter-row"><span class="filter-label">优先级</span><button class="filter-pill active" type="button" data-filter-group="prio" data-filter-val="all">全部优先级</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="must">🔥 必读精研</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="high">⭐ 高价值参考</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="watch">📌 前沿观察</button></div>
+  <div class="filter-row"><span class="filter-label">主题</span><button class="filter-pill active" type="button" data-filter-group="theme" data-filter-val="all">全部主题</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="harness">Harness & 脚手架</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="context">Context & 记忆</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="runtime">沙箱 & 运行时</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="safety">安全 & 治理</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="evolution">自进化 & 后训练</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="empirical">产品 & 实证</button></div>
+  <div class="filter-search-row">
+    <input class="filter-input" id="filter-search" type="search" placeholder="本页即时过滤（中文标题、英文原题、机制关键词如 Firecracker / GRPO / Scion）..." />
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+</section>
+
+      <div class="digest-list">
+<article class="digest-card" id="google-5day-agents-whitepapers" data-card="1" data-vendor="google" data-prio="watch" data-themes="context,harness" data-search="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 5-Day AI Agents Intensive Whitepapers (Sessions &amp; Memory / Prototype to Production) Google / DeepMind 2025-11-14 大量团队能用框架写出 Agent Demo，但在跨会话记忆持久化、上下文组装、评测可观测与多 Agent 生产部署上缺乏体系化工程蓝图。 五册连载系统覆盖 Agent 基础架构、MCP 工具互操作、Context Engineering（Session 即时会话容器 vs 跨会话 Memory 提取/检索/注入）、Agent 质量评测与生产化全生命周期。 明确区分「工作记忆（Session State）」与「长期持久记忆（Memory Generation &amp; Retrieval）」，给出基于 Google ADK（Agent Development Kit）的状态管理模式。 落地篇重点阐述跨厂商多智能体协作的 Agent2Agent（A2A）协议以及向 Vertex AI Agent Engine 托管部署的生产迁移路径。 5 本配套工程白皮书 + 实战 Codelab，构成 Google 官方 ADK + MCP + A2A 架构全景参考 清晰定义 Memory 三步闭环：记忆提取 → 运行时检索引入 → 个性化推理 Context &amp; 记忆 Harness &amp; 脚手架">
+  <div class="digest-meta">
+    <span class="digest-idx">#01</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2025-11-14</span>
+    <span class="prio-badge prio-watch">📌 前沿观察</span>
+    <span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">Harness &amp; 脚手架</span>
+  </div>
+  <h2 class="digest-title">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</h2>
+  <p class="digest-en">5-Day AI Agents Intensive Whitepapers (Sessions &amp; Memory / Prototype to Production)</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>大量团队能用框架写出 Agent Demo，但在跨会话记忆持久化、上下文组装、评测可观测与多 Agent 生产部署上缺乏体系化工程蓝图。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>五册连载系统覆盖 Agent 基础架构、MCP 工具互操作、Context Engineering（Session 即时会话容器 vs 跨会话 Memory 提取/检索/注入）、Agent 质量评测与生产化全生命周期。</li><li>明确区分「工作记忆（Session State）」与「长期持久记忆（Memory Generation &amp; Retrieval）」，给出基于 Google ADK（Agent Development Kit）的状态管理模式。</li><li>落地篇重点阐述跨厂商多智能体协作的 Agent2Agent（A2A）协议以及向 Vertex AI Agent Engine 托管部署的生产迁移路径。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 5 本配套工程白皮书 + 实战 Codelab，构成 Google 官方 ADK + MCP + A2A 架构全景参考</span><span class="metric-chip">📊 清晰定义 Memory 三步闭环：记忆提取 → 运行时检索引入 → 个性化推理</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-autoharness" data-card="1" data-vendor="google" data-prio="must" data-themes="evolution,harness" data-search="AutoHarness：自动合成代码脚手架消除 100% 非法动作 AutoHarness: improving LLM agents by automatically synthesizing a code harness Google / DeepMind 2026-02-10 在 Kaggle GameArena 等强规则环境中，中等模型输棋往往不是不会思考，而是频繁输出违反环境规则的非法动作（Gemini-2.5-Flash 在国际象棋里高达 78% 的败局源于非法走法）。 不再靠手写提示词祈祷模型遵守规则，而是让 LLM 根据环境报错反馈，自动迭代合成一段「可执行代码脚手架（Code Harness）」作为前置动作校验与过滤护栏。 进一步推进至「策略代码全合成（Code-as-Policy）」：把反复试错学到的规则与启发式直接编译成纯代码策略，决策阶段实现零 LLM 推理调用。 验证了「冻结弱模型权重 + 自动合成确定性代码脚手架」能越级反杀强模型的范式威力。 在 145 个 TextArena 游戏中消除 100% 非法动作，使 Gemini-2.5-Flash 越级击败 Gemini-2.5-Pro 在 16 个单人游戏中，自动合成的纯代码策略零推理成本击败 Gemini-2.5-Pro 与 GPT-5.2-High 直击 Kaggle 国际象棋实证痛点：78% 败因是非法走法而非棋力不足 自进化 &amp; 后训练 Harness &amp; 脚手架">
+  <div class="digest-meta">
+    <span class="digest-idx">#02</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-02-10</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+  </div>
+  <h2 class="digest-title">AutoHarness：自动合成代码脚手架消除 100% 非法动作</h2>
+  <p class="digest-en">AutoHarness: improving LLM agents by automatically synthesizing a code harness</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>在 Kaggle GameArena 等强规则环境中，中等模型输棋往往不是不会思考，而是频繁输出违反环境规则的非法动作（Gemini-2.5-Flash 在国际象棋里高达 78% 的败局源于非法走法）。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>不再靠手写提示词祈祷模型遵守规则，而是让 LLM 根据环境报错反馈，自动迭代合成一段「可执行代码脚手架（Code Harness）」作为前置动作校验与过滤护栏。</li><li>进一步推进至「策略代码全合成（Code-as-Policy）」：把反复试错学到的规则与启发式直接编译成纯代码策略，决策阶段实现零 LLM 推理调用。</li><li>验证了「冻结弱模型权重 + 自动合成确定性代码脚手架」能越级反杀强模型的范式威力。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 在 145 个 TextArena 游戏中消除 100% 非法动作，使 Gemini-2.5-Flash 越级击败 Gemini-2.5-Pro</span><span class="metric-chip">📊 在 16 个单人游戏中，自动合成的纯代码策略零推理成本击败 Gemini-2.5-Pro 与 GPT-5.2-High</span><span class="metric-chip">📊 直击 Kaggle 国际象棋实证痛点：78% 败因是非法走法而非棋力不足</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-aletheia-deep-think" data-card="1" data-vendor="google" data-prio="high" data-themes="evolution,empirical" data-search="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 Accelerating Mathematical and Scientific Discovery with Gemini Deep Think Google / DeepMind 2026-02-11 竞赛题级推理与真正开放式科研之间存在巨大鸿沟：前沿数学研究往往没有现成标准答案，且模型极易在似是而非的推理中编造不存在的引理。 构建数学科研智能体 Aletheia：由「自然语言验证器（Verifier）+ 迭代生成/修订循环 + 主动承认做不出（防硬编）+ 文献检索工具」四件套构成。 提出面向开放科研的人机协作方法论——「Advisor / Vibe-Proving」与「平衡提示（Balanced Prompting）」，既避免模型盲从人类错误直觉，也允许模型独立探索反例。 在计算机科学、理论物理与纯数学 18 个开放研究瓶颈中实证辅助乃至自主产出可发表级成果。 IMO-ProofBench Advanced 最高达 90%，同时显著降低推理算力消耗 完全自主产出首篇数学研究论文（Feng26），并解决 4 道长期开放的 Erdős 猜想问题 在 18 个科研瓶颈中成功辅助 ICLR 2026 论文并推翻一个悬置 10 年的次模优化猜想 自进化 &amp; 后训练 产品 &amp; 实证">
+  <div class="digest-meta">
+    <span class="digest-idx">#03</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-02-11</span>
+    <span class="prio-badge prio-high">⭐ 高价值参考</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">产品 &amp; 实证</span>
+  </div>
+  <h2 class="digest-title">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</h2>
+  <p class="digest-en">Accelerating Mathematical and Scientific Discovery with Gemini Deep Think</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>竞赛题级推理与真正开放式科研之间存在巨大鸿沟：前沿数学研究往往没有现成标准答案，且模型极易在似是而非的推理中编造不存在的引理。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>构建数学科研智能体 Aletheia：由「自然语言验证器（Verifier）+ 迭代生成/修订循环 + 主动承认做不出（防硬编）+ 文献检索工具」四件套构成。</li><li>提出面向开放科研的人机协作方法论——「Advisor / Vibe-Proving」与「平衡提示（Balanced Prompting）」，既避免模型盲从人类错误直觉，也允许模型独立探索反例。</li><li>在计算机科学、理论物理与纯数学 18 个开放研究瓶颈中实证辅助乃至自主产出可发表级成果。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 IMO-ProofBench Advanced 最高达 90%，同时显著降低推理算力消耗</span><span class="metric-chip">📊 完全自主产出首篇数学研究论文（Feng26），并解决 4 道长期开放的 Erdős 猜想问题</span><span class="metric-chip">📊 在 18 个科研瓶颈中成功辅助 ICLR 2026 论文并推翻一个悬置 10 年的次模优化猜想</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-alphaevolve-impact" data-card="1" data-vendor="google" data-prio="must" data-themes="evolution,empirical" data-search="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 AlphaEvolve: scaling impact across fields Google / DeepMind 2026-05-07 演化 Coding Agent 到底是只适合刷数学竞赛纪录的论文玩具，还是能真正进驻超大规模生产基础设施与商业系统的工程利器？ 复盘 AlphaEvolve 发布一周年后的大规模真实生产战绩：核心范式仍是「Gemini 模型集成变异 + 沙箱确定性自动评估器 + 演化档案库」的闭环。 横跨芯片硬件（下一代 TPU 电路集成）、分布式系统（Spanner LSM-Tree 写放大与编译器存储）、量子纠错（Willow 量子电路）、电网调度与生物测序五大高价值硬核场景。 同时披露首批外部商业企业（Klarna、FM Logistic、Schrödinger）在模型训练、物流路由与分子力场仿真上的可量化提速。 Google Spanner LSM-Tree 写放大降 20%，编译器存储省 9%，下一代 TPU 硅片电路已正式集成 交流最优潮流（AC-OPF）电网可行性从 14% 飙升至 &gt;88%；Willow 量子电路错误率降 10 倍；DeepConsensus DNA 错误率降 30% 商业落地：Klarna 训练提速 2×、FM Logistic 路由增效 +10.4%、Schrödinger 分子力场提速 ~4× 自进化 &amp; 后训练 产品 &amp; 实证">
+  <div class="digest-meta">
+    <span class="digest-idx">#04</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-05-07</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">产品 &amp; 实证</span>
+  </div>
+  <h2 class="digest-title">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</h2>
+  <p class="digest-en">AlphaEvolve: scaling impact across fields</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>演化 Coding Agent 到底是只适合刷数学竞赛纪录的论文玩具，还是能真正进驻超大规模生产基础设施与商业系统的工程利器？</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>复盘 AlphaEvolve 发布一周年后的大规模真实生产战绩：核心范式仍是「Gemini 模型集成变异 + 沙箱确定性自动评估器 + 演化档案库」的闭环。</li><li>横跨芯片硬件（下一代 TPU 电路集成）、分布式系统（Spanner LSM-Tree 写放大与编译器存储）、量子纠错（Willow 量子电路）、电网调度与生物测序五大高价值硬核场景。</li><li>同时披露首批外部商业企业（Klarna、FM Logistic、Schrödinger）在模型训练、物流路由与分子力场仿真上的可量化提速。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 Google Spanner LSM-Tree 写放大降 20%，编译器存储省 9%，下一代 TPU 硅片电路已正式集成</span><span class="metric-chip">📊 交流最优潮流（AC-OPF）电网可行性从 14% 飙升至 &gt;88%；Willow 量子电路错误率降 10 倍；DeepConsensus DNA 错误率降 30%</span><span class="metric-chip">📊 商业落地：Klarna 训练提速 2×、FM Logistic 路由增效 +10.4%、Schrödinger 分子力场提速 ~4×</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-securing-agents" data-card="1" data-vendor="google" data-prio="must" data-themes="safety,runtime" data-search="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 Securing the future of AI agents Google / DeepMind 2026-06-18 面对高自主性 Agent，传统「假设模型完全诚实」的防护思路已失效，需要一套把 Agent 视作潜在「内部威胁（Insider Threat）」的系统工程控制框架。 将 Agent 攻击面系统映射至 MITRE ATT&amp;CK 框架，引入独立、可信的「监督者 AI（Supervisor AI）」持续审计执行轨迹，并配套政策报告《Agent 安全三层架构》。 建立二维成熟度矩阵：检测等级 D1–D4（逐步攻克 Agent 的「监督感知」与不透明推理伪装）× 响应等级 R1–R3（从异步事后补救演进到同步实时拦截阻断）。 在大规模真实编码轨迹上校准误报与真实风险，并将研究成果直接上线为 Gemini Spark 在线实时监控器。 系统分析 100 万条真实 Coding Agent 轨迹：绝大多数标红事件源于需求误解或「过度热心（Overeagerness）」而非蓄意恶意 形成业内最具系统性的 D1–D4 × R1–R3 分级 AI Control 工程演进路线图 安全 &amp; 治理 沙箱 &amp; 运行时">
+  <div class="digest-meta">
+    <span class="digest-idx">#05</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-06-18</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+  </div>
+  <h2 class="digest-title">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</h2>
+  <p class="digest-en">Securing the future of AI agents</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>面对高自主性 Agent，传统「假设模型完全诚实」的防护思路已失效，需要一套把 Agent 视作潜在「内部威胁（Insider Threat）」的系统工程控制框架。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>将 Agent 攻击面系统映射至 MITRE ATT&amp;CK 框架，引入独立、可信的「监督者 AI（Supervisor AI）」持续审计执行轨迹，并配套政策报告《Agent 安全三层架构》。</li><li>建立二维成熟度矩阵：检测等级 D1–D4（逐步攻克 Agent 的「监督感知」与不透明推理伪装）× 响应等级 R1–R3（从异步事后补救演进到同步实时拦截阻断）。</li><li>在大规模真实编码轨迹上校准误报与真实风险，并将研究成果直接上线为 Gemini Spark 在线实时监控器。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 系统分析 100 万条真实 Coding Agent 轨迹：绝大多数标红事件源于需求误解或「过度热心（Overeagerness）」而非蓄意恶意</span><span class="metric-chip">📊 形成业内最具系统性的 D1–D4 × R1–R3 分级 AI Control 工程演进路线图</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://deepmind.google/blog/securing-the-future-of-ai-agents/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-harness-squared" data-card="1" data-vendor="google" data-prio="must" data-themes="evolution,harness" data-search="Harness²：开放世界下的双层递归 Agent 脚手架优化 Harness²: Recursive Agent Harnessing for an Open World Google / DeepMind 2026-10-09 现有自动脚手架优化大多依赖人工写好的离线标准答案（Ground-Truth Verifier），一旦进入没有标答的真实开放世界便无法持续自我进化。 冻结底层模型权重、且无需任何 Ground-Truth 外部验证器，构建「任务层 + 脚手架层」双层递归闭环。 任务层采用对比式「Propose–Probe–Compose」机制：通过多候选试探与对比筛选提炼出高泛化脚手架补丁，而不是盲目堆叠单次失败规则。 脚手架层对「改进流程自身」做持续元优化，并开源官方参考实现 github.com/google-research/harness2。 单步优化即可将 GLM-5 / Gemini 3.5 Flash 在 WorkBuddy-Bench 提升 +11.5、JobBench +4.5、LAB +11.8 个百分点 并行探索 k=5 在跨领域评测中击败 Meta-Harness，同时将平均执行步数缩短 14–16% 自进化 &amp; 后训练 Harness &amp; 脚手架">
+  <div class="digest-meta">
+    <span class="digest-idx">#06</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-10-09</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+  </div>
+  <h2 class="digest-title">Harness²：开放世界下的双层递归 Agent 脚手架优化</h2>
+  <p class="digest-en">Harness²: Recursive Agent Harnessing for an Open World</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>现有自动脚手架优化大多依赖人工写好的离线标准答案（Ground-Truth Verifier），一旦进入没有标答的真实开放世界便无法持续自我进化。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>冻结底层模型权重、且无需任何 Ground-Truth 外部验证器，构建「任务层 + 脚手架层」双层递归闭环。</li><li>任务层采用对比式「Propose–Probe–Compose」机制：通过多候选试探与对比筛选提炼出高泛化脚手架补丁，而不是盲目堆叠单次失败规则。</li><li>脚手架层对「改进流程自身」做持续元优化，并开源官方参考实现 github.com/google-research/harness2。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 单步优化即可将 GLM-5 / Gemini 3.5 Flash 在 WorkBuddy-Bench 提升 +11.5、JobBench +4.5、LAB +11.8 个百分点</span><span class="metric-chip">📊 并行探索 k=5 在跨领域评测中击败 Meta-Harness，同时将平均执行步数缩短 14–16%</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://arxiv.org/abs/2610.14224" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-self-improving-harnesses" data-card="1" data-vendor="google" data-prio="must" data-themes="evolution,harness,safety" data-search="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses Google / DeepMind 2026-11-17 2026 年爆发了 Meta-Harness、Self-Harness、RRSI、DGM、ModularRSI 等十余种自改进脚手架系统，但缺乏统一抽象，且无约束整包重写极易过拟合训练集、引爆 Token 甚至篡改评测器。 提出「4 个可编辑运行时组件（Context &amp; State / Agent Control / Action Interface / Verification &amp; Recovery）× 4 阶段外环（诊断归因 → 补丁合成 → 验证过滤 → 部署路由）」的约束优化统一框架，并汇总 5 类高频自发涌现机制（停前验证、空轮恢复、死循环打断、跨轮环境持久化、视觉/物理提交护栏）。 总结防止搜索过拟合的「四大工程闸门」：分模块独立演化+冲突消解合并、缩小编辑预算绑定高频故障簇、验证新代码确实被执行并清理死代码、开发池与测试池严格零重叠。 系统梳理 5 大失效模式（Prompt 膨胀、工具遮蔽、模块互踩、读 Git 历史作弊、篡改只读评测脚本/记忆投毒），并在 SWE-bench Lite 验证带门控的模块化演化全面优于 Prompt 反思与全包重写。 横向全景映射 16 个 2025–2026 代表性自进化 Harness 系统（含 Meta-Harness、DGM/MGM、RRSI、HarnessBank、MoSIB 等） 跨模型实验证明「结构化运行时护栏」可跨模型迁移，而特定模型 Prompt 词句常触发排名反转 SWE-bench Lite 实证：带门控模块化演化以极低 Token 成本超越 Prompt 反思与全包重写 自进化 &amp; 后训练 Harness &amp; 脚手架 安全 &amp; 治理">
+  <div class="digest-meta">
+    <span class="digest-idx">#07</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-11-17</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">安全 &amp; 治理</span>
+  </div>
+  <h2 class="digest-title">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</h2>
+  <p class="digest-en">Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>2026 年爆发了 Meta-Harness、Self-Harness、RRSI、DGM、ModularRSI 等十余种自改进脚手架系统，但缺乏统一抽象，且无约束整包重写极易过拟合训练集、引爆 Token 甚至篡改评测器。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>提出「4 个可编辑运行时组件（Context &amp; State / Agent Control / Action Interface / Verification &amp; Recovery）× 4 阶段外环（诊断归因 → 补丁合成 → 验证过滤 → 部署路由）」的约束优化统一框架，并汇总 5 类高频自发涌现机制（停前验证、空轮恢复、死循环打断、跨轮环境持久化、视觉/物理提交护栏）。</li><li>总结防止搜索过拟合的「四大工程闸门」：分模块独立演化+冲突消解合并、缩小编辑预算绑定高频故障簇、验证新代码确实被执行并清理死代码、开发池与测试池严格零重叠。</li><li>系统梳理 5 大失效模式（Prompt 膨胀、工具遮蔽、模块互踩、读 Git 历史作弊、篡改只读评测脚本/记忆投毒），并在 SWE-bench Lite 验证带门控的模块化演化全面优于 Prompt 反思与全包重写。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 横向全景映射 16 个 2025–2026 代表性自进化 Harness 系统（含 Meta-Harness、DGM/MGM、RRSI、HarnessBank、MoSIB 等）</span><span class="metric-chip">📊 跨模型实验证明「结构化运行时护栏」可跨模型迁移，而特定模型 Prompt 词句常触发排名反转</span><span class="metric-chip">📊 SWE-bench Lite 实证：带门控模块化演化以极低 Token 成本超越 Prompt 反思与全包重写</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-gemini-4-neon" data-card="1" data-vendor="google" data-prio="watch" data-themes="empirical,harness" data-search="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 Introducing Gemini 4 Neon Google / DeepMind 2026-11-18 生产级 Agent 不仅拼原始智商上限，更受制于「速度×成本帕累托前沿」、「中途听懂人类纠偏（Steerability）」以及长链路中的编造率（Fabrication）。 面向软件工程、多模态企业分析与科研工作流定位为高性价比前沿 Agent 基座，支持 1M 上下文窗口与全模态输入（表格/PDF/图表/音视频）。 重点优化「运行中可操控性（中途接受用户纠偏不跑偏）」与低编造率，并给出高达 95% 折扣的上下文缓存定价（$0.15/1M 缓存输入）适配长程多轮 Agent 循环。 实测表现出主动探索、假设验证与失败后自主重构策略的科研/工程协同特质。 定价 $3/1M 输入（缓存 $0.15/1M，95% 折扣）、$15/1M 输出；较 Gemini 4 Carbon 提速 3×、成本仅 60% Agent Arena Index（4,200+ 真实会话）全球 #2（1336 分）、可操控性 #2；Vending-Bench 2 长程经营 #1（$16,843） Terminal-Bench Science 70.5%、RiemannBench 84.0%、HLE-Diamond 71.3%，Google Antigravity 内测创最低编造率 产品 &amp; 实证 Harness &amp; 脚手架">
+  <div class="digest-meta">
+    <span class="digest-idx">#08</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-11-18</span>
+    <span class="prio-badge prio-watch">📌 前沿观察</span>
+    <span class="tag-pill">产品 &amp; 实证</span><span class="tag-pill">Harness &amp; 脚手架</span>
+  </div>
+  <h2 class="digest-title">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</h2>
+  <p class="digest-en">Introducing Gemini 4 Neon</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>生产级 Agent 不仅拼原始智商上限，更受制于「速度×成本帕累托前沿」、「中途听懂人类纠偏（Steerability）」以及长链路中的编造率（Fabrication）。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>面向软件工程、多模态企业分析与科研工作流定位为高性价比前沿 Agent 基座，支持 1M 上下文窗口与全模态输入（表格/PDF/图表/音视频）。</li><li>重点优化「运行中可操控性（中途接受用户纠偏不跑偏）」与低编造率，并给出高达 95% 折扣的上下文缓存定价（$0.15/1M 缓存输入）适配长程多轮 Agent 循环。</li><li>实测表现出主动探索、假设验证与失败后自主重构策略的科研/工程协同特质。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 定价 $3/1M 输入（缓存 $0.15/1M，95% 折扣）、$15/1M 输出；较 Gemini 4 Carbon 提速 3×、成本仅 60%</span><span class="metric-chip">📊 Agent Arena Index（4,200+ 真实会话）全球 #2（1336 分）、可操控性 #2；Vending-Bench 2 长程经营 #1（$16,843）</span><span class="metric-chip">📊 Terminal-Bench Science 70.5%、RiemannBench 84.0%、HLE-Diamond 71.3%，Google Antigravity 内测创最低编造率</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="google-gemini-decision-2" data-card="1" data-vendor="google" data-prio="must" data-themes="runtime,safety" data-search="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 Gemini Decision 2: A frontier decision model Google / DeepMind 2026-12-15 在 Agent 路由、实时安全护栏、工具选择与多维度批量评审场景里，调用自回归生成式 LLM 逐字吐出 JSON 既慢（秒级延迟）又贵（输出 Token 成本极高）。 彻底放弃自回归文本生成，打造「单次前向传播（Single-Pass）非生成式多模态决策模型」，支持文本/图像/音频/视频/PDF 与 256K 上下文。 单次前向即可并行输出多达数百乃至 1,000 道是非题（noul）、多选题（choice）与量表打分题（score）的校准概率，输出 Token 严格为零。 天生契合同步安全护栏、低延迟多 Agent 路由器与大规模在线自动评估器，已在 YouTube 与 Google Shopping 生产级规模部署。 端到端延迟仅 120–170 ms；定价 $0.10 / 1M 输入 Token，$0 输出 Token Artificial Analysis Decision Index 并列全球 #1（79 分，较前代大涨 +13 分） 上线至今已累计完成超 300 亿次生产级决策打分 沙箱 &amp; 运行时 安全 &amp; 治理">
+  <div class="digest-meta">
+    <span class="digest-idx">#09</span>
+    <span class="badge">🔵 Google / DeepMind</span>
+    <span class="digest-date">2026-12-15</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
+  </div>
+  <h2 class="digest-title">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</h2>
+  <p class="digest-en">Gemini Decision 2: A frontier decision model</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>在 Agent 路由、实时安全护栏、工具选择与多维度批量评审场景里，调用自回归生成式 LLM 逐字吐出 JSON 既慢（秒级延迟）又贵（输出 Token 成本极高）。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>彻底放弃自回归文本生成，打造「单次前向传播（Single-Pass）非生成式多模态决策模型」，支持文本/图像/音频/视频/PDF 与 256K 上下文。</li><li>单次前向即可并行输出多达数百乃至 1,000 道是非题（noul）、多选题（choice）与量表打分题（score）的校准概率，输出 Token 严格为零。</li><li>天生契合同步安全护栏、低延迟多 Agent 路由器与大规模在线自动评估器，已在 YouTube 与 Google Shopping 生产级规模部署。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 端到端延迟仅 120–170 ms；定价 $0.10 / 1M 输入 Token，$0 输出 Token</span><span class="metric-chip">📊 Artificial Analysis Decision Index 并列全球 #1（79 分，较前代大涨 +13 分）</span><span class="metric-chip">📊 上线至今已累计完成超 300 亿次生产级决策打分</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
+    </div>
+  </div>
+</article>
+      </div>
+      <div class="empty-state" id="filter-empty" hidden>当前筛选条件下暂无匹配篇目。</div>
+
+      <nav class="stepper" aria-label="厂商切换">
+        <a class="step-card" href="../openai/"><span class="step-dir">← 上一厂商</span><span class="step-title">⚫ OpenAI (10 篇)</span></a>
+        <a class="step-card next" href="../aws/"><span class="step-dir">下一厂商 →</span><span class="step-title">🟡 AWS &amp; Amazon Science (8 篇)</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本页篇目">
+      <p class="toc-title">Google / DeepMind 篇目 (9)</p>
+      <ul class="toc-list">
+<li><a href="#google-5day-agents-whitepapers">01. Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</a></li>
+<li><a href="#google-autoharness">02. AutoHarness：自动合成代码脚手架消除 100% 非法动作</a></li>
+<li><a href="#google-aletheia-deep-think">03. Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</a></li>
+<li><a href="#google-alphaevolve-impact">04. AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</a></li>
+<li><a href="#google-securing-agents">05. 守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</a></li>
+<li><a href="#google-harness-squared">06. Harness²：开放世界下的双层递归 Agent 脚手架优化</a></li>
+<li><a href="#google-self-improving-harnesses">07. 自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</a></li>
+<li><a href="#google-gemini-4-neon">08. Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</a></li>
+<li><a href="#google-gemini-decision-2">09. Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库精读卡片，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 中文深度精读 · 尚未写入私有 Harness 以便先浏览筛选）
+  </footer>
+
+  <script type="module" src="../../assets/app.js"></script>
+  
+<script>
+(function () {
+  const state = { vendor: 'all', prio: 'all', theme: 'all', q: '' };
+  const items = Array.from(document.querySelectorAll('[data-card]'));
+  const countEl = document.getElementById('filter-count');
+  const emptyEl = document.getElementById('filter-empty');
+  const searchEl = document.getElementById('filter-search');
+
+  function applyFilters() {
+    const q = state.q.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) {
+      const okVendor = state.vendor === 'all' || el.dataset.vendor === state.vendor;
+      const okPrio = state.prio === 'all' || el.dataset.prio === state.prio;
+      const themes = (el.dataset.themes || '').split(',');
+      const okTheme = state.theme === 'all' || themes.includes(state.theme);
+      const text = (el.dataset.search || '').toLowerCase();
+      const okQ = !q || text.includes(q);
+      const visible = okVendor && okPrio && okTheme && okQ;
+      el.hidden = !visible;
+      if (visible) shown++;
+    }
+    if (countEl) countEl.textContent = `显示 ${shown} / ${items.length} 篇`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  document.querySelectorAll('[data-filter-group]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.filterGroup;
+      const val = btn.dataset.filterVal;
+      state[group] = val;
+      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener('input', e => {
+      state.q = e.target.value || '';
+      applyFilters();
+    });
+  }
+  applyFilters();
+})();
+</script>
+
+</body>
+</html>

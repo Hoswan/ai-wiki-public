@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS &amp; Amazon Science 前沿文库 (8 篇中文精读) · Hoswan AI Wiki</title>
+  <meta name="description" content="AWS 工程侧聚焦「把 Agent 安全经济地规模化跑进企业生产环境」（亚 2 秒 Firecracker 隔离、Strands Box + Dogwood 有状态策略、零凭证接触支付与 re:Invent 2026 全栈机群治理）；Amazon Science 则从底层直击多步 RL 信用分配、芯片核编译验证闭环与持续学习中的记忆负迁移。" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../library/">📚 大厂前沿文库 (37)</a></li>
+<li><a class="" href="../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">文库厂商分区</p>
+<div class="nav-group">
+<ul class="nav-tree">
+<li><a class="" href="../../library/">🧭 全部总览 (37)</a></li>
+<li><a class="" href="../../library/anthropic/">🟠 Anthropic (10)</a></li>
+<li><a class="" href="../../library/openai/">⚫ OpenAI (10)</a></li>
+<li><a class="" href="../../library/google/">🔵 Google / DeepMind (9)</a></li>
+<li><a class="active" href="../../library/aws/">🟡 AWS / Amazon Science (8)</a></li>
+</ul></div>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">13</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../">首页</a> <span>/</span> <a href="../">大厂前沿文库</a> <span>/</span> <span>AWS &amp; Amazon Science</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science 专栏</span>
+          <span class="badge badge-status">共 8 篇 · 3 篇必读精研</span>
+          <span>2025–2026 原文核验中文精读</span>
+        </div>
+        <h1>🟡 AWS &amp; Amazon Science 前沿文章与论文中文精读</h1>
+        <p class="article-summary">AWS 工程侧聚焦「把 Agent 安全经济地规模化跑进企业生产环境」（亚 2 秒 Firecracker 隔离、Strands Box + Dogwood 有状态策略、零凭证接触支付与 re:Invent 2026 全栈机群治理）；Amazon Science 则从底层直击多步 RL 信用分配、芯片核编译验证闭环与持续学习中的记忆负迁移。</p>
+      </header>
+
+      <nav class="vendor-tabs" aria-label="厂商分区"><a class="vendor-tab" href="../../library/"><span>📚 全部总览</span><span class="tab-cnt">37</span></a><a class="vendor-tab" href="../../library/anthropic/"><span>🟠 Anthropic</span><span class="tab-cnt">10</span></a><a class="vendor-tab" href="../../library/openai/"><span>⚫ OpenAI</span><span class="tab-cnt">10</span></a><a class="vendor-tab" href="../../library/google/"><span>🔵 Google / DeepMind</span><span class="tab-cnt">9</span></a><a class="vendor-tab active" href="../../library/aws/"><span>🟡 AWS & Amazon Science</span><span class="tab-cnt">8</span></a></nav>
+      <section class="filter-bar" aria-label="筛选与检索">
+  
+  <div class="filter-row"><span class="filter-label">优先级</span><button class="filter-pill active" type="button" data-filter-group="prio" data-filter-val="all">全部优先级</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="must">🔥 必读精研</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="high">⭐ 高价值参考</button><button class="filter-pill" type="button" data-filter-group="prio" data-filter-val="watch">📌 前沿观察</button></div>
+  <div class="filter-row"><span class="filter-label">主题</span><button class="filter-pill active" type="button" data-filter-group="theme" data-filter-val="all">全部主题</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="harness">Harness & 脚手架</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="context">Context & 记忆</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="runtime">沙箱 & 运行时</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="safety">安全 & 治理</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="evolution">自进化 & 后训练</button><button class="filter-pill" type="button" data-filter-group="theme" data-filter-val="empirical">产品 & 实证</button></div>
+  <div class="filter-search-row">
+    <input class="filter-input" id="filter-search" type="search" placeholder="本页即时过滤（中文标题、英文原题、机制关键词如 Firecracker / GRPO / Scion）..." />
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+</section>
+
+      <div class="digest-list">
+<article class="digest-card" id="aws-step-back-agents" data-card="1" data-vendor="aws" data-prio="high" data-themes="safety,empirical" data-search="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 Designing AI agents that know when to step back AWS &amp; Amazon Science 2026-03-11 许多 Agent 产品要么全自动黑盒狂奔吓坏用户，要么事事弹窗打断毁掉体验，缺乏量化设计「人在回路（Human-in-the-Loop）动态交接」的理论与交互框架。 提出三维人机协同空间（人类参与度 × AI 显著度 × AI 活跃度）与三大协作区：共驾区（Done with me）、委托区（Done for me）与后台静默区（Done under me）。 引入「协同曲线（Coordination Curves）」刻画任务生命周期内控制权与透明度的动态流动，避免一刀切的静态审批配置。 设计「响应式显著度（Responsive Salience）」监控模块：依据当前操作风险、不确定性与用户熟练度，动态调高或调低解释透明度与审批闸门。 构建可工程落地的三区动态放权模型，精准平衡「自动化效率」与「人类可控感」 与 Anthropic 实证发现的「老手转向主动监控」趋势形成高度互补的交互理论底座 安全 &amp; 治理 产品 &amp; 实证">
+  <div class="digest-meta">
+    <span class="digest-idx">#01</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-03-11</span>
+    <span class="prio-badge prio-high">⭐ 高价值参考</span>
+    <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">产品 &amp; 实证</span>
+  </div>
+  <h2 class="digest-title">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</h2>
+  <p class="digest-en">Designing AI agents that know when to step back</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>许多 Agent 产品要么全自动黑盒狂奔吓坏用户，要么事事弹窗打断毁掉体验，缺乏量化设计「人在回路（Human-in-the-Loop）动态交接」的理论与交互框架。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>提出三维人机协同空间（人类参与度 × AI 显著度 × AI 活跃度）与三大协作区：共驾区（Done with me）、委托区（Done for me）与后台静默区（Done under me）。</li><li>引入「协同曲线（Coordination Curves）」刻画任务生命周期内控制权与透明度的动态流动，避免一刀切的静态审批配置。</li><li>设计「响应式显著度（Responsive Salience）」监控模块：依据当前操作风险、不确定性与用户熟练度，动态调高或调低解释透明度与审批闸门。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 构建可工程落地的三区动态放权模型，精准平衡「自动化效率」与「人类可控感」</span><span class="metric-chip">📊 与 Anthropic 实证发现的「老手转向主动监控」趋势形成高度互补的交互理论底座</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://www.amazon.science/blog/designing-ai-agents-that-know-when-to-step-back" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-nki-agent" data-card="1" data-vendor="aws" data-prio="high" data-themes="evolution,harness" data-search="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 NKI-Agent: Domain-specific fine-tuning and agentic tool use for neuron kernel generation AWS &amp; Amazon Science 2026-07-01 LLM 写 CUDA 核已有不少进展，但面向 AWS Trainium/Inferentia 等非主流多引擎 AI 芯片（NKI 固定 128 分区维度 + 显式片上内存管理），既缺训练语料也缺基准，单次生成几乎全军覆没。 构建首个「领域 SFT + 编译-验证-修复 Agent 闭环」系统，产出 6,000 条 NKI 训练任务与 250 题三档难度基准 NKIGEN-BENCH，并在真实 Trn1 硬件上实测。 强实证「工具验证闭环的决定性价值」：即便是旗舰模型 Claude Opus 4.8，在无工具单次生成模式下几乎得 0 分，接入编译验证 Agent 工具链后通过率飙升至 77.3%。 公开重要反面实验结论：在核生成场景下，仅靠二元编译通过奖励做 GRPO 强化学习未能超越 SFT，指出稀疏二元奖励在底层硬件代码优化中的局限。 Opus 4.8 单次生成仅 0%（60 题子集）/ 6%（150 题）→ 接入 NKI-Agent 闭环飙升至 77.3% SFT 微调后的 30B 小模型（Qwen3-Coder-30B-A3B）以 1/100 成本拿到 25.0%，反超同工具下的 Claude Sonnet 4（15.0%） 发表于 ICML 2026 DL4C Workshop，实测验证二元编译奖励 GRPO 无法优于 SFT 自进化 &amp; 后训练 Harness &amp; 脚手架">
+  <div class="digest-meta">
+    <span class="digest-idx">#02</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-07-01</span>
+    <span class="prio-badge prio-high">⭐ 高价值参考</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">Harness &amp; 脚手架</span>
+  </div>
+  <h2 class="digest-title">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</h2>
+  <p class="digest-en">NKI-Agent: Domain-specific fine-tuning and agentic tool use for neuron kernel generation</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>LLM 写 CUDA 核已有不少进展，但面向 AWS Trainium/Inferentia 等非主流多引擎 AI 芯片（NKI 固定 128 分区维度 + 显式片上内存管理），既缺训练语料也缺基准，单次生成几乎全军覆没。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>构建首个「领域 SFT + 编译-验证-修复 Agent 闭环」系统，产出 6,000 条 NKI 训练任务与 250 题三档难度基准 NKIGEN-BENCH，并在真实 Trn1 硬件上实测。</li><li>强实证「工具验证闭环的决定性价值」：即便是旗舰模型 Claude Opus 4.8，在无工具单次生成模式下几乎得 0 分，接入编译验证 Agent 工具链后通过率飙升至 77.3%。</li><li>公开重要反面实验结论：在核生成场景下，仅靠二元编译通过奖励做 GRPO 强化学习未能超越 SFT，指出稀疏二元奖励在底层硬件代码优化中的局限。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 Opus 4.8 单次生成仅 0%（60 题子集）/ 6%（150 题）→ 接入 NKI-Agent 闭环飙升至 77.3%</span><span class="metric-chip">📊 SFT 微调后的 30B 小模型（Qwen3-Coder-30B-A3B）以 1/100 成本拿到 25.0%，反超同工具下的 Claude Sonnet 4（15.0%）</span><span class="metric-chip">📊 发表于 ICML 2026 DL4C Workshop，实测验证二元编译奖励 GRPO 无法优于 SFT</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-agentcore-nextgen" data-card="1" data-vendor="aws" data-prio="must" data-themes="runtime,safety" data-search="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 Run agents securely and efficiently with the next generation AgentCore runtime AWS &amp; Amazon Science 2026-11-12 企业运行数千并发长时 Agent 面临「安全隔离 × 冷启动延迟 × 闲置等模型响应烧钱」的不可能三角，且传统隔离只隔算力不隔数据，导致上下文文件频繁跨边界泄露。 单会话硬件级 Firecracker MicroVM 强隔离，通过镜像快照预热实现「与镜像大小和并发数无关的亚 2 秒冷启动」，彻底淘汰昂贵的常驻 Warm Pool。 贴合 Agent「大量时间在等 LLM/工具/人类」的负载特征：几分钟内自动回收闲置内存并缩容至零（Scale-to-Zero），常驻场景提供基线承诺 + 4× 突发弹性。 将数据纳入同一信任边界：支持会话动态挂载 S3 FUSE 文件系统并通过会话级凭证限定目录隔离，使文件、中间产物与身份审计全程闭环。 启动速度提升 15×（&lt;2 秒，支持最大 10GB 容器镜像），单会话算力扩 4×（最高 8 vCPU / 32GB 内存） 多轮间隙自动回收闲置内存，单会话内存消耗最多降低 68% 真实企业实测：Mission Cloud 推理冷启动快 35%、调用成本降 17%；Zuora 单次调用内存占用降约 60% 沙箱 &amp; 运行时 安全 &amp; 治理">
+  <div class="digest-meta">
+    <span class="digest-idx">#03</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-11-12</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
+  </div>
+  <h2 class="digest-title">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</h2>
+  <p class="digest-en">Run agents securely and efficiently with the next generation AgentCore runtime</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>企业运行数千并发长时 Agent 面临「安全隔离 × 冷启动延迟 × 闲置等模型响应烧钱」的不可能三角，且传统隔离只隔算力不隔数据，导致上下文文件频繁跨边界泄露。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>单会话硬件级 Firecracker MicroVM 强隔离，通过镜像快照预热实现「与镜像大小和并发数无关的亚 2 秒冷启动」，彻底淘汰昂贵的常驻 Warm Pool。</li><li>贴合 Agent「大量时间在等 LLM/工具/人类」的负载特征：几分钟内自动回收闲置内存并缩容至零（Scale-to-Zero），常驻场景提供基线承诺 + 4× 突发弹性。</li><li>将数据纳入同一信任边界：支持会话动态挂载 S3 FUSE 文件系统并通过会话级凭证限定目录隔离，使文件、中间产物与身份审计全程闭环。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 启动速度提升 15×（&lt;2 秒，支持最大 10GB 容器镜像），单会话算力扩 4×（最高 8 vCPU / 32GB 内存）</span><span class="metric-chip">📊 多轮间隙自动回收闲置内存，单会话内存消耗最多降低 68%</span><span class="metric-chip">📊 真实企业实测：Mission Cloud 推理冷启动快 35%、调用成本降 17%；Zuora 单次调用内存占用降约 60%</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-sample-efficient-post-training" data-card="1" data-vendor="aws" data-prio="must" data-themes="evolution" data-search="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 Toward sample-efficient agentic post-training AWS &amp; Amazon Science 2026-11-30 标准 GRPO 在多步 Agent 强化学习中只看最终成败发同一份奖励——导致「找到 Bug 的搜索」与「改坏构建的误编辑」拿到完全相同的梯度信号，样本效率极低。 跨 7 篇 NeurIPS/ICLR/EACL 2026 论文提炼 5 条后训练铁律，把稀疏终局判分榨干为密集的步骤级训练信号。 轨迹信用精细拆分：SALT 通过轨迹图合并相同前缀步骤让共有动作信号抵消、突出关键分叉差异；MURPHY 把后续成功修订的信用回传给曾失败但方向正确的早期尝试。 防教师误导与黑盒引导：RAD 用梯度方向筛掉损害真实奖励的教师建议；Projected Distillation 仅对贴近学生解法的最小正确改动做监督；PINT 将特权提示内化进临时教师权重防虚假相关；AHEAD 用环境报错做后见惩罚；ExecTune 为不可微调的黑盒模型外挂训练小型策略向导模型。 汇总 7 项 2026 顶会/Workshop 方法（SALT、MURPHY、RAD、Projected Distillation、PINT、AHEAD、ExecTune） 统一映射至同一 RL-与-蒸馏数学模板，覆盖白盒权重微调与黑盒外挂引导两类工业场景 自进化 &amp; 后训练">
+  <div class="digest-meta">
+    <span class="digest-idx">#04</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-11-30</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">自进化 &amp; 后训练</span>
+  </div>
+  <h2 class="digest-title">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</h2>
+  <p class="digest-en">Toward sample-efficient agentic post-training</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>标准 GRPO 在多步 Agent 强化学习中只看最终成败发同一份奖励——导致「找到 Bug 的搜索」与「改坏构建的误编辑」拿到完全相同的梯度信号，样本效率极低。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>跨 7 篇 NeurIPS/ICLR/EACL 2026 论文提炼 5 条后训练铁律，把稀疏终局判分榨干为密集的步骤级训练信号。</li><li>轨迹信用精细拆分：SALT 通过轨迹图合并相同前缀步骤让共有动作信号抵消、突出关键分叉差异；MURPHY 把后续成功修订的信用回传给曾失败但方向正确的早期尝试。</li><li>防教师误导与黑盒引导：RAD 用梯度方向筛掉损害真实奖励的教师建议；Projected Distillation 仅对贴近学生解法的最小正确改动做监督；PINT 将特权提示内化进临时教师权重防虚假相关；AHEAD 用环境报错做后见惩罚；ExecTune 为不可微调的黑盒模型外挂训练小型策略向导模型。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 汇总 7 项 2026 顶会/Workshop 方法（SALT、MURPHY、RAD、Projected Distillation、PINT、AHEAD、ExecTune）</span><span class="metric-chip">📊 统一映射至同一 RL-与-蒸馏数学模板，覆盖白盒权重微调与黑盒外挂引导两类工业场景</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../papers/azr-and-seal/">🔗 关联 Wiki：AZR 与 SEAL →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-arc-agi-3-thoughts" data-card="1" data-vendor="aws" data-prio="high" data-themes="context,evolution" data-search="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 Tracing the thoughts of a coding agent playing ARC-AGI-3: Lessons for continual learning AWS &amp; Amazon Science 2026-12-01 冻结模型仅靠读写文件系统笔记与脚本在连续未知抽象任务中做「无参数持续学习」时，其信念究竟如何演化、又为何会系统性翻车？ 极简实验设计（NeurIPS 2026 Continual Learning Workshop）：固定模型在固定脚手架下跨轮不保留隐藏状态，所有信念、规则与计划必须落盘为笔记或 Python 脚本，使每个「思维」全程可追踪。 揭示笔记记忆的本质缺陷：模型纠偏时倾向追加「CORRECTION / MAJOR REVISION」段落却不删旧错句，导致同一文件内新旧矛盾共存，全靠外部客观 logs.txt 充当裁判。 识别跨模型家族共有的核心病灶——「陈旧记忆负迁移（Negative Transfer from Stale Memory）」：在任务 N 完全正确的规律被硬编码进脚本常量或笔记，带入任务 N+1 后反而误导推理，且任务 N 的日志根本无法暴露其失效。 直接挑战「技能库/记忆库只会单调增长收益」的流行假设，实证遗忘与淘汰机制不可或缺 为非参数 Runtime 自进化（MemRL / ACE 等）指明「外部真值日志仲裁 + 跨任务信念失效检测」方向 Context &amp; 记忆 自进化 &amp; 后训练">
+  <div class="digest-meta">
+    <span class="digest-idx">#05</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-12-01</span>
+    <span class="prio-badge prio-high">⭐ 高价值参考</span>
+    <span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">自进化 &amp; 后训练</span>
+  </div>
+  <h2 class="digest-title">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</h2>
+  <p class="digest-en">Tracing the thoughts of a coding agent playing ARC-AGI-3: Lessons for continual learning</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>冻结模型仅靠读写文件系统笔记与脚本在连续未知抽象任务中做「无参数持续学习」时，其信念究竟如何演化、又为何会系统性翻车？</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>极简实验设计（NeurIPS 2026 Continual Learning Workshop）：固定模型在固定脚手架下跨轮不保留隐藏状态，所有信念、规则与计划必须落盘为笔记或 Python 脚本，使每个「思维」全程可追踪。</li><li>揭示笔记记忆的本质缺陷：模型纠偏时倾向追加「CORRECTION / MAJOR REVISION」段落却不删旧错句，导致同一文件内新旧矛盾共存，全靠外部客观 logs.txt 充当裁判。</li><li>识别跨模型家族共有的核心病灶——「陈旧记忆负迁移（Negative Transfer from Stale Memory）」：在任务 N 完全正确的规律被硬编码进脚本常量或笔记，带入任务 N+1 后反而误导推理，且任务 N 的日志根本无法暴露其失效。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 直接挑战「技能库/记忆库只会单调增长收益」的流行假设，实证遗忘与淘汰机制不可或缺</span><span class="metric-chip">📊 为非参数 Runtime 自进化（MemRL / ACE 等）指明「外部真值日志仲裁 + 跨任务信念失效检测」方向</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../patterns/runtime-nonparametric-self-evolution/">🔗 关联 Wiki：运行时非参数自进化 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-strands-box-isolation" data-card="1" data-vendor="aws" data-prio="must" data-themes="safety,runtime" data-search="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime AWS &amp; Amazon Science 2026-12-08 普通静态权限列表（能读库 + 能发邮件）挡不住经典的「致命组合（Lethal Trifecta）」数据外泄——Agent 先读取客户隐私，随后被 Prompt Injection 诱导发邮件寄出。 构建企业级四层纵深防御栈：每会话 Firecracker MicroVM 硬件隔离 → Strands Box（Linux Namespace/seccomp + 策略引擎）→ AgentCore Gateway 外部代注凭证 → 私有 VPC 无公网路由 + Route 53 DNS 防火墙阻断 DNS 外泄。 核心亮点是开源有状态策略语言 Dogwood：基于污点/行为序列动态封锁（例如声明「一旦会话读取过客户隐私数据，立即封锁外发邮件或外网写入」），在内核/策略层直接硬拦截。 本地开发与云端生产共享同一份 `.box/agent/local/profile.toml` 策略契约，配合 CloudWatch 全量审计，消除「本地能跑、上线权限失控」的漂移。 四层独立边界：算力隔离 + 有状态污点策略 + 占位符零凭证暴露 + VPC/DNS 出口封锁 Agent 进程全程只能看到占位符 Token，真实 API Key 仅在 Gateway 出口外层注入 安全 &amp; 治理 沙箱 &amp; 运行时">
+  <div class="digest-meta">
+    <span class="digest-idx">#06</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-12-08</span>
+    <span class="prio-badge prio-must">🔥 必读精研</span>
+    <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+  </div>
+  <h2 class="digest-title">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</h2>
+  <p class="digest-en">Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>普通静态权限列表（能读库 + 能发邮件）挡不住经典的「致命组合（Lethal Trifecta）」数据外泄——Agent 先读取客户隐私，随后被 Prompt Injection 诱导发邮件寄出。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>构建企业级四层纵深防御栈：每会话 Firecracker MicroVM 硬件隔离 → Strands Box（Linux Namespace/seccomp + 策略引擎）→ AgentCore Gateway 外部代注凭证 → 私有 VPC 无公网路由 + Route 53 DNS 防火墙阻断 DNS 外泄。</li><li>核心亮点是开源有状态策略语言 Dogwood：基于污点/行为序列动态封锁（例如声明「一旦会话读取过客户隐私数据，立即封锁外发邮件或外网写入」），在内核/策略层直接硬拦截。</li><li>本地开发与云端生产共享同一份 `.box/agent/local/profile.toml` 策略契约，配合 CloudWatch 全量审计，消除「本地能跑、上线权限失控」的漂移。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 四层独立边界：算力隔离 + 有状态污点策略 + 占位符零凭证暴露 + VPC/DNS 出口封锁</span><span class="metric-chip">📊 Agent 进程全程只能看到占位符 Token，真实 API Key 仅在 Gateway 出口外层注入</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      <a class="wiki-jump-btn" href="../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-agentcore-payments" data-card="1" data-vendor="aws" data-prio="watch" data-themes="safety,runtime" data-search="AgentCore Payments：面向智能体商业的零凭证接触支付协议 AgentCore payments now supports agentic commerce with Stripe, PayPal, and Amazon Pay AWS &amp; Amazon Science 2026-12-09 让购物或采购 Agent 自主结账时，如何避免把信用卡号与商户密钥暴露给 LLM 上下文，同时防止 Agent 在用户批准后暗中篡改金额或收款方？ 将 Stripe（Link Wallet）、PayPal 与 Amazon Pay 封装为原生会话内结账协议，银行卡与商户敏感凭证全程不触达 Agent 运行时与模型上下文。 引入防篡改「签名买家授权记录（Signed Buyer Approval Record）」：买家批准的品项、金额与条件经密码学锁定，Agent 无法在执行阶段越权修改。 原生支持三种真实商业扣款模式：即时扣款、发货时扣款以及带硬性额度上限的事先授权扣款。 原生对接三大支付网络，Stripe 场景相比多轮跳转式结账减少 42% Token 消耗 密码学签名授权 + 零凭证入窗，为高价值不可逆金融动作立下工程标杆 安全 &amp; 治理 沙箱 &amp; 运行时">
+  <div class="digest-meta">
+    <span class="digest-idx">#07</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-12-09</span>
+    <span class="prio-badge prio-watch">📌 前沿观察</span>
+    <span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">沙箱 &amp; 运行时</span>
+  </div>
+  <h2 class="digest-title">AgentCore Payments：面向智能体商业的零凭证接触支付协议</h2>
+  <p class="digest-en">AgentCore payments now supports agentic commerce with Stripe, PayPal, and Amazon Pay</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>让购物或采购 Agent 自主结账时，如何避免把信用卡号与商户密钥暴露给 LLM 上下文，同时防止 Agent 在用户批准后暗中篡改金额或收款方？</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>将 Stripe（Link Wallet）、PayPal 与 Amazon Pay 封装为原生会话内结账协议，银行卡与商户敏感凭证全程不触达 Agent 运行时与模型上下文。</li><li>引入防篡改「签名买家授权记录（Signed Buyer Approval Record）」：买家批准的品项、金额与条件经密码学锁定，Agent 无法在执行阶段越权修改。</li><li>原生支持三种真实商业扣款模式：即时扣款、发货时扣款以及带硬性额度上限的事先授权扣款。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 原生对接三大支付网络，Stripe 场景相比多轮跳转式结账减少 42% Token 消耗</span><span class="metric-chip">📊 密码学签名授权 + 零凭证入窗，为高价值不可逆金融动作立下工程标杆</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      
+    </div>
+  </div>
+</article>
+<article class="digest-card" id="aws-reinvent-2026-fleets" data-card="1" data-vendor="aws" data-prio="high" data-themes="runtime,safety,empirical" data-search="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands AWS &amp; Amazon Science 2026-12-14 当企业从跑通 1 个 Agent 迈向管理成百上千个跨部门 Agent 机群时，面临成本失控、「影子 Agent」野蛮生长、跨云安全合规与评测昂贵四大现实卡点。 财务与路由闸门：Bedrock Gateway 按团队/部门设美元硬性预算上限；Smart Routing 自动在大小模型间分流，并发布开源权重 MoE 模型 Amazon Ergo（1.1T 总参 / 55B 激活）。 全栈机群治理：AWS Agent Registry + AgentCore Observability 支持 EKS 集群影子 Agent 自动发现、Agent 专属 IAM 身份、单点全量成本透视与一键隔离熔断（1-Click Quarantine）；安全侧引入有状态 Bedrock Guardrails 与 Check Point/Netskope/Zscaler 生态集成。 运行时与工作区生态补齐：推出外置大工具输出与经验存储组件 Strands Stash、成本降 10× 的自动化评估、支持本地部署的 AWS AI Factories 以及原生接入 Claude Managed Agents on Bedrock。 Smart Routing 普遍降本 40–50%（Monday.com 实测降低 57%） 自动化 Agent 评估成本压低 10×；Amazon Ergo 1.1T/55B 开源权重面向高吞吐企业推理 完整覆盖「预算硬停 → 影子发现 → 一键熔断 → 有状态护栏 → 外置 Stash」企业机群闭环 沙箱 &amp; 运行时 安全 &amp; 治理 产品 &amp; 实证">
+  <div class="digest-meta">
+    <span class="digest-idx">#08</span>
+    <span class="badge">🟡 AWS &amp; Amazon Science</span>
+    <span class="digest-date">2026-12-14</span>
+    <span class="prio-badge prio-high">⭐ 高价值参考</span>
+    <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">产品 &amp; 实证</span>
+  </div>
+  <h2 class="digest-title">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</h2>
+  <p class="digest-en">re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands</p>
+  <div class="digest-problem"><strong>🎯 核心解决什么问题：</strong>当企业从跑通 1 个 Agent 迈向管理成百上千个跨部门 Agent 机群时，面临成本失控、「影子 Agent」野蛮生长、跨云安全合规与评测昂贵四大现实卡点。</div>
+  <p class="digest-subhead">⚙️ 底层机制与架构要点</p>
+  <ul class="digest-bullets"><li>财务与路由闸门：Bedrock Gateway 按团队/部门设美元硬性预算上限；Smart Routing 自动在大小模型间分流，并发布开源权重 MoE 模型 Amazon Ergo（1.1T 总参 / 55B 激活）。</li><li>全栈机群治理：AWS Agent Registry + AgentCore Observability 支持 EKS 集群影子 Agent 自动发现、Agent 专属 IAM 身份、单点全量成本透视与一键隔离熔断（1-Click Quarantine）；安全侧引入有状态 Bedrock Guardrails 与 Check Point/Netskope/Zscaler 生态集成。</li><li>运行时与工作区生态补齐：推出外置大工具输出与经验存储组件 Strands Stash、成本降 10× 的自动化评估、支持本地部署的 AWS AI Factories 以及原生接入 Claude Managed Agents on Bedrock。</li></ul>
+  <p class="digest-subhead">📊 关键实证数据与工程指标</p>
+  <div class="digest-metrics"><span class="metric-chip">📊 Smart Routing 普遍降本 40–50%（Monday.com 实测降低 57%）</span><span class="metric-chip">📊 自动化 Agent 评估成本压低 10×；Amazon Ergo 1.1T/55B 开源权重面向高吞吐企业推理</span><span class="metric-chip">📊 完整覆盖「预算硬停 → 影子发现 → 一键熔断 → 有状态护栏 → 外置 Stash」企业机群闭环</span></div>
+  <div class="digest-footer">
+    <div class="digest-links">
+      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+      
+    </div>
+  </div>
+</article>
+      </div>
+      <div class="empty-state" id="filter-empty" hidden>当前筛选条件下暂无匹配篇目。</div>
+
+      <nav class="stepper" aria-label="厂商切换">
+        <a class="step-card" href="../google/"><span class="step-dir">← 上一厂商</span><span class="step-title">🔵 Google / DeepMind (9 篇)</span></a>
+        <a class="step-card next" href="../"><span class="step-dir">返回总览 →</span><span class="step-title">📚 大厂前沿文库总览 (37 篇)</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本页篇目">
+      <p class="toc-title">AWS &amp; Amazon Science 篇目 (8)</p>
+      <ul class="toc-list">
+<li><a href="#aws-step-back-agents">01. 设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</a></li>
+<li><a href="#aws-nki-agent">02. NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</a></li>
+<li><a href="#aws-agentcore-nextgen">03. 下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</a></li>
+<li><a href="#aws-sample-efficient-post-training">04. 迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</a></li>
+<li><a href="#aws-arc-agi-3-thoughts">05. 追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</a></li>
+<li><a href="#aws-strands-box-isolation">06. Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</a></li>
+<li><a href="#aws-agentcore-payments">07. AgentCore Payments：面向智能体商业的零凭证接触支付协议</a></li>
+<li><a href="#aws-reinvent-2026-fleets">08. re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 21 篇 Wiki 深度词条与 37 篇大厂前沿文库精读卡片，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（37 篇 2025–2026 中文深度精读 · 尚未写入私有 Harness 以便先浏览筛选）
+  </footer>
+
+  <script type="module" src="../../assets/app.js"></script>
+  
+<script>
+(function () {
+  const state = { vendor: 'all', prio: 'all', theme: 'all', q: '' };
+  const items = Array.from(document.querySelectorAll('[data-card]'));
+  const countEl = document.getElementById('filter-count');
+  const emptyEl = document.getElementById('filter-empty');
+  const searchEl = document.getElementById('filter-search');
+
+  function applyFilters() {
+    const q = state.q.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) {
+      const okVendor = state.vendor === 'all' || el.dataset.vendor === state.vendor;
+      const okPrio = state.prio === 'all' || el.dataset.prio === state.prio;
+      const themes = (el.dataset.themes || '').split(',');
+      const okTheme = state.theme === 'all' || themes.includes(state.theme);
+      const text = (el.dataset.search || '').toLowerCase();
+      const okQ = !q || text.includes(q);
+      const visible = okVendor && okPrio && okTheme && okQ;
+      el.hidden = !visible;
+      if (visible) shown++;
+    }
+    if (countEl) countEl.textContent = `显示 ${shown} / ${items.length} 篇`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  document.querySelectorAll('[data-filter-group]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.filterGroup;
+      const val = btn.dataset.filterVal;
+      state[group] = val;
+      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener('input', e => {
+      state.q = e.target.value || '';
+      applyFilters();
+    });
+  }
+  applyFilters();
+})();
+</script>
+
+</body>
+</html>
