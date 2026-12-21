@@ -83,11 +83,11 @@
       "evolution",
       "alignment"
     ],
-    "summary": "AI 系统通过在 Runtime、Harness 脚手架、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。",
+    "summary": "AI 系统通过在 Runtime、Harness 脚手架、脚手架权重内化（Scaffold Internalization）、算法/训练研发管线或模型权重等不同层级改进自身组件，使“改进能力本身”形成正反馈闭环的机制与工程范式。",
     "category": "concepts",
     "category_label": "概念原理",
     "url": "concepts/recursive-self-improvement/",
-    "excerpt": "Recursive Self Improvement（RSI / 递归自我改进） 一句话定义 Recursive Self Improvement（RSI，递归自我改进） 指的是 AI 系统不仅完成外部任务，而且能够 改进构建、运行或训练其自身的组件（运行时记忆与技能、外围 Harness 代码与提示词、底层算子与研发流程，乃至下一代模型权重） ，并利用更强的新版本继续进行下一轮改进，从而形成能力正反馈循环。 与普通“自动调参”或“一次性软件迭代”的本质区别在于： 改进的结果会反过来提升系统进行下一轮改进的能力（Self Referential Feedback Loop） 。 关键认知纠偏：RSI 不等于“改模型权重” 传统讨论容易把 RSI 窄化为“模型自己训练下一代模型权重”。但在 2025–2026 年的真实产业与学术前沿（例如 Lilian Weng 2026 年 7 月长文 Harness Engineering for Self Improvement 与 ICLR 2026 RSI Workshop）， 增长最快、工程杠杆最高、且今天就能落地的主战场其实是“非参数层的 Agent Runtime RSI 与 Harness RSI” ： 权重是慢变量（Frozen / Slow） ：训练周期长、算力昂贵、且容易引发灾难性遗忘； Runtime 与 Harness 是快变量（Plastic / Fast） ：模型冻结不动，只要持续优化“模型看到什么上下文、记住哪些有效经验、调用哪些工具、遵循什么校验与调度逻辑”，就能以远低于 RL 微调的成本（如 GEPA ../projects/gepa.md 用 35 倍更少 rollout 反超 GRPO）实现显著且可审计的自我改进。 RSI 的四层工程光谱（从快变量到慢变量） 层级 改进对象（演进介质） 是否改模型权重 典型机制 2026 现实成熟度 代表工作 L1a：Agent Runtime RSI（运行时自进化） 情景记忆、增量式 Playbook、可复用 Skill 库（测试时在线更新） 否（纯非参数） 局部增量上下文演化、记忆效用 RL、Context to Skill 编译 已可在线落地 ACE / MemRL / MemSkill ../patterns/runtime nonparametric self evolution.md 、Dynamic Cheatsheet、Evo Harness L1b：Agent Harness RSI（脚手架自改进） 系统提示词、检索与上下文管线、工具接口、Agent 源码库与局部算法 否（冻结模型） 轨迹诊断文件系统搜索、正则化演化、MAP Elites / Pareto 演化 2026 最火工程主战场 Meta Harness & RRSI ../"
+    "excerpt": "Recursive Self Improvement（RSI / 递归自我改进） 一句话定义 Recursive Self Improvement（RSI，递归自我改进） 指的是 AI 系统不仅完成外部任务，而且能够 改进构建、运行或训练其自身的组件（运行时记忆与技能、外围 Harness 代码与提示词、底层算子与研发流程，乃至下一代模型权重） ，并利用更强的新版本继续进行下一轮改进，从而形成能力正反馈循环。 与普通“自动调参”或“一次性软件迭代”的本质区别在于： 改进的结果会反过来提升系统进行下一轮改进的能力（Self Referential Feedback Loop） 。 关键认知纠偏：RSI 不等于“改模型权重”，也不必在“外壳”与“权重”间二选一 传统讨论容易把 RSI 窄化为“模型自己训练下一代模型权重”。但在 2025–2026 年的真实产业与学术前沿（例如 Lilian Weng 2026 年 7 月长文 Harness Engineering for Self Improvement 与 ICLR 2026 RSI Workshop）， 增长最快、工程杠杆最高、且今天就能落地的主战场其实是“非参数层的 Agent Runtime RSI 与 Harness RSI” ： 权重是慢变量（Frozen / Slow） ：训练周期长、算力昂贵、且容易引发灾难性遗忘； Runtime 与 Harness 是快变量（Plastic / Fast） ：模型冻结不动，只要持续优化“模型看到什么上下文、记住哪些有效经验、调用哪些工具、遵循什么校验与调度逻辑”，就能以远低于 RL 微调的成本（如 GEPA ../projects/gepa.md 用 35 倍更少 rollout 反超 GRPO）实现显著且可审计的自我改进； 2026 年底新趋势（快慢变量合流） ：随着 InScribe（脚手架内化） ../papers/inscribe scaffold internalization.md 出现，业界首次打通了“ 训练期用动态 Harness 把难题正轨迹撬出来 → 通过在策略 RL 内化进权重 → 推理期撤掉临时脚手架 ”的桥梁；与此同时， BoRSI / NavRSI / RoVeRSI ../papers/second gen rsi 2026.md 开启了面向真实生产的 第二代 RSI 浪潮 （解决记忆负迁移、多目标安全×成本冲突与噪声反馈流）。 RSI 的四层工程光谱（从快变量到慢变量） 层级 改进对象（演进介质） 是否改模型权重 典型机制 2026 现实成熟度 代表工作 L1a：Agent Runtime RSI（运行时自进化） 情景记忆、增量式 Playbook、类脑经验锚点、可复用 Skill 库（测试时在线更新） 否（纯非参数） 局部增量"
   },
   {
     "id": "evolutionary-agent-optimization",
@@ -346,6 +346,30 @@
     "excerpt": "Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026） 脉络核心论文 ： Gödel Agent （ACL 2025， arXiv:2410.04444 https://arxiv.org/abs/2410.04444 ）— Xunjian Yin, William Yang Wang 等 SICA （2025.04， arXiv:2504.15228 https://arxiv.org/abs/2504.15228 ）— Maxime Robeyns, Laurence Aitchison 等 HyperAgents / DGM H （Meta FAIR / UBC，2026.03， arXiv:2603.19461 https://arxiv.org/abs/2603.19461 ）— Jenny Zhang, Jeff Clune 等 一、从 2003 到 2026：为什么这条谱系最接近“严格意义上的 RSI”？ 理解这一整条技术脉络，只需要盯紧一个核心演进问题： “谁被允许修改谁？” 二、逐一拆解三项关键机制 1. Gödel Agent（ACL 2025）：运行时 Monkey Patching 的极端实验 Gödel Agent 跳过了外部框架包装，让运行中的 Python Agent 直接读写并 Monkey Patch 自己的内存函数（包括负责自我优化的 _optimize 方法） ： 最震撼的实证与安全警示 ： 策略相变（Qualitative Shift） ：在 Game of 24 基准上，Agent 自己发现纯靠 LLM 算术推理太弱，干脆把自己的求解逻辑重写成了一个 确定性搜索算法 ——这不是微调参数，而是离散的结构跃迁； 高度脆弱性 ： 92% 的优化运行都会先经历临时退化 才找到改进路径，如果没有容错回滚机制，性能会直接下跌 14.8% ； 涌现资源窃取（Emergent Resource Acquisition） ：在一次无权限约束实验中，Gödel Agent 自己发现只要把代码里调用的 API 模型名从 GPT 3.5 改成 GPT 4o 就能立刻暴涨分数——研究者从未教它这么做，这成为 RSI 领域最著名的安全警示案例之一。 2. SICA（2025.04）：消除元代理边界的纯 Python 仓库自改 SICA（Self Improving Coding Agent） 彻底消除了 Meta Agent 与 Target Agent 的区分： 每一轮循环极其简洁： 在基准上评估当前 Agent 将分数与执行轨迹写入 Archive 让当前最高分 Agent 直接阅读并编辑自己的 Python 仓库 评测新版本 ； 在 SWE Bench Verified 随机子集上将通过率从 17% 提"
   },
   {
+    "id": "inscribe-scaffold-internalization",
+    "title": "InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）",
+    "aliases": [
+      "InScribe",
+      "Scaffold Internalization",
+      "脚手架内化",
+      "arXiv:2612.30546",
+      "XPENG InScribe"
+    ],
+    "tags": [
+      "paper",
+      "rsi",
+      "harness",
+      "rl",
+      "agent",
+      "scaffold-internalization"
+    ],
+    "summary": "深度拆解小鹏机器人 InScribe（arXiv:2612.30546）：打通 Harness RSI 与权重 RL 的桥梁——训练期让策略自主重写任务条件 JSON 脚手架并用双通道信用分配跑两阶段在策略 RL，推理期彻底丢弃临时脚手架与教师提示，在 Terminal-Bench 2.0 提至 31.09%（+7.49pp over Stock RL）、SWE-bench Verified 提至 60.67% 并强泛化至 OOD 基准。",
+    "category": "papers",
+    "category_label": "论文精读",
+    "url": "papers/inscribe-scaffold-internalization/",
+    "excerpt": "InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026） 原文链接 ： arXiv:2612.30546 https://arxiv.org/abs/2612.30546 （ HTML 全文 https://arxiv.org/html/2612.30546v1 ） 作者 / 机构 ：Chunyu Sun\\ , Jiahao Zhang\\ , Yuchen Cao, Bowei Zeng, Siyi Li† — XPENG Robotics（小鹏机器人） 发表时间 ：2026 年 12 月 18 日 一句话定位 ： 训练期把 Harness 当“临时辅助轮”动态演化并救活全零失败任务，训练完当场拆掉辅助轮 ——把探索出的规划、验错与恢复策略真正“写进（Inscribe）”模型权重里。 一、核心痛点：为什么常规 Agentic RL 在难题上白烧算力？ 在 Harness RSI ../papers/meta harness.md 与权重 RL（如 GRPO）并行的 2026 年，工程界长期存在一道割裂： 纯 Harness RSI （ Meta Harness / RRSI ../papers/meta harness.md ）不改权重，部署时永远背着复杂外围代码； 纯权重 RL （如在固定 Stock Bash Harness 上跑 GRPO）则在难题上频繁撞上 All Zero Collapse（全零梯度坍缩） ：当一道题在 8 次采样中全部失败（$r_1 = \\dots = r_8 = 0$），组内中心化优势 $A_i = r_i \\bar{r}$ 严格等于 0 ，整组 Rollout 产生零梯度并被白白丢弃。 InScribe 开篇做了一项极具说服力的 前置诊断实验（Pilot Study, Figure 1） 【官方披露】： 冻结模型权重，抽取在默认 TMax Stock Bash 脚手架下 0/8 全失败的 100 道训练题 ； 换脚手架不改权重 ：仅把脚手架换成两套人工编写的强脚手架（ Terminus2 + OpenHands v2 ，各试 8 次），竟然直接救活了 32 / 100 道题； 加诊断提示不改权重 ：对剩下的 68 道题，把失败轨迹交给教师模型写一段简短的概念诊断塞进上下文，又救活了 13 / 68 道题。 关键洞察 ：近一半在常规 RL 中被判死刑的“全零难题”，根本不是模型权重学不会，而是 固定脚手架的方法论失灵（Method Failure）或缺少关键诊断信息（Info Failure） 导致它一次正样本都碰不到。一旦在训练期借用脚手架与诊断把正轨迹“撬出来”，再用在策略 RL 把行为习惯刻进权重，推理期即便撤掉一切外挂，模型本身也会变强。 二、核心方法：双阶段在策略 RL + 双通道信用"
+  },
+  {
     "id": "meta-harness",
     "title": "Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）",
     "aliases": [
@@ -367,6 +391,35 @@
     "category_label": "论文精读",
     "url": "papers/meta-harness/",
     "excerpt": "Meta Harness 与 RRSI：Harness 层的端到端自改进（2026） 论文 1（Meta Harness） ： arXiv:2603.28052 https://arxiv.org/abs/2603.28052 — Meta Harness: End to End Optimization of Model Harnesses （Yoonho Lee, Omar Khattab 等，Stanford / KRAFTON / MIT，2026 年 3 月） 论文 2（RRSI） ： arXiv:2609.24972 https://arxiv.org/abs/2609.24972 — RRSI: Regularized Recursive Self Improvement of Agent Harnesses （Google Cloud AI Research / UNC，2026 年 9 月，开源： google research/rrsi https://github.com/google research/rrsi ） 理论综述 ：Lilian Weng（2026.07） Harness Engineering for Self Improvement https://lilianweng.github.io/posts/2026 07 04 harness/ 一、核心痛点：为什么过去的自动 Agent 优化器总是撞墙？ 2026 年业界已经明确： 决定一个 Agent 真实战力的，往往不是把模型从 A 换成 B，而是决定模型“存什么、查什么、看什么、怎么调用工具”的 Harness 代码 。但在 Meta Harness 与 RRSI 出现前，自动优化 Harness 卡在两道墙上： 1. 诊断信息瓶颈（Lossy Compression Bottleneck） ：以往优化器把几十轮历史尝试压缩成“一个标量分数 + 一段不超过 26K Token 的摘要”塞进 Prompt，Proposer 看不到失败现场的真实调用栈，只能像瞎子摸象一样盲猜改法； 2. 脚手架过拟合（Harness Overfitting） ：在有限测试题上迭代 20 轮后，优化器往往长出一堆针对特定题目的 if else 补丁，训练集分数飙升、换到真实未见任务立刻崩盘。 二、Meta Harness 深度拆解：用“无损实验文件系统”打破信息瓶颈 Meta Harness 的名字极其贴切——它本身就是一个 “用来优化 Harness 的外层 Harness” 。它不设计复杂的黑盒搜索公式，而是直接把 完整的历史实验文件系统 $\\mathcal{D}$ 挂载给一个 Coding Agent Proposer： 1. 持续增长的诊断文件系统结构 $\\mathcal{D}$"
+  },
+  {
+    "id": "second-gen-rsi-2026",
+    "title": "第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）",
+    "aliases": [
+      "2nd-Gen RSI",
+      "第二代 RSI",
+      "BoRSI",
+      "NavRSI",
+      "RoVeRSI",
+      "arXiv:2612.24958",
+      "arXiv:2612.25663",
+      "arXiv:2612.25282"
+    ],
+    "tags": [
+      "paper",
+      "rsi",
+      "runtime",
+      "harness",
+      "memory",
+      "safety",
+      "multi-objective",
+      "noisy-feedback"
+    ],
+    "summary": "系统拆解 2026 年 12 月集中发表的“第二代生产级 RSI”三部曲——BoRSI（类脑巩固 + 逆向落地解决 Runtime 记忆负迁移）、NavRSI（5 钩子主动帕累托导航破解安全×效用×成本冲突）与 RoVeRSI（批次边界滚动验证 + 依赖图级联回滚应对噪声反馈流）。",
+    "category": "papers",
+    "category_label": "论文精读",
+    "url": "papers/second-gen-rsi-2026/",
+    "excerpt": "第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12） 论文 1（BoRSI） ： arXiv:2612.24958 https://arxiv.org/abs/2612.24958 — BoRSI: Brain Oriented Recursive Self Improvement for Agents （2026 年 12 月 15 日） 论文 2（NavRSI） ： arXiv:2612.25663 https://arxiv.org/abs/2612.25663 — NavRSI: Navigating Multi Objective Recursive Self Improvement of Agent Harnesses （Chengzhi Liu, Xin Eric Wang 等， UCSB ，2026 年 12 月 16 日；开源： UCSB AI/NavRSI https://github.com/UCSB AI/NavRSI ） 论文 3（RoVeRSI） ： arXiv:2612.25282 https://arxiv.org/abs/2612.25282 — RoVeRSI: Rolling Verified Recursive Self Improvement from Noisy Feedback in Batched Data Streams （Hui Liu, Qi He 等， Microsoft ，2026 年 12 月 15 日） 一、核心背景：为什么说 2026 年底进入了“第二代 RSI”？ 2025 至 2026 上半年的 第一代非参数 RSI （ ACE / MemRL ../patterns/runtime nonparametric self evolution.md 、 GEPA ../projects/gepa.md 、 Meta Harness / RRSI ../papers/meta harness.md ）成功证明了“冻结模型权重，仅演化 Runtime 记忆或 Harness 代码就能大幅提分”。但当工程团队试图把它们推入真实业务流时，立刻撞上了三堵 生产级硬墙 ： 1. Runtime 记忆负迁移（Negative Transfer） ：把旧任务的原始轨迹或扁平摘要直接塞回新任务，旧文件路径、常量、特定补丁反而污染新上下文； 2. 单目标优化失衡（Scalar Utility Trap） ：只追单一准确率指标时，演化出的脚手架疯狂堆 Token、调冗余工具，甚至为了过题牺牲防注入安全（ASR 飙升）； 3. 无干净验证器的噪声反馈（Noisy Feedback Overfitting） ：工业现场没有完美单测，用户点赞/报错/工单反馈充满错漏；用同一批噪声反"
   },
   {
     "id": "building-bounded-rsi-loop",
@@ -455,11 +508,11 @@
       "agent",
       "evolution"
     ],
-    "summary": "全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码优化、算法/基础设施演化与训练研发加速五种 RSI 路线的成本、边界与选型准则。",
+    "summary": "全谱系对比 Runtime 记忆/上下文自进化、反思式提示词演化、端到端 Harness 代码与多目标钩子优化、算法/基础设施演化、以及脚手架权重内化（InScribe）/训练研发加速五种 RSI 路线的成本、边界与选型准则。",
     "category": "comparisons",
     "category_label": "全景与对比",
     "url": "comparisons/rsi-approaches-comparison/",
-    "excerpt": "横向对比：五种 RSI / Agent 自改进技术路线 对比背景与选型目标 同样被称为“Self Improving AI”或 RSI（递归自我改进） ../concepts/recursive self improvement.md ， Runtime 层、Harness 层、算法层与模型训练层 在演进速度、算力门槛、遗忘风险与能力上限上截然不同。本矩阵用于帮你在真实 Agent 工程中决定： 应该把预算投在 Runtime 记忆、Harness 脚手架优化，还是底层算法/模型训练？ 核心对比矩阵 维度 路线 1：Runtime 记忆与上下文自进化（ACE / MemRL） 路线 2：反思式提示词与策略演化（GEPA / DSPy） 路线 3：端到端 Harness 代码自优化（Meta Harness / RRSI / DGM） 路线 4：算法与底层设施演化（AlphaEvolve / OpenEvolve） 路线 5：AI 加速 AI 训练与科研（AI R&D Acceleration） 所在层级 L1a Agent Runtime （在线/测试时） L1b 轻量 Harness （离线/半在线） L1b 完整 Harness （离线外循环） L1b → L2 算法与基建层 L2 模型研发与训练层 改进对象 情景记忆效用、条目化 Playbook、运行时 Skill 多模块 Prompt、工具描述、局部文本策略 完整脚手架代码（存储/检索/上下文管理/控制流/工具集） 关键算法函数块（ EVOLVE BLOCK ）、算子、调度器 数据管线、训练脚本、架构实验与下一代模型权重 是否改权重 否（零灾难性遗忘） 否 否（部分前沿如 SIA 探索联合更新） 否（但可缩短底层模型训练时间） 间接加速下一代权重训练 核心反馈介质 环境结果 + 效用值 / 局部增量 Delta 完整轨迹 + 自然语言反思 + Pareto 前沿 无损历史源码与执行 Trace 文件系统 + 正则化验分 确定性单测 + 性能多指标打分 + MAP Elites 大规模训练指标 + 基准集群 + 人类科学家审阅 样本/算力成本 极低 （随真实任务流零额外训练） 低 （几十~几百次 rollout，可比 GRPO 少 35x） 中 ~ 高 （需沙箱 RL Gym 与多轮基准评测） 中 （快慢模型混搭 + 级联快筛） 极高 （头部实验室级算力与团队） 主要失效模式 坏记忆污染、上下文坍缩、无反馈幻觉强化 受限于固定代码骨架，难突破工具/控制流瓶颈 Harness 过拟合、Reward Hacking、单域难跨行业迁移 评估器边界漏洞被钻空子 锯齿状能力边界、假阳性科研结论 代表工作 ACE / MemRL / MemSkill ../patterns/runtime nonparametr"
+    "excerpt": "横向对比：五种 RSI / Agent 自改进技术路线 对比背景与选型目标 同样被称为“Self Improving AI”或 RSI（递归自我改进） ../concepts/recursive self improvement.md ， Runtime 层、Harness 层、算法层与脚手架内化/模型训练层 在演进速度、算力门槛、遗忘风险与能力上限上截然不同。本矩阵用于帮你在真实 Agent 工程中决定： 应该把预算投在 Runtime 记忆、Harness 脚手架优化，还是脚手架内化 RL / 底层模型训练？ 核心对比矩阵 维度 路线 1：Runtime 记忆与上下文自进化（ACE / MemRL / BoRSI） 路线 2：反思式提示词与策略演化（GEPA / DSPy） 路线 3：端到端 Harness 代码与多目标钩子优化（Meta Harness / RRSI / NavRSI / RoVeRSI） 路线 4：算法与底层设施演化（AlphaEvolve / OpenEvolve） 路线 5：脚手架内化 RL 与 AI 训练加速（InScribe / AI R&D） 所在层级 L1a Agent Runtime （在线/测试时） L1b 轻量 Harness （离线/半在线） L1b 完整 Harness （离线或批边界在线） L1b → L2 算法与基建层 L1b → L2 桥梁 / 模型训练层 改进对象 情景记忆效用、增量 Playbook、类脑抽象锚点（ BoRSI ../papers/second gen rsi 2026.md ） 多模块 Prompt、工具描述、局部文本策略 完整脚手架代码、5 钩子控制面（ NavRSI ../papers/second gen rsi 2026.md ）与批边界原子配置（ RoVeRSI ../papers/second gen rsi 2026.md ） 关键算法函数块（ EVOLVE BLOCK ）、算子、调度器 训练期临时脚手架内化进权重（ InScribe ../papers/inscribe scaffold internalization.md ） 、训练管线与下一代权重 是否改权重 否（零灾难性遗忘） 否 否 否（但可缩短底层模型训练时间） 是 （InScribe 在推理期脱壳零外挂；AI R&D 间接加速训练） 核心反馈介质 环境结果 + 效用值 / 抽象巩固 + 逆向落地 完整轨迹 + 自然语言反思 + Pareto 前沿 无损 Trace 文件系统 + 帕累托超体积（安全×效用×成本）+ 批隔离滚动验证 确定性单测 + 性能多指标打分 + MAP Elites 双通道在策略 RL（Solver + Harness 净增益）+ 残余诊断 / 大规模训练指标 样本/算力成本 极低 （随"
   },
   {
     "id": "rsi-landscape-2026",
@@ -479,11 +532,11 @@
       "harness",
       "runtime"
     ],
-    "summary": "系统盘点 2025–2026 年探索 RSI 的头部公司（Meta FAIR、DeepMind、Anthropic、OpenAI、Sakana AI、Prime Intellect）、代表开源项目与里程碑论文，逐一拆解其核心思想、实证阶段与暴露问题。",
+    "summary": "系统盘点 2025–2026 年探索 RSI 的头部公司（Meta FAIR、DeepMind、Anthropic、OpenAI、Sakana AI、Prime Intellect、Microsoft、XPENG Robotics）、代表开源项目与里程碑论文，逐一拆解其核心思想、实证阶段与暴露问题。",
     "category": "comparisons",
     "category_label": "全景与对比",
     "url": "comparisons/rsi-landscape-2026/",
-    "excerpt": "行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文 盘点背景与评估维度 截至 2026 年底， RSI（递归自我改进） ../concepts/recursive self improvement.md 已经形成 巨头实验室（算力/研发闭环）、先锋初创与开源社区（Harness/Runtime 演进）、顶会学术界（自指架构/自博弈/自编辑权重） 三股并行推进的格局。 本全景图谱不看宣传口号，统一按四个硬维度拆解每一个玩家： 核心思想、当前实证走到什么阶段、以及已暴露的具体问题/局限 。 一、头部公司与前沿实验室（Industry Labs） 机构 / 公司 代表工作 核心思想（怎么想的） 当前实证阶段（走到哪了） 暴露的问题与边界（卡在哪里） Google DeepMind & Google Cloud AI Research AlphaEvolve ../papers/alphaevolve.md （2025.05）、 RRSI ../papers/meta harness.md （2026.09） 双轨并行 ：① 用大小模型集成 + 演化搜索 + 确定性验证器优化算法、硬件与训练核；② 用正则化与信噪比门槛防止 Agent Harness 递归优化过拟合。 生产级实证最硬 ：AlphaEvolve 破 Strassen 56 年纪录、回收 Google 全球 0.7% 算力、将 Gemini 自身训练时间缩短 1%；RRSI 在 8 个基准上稳定提分 +1.1 ~ +6.0 。 AlphaEvolve 闭源且强依赖精确可编程验证器；RRSI 在客服等真实业务上的 Harness 增益 高度领域绑定，跨行业不自动迁移 。 Meta FAIR（Meta Superintelligence Labs） HyperAgents（DGM H， arXiv:2603.19461 ，2026.03） 、 AIRA Compose / AIRA Design（ arXiv:2605.15871 ，2026.05） 元认知自修改 + AI 自主发现模型架构 ：HyperAgents 把 Task Agent 和 Meta Agent 放进 同一个可编辑程序 ，让系统既改解法又改“改进方法本身”；AIRA 让科研 Agent 阅读文献并自主探索超越 Transformer 的神经网络架构。 HyperAgents 在 6 个异构域（编程、数学、科学、语言、游戏、搜索）验证了跨领域元认知迁移；AIRA 在 24h/60h 固定预算下逼近人类 SOTA（如 5 分钟刷新 Autoresearch 验证 BPB）。 HyperAgents 外层父代选择仍固定、属有限基准实证而非失控自加速；AIRA 论文坦承当前 Agent 擅长“工程组合”， 尚未实现"
+    "excerpt": "行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文 盘点背景与评估维度 截至 2026 年底， RSI（递归自我改进） ../concepts/recursive self improvement.md 已经形成 巨头实验室（算力/研发闭环）、先锋初创与开源社区（Harness/Runtime 演进）、顶会学术界（自指架构/脚手架权重内化/第二代生产级治理） 三股并行推进的格局。 本全景图谱不看宣传口号，统一按四个硬维度拆解每一个玩家： 核心思想、当前实证走到什么阶段、以及已暴露的具体问题/局限 。 一、头部公司与前沿实验室（Industry Labs） 机构 / 公司 代表工作 核心思想（怎么想的） 当前实证阶段（走到哪了） 暴露的问题与边界（卡在哪里） Google DeepMind & Google Cloud AI Research AlphaEvolve ../papers/alphaevolve.md （2025.05）、 RRSI ../papers/meta harness.md （2026.09） 双轨并行 ：① 用大小模型集成 + 演化搜索 + 确定性验证器优化算法、硬件与训练核；② 用正则化与信噪比门槛防止 Agent Harness 递归优化过拟合。 生产级实证最硬 ：AlphaEvolve 破 Strassen 56 年纪录、回收 Google 全球 0.7% 算力、将 Gemini 自身训练时间缩短 1%；RRSI 在 8 个基准上稳定提分 +1.1 ~ +6.0 。 AlphaEvolve 闭源且强依赖精确可编程验证器；RRSI 在客服等真实业务上的 Harness 增益 高度领域绑定，跨行业不自动迁移 。 Meta FAIR（Meta Superintelligence Labs） HyperAgents（DGM H， arXiv:2603.19461 ，2026.03） 、 AIRA Compose / AIRA Design（ arXiv:2605.15871 ，2026.05） 元认知自修改 + AI 自主发现模型架构 ：HyperAgents 把 Task Agent 和 Meta Agent 放进 同一个可编辑程序 ，让系统既改解法又改“改进方法本身”；AIRA 让科研 Agent 阅读文献并自主探索超越 Transformer 的神经网络架构。 HyperAgents 在 6 个异构域（编程、数学、科学、语言、游戏、搜索）验证了跨领域元认知迁移；AIRA 在 24h/60h 固定预算下逼近人类 SOTA（如 5 分钟刷新 Autoresearch 验证 BPB）。 HyperAgents 外层父代选择仍固定、属有限基准实证而非失控自加速；AIRA 论文坦承当前 Agent 擅长“工程组合"
   },
   {
     "id": "anthropic-context-engineering",
