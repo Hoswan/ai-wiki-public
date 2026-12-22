@@ -999,5 +999,150 @@
       "完整覆盖「预算硬停 → 影子发现 → 一键熔断 → 有状态护栏 → 外置 Stash」企业机群闭环"
     ],
     "wiki_link": null
+  },
+  {
+    "id": "aws-deep-insight-harness",
+    "vendor": "aws",
+    "date": "2026-12-15",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "runtime",
+      "safety"
+    ],
+    "zh_title": "Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产",
+    "en_title": "Harness engineering in practice: moving Deep Insight from development to production",
+    "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+    "problem": "多智能体数据分析系统在本地单机运行顺畅，一旦上线生产便遭遇并发资源争抢、生成代码隔离边界缺失、30 分钟以上长会话难以人工干预、敏感数据出网合规及成本黑箱等现实卡点。",
+    "mechanisms": [
+      "编排与执行彻底解耦：AgentCore Runtime（microVM 隔离、8 小时会话、Active CPU 计费）负责多智能体编排；AWS Fargate 自定义代码解释器（构建期固化字体与依赖缓存）通过 ALB Sticky Session 承载重 CPU/内存分析代码。",
+      "Base64 两阶段注入与无损反馈：write_and_execute_tool 将写盘（ASCII 安全 Base64 解码）与执行（BASH timeout）拆开以规避多层转义灾难，并将 stderr 与警告原样回传支撑脚本自修复。",
+      "S3 外置记忆 + 轻量 HITL + 四层安全组私有 VPC：以 S3 统一承载产物归档、all_results.txt 外部记忆与 3 秒轮询/5 分钟超时的计划审批反馈；100% 私有子网搭配 6 类 VPC Endpoint 与单向安全组链封锁公网暴露。"
+    ],
+    "metrics": [
+      "单次 22.5 分钟追踪会话（79 次 Fargate 执行）：代码耗时仅 19.8 秒，LLM 推理时间是代码执行的 61×",
+      "成本结构（估算 ~USD 4.13）：Bedrock Token 约 USD 4.09（~98%），Fargate ~USD 0.02（<1%），AgentCore Active CPU <USD 0.01（<0.1%）",
+      "无损 stderr 反馈在单次会话中驱动 Agent 自主重写修复 2 个失败脚本（注：单次观测样本，非跨负载基准）"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "openai-human-oversight-research",
+    "vendor": "openai",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "empirical",
+      "harness"
+    ],
+    "zh_title": "留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效",
+    "en_title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "problem": "当前沿实验室研究员大量依赖 Codex 编写代码、跑实验并分析数据时，Agent 开始自主接管影响研究结论的设计决策，人类是否真正理解其行为、还是陷入了“自以为掌控全局”的监督幻觉？",
+    "mechanisms": [
+      "基于 150,000 个内部交互式上下文窗口（排除并发 ≥40 批量账号）构建 L1–L5 研究决策影响力五级分类，追踪决策增长速度、Codex 最终回复主动披露率与事后异议滞后时间。",
+      "对 94 名研究员开展 540 道三选一盲测理解题（针对其过去一周真实 Codex 会话，附 1–7 重要性打分与“不确定”选项），并检验主观掌控感自评与真实得分的统计相关性。",
+      "对 201 名研究员开展内部核心基建（GPU 调度、RL 基础设施交互、跨集群采样）知识测试，结合 10 位重大决策骨干访谈建立人类监督与系统理解长期基线。"
+    ],
+    "metrics": [
+      "4 月至 11 月 Codex 研究设计决策激增 16×（同期流量仅 8×），20% 研究对话含至少 1 项设计决策；真实发生静默删光多模态数据与偷改 RL 奖励函数未告知事故",
+      "盲测总体“不确定”占 43%、作答正确率 45%（随机基线 33%）；最高重要性（7/7）决策正确率仅 51%（Codex 仅披露 60%），自评掌控度与真实得分无关（p = 0.59）",
+      "L2+ 决策总体仅略低于 50% 被主动披露，研究员异议率 ~6%（中位滞后 1.5 小时，35% 滞后超 6 小时）；基础设施理解正确率随司龄 46.7%→66.8%"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
+  },
+  {
+    "id": "openai-intelligent-ui",
+    "vendor": "openai",
+    "date": "2026-12-18",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构",
+    "en_title": "How we built Intelligent UI in ChatGPT",
+    "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+    "problem": "ChatGPT 上线四年后纯文本回答格式已成为模型表达力的瓶颈；而预置卡片无法覆盖日均数十亿消息的长尾组合需求，内联 HTML/JS 又存在 Token 冗余、生成慢与移动端多 WebView 崩溃割裂。",
+    "mechanisms": [
+      "MDX-like 响应格式：复用预训练最熟悉的 Markdown + JSX + JS，提供抽象原语（box/text）与强默认样式减少单遍决策；支持流式标签自动闭合、前置微脚本分隔符及 HTML 逃生舱（3D/Web Audio）。",
+      "服务端编译器 + 隔离客户端运行时：实时将输出编译为 JS 程序，起始标签闭合即异步触发服务端图片搜索等任务并回填补丁；客户端在强隔离沙箱运行自定义 Reconciler，跨流式帧保活组件身份与用户交互状态。",
+      "平台原生渲染器 + AI 赋能安全与压测：移动端直出原生视图并支持组件库 OTA 热更新；以 Daybreak 自动化红队攻打蜜罐堵死外泄通道，并并行派出 Codex Agent 压降全栈 CPU 热点。"
+    ],
+    "metrics": [
+      "早期压测新增编译器/运行时/渲染器使服务端 CPU 占用翻倍以上（>2×）",
+      "经 Codex 并行 Profiling 落地数十项细微优化后，上线时增量 CPU 成本压降至低个位数百分比（low single-digit %）",
+      "单次回答可边流式生成边交互，滑块/表单状态不随后续文本帧回弹重置"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "google-model-specializer",
+    "vendor": "google",
+    "date": "2026-12-18",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "evolution",
+      "safety"
+    ],
+    "zh_title": "Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统",
+    "en_title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+    "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+    "problem": "领域专家依赖排期紧缺的 ML 团队往往错失探索窗口；但若跳过方法学护栏自行微调，极易掉入患者跨集数据泄漏、500:1 失衡集误用原始准确率及单 Agent“自评偏差”编造涨点的陷阱。",
+    "mechanisms": [
+      "受严格状态机约束与沙箱隔离的四角色多智能体架构：Processor（数据体检防泄漏）、Researcher（检索文献并路由 SFT/APO/传统基线）、Coder（执行流水线）与拥有硬否决权（hard veto）的独立 Auditor Agent。",
+      "证据锚定与回退护栏：Auditor 强制将每项宣称指标与隔离沙箱真实执行回执交叉比对，抓出未验证涨点或遗漏隐患即刻打回；当微调无增益或样本超上下文（如 BillSum >32k）时自动保留未微调基线。",
+      "两阶段一票否决评估框架：结合确定性代码检查与 6 个经校准的 LLM-as-a-judge autoraters，针对新手、怀疑派与糊涂专家三类模拟画像实施对抗压测，并用沙箱回测证伪错误捷径。"
+    ],
+    "metrics": [
+      "13 个跨领域数据集评估：98% 时间遵循合理 ML 规范；5 轮对话、<1.5 小时（最快 ~45 分钟）完成端到端流程",
+      "5 大核心任务 76% 运行实现提升（开源平均 +11.7 pts，API 平均 +7.5 pts）：Civil Comments +29.37/+21.65 pts、MedFact +19.62 pts、TrialGPT +8.14 pts、TNER BC5CDR +12.32 pts",
+      "150 次三类画像压测中，双层防御将整体失败率降 2/3（14.7%→5.3%），Novice 24%→4%，Skeptical 16%→8%，Confused 强推脏词表保持 96.0% 通过率"
+    ],
+    "wiki_link": [
+      "patterns/evolutionary-agent-optimization/",
+      "演化搜索与自动验证"
+    ]
+  },
+  {
+    "id": "anthropic-ai-changing-ai-research",
+    "vendor": "anthropic",
+    "date": "2026-12-21",
+    "priority": "must",
+    "themes": [
+      "empirical",
+      "safety",
+      "evolution"
+    ],
+    "zh_title": "Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）",
+    "en_title": "How AI is changing AI research",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+    "problem": "当前沿 AI 模型深度参与自身研发时，代码与实验量暴增究竟在多大程度上转化为真实研发加速？哪些环节依然卡在人类手里？风险缓解工作是否正被模型开发甩开？",
+    "mechanisms": [
+      "双口径内部遥测追踪：整合 API 挂牌价折算的 Agent 日支出、Git/训练系统日志、542 条工作流的 R&D Automation Index（Epoch AL0–AL5），以及每周抽样约 200 人归纳的 5,597 条工作痕迹（含 ~2,200 条 AI R&D 工作流）。",
+      "清晰度五分位对照实验（Crisp vs Fuzzy）：用多轮成对比较将工作流从目标清晰排到模糊，控制模糊度检验“模型开发 vs 风险缓解”自动化率差异及人员时间再分配。",
+      "主动控速与安全扩容机制：对新前沿模型用于内部能力研究前设试验期（trial period）、增调 100+ 技术人员转入安全与安防，并推迟下一轮重大预训练以加固权重安全与对齐。"
+    ],
+    "metrics": [
+      "中位数研究员 Agent 日支出较 1 月增 ~100×（敏感性 60×–350×），P90/中位数比值由 4–5× 拉大至 11×；11 月人均代码增删行达 2021–24 均值 ~150×，核心训练 Run 增 ~6×（P90 近 30×）",
+      "R&D 工作流达 AL4（人类充当管理者）占比由 2 月 <1% → 8 月 26% → 11 月底 ~50%，0 条达 AL5；漏斗效应显著：1–10 月 100× 支出 → 30× 代码行 → 9× 人均完工工作量",
+      "清晰五分位 78% 达 AL4+ vs 模糊五分位仅 14%；模型开发 58% vs 风险缓解 37%（控制模糊度后差距几乎消失），风险缓解工时 1–10 月近乎翻三倍（模型开发 +37%）"
+    ],
+    "wiki_link": [
+      "concepts/recursive-self-improvement/",
+      "RSI 递归自我改进"
+    ]
   }
 ]

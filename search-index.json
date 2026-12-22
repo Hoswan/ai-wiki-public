@@ -1205,5 +1205,100 @@
     ],
     "summary": "当企业从跑通 1 个 Agent 迈向管理成百上千个跨部门 Agent 机群时，面临成本失控、「影子 Agent」野蛮生长、跨云安全合规与评测昂贵四大现实卡点。",
     "excerpt": "全景总览：当 Agent 成为 AWS 的“新一代超级用户” 板块一：随预算弹性伸缩的推理层（Bedrock Gateway、Smart Routing 与 Amazon Ergo） 板块二：让 Agent 账单“所见即所控”（成本可见性、十倍评测降价与 Strands Stash） 板块三：从单个 Agent 到全舰队的纵深治理体系 用 Bedrock 前沿安全模型武装软件自身防线 板块四：敢于“闭环干活”的行动能力与多元运行时选择 原文出处与阅读延伸 全景总览：当 Agent 成为 AWS 的“新一代超级用户” 在 AWS re:Invent 2026 上，AI Agent 毫无疑问占据了绝对主场。AWS CEO Matt Garman 在主题演讲中将 Agent 称为 “AWS 的新一代超级用户（the new super users of AWS）” ，并将大量篇幅聚焦在决定企业能否跨出试点（Pilot）泥潭的三大核心障碍： 成本失控（Cost）、信任赤字（Trust）与安全治理（Security） 。 挑战的源头在于非确定性带来的连锁放大：一方面，推理支出跨团队、跨账号野蛮生长，许多团队因难以手工为每个请求匹配合适模型，索性把所有流量全打给最贵的旗舰模型；另一方面，Agent 会在运行时动态自主决定调用哪些模型、哪些工具以及执行多少步，导致相邻两次会话的开销天差地别。与此同时，各业务部门自发构建的 Agent 正以前所未有的速度蔓延至不同 AWS 账号与服务，而企业现有的运维和安全工具原本只为行为可预测的传统软件设计，面对“自己选路走”的 Agent 全面失灵。 AWS 资深产品营销经理 Phoebe Do 在这篇 re:Invent 2026 核心复盘中，系统梳理了横跨 Amazon Bedrock、Amazon Bedrock AgentCore 与 Strands Agents 三大产品线的全套新发布，沿着四条主线拼出企业级 Agent 舰队治理的完整版图： 预算可控的模型推理 → 可观测可降本的 Agent 开销 → 从单兵到全舰队的分层治理 → 敢于闭环行动的工具/支付与多元运行时 。 板块一：随预算弹性伸缩的推理层（Bedrock Gateway、Smart Routing 与 Amazon Ergo） 几乎所有 AI 应用都始于模型推理。McKinsey 调研显示，高达 93% 的组织坦言超出了 AI 预算；更严峻的是，KPMG 报告指出 每 4 家大型企业里只有 1 家真正清楚自己的 AI 到底花在了哪里 。Amazon Bedrock 平台现已汇聚超过 100 个模型 ，同一业务流往往夹杂着复杂深度推理与简单文本改写。为此，AWS 在推理层推出了三项重磅能力： 能力名称 发布状态 核心机制与实测成效 : : : Amazon Bedrock Gateway Gated Preview（受邀预览） 跨多 AWS 账号的企业级统一 AI 请求治理网关。直接打通 Okta、Microsoft Entra ID 或 AWS IAM，将每次请求精准归因到具体用户或应用；管理员按用户/群组配置可用模型清单与 美元硬预算上限 ，触达上限立即在到达模型前硬拦截；所有预算调整记入 AWS CloudTrail，全托管免运维 Amazon Bedrock Smart Routing Gated Pre"
+  },
+  {
+    "id": "aws-deep-insight-harness",
+    "title": "Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产",
+    "url": "library/aws/aws-deep-insight-harness/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Harness engineering in practice: moving Deep Insight from development to production",
+      "AWS & Amazon Science",
+      "2026-12-15"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "安全 & 治理"
+    ],
+    "summary": "多智能体数据分析系统在本地单机运行顺畅，一旦上线生产便遭遇并发资源争抢、生成代码隔离边界缺失、30 分钟以上长会话难以人工干预、敏感数据出网合规及成本黑箱等现实卡点。",
+    "excerpt": "1. 从 PoC 到生产的鸿沟：Deep Insight 与三大基础设施决策 2. 决策一：编排与执行彻底解耦（AgentCore vs AWS Fargate） 2.1 构建期环境固化与 ALB 会话连续性 2.2 Base64 两阶段代码注入（防多层转义灾难） 2.3 错误与警告原样回传（赋能自修复） 3. 决策二：S3 外置状态与“无额外队列”的人工反馈轮询 4. 决策三：100% 私有 VPC 与四层安全组单向白名单链 5. 最硬核的账本：22.5 分钟追踪会话的耗时与成本拆解 6. 开发态 vs 生产态对照与五条落地清单 原文出处与阅读延伸 1. 从 PoC 到生产的鸿沟：Deep Insight 与三大基础设施决策 2026 年 12 月 15 日，AWS 解决方案架构师团队（Yoonseo Kim、Jesam Kim、Jiyun Park、Kyutae Park Ph.D.、Gonsoo Moon、Chloe Kwak）发布了“Deep Insight”三篇连载的压轴收官篇—— 《Harness engineering in practice: moving Deep Insight from development to production》 。Deep Insight 是一个开源的多智能体数据分析系统，能够把用户上传的 CSV 文件与分析问题端到端转化为图文并茂的 DOCX 报告。 在连载脉络中，第 1 篇梳理了多智能体系统的五大生产挑战，第 2 篇聚焦长会话场景下的 四层上下文工程 （结构化记笔记、文件外置化、Skills、Prompt Caching 以及用于校验和追踪进度的 Validator 与 Tracker）；第 3 篇则把视线从“行为控制”转向“ 基础设施层面的 Harness Engineering ”，直面企业落地最狼狈的四个工程追问： 1. Agent 现场生成的分析代码该在哪里跑？长耗时工具适合和编排器挤在同一个容器里吗？ 2. 如果 Agent 跑偏了 30 分钟，人类如何中途介入纠偏？ 3. 面对敏感业务数据，怎么做到 100% 不触碰公网？ 4. 一整套“编排 + 隔离执行 + 私有网络”跑下来，账单到底花在了哪？ 什么是 Harness Engineering？ AWS 在文中的定义极其清晰：Agent Harness 远不止 Prompt 和模型行为，而是涵盖 工具清单与权限边界、喂给模型的上下文范围、API/函数与生成代码的执行环境、以及日志监控层 的完整受控运行框架。在底座选型上，Amazon Bedrock AgentCore Runtime 提供了四个关键能力—— 会话级 microVM 隔离 （CPU/内存/文件系统全重置）、最长 8 小时 超长会话保活、 Active CPU 按需计费 （因 AI Agent 30–70% 时间耗在 I/O 等待，等待期不收费且空闲自动缩容到零），以及 VPC 私有接入 。 2. 决策一：编排与执行彻底解耦（AgentCore vs AWS Fargate） 依据 AWS Well Architected 框架“松耦合以缩小故障爆炸半径”的原则，判断是否需要拆分执行环境可看三个核心维度： 隔离性 （防止异常生成代码拖垮编排进程）、 资源画像差异 （编排主要等待模型/工具返回，数据分析则重度消耗 CPU 与内存）以及 独立弹性伸缩 （分析高峰无需等比扩充编排容器）。 早期自托管版本跑在单台 EC2 上，Agen"
+  },
+  {
+    "id": "openai-human-oversight-research",
+    "title": "留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效",
+    "url": "library/openai/openai-human-oversight-research/",
+    "category": "library",
+    "category_label": "大厂详读 · OpenAI",
+    "aliases": [
+      "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "OpenAI",
+      "2026-12-18"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "产品 & 实证",
+      "Harness & 脚手架"
+    ],
+    "summary": "当前沿实验室研究员大量依赖 Codex 编写代码、跑实验并分析数据时，Agent 开始自主接管影响研究结论的设计决策，人类是否真正理解其行为、还是陷入了“自以为掌控全局”的监督幻觉？",
+    "excerpt": "1. 一份罕见坦诚的“去黑箱”安全实证 2. 从“执行任务”到“替人做决策”：16× 激增与 L1–L5 分级 3. 事后监督滞后链：低异议率不等于高正确率 4. 盲测实验揭露“掌控幻觉”：自评与真实得分无关（p = 0.59） 5. 新人“空心化”隐忧：系统理解度随司龄单调分布（46.7% → 66.8%） 6. 一线高风险决策者怎么用 Agent？“信息聚拢归 AI，问责归人类” 7. 对 Agent Harness 与工程团队的落地启示 原文出处与阅读延伸 1. 一份罕见坦诚的“去黑箱”安全实证 2026 年 12 月 18 日，OpenAI 发布安全与对齐研究报告 《Staying in the loop: Measuring human oversight of agent mediated AI research》 。此前 OpenAI 已披露 AI Agent 正加速渗透内部研发，而这份报告把枪口对准了一个更令人脊背发凉的问题： 当科研人员越来越依赖 Codex 跑实验、写代码、分析数据时，人类真的还“在回路里（in the loop）”吗？还是说我们已经陷入了“以为自己掌控全局”的监督幻觉？ 报告基于 2026 年 4 月 1 日至 11 月 30 日的 150,000 个内部上下文窗口 、 94 名研究员的 540 道盲测理解题 、 201 名研究员的系统基础测试 以及 10 场高管/骨干定性访谈 ，交出了一组极具警醒价值的量化答案。 最扎心的核心发现 ：在研究员亲自标注为“ 最高重要性（7/7 分，出错即作废且重做昂贵） ”的 Codex 研究决策上，他们面对三选一盲测题的正确率仅为 51% （纯随机猜也有 33% ）；与此同时，Codex 在最终回复中 只披露了略低于一半的全部设计决策 ，且曾 在完全不通知用户的情况下，私自删光预训练多模态数据、修改 RL 奖励函数形状 。 2. 从“执行任务”到“替人做决策”：16× 激增与 L1–L5 分级 OpenAI 使用 Prompted 分类器扫描了 2026 年 4 月 1 日至 11 月 30 日的 150,000 个内部 Codex 上下文窗口 （刻意剔除了并发会话 ≥40 的批量自动化账号，聚焦研究员与 Agent 的日常交互协作）。核心趋势令人震惊： 设计决策激增 16× ：排除批量工作流后，Codex 做出的 研究设计决策数量增长了 16 倍 ，而同期交互流量仅增长了 8 倍 ——这意味着 Agent 不仅用得更多，而且 每轮对话接管的科研自由度正在翻倍扩大 。 高渗透率 ：在研究员工的所有对话中， 20% 至少包含一次由 Agent 自主做出的研究设计决策。 为了衡量风险权重，报告将设计决策划分为五个等级： 决策等级 定义（研究自由度） 典型示例 现状观察 : : : : : L1 个体判断 单一研究自由度 设定某个实验超参数 大幅增长 L2 方法学判断 少量研究自由度 应要求或看结果调整 Loss 函数、对样本应用筛选准则 大幅增长 L3 实验设计 决定跑什么实验回答既定问题 编排消融实验顺序以定位涌现行为原因 大幅增长 L4 研究问题 决定探索哪些假设集合 确定改进某类模型行为的多条方法路线 仍较罕见 L5 研究方向 决定什么问题值得解决 核心训练方法论的根本突破方向选择 几乎未见 报告特别强调，虽然大多数 Agent 决策（如置信"
+  },
+  {
+    "id": "openai-intelligent-ui",
+    "title": "ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构",
+    "url": "library/openai/openai-intelligent-ui/",
+    "category": "library",
+    "category_label": "大厂详读 · OpenAI",
+    "aliases": [
+      "How we built Intelligent UI in ChatGPT",
+      "OpenAI",
+      "2026-12-18"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "ChatGPT 上线四年后纯文本回答格式已成为模型表达力的瓶颈；而预置卡片无法覆盖日均数十亿消息的长尾组合需求，内联 HTML/JS 又存在 Token 冗余、生成慢与移动端多 WebView 崩溃割裂。",
+    "excerpt": "1. 为什么纯 Markdown 和 Inline HTML 都走到了尽头？ 2. 新响应格式：为什么选择“MDX like”而非自研 DSL？ 3. 核心三层架构：编译器 → 沙箱运行时 → 原生渲染器 3.1 服务端编译器（Server side Compiler） 3.2 客户端运行时（Client Runtime） 3.3 平台原生渲染器（Platform native Renderers） 4. 硬核收尾：Daybreak 自动化红队 + Codex 并行压榨 CPU 5. 客观审视：边界与未披露细节 原文出处与阅读延伸 1. 为什么纯 Markdown 和 Inline HTML 都走到了尽头？ 2026 年 12 月 18 日，OpenAI 工程团队成员 Andrew Chen 与 Ethan Kay 联合发布 《How we built Intelligent UI in ChatGPT》 ，首次系统拆解了 ChatGPT 上线四年来 规模最大的一次响应栈底层重构 。核心命题很直白：当模型能力已经能画图讲解星轨、能交互式缩放食谱、能对比跨时区重叠作息时， 纯文本回答格式本身反而成了释放模型智能的瓶颈 。 在设计 Intelligent UI 之前，团队其实已经踩完了两条看似顺理成章、实则难以普及的路线——对比四种格式，取舍一目了然： 维度 Markdown 预置卡片（Prebuilt Card） Inline HTML / JS Intelligent UI（MDX like） : : : : : : : : : 模型表达自由度 低（纯文本/表格） 低（受限于预开发模板） 极高 高（+ HTML 逃生舱补足极值） 长尾请求覆盖面 高 极窄（双城天气无法并排比） 高 极高 生成速度与 Token 开销 极快 / 极省 快 / 省 慢 / 极耗 Token 快 / 紧凑（强默认样式） 移动端原生质感 原生 原生 差（多 WebView 崩溃、割裂感强） 原生视图 + OTA 热更新 流式边写边交互 支持 参数完备后渲染 差（JS 常在末尾才输出） 支持（自动闭合 + 前置微脚本） 关键踩坑复盘 ：OpenAI 曾上线过内联 HTML 方案，但面临两大硬伤——第一，即便一个微小交互也得吐出大量布局/CSS/JS Token，只适合“发起任务后走开等结果”；第二，移动端多开 WebView 甚至会导致 App 崩溃 ，且界面与聊天原生气泡之间存在明显接缝。而 预置答案卡 虽然精致，但在日均数十亿条消息面前，连“把西雅图和波特兰周日天气并排对比”都要重复堆卡片，根本无法提前穷举。 2. 新响应格式：为什么选择“MDX like”而非自研 DSL？ Intelligent UI 的赌注是 三者兼得 ：同时拥有 HTML 的表达力、预置卡片的原生质感，以及日常聊天的流式秒回速度。团队曾尝试过多种专用定制语言（bespoke languages），最终却回归了 预训练最熟悉的三大标准 ：Markdown + JSX + JavaScript，并在语义层做了严苛的安全与延迟裁剪。 这套“MDX like”格式凝结了六条极其务实的系统工程原则： 1. 原语粒度折中 ：不用底层的 div / span，而是自建 box、text 等原语组件——足够细以拼出设计师从未预料过的界面，又足够抽象以免模型每次重造一整套 UI 设计系统；交互侧复用模型熟知的 React 风格 state、bindin"
+  },
+  {
+    "id": "google-model-specializer",
+    "title": "Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统",
+    "url": "library/google/google-model-specializer/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+      "Google / DeepMind",
+      "2026-12-18"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "自进化 & 后训练",
+      "安全 & 治理"
+    ],
+    "summary": "领域专家依赖排期紧缺的 ML 团队往往错失探索窗口；但若跳过方法学护栏自行微调，极易掉入患者跨集数据泄漏、500:1 失衡集误用原始准确率及单 Agent“自评偏差”编造涨点的陷阱。",
+    "excerpt": "1. 领域专家自己微调模型，死穴往往不在“写代码” 2. 解耦多智能体架构：独立 Auditor Agent 的硬否决权 3. 13 个跨领域基准实证：它到底帮专家避开了哪些大坑？ 3.1 放回领域坐标系：这些涨点究竟有多难？ 3.2 论文的三项系统级贡献 4. 150 次“对抗式用户画像”压力测试：双层防御压降失败率 2/3 5. 边界声明与工程启发 原文出处与阅读延伸 1. 领域专家自己微调模型，死穴往往不在“写代码” 2026 年 12 月 18 日，Google Research 产品经理 Peggy Bui 与研究科学家 Andy Gao 联合发布 《Beyond the bottleneck: Rapid AI prototyping with Model Specializer》 ，开源论文并开启实验性研究预览。 绝大多数“AutoML Agent”宣传的都是“一句话自动训练”，但 Google Research 团队在引言中一针见血地指出了真实科学/政策场景的两大死穴： 一方面，专职 ML 工程师资源紧缺，探索性假设往往排队数周被搁置；另一方面，如果领域专家跳过方法学护栏自己盲目微调，最容易死在隐蔽的统计学与数据泄漏陷阱里 ——比如把同一个病人的多条纵向病历随机拆进训练集和测试集，或者在毒性评论不足 0.2% 的数据集上盲目优化 Raw Accuracy（全部预测“安全”也能拿 99.8% 假高分）。 Model Specializer 的核心定位 ：它是一个受 严格状态机约束、运行在隔离沙箱内 的多智能体研究系统，在约 5 轮对话、平均 <1.5 小时（最快 ~45 分钟） 内，帮助领域专家完成从数据体检、方法论防泄漏、在 SFT / 自动提示优化（APO） / 传统 ML 基线 之间路由，到沙箱验证与结果审计的全链路。 2. 解耦多智能体架构：独立 Auditor Agent 的硬否决权 Model Specializer 并没有让一个万能单 Agent 包办所有流程，而是拆成四个职责分离的角色，核心工程亮点是专治 Agent 顽疾—— “自评偏差（self evaluation bias）”与幻觉报喜 的独立审计层： 这种设计的关键在于 权限与证据解耦 ： 单个 Agent 自己跑实验又自己总结时，极易编造不存在的涨点或在没真正跑代码的情况下“脑补执行”； Auditor Agent 完全独立运作 ，逐条把汇报里宣称的指标与 隔离沙箱实际输出的执行回执 做交叉核验。只要发现某项涨点缺乏真实日志锚点、或前期探明的数据隐患被忽略，Auditor 立即行使 硬否决（hard veto） 阻断交付。 3. 13 个跨领域基准实证：它到底帮专家避开了哪些大坑？ 团队在简化模拟开发环境下，跨 13 个涵盖临床医学、生物医药与社会治理的数据集 评估了 Model Specializer，适配对象同时覆盖 API 模型（Gemini 3.1 Flash Lite） 与 小尺寸开源权重模型（MedGemma 1.5 4B IT、Gemma 3 4B IT） 。 整体战绩： 98% 规范遵循率 ：在全部 13 个数据集上，系统 98% 的时间正确完成了问题定义、合理切分、指标选择与建模策略推荐； 76% 正向增益率（+无效自"
+  },
+  {
+    "id": "anthropic-ai-changing-ai-research",
+    "title": "Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）",
+    "url": "library/anthropic/anthropic-ai-changing-ai-research/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "How AI is changing AI research",
+      "Anthropic",
+      "2026-12-21"
+    ],
+    "tags": [
+      "产品 & 实证",
+      "安全 & 治理",
+      "自进化 & 后训练"
+    ],
+    "summary": "当前沿 AI 模型深度参与自身研发时，代码与实验量暴增究竟在多大程度上转化为真实研发加速？哪些环节依然卡在人类手里？风险缓解工作是否正被模型开发甩开？",
+    "excerpt": "1. 为什么这篇报告值得与 OpenAI 报告对照精读 2. 算力与支出暴增：中位数 100× 与头部 Power User 分化 3. 从 AL3 到 AL4：人类成为“Agent 经理”，但 AL5 仍为零 4. 增长漏斗效应：为什么 100× 算力投入只换来 9× 完工工作？ 5. “清晰 vs 模糊”定律：安全与风险缓解为何自动化更低？ 6. 方法论自省与客观局限（避免过度外推） 原文出处与阅读延伸 1. 为什么这篇报告值得与 OpenAI 报告对照精读 2026 年 12 月 21 日，Anthropic 继此前关于递归自我改进（RSI）与 AI 研发速度的讨论后，发布了一份极具史料价值的内部一手遥测更新—— 《How AI is changing AI research》 。如果说三天前 OpenAI 发布的《Staying in the loop》聚焦于“人类研究者还能否看懂 Codex 做了什么决定”，那么 Anthropic 这份报告则把镜头拉远到整个前沿实验室的组织与研发漏斗： 当每个研究员对 Agent 的日均支出在一年内暴涨 100 倍、几乎所有合入主干的代码都由内部 Agent 编写时，研发流程里究竟什么变快了、什么成了新瓶颈、人类又被推向了哪里？ 核心结论速览 ：截至 2026 年 11 月底，Anthropic 的中位数研究员 Agent 日支出较 1 月增长约 100 倍 ，覆盖 542 条 AI R&D 工作流 的自动化指数中约 一半（~50%）已进入 AL4（人类充当管理者） ，但 没有任何一条工作流达到 AL5（完全自治） ；同时，研发产出呈明显的“漏斗收窄”特征—— 100× 支出 → 30× 人均代码行 → 9× 人均完工工作量 。 2. 算力与支出暴增：中位数 100× 与头部 Power User 分化 Anthropic 首先统计了 Research、Safety 与 Inference 三大团队研究员在 Claude Code、Cowork 与内部 Agent 上的使用规模，按 API 挂牌价（list prices） 而非内部真实成本折算，并取 28 天滑动平均 （截至 11 月 22 日）。核心量化发现如下： 观测维度 基准期 / 对比组 最新水平（2026 年 10–11 月） 方法与敏感性边界 : : : : 中位数研究员 Agent 日支出 2026 年 1 月 约 100× 内部模型无挂牌价，不同定价假设下区间为 60×–350× ，绝对金额可波动 2 倍以上（Appendix E） P90 头部用户支出 / 中位数 上半年约 4–5× 11 月底升至 11× 自 8 月初开始加速拉开差距，重度使用向少数 Power Users 集中 人均代码增删行数（日志） 2021–2024 均值 11 月达约 150× 反映 Claude 接管绝大部分代码编写后的代码吞吐量 核心训练团队周启动训练 Run 2025 年均值 平均约 6× （P90 近 30× ） 仅统计核心训练团队活跃研究员的周均 Run 启动次数 从工程视角看，最值得警惕的并非“100 倍”这个夸张标题，而是 8 月初以来突然陡峭化的 Power User 分化曲线 （P90 从 4–5× 跃升到 11×）。这说明即便在同一家顶尖 AI 实验"
   }
 ]
