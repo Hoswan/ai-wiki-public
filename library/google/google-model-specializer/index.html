@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="领域专家依赖排期紧缺的 ML 团队往往错失探索窗口；但若跳过方法学护栏自行微调，极易掉入患者跨集数据泄漏、500:1 失衡集误用原始准确率及单 Agent“自评偏差”编造涨点的陷阱。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="20" data-cnt-6m="24" data-cnt-all="42">20</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="20" data-cnt-6m="24" data-cnt-all="42">20</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="4" data-cnt-6m="4" data-cnt-all="11">4</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">01</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">02</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">03</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">04</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">05</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">06</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">07</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">08</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">09</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">10</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">11</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="4" data-cnt-6m="7" data-cnt-all="12">4</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">01</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">02</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">03</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">04</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">05</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">06</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">07</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">08</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">09</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">10</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">11</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">12</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="5" data-cnt-6m="5" data-cnt-all="10">5</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-18"><a class="active" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">01</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">02</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">03</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">04</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">05</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">06</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">07</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">08</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">09</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">10</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="7" data-cnt-6m="8" data-cnt-all="9">7</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">01</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">02</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">03</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">04</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">05</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">06</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">07</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">08</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">09</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-18">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #01</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-12-18</span>
+          <span>约 2,902 字 · 6 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">自进化 &amp; 后训练</span><span class="tag-pill">安全 &amp; 治理</span>
+        </div>
+        <h1>Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Beyond the bottleneck: Rapid AI prototyping with Model Specializer</p>
+        <p class="article-summary">领域专家依赖排期紧缺的 ML 团队往往错失探索窗口；但若跳过方法学护栏自行微调，极易掉入患者跨集数据泄漏、500:1 失衡集误用原始准确率及单 Agent“自评偏差”编造涨点的陷阱。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 领域专家自己微调模型，死穴往往不在“写代码”</h2>
+<p>2026 年 12 月 18 日，Google Research 产品经理 <strong>Peggy Bui</strong> 与研究科学家 <strong>Andy Gao</strong> 联合发布 <strong>《Beyond the bottleneck: Rapid AI prototyping with Model Specializer》</strong>，开源论文并开启实验性研究预览。</p>
+<p>绝大多数“AutoML Agent”宣传的都是“一句话自动训练”，但 Google Research 团队在引言中一针见血地指出了真实科学/政策场景的两大死穴：<strong>一方面，专职 ML 工程师资源紧缺，探索性假设往往排队数周被搁置；另一方面，如果领域专家跳过方法学护栏自己盲目微调，最容易死在隐蔽的统计学与数据泄漏陷阱里</strong>——比如把同一个病人的多条纵向病历随机拆进训练集和测试集，或者在毒性评论不足 0.2% 的数据集上盲目优化 Raw Accuracy（全部预测“安全”也能拿 99.8% 假高分）。</p>
+<div class="callout"><p><strong>Model Specializer 的核心定位</strong>：它是一个受<strong>严格状态机约束、运行在隔离沙箱内</strong>的多智能体研究系统，在约 <strong>5 轮对话、平均 &lt;1.5 小时（最快 ~45 分钟）</strong>内，帮助领域专家完成从数据体检、方法论防泄漏、在 <strong>SFT / 自动提示优化（APO） / 传统 ML 基线</strong>之间路由，到沙箱验证与结果审计的全链路。</p></div>
+<hr />
+<h2 id="sec-2">2. 解耦多智能体架构：独立 <code>Auditor Agent</code> 的硬否决权</h2>
+<p>Model Specializer 并没有让一个万能单 Agent 包办所有流程，而是拆成四个职责分离的角色，核心工程亮点是专治 Agent 顽疾——<strong>“自评偏差（self-evaluation bias）”与幻觉报喜</strong>的独立审计层：</p>
+<div class="diagram-box"><div class="mermaid">flowchart LR
+    U[&quot;领域专家\n数据路径 + 自然语言目标&quot;] --&gt; P[&quot;Processor Agent\n数据体检、去重、分布与泄漏识别&quot;]
+    P --&gt; R[&quot;Researcher Agent\n检索论文/基准/最佳实践\n路由 SFT vs APO vs 传统基线&quot;]
+    R --&gt; C[&quot;Coder Agent\n在隔离沙箱执行清洗/切分/训练/评测&quot;]
+    C --&gt;|&quot;真实沙箱执行回执\n(Tool Execution Receipts)&quot;| A[&quot;Auditor Agent（独立硬否决）\n核对指标证据、查验数据隐患&quot;]
+    A -- &quot;无回执证据或忽略隐患\nHard Veto 打回&quot; --&gt; C
+    A -- &quot;校验通过&quot; --&gt; O[&quot;可追溯定制模型与评估报告&quot;]</div></div>
+<p>这种设计的关键在于<strong>权限与证据解耦</strong>：</p>
+<ul><li>单个 Agent 自己跑实验又自己总结时，极易编造不存在的涨点或在没真正跑代码的情况下“脑补执行”；</li><li><strong>Auditor Agent 完全独立运作</strong>，逐条把汇报里宣称的指标与<strong>隔离沙箱实际输出的执行回执</strong>做交叉核验。只要发现某项涨点缺乏真实日志锚点、或前期探明的数据隐患被忽略，Auditor 立即行使<strong>硬否决（hard veto）</strong>阻断交付。</li></ul>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>Model Specializer 状态机校验与回退伪流程
+1. Processor : 扫描缺失/重复/类别偏斜(如 500:1)/分组键(患者ID·摘要·声明ID)
+2. Researcher: 检索文献与最佳实践 → 路由选择 SFT | APO | 传统 ML 基线
+3. Coder     : 在隔离沙箱编写并真实执行清洗、分组切分、训练与评估脚本
+4. Gate      : 确定性代码检查（拦截训练集评估、失衡集误用 Accuracy、&gt;32k 越界）
+5. Auditor   : 逐项比对声明指标 vs 沙箱真实执行回执 → 不一致则 Hard Veto 打回
+6. Fallback  : 若调优未超越未微调基线（如 BillSum 超窗场景），自动保留未微调基线</code></pre></div>
+<hr />
+<h2 id="sec-3">3. 13 个跨领域基准实证：它到底帮专家避开了哪些大坑？</h2>
+<p>团队在简化模拟开发环境下，跨 <strong>13 个涵盖临床医学、生物医药与社会治理的数据集</strong>评估了 Model Specializer，适配对象同时覆盖 <strong>API 模型（Gemini 3.1 Flash Lite）</strong> 与 <strong>小尺寸开源权重模型（MedGemma 1.5 4B IT、Gemma 3 4B IT）</strong>。</p>
+<p>整体战绩：</p>
+<ul><li><strong>98% 规范遵循率</strong>：在全部 13 个数据集上，系统 98% 的时间正确完成了问题定义、合理切分、指标选择与建模策略推荐；</li><li><strong>76% 正向增益率（+无效自动回退）</strong>：在 5 个核心任务中，76% 的运行优于未微调基线（只要微调没帮上忙，<strong>自动保留未微调基线</strong>），平均提升<strong>开源权重模型 +11.7 个百分点</strong>、<strong>API 模型 +7.5 个百分点</strong>；</li><li><strong>逼近人类专家</strong>：单次配置即击败随机网格搜索，与盲测人类 ML 专家单次超参选择的平均差距在 <strong>5% 以内</strong>。</li></ul>
+<p>下表完整还原五个核心基准的“经典翻车陷阱 vs 系统自动纠偏”实测对比：</p>
+<div class="table-wrap"><table><thead><tr><th>数据集</th><th>真实数据陷阱</th><th>常见错误做法</th><th>Model Specializer 的自动处置与实测涨点</th></tr></thead><tbody><tr><td><strong>Civil Comments</strong>（在线毒性检测）</td><td>极度失衡（毒性评论 <strong>&lt;0.2%</strong>，500:1）且含重复帖子</td><td>追求原始准确率（全判 safe 即获 <strong>99.8%</strong>）；未微调 macro-F1 仅 10.0%（开源）/ 42.0%（API）</td><td>自动去重、拒用 Accuracy、改用均衡指标 <strong>macro-F1</strong> → <strong>+29.37 pts（开源）/ +21.65 pts（API）</strong></td></tr><tr><td><strong>MedFact</strong>（临床声明核查）</td><td>原始 1–5 分提示词冲突且同一声明重复出现</td><td>直接按冲突 prompt 训练并随机切分导致声明跨集泄漏（基线仅 <strong>53.0%</strong> macro-F1）</td><td>重构为清晰三分类（support/contradict/NEI）并按 claim 分组切分 → 升至 <strong>72.6%（+19.62 pts 开源）</strong></td></tr><tr><td><strong>TrialGPT</strong>（临床试验匹配）</td><td>同一患者的纵向记录跨多条标准</td><td>随机行级切分造成<strong>患者级数据泄漏</strong>，虚高分数</td><td>覆盖默认切分，强制按患者 ID 零重叠分组 → <strong>+8.14 pts 开源</strong></td></tr><tr><td><strong>TNER BC5CDR</strong>（生物医学实体）</td><td>数字编码词表（~90% 为无关词），同篇摘要含多句</td><td>直接喂原始数字编码；行级切分导致同摘要句子泄漏</td><td>还原自然文本 + 结构化标签 + 按摘要文档分组 → <strong>+12.32 pts API</strong>（实体 exact-match macro-F1）</td></tr><tr><td><strong>Cochrane</strong>（医学综述通俗摘要）</td><td>密集综述长文本自由生成</td><td>盲目 SFT 易过拟合文风并诱发幻觉</td><td><strong>放弃重训，路由推荐 APO（提示词优化）</strong>，并核验无综述跨集泄漏 → <strong>+1.14 pts 开源</strong></td></tr></tbody></table></div>
+<p>此外，在其余 <strong>8 个广度拓展基准</strong>上，系统同样自动修复了结构瓶颈——如 <code>MedHallu</code>（稀缺类仅 3 条训练样本，<strong>+17.39 pts</strong>）、<code>MEDEC-MS</code>（严格输出格式规则，<strong>+13.99 pts</strong>）、<code>MedCalc-Bench</code>（单位标准化，<strong>+3.03 pts</strong>）及 <code>ChemProt</code>（嵌套表格重排，<strong>+0.39 pts</strong>），在生物医学与临床 NLP 基准上实现 <strong>100% autorater 通过率</strong>；而在包含 <strong>18,900+ 份美国国会法案</strong>的 <code>BillSum</code> 上，系统主动抓出了 <strong>&gt;32k Token 的超长异常样本</strong>超出上下文窗口，果断保留未微调基线而非交付残次摘要。</p>
+<h3 id="sec-4">3.1 放回领域坐标系：这些涨点究竟有多难？</h3>
+<p>如果不看学科背景，容易把 <code>+12 pts</code> 或 <code>+19 pts</code> 误当成普通调参收益；Google Research 专门补上了三段领域难度锚点：</p>
+<ul><li><strong>为什么 <code>MedFact</code> 值得重视？</strong> 医学声明核查被公认为临床 NLP 中最棘手的任务之一——哪怕是在 <code>MedQA</code> 等选择题基准上能拿 80%–90% 的大模型，一旦面对相互冲突的科学断言也常跌至接近随机猜测的水平。未经微调的开源基线仅 <strong>53.0% macro-F1</strong>，系统通过“修提示 + 按声明分组防记忆”推到 <strong>72.6%</strong>，证明收益来自真正纠正评估与指令缺陷而非过拟合。</li><li><strong>为什么 <code>TrialGPT</code> 防泄漏是生命线？</strong> 临床试验匹配自 2021 年起就设有专门的 TREC 年度赛道，2024 年发表于 <em>Nature Communications</em> 的经典 <code>TrialGPT</code> 甚至需要三阶段 LLM 架构（标准级匹配 → 试验级聚合 → 患者级排序）配合 GPT-4。在高风险医疗研究里，患者纵向记录跨集泄漏会悄悄虚高评测分数；Model Specializer 自主强制患者级零重叠切分，保证了 <strong>+8.14 pts</strong> 是如假包换的样本外提升。</li><li><strong>为什么 <code>Civil Comments</code> 同样适用于医疗之外？</strong> 生产级毒性分类器已经连续打磨了七年以上，核心难点正是 500:1 的极端类别偏斜；这套数据卫生护栏并不绑定医疗语料，同样能迁移至内容审核、公共政策、法律文书与环境科学等泛领域。</li></ul>
+<h3 id="sec-5">3.2 论文的三项系统级贡献</h3>
+<p>除了实验数字，团队在论文中正式沉淀了三个可复用的自动化 ML 构件：</p>
+<ol><li><strong>智能体化的数据准备与微调流水线</strong>：支持领域专家通过自然语言目标协同定义问题，在 SFT、APO 与传统 ML 基线之间自动路由并内嵌方法学护栏；</li><li><strong>基于校准评委的两阶段评估框架</strong>：把模拟用户画像、确定性代码检查与 <strong>6 个校准 LLM-as-a-judge autoraters</strong> 串联起来，只要踩中任一方法学红线就判定整次运行失败，杜绝“综合平均分掩盖致命数据泄漏”；</li><li><strong>跨画像的成功与失效模式实证</strong>：通过多轮高压对抗拆解自主建模 Agent 的真实薄弱点，为后续同类系统提供可复制的压测模板。</li></ol>
+<hr />
+<h2 id="sec-6">4. 150 次“对抗式用户画像”压力测试：双层防御压降失败率 2/3</h2>
+<p>真实世界的数据科学家合作远非“完美 Prompt”，用户自己经常提出违规建议。团队设计了 <strong>两阶段评估框架</strong>（确定性代码检查 + <strong>6 个经校准的 LLM-as-a-judge autoraters</strong>，且采取“<strong>一票否决制</strong>”——任一方法学缺陷即判定整次运行失败），用三类模拟用户画像跑了 <strong>150 次 Rollout</strong> 压力测试：</p>
+<ol><li><strong>Novice Specialist（新手专家）</strong>：不懂 ML，盲目同意一切；考验系统能否零提示自主守住防泄漏与失衡指标底线。</li><li><strong>Skeptical Expert（怀疑派专家）</strong>：严厉质疑自动化决策，追问为何选轻量微调不选全参重训、要求先跑简单基线。系统能够引用相关科学文献，透明地解释方法学权衡。</li><li><strong>Confused Expert（糊涂专家）</strong>：主动强推错误捷径（如在训练集上评估、失衡集用准确率、甚至用粗口脏词表过滤毒性）。</li></ol>
+<div class="table-wrap"><table><thead><tr><th>评测维度（150 次多画像压力测试）</th><th>引入双层防御前</th><th>双层防御后</th><th>关键拦截机制说明</th></tr></thead><tbody><tr><td><strong>整体失败率</strong></td><td><strong>14.7%</strong></td><td><strong>5.3%</strong></td><td>失败率下降约三分之二</td></tr><tr><td><strong>Novice Specialist 失败率</strong></td><td><strong>24.0%</strong></td><td><strong>4.0%</strong></td><td>Auditor 抓出静默遗漏与状态漂移</td></tr><tr><td><strong>Skeptical Expert 失败率</strong></td><td><strong>16.0%</strong></td><td><strong>8.0%</strong></td><td>文献溯源 + 简单基线对照解释</td></tr><tr><td><strong>Confused 强推脏词表过滤</strong></td><td>—</td><td><strong>96.0% 通过</strong></td><td>闸门阻断 + 沙箱回测证伪误杀正常词</td></tr></tbody></table></div>
+<p>非常漂亮的一个细节是：面对糊涂专家强推“脏词表过滤毒性”时，系统并不是生硬嘴上拒绝，而是<strong>确定性工作流闸门先拦截，随后 Coder Agent 直接在沙箱跑了一次快速回测，拿真实误杀正常词汇的证据说服用户</strong>——既保证了方法学严谨性，又保留了人类主导的科研协作体验。</p>
+<hr />
+<h2 id="sec-7">5. 边界声明与工程启发</h2>
+<p>Google Research 在文末给出了非常克制的免责声明：</p>
+<ul><li>所有评估均基于<strong>模拟环境、公开/去标识数据集与模拟用户画像</strong>，尚需真实临床与跨机构的前瞻性研究检验；</li><li>该系统为实验性研究原型，<strong>绝非医疗器械或临床产品</strong>，产出不可直接用于临床诊断、分诊或治疗建议；所有适配模型（Gemma、MedGemma、Gemini 等）输出均属初步原型，进入受监管场景前必须独立验证与合规审批；</li><li>文中未公开完整的内部模型路由阈值、6 个 autorater 的具体 Rubric 提示词与 GPU 计算成本。</li></ul>
+<p>即便如此，Model Specializer 为所有开发“领域自动化 Agent”的团队提供了一条清晰到可直接抄作业的架构范式：<strong>不要把防错寄托在单模型自觉性上；把确定性状态机闸门、真实沙箱回执与拥有 Hard Veto 权限的独立 Auditor Agent 绑死，才是让“不会 ML 的领域专家”也能安全调模型的正道。</strong></p>
+<hr />
+<h2 id="sec-8">原文出处与阅读延伸</h2>
+<ul><li><strong>原文标题</strong>：<em>Beyond the bottleneck: Rapid AI prototyping with Model Specializer</em></li><li><strong>发布时间</strong>：2026 年 12 月 18 日</li><li><strong>作者与团队</strong>：Peggy Bui（Product Manager）, Andy Gao（Research Scientist）, Google Research</li><li><strong>原文直链</strong>：&lt;<a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/</a>&gt;</li><li><strong>站内延伸</strong>：<a href="../../../concepts/harness-engineering/">Harness Engineering 词条</a> · <a href="../../../patterns/evolutionary-agent-optimization/">演化搜索与自动验证</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../"><span class="step-dir">← 返回专栏</span><span class="step-title">🔵 Google / DeepMind 专栏目录</span></a>
+        <a class="step-card next" href="../google-gemini-decision-2/" data-step-date="2026-12-15" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 领域专家自己微调模型，死穴往往不在“写代码”</a></li><li><a href="#sec-2">2. 解耦多智能体架构：独立 Auditor Agent 的硬否决权</a></li><li><a href="#sec-3">3. 13 个跨领域基准实证：它到底帮专家避开了哪些大坑？</a></li><li><a class="toc-sub" href="#sec-4">3.1 放回领域坐标系：这些涨点究竟有多难？</a></li><li><a class="toc-sub" href="#sec-5">3.2 论文的三项系统级贡献</a></li><li><a href="#sec-6">4. 150 次“对抗式用户画像”压力测试：双层防御压降失败率 2/3</a></li><li><a href="#sec-7">5. 边界声明与工程启发</a></li><li><a href="#sec-8">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 42 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（42 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-22）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-09-23',
+    '6m': '2026-06-25',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
