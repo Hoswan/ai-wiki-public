@@ -50,11 +50,11 @@ ${n * 2} raised <button onClick={() => setN(n + 1)}> Sell a cookie </button>
 
 ```mermaid
 flowchart LR
-    M["LLM 流式输出\nMarkdown + JS + JSX"] --> C["服务端编译器\n(Server-side Compiler)"]
-    C -->|"异步 Side-effect\n如图片搜索标签即触发"| I["并发检索与补丁回填"]
-    C -->|"编译为 JS 程序增量流"| R["客户端沙箱运行时\n(隔离执行 + Custom Reconciler)"]
+    M["LLM 流式输出<br/>Markdown + JS + JSX"] --> C["服务端编译器<br/>(Server-side Compiler)"]
+    C -->|"异步 Side-effect<br/>如图片搜索标签即触发"| I["并发检索与补丁回填"]
+    C -->|"编译为 JS 程序增量流"| R["客户端沙箱运行时<br/>(隔离执行 + Custom Reconciler)"]
     I --> R
-    R -->|"保留组件身份与状态\n只下发安全 UI diff"| N["平台原生渲染器\n(Web / iOS / Android + OTA)"]
+    R -->|"保留组件身份与状态<br/>只下发安全 UI diff"| N["平台原生渲染器<br/>(Web / iOS / Android + OTA)"]
 ```
 
 ### 3.1 服务端编译器（Server-side Compiler）

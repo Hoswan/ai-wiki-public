@@ -1021,7 +1021,7 @@
     ],
     "metrics": [
       "单次 22.5 分钟追踪会话（79 次 Fargate 执行）：代码耗时仅 19.8 秒，LLM 推理时间是代码执行的 61×",
-      "成本结构（估算 ~$4.13）：Bedrock Token 约 $4.09（~98%），Fargate ~$0.02（<1%），AgentCore Active CPU <$0.01（<0.1%）",
+      "成本结构（估算 ~USD 4.13）：Bedrock Token 约 USD 4.09（~98%），Fargate ~USD 0.02（<1%），AgentCore Active CPU <USD 0.01（<0.1%）",
       "无损 stderr 反馈在单次会话中驱动 Agent 自主重写修复 2 个失败脚本（注：单次观测样本，非跨负载基准）"
     ],
     "wiki_link": [
@@ -1141,8 +1141,8 @@
       "清晰五分位 78% 达 AL4+ vs 模糊五分位仅 14%；模型开发 58% vs 风险缓解 37%（控制模糊度后差距几乎消失），风险缓解工时 1–10 月近乎翻三倍（模型开发 +37%）"
     ],
     "wiki_link": [
-      "papers/meta-harness/",
-      "Meta-Harness 与 RRSI"
+      "concepts/recursive-self-improvement/",
+      "RSI 递归自我改进"
     ]
   }
 ]

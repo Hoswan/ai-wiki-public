@@ -148,11 +148,11 @@ ${n * 2} raised &lt;button onClick={() =&gt; setN(n + 1)}&gt; Sell a cookie &lt;
 <h2 id="sec-3">3. 核心三层架构：编译器 → 沙箱运行时 → 原生渲染器</h2>
 <p>为了把上述响应格式在日均数十亿消息规模下稳定跑起来，OpenAI 往 ChatGPT 响应栈里塞进了三大全新基础设施层：</p>
 <div class="diagram-box"><div class="mermaid">flowchart LR
-    M[&quot;LLM 流式输出\nMarkdown + JS + JSX&quot;] --&gt; C[&quot;服务端编译器\n(Server-side Compiler)&quot;]
-    C --&gt;|&quot;异步 Side-effect\n如图片搜索标签即触发&quot;| I[&quot;并发检索与补丁回填&quot;]
-    C --&gt;|&quot;编译为 JS 程序增量流&quot;| R[&quot;客户端沙箱运行时\n(隔离执行 + Custom Reconciler)&quot;]
+    M[&quot;LLM 流式输出&lt;br/&gt;Markdown + JS + JSX&quot;] --&gt; C[&quot;服务端编译器&lt;br/&gt;(Server-side Compiler)&quot;]
+    C --&gt;|&quot;异步 Side-effect&lt;br/&gt;如图片搜索标签即触发&quot;| I[&quot;并发检索与补丁回填&quot;]
+    C --&gt;|&quot;编译为 JS 程序增量流&quot;| R[&quot;客户端沙箱运行时&lt;br/&gt;(隔离执行 + Custom Reconciler)&quot;]
     I --&gt; R
-    R --&gt;|&quot;保留组件身份与状态\n只下发安全 UI diff&quot;| N[&quot;平台原生渲染器\n(Web / iOS / Android + OTA)&quot;]</div></div>
+    R --&gt;|&quot;保留组件身份与状态&lt;br/&gt;只下发安全 UI diff&quot;| N[&quot;平台原生渲染器&lt;br/&gt;(Web / iOS / Android + OTA)&quot;]</div></div>
 <h3 id="sec-4">3.1 服务端编译器（Server-side Compiler）</h3>
 <ul><li><strong>实时编译为可执行程序</strong>：将流式到达的 MDX-like 文本即时编译成供各端运行的 JavaScript 程序；</li><li><strong>隐式补全结束标签</strong>：一旦 JSX 起始标签完整闭合，编译器立即补上隐式结束标签，使子组件可以边生成边挂载；</li><li><strong>流式并发异步触发（关键延迟优化）</strong>：如果模型想展示埃菲尔铁塔照片，只需在目标位置写出图片搜索查询标签。<strong>标签刚吐完，服务端立刻并发启动异步图片检索，同时模型继续往下写文本，结果就绪后再精准 patch 回对应节点</strong>——彻底把工具检索延迟藏进了 Token 解码耗时里。</li></ul>
 <h3 id="sec-5">3.2 客户端运行时（Client Runtime）</h3>

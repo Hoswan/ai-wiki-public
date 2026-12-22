@@ -107,7 +107,7 @@
           <span class="badge">🟡 AWS &amp; Amazon Science · #01</span>
           <span class="prio-badge prio-high">⭐ 高价值参考</span>
           <span>发布于 2026-12-15</span>
-          <span>约 2,671 字 · 7 个章节 · 预计阅读 6 分钟</span>
+          <span>约 2,677 字 · 7 个章节 · 预计阅读 6 分钟</span>
           <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
         </div>
         <h1>Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</h1>
@@ -135,10 +135,10 @@
 <p>依据 AWS Well-Architected 框架“松耦合以缩小故障爆炸半径”的原则，判断是否需要拆分执行环境可看三个核心维度：<strong>隔离性</strong>（防止异常生成代码拖垮编排进程）、<strong>资源画像差异</strong>（编排主要等待模型/工具返回，数据分析则重度消耗 CPU 与内存）以及<strong>独立弹性伸缩</strong>（分析高峰无需等比扩充编排容器）。</p>
 <p>早期自托管版本跑在单台 EC2 上，Agent 推理与 <code>subprocess.run()</code> 执行生成脚本挤在同一环境；<strong>单请求一切正常，一上并发就只有一个能成功，其余全因资源争抢失败</strong>。生产版据此把<strong>轻 I/O 的编排推理留在 AgentCore Runtime</strong>，把<strong>高 CPU/内存的生成代码卸载到独立的 AWS Fargate 自定义代码解释器</strong>，中间通过内部 ALB 粘性路由解耦。</p>
 <div class="diagram-box"><div class="mermaid">flowchart LR
-    U[&quot;客户端 / 上传 CSV&quot;] --&gt; R[&quot;AgentCore Runtime (microVM)\nCoordinator · Planner · Supervisor\nCoder · Validator · Reporter&quot;]
-    R --&gt;|&quot;HTTPS / Base64 两阶段&quot;| ALB[&quot;内部 ALB\n(Health Check + Sticky Session)&quot;]
-    ALB --&gt;|&quot;仅端口 8080&quot;| F[&quot;AWS Fargate Task\n预构建 Docker 镜像(字体/pandas/pandoc)&quot;]
-    R &lt;--&gt;|&quot;S3 Gateway Endpoint\n外部记忆/人工反馈轮询&quot;| S3[&quot;Amazon S3 (按 session_id 隔离)&quot;]
+    U[&quot;客户端 / 上传 CSV&quot;] --&gt; R[&quot;AgentCore Runtime (microVM)&lt;br/&gt;Coordinator · Planner · Supervisor&lt;br/&gt;Coder · Validator · Reporter&quot;]
+    R --&gt;|&quot;HTTPS / Base64 两阶段&quot;| ALB[&quot;内部 ALB&lt;br/&gt;(Health Check + Sticky Session)&quot;]
+    ALB --&gt;|&quot;仅端口 8080&quot;| F[&quot;AWS Fargate Task&lt;br/&gt;预构建 Docker 镜像(字体/pandas/pandoc)&quot;]
+    R &lt;--&gt;|&quot;S3 Gateway Endpoint&lt;br/&gt;外部记忆/人工反馈轮询&quot;| S3[&quot;Amazon S3 (按 session_id 隔离)&quot;]
     F --&gt;|&quot;产物归档 &amp; 执行日志&quot;| S3</div></div>
 <h3 id="sec-3">2.1 构建期环境固化与 ALB 会话连续性</h3>
 <p>Dockerfile 基于 <code>python:3.12-slim</code>，提前固化了 <code>fonts-nanum</code>（韩文图表字体）、<code>fontconfig</code>、<code>pandoc</code>、<code>texlive-xetex</code>、<code>poppler-utils</code> 与锁定版本的 <code>requirements.txt</code>；最讲究的一步是构建期提前执行 <code>fc-cache -f -v</code> 和一次 <code>matplotlib.font_manager.get_font_names()</code>，彻底<strong>消除了容器冷启动后首张图表渲染时的字体扫描卡顿</strong>。镜像推入 ECR 后，每个 Fargate 任务启动即拥有完全一致的执行环境，免去每会话动态装包。</p>
@@ -182,8 +182,8 @@ session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</co
 <hr />
 <h2 id="sec-8">5. 最硬核的账本：22.5 分钟追踪会话的耗时与成本拆解</h2>
 <p>很多团队一听到“又要 microVM、又要 Fargate、又要 ALB 和 6 个 VPC Endpoint”，第一反应就是“基础设施岂不是贵上天？”。AWS 给出了基于 2026 年 4 月 <code>us-west-2</code> 公开定价的一次<strong>完整 22.5 分钟分析会话</strong>（14 天销售数据 / 830 笔交易；前 8 分钟 Coder 跑 14 个脚本出 9 张图，Validator 2 分钟跑 7 步验证，Reporter 11 步编译 DOCX）的精细账单：</p>
-<div class="table-wrap"><table><thead><tr><th>成本 / 耗时构成项</th><th>实测资源消耗</th><th>预估成本（USD）</th><th>占总成本比例</th></tr></thead><tbody><tr><td><strong>Amazon Bedrock Token</strong></td><td>Sonnet 4.6 为主 + Haiku 4.5 部分调用</td><td><strong>~$4.09</strong></td><td><strong>~98%</strong></td></tr><tr><td><strong>AWS Fargate 容器</strong></td><td>22.5 分钟 Sticky 保活（含 <strong>79 次执行，总计 19.8 秒</strong>）</td><td><strong>~$0.02</strong></td><td><strong>&lt;1%</strong></td></tr><tr><td><strong>AgentCore Runtime</strong></td><td>仅 Active CPU <strong>~20 秒</strong>（I/O 等待免计费）</td><td><strong>&lt;$0.01</strong></td><td><strong>&lt;0.1%</strong></td></tr><tr><td><strong>ALB / S3 / 数据传输</strong></td><td>私有 VPC 内流转与归档</td><td><strong>&lt;$0.02</strong></td><td><strong>&lt;1%</strong></td></tr><tr><td><strong>单次会话总计</strong></td><td>完整端到端分析 + DOCX 报告</td><td><strong>~$4.13</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
-<div class="callout"><p><strong>震撼的比例关系与作者克制声明</strong>：在这 79 次代码执行里，<strong>代码真正跑的时间合计只有 19.8 秒，LLM 推理时间是代码执行时间的 61 倍，且 Token 吃掉了 ~98% 的总账单！</strong> 换言之，为安全隔离和稳定性付出不到 <strong>2%（约 $0.04–$0.05）</strong> 的计算/存储溢价，几乎是白捡的工程保险。但作者非常严谨地强调：<strong>这仅是单次会话的观测分布，并非架构前后的加速基准，也不能代表所有高吞吐计算负载</strong>。</p></div>
+<div class="table-wrap"><table><thead><tr><th>成本 / 耗时构成项</th><th>实测资源消耗</th><th>预估成本（USD）</th><th>占总成本比例</th></tr></thead><tbody><tr><td><strong>Amazon Bedrock Token</strong></td><td>Sonnet 4.6 为主 + Haiku 4.5 部分调用</td><td><strong>~USD 4.09</strong></td><td><strong>~98%</strong></td></tr><tr><td><strong>AWS Fargate 容器</strong></td><td>22.5 分钟 Sticky 保活（含 <strong>79 次执行，总计 19.8 秒</strong>）</td><td><strong>~USD 0.02</strong></td><td><strong>&lt;1%</strong></td></tr><tr><td><strong>AgentCore Runtime</strong></td><td>仅 Active CPU <strong>~20 秒</strong>（I/O 等待免计费）</td><td><strong>&lt;USD 0.01</strong></td><td><strong>&lt;0.1%</strong></td></tr><tr><td><strong>ALB / S3 / 数据传输</strong></td><td>私有 VPC 内流转与归档</td><td><strong>&lt;USD 0.02</strong></td><td><strong>&lt;1%</strong></td></tr><tr><td><strong>单次会话总计</strong></td><td>完整端到端分析 + DOCX 报告</td><td><strong>~USD 4.13</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<div class="callout"><p><strong>震撼的比例关系与作者克制声明</strong>：在这 79 次代码执行里，<strong>代码真正跑的时间合计只有 19.8 秒，LLM 推理时间是代码执行时间的 61 倍，且 Token 吃掉了 ~98% 的总账单！</strong> 换言之，为安全隔离和稳定性付出不到 <strong>2%（约 USD 0.04–0.05）</strong> 的计算/存储溢价，几乎是白捡的工程保险。但作者非常严谨地强调：<strong>这仅是单次会话的观测分布，并非架构前后的加速基准，也不能代表所有高吞吐计算负载</strong>。</p></div>
 <hr />
 <h2 id="sec-9">6. 开发态 vs 生产态对照与五条落地清单</h2>
 <div class="table-wrap"><table><thead><tr><th>维度</th><th>Self-Hosted（开发/调试）</th><th>Managed AgentCore（生产）</th></tr></thead><tbody><tr><td><strong>Agent 执行环境</strong></td><td>本地环境</td><td>AgentCore Runtime（microVM）</td></tr><tr><td><strong>代码执行环境</strong></td><td>本地 Python <code>subprocess</code></td><td>AWS Fargate（自定义代码解释器）</td></tr><tr><td><strong>网络与数据隔离</strong></td><td>公网 / 无隔离</td><td>100% 私有 VPC + 4 层安全组链</td></tr><tr><td><strong>弹性伸缩与归档</strong></td><td>手动 / 本地文件易覆盖</td><td>自动扩缩容 / S3 按时间戳历史留档</td></tr></tbody></table></div>

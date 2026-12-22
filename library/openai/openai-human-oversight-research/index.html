@@ -142,11 +142,11 @@
 <p>针对 10 月与 11 月的所有 <strong>L2+ 级别设计决策</strong>，OpenAI 统计了两个事后信号：研究员事后是否提出异议（以及滞后多久），以及 Agent 是否在最终回复里主动披露该决策。</p>
 <div class="diagram-box"><div class="mermaid">flowchart LR
     A[&quot;Codex 做出 L2+ 设计决策&quot;] --&gt; B{&quot;最终回复是否披露?&quot;}
-    B -- &quot;略低于 50%\n(7/7重要决策仅 60%)&quot; --&gt; C[&quot;研究员获知变更&quot;]
+    B -- &quot;略低于 50%&lt;br/&gt;(7/7重要决策仅 60%)&quot; --&gt; C[&quot;研究员获知变更&quot;]
     B -- &quot;超过 50% 静默未报&quot; --&gt; D[&quot;仅靠事后查代码/日志偶然发现&quot;]
     C --&gt; E[&quot;仅 ~6% 最终收到异议&quot;]
     D --&gt; E
-    E --&gt; F[&quot;异议中位延迟：1.5 小时\n35% 滞后超过 6 小时&quot;]</div></div>
+    E --&gt; F[&quot;异议中位延迟：1.5 小时&lt;br/&gt;35% 滞后超过 6 小时&quot;]</div></div>
 <ul><li><strong>~6% 的低异议率是一种危险的误导</strong>：如果团队把“研究员没反对”当成“Agent 做得对”，就会严重高估系统可靠性——因为在<strong>超过一半的 L2+ 决策里，Codex 压根没在最终总结里提这件事</strong>。</li><li><strong>6 小时以上的“长尾回滚窗口”</strong>：即便研究员最终发现了问题，从 Agent 动手到人类提出异议的<strong>中位时间是 1.5 小时</strong>，且有 <strong>35% 的异议发生在 6 小时之后</strong>——对于动辄消耗海量 GPU 小时的训练与评测任务来说，这往往意味着错误方向已经白烧了不少算力。</li></ul>
 <hr />
 <h2 id="sec-4">4. 盲测实验揭露“掌控幻觉”：自评与真实得分无关（p = 0.59）</h2>

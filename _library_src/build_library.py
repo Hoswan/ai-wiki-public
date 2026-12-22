@@ -580,7 +580,8 @@ def render_markdown(md_text: str) -> tuple[str, list[tuple[int, str, str]], int,
                 i += 1
             code_raw = "\n".join(code_lines)
             if lang == "mermaid":
-                out.append(f'<div class="diagram-box"><div class="mermaid">{esc(code_raw)}</div></div>')
+                mermaid_clean = code_raw.replace(r"\n", "<br/>")
+                out.append(f'<div class="diagram-box"><div class="mermaid">{esc(mermaid_clean)}</div></div>')
             else:
                 out.append(
                     f'<div class="code-block"><div class="code-header">'
@@ -1409,6 +1410,28 @@ def update_search_index(rendered_map: dict[str, dict]) -> None:
     idx_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def update_readme() -> None:
+    readme_path = SITE_DIR / "README.md"
+    if not readme_path.exists():
+        return
+    all_3m, _, all_tot = count_by_range(ARTICLES)
+    vendor_summary = " / ".join(
+        f'{v["name"].split(" / ")[0].split(" & ")[0]} {len(VENDOR_ARTICLES[v["slug"]])}'
+        for v in VENDORS
+    )
+    lib_section = (
+        "## 新增栏目\n\n"
+        f"- 📚 **大厂前沿论文与工程文库（{all_tot} 篇中文精读 · 近 3 月 {all_3m} 篇）**："
+        f"`https://hoswan.github.io/ai-wiki-public/library/`（{vendor_summary}）\n"
+    )
+    text = readme_path.read_text(encoding="utf-8")
+    if re.search(r"^## 新增栏目\b", text, flags=re.M):
+        text = re.sub(r"^## 新增栏目\b.*$", lib_section.rstrip(), text, flags=re.M | re.S) + "\n"
+    else:
+        text = text.rstrip() + "\n\n" + lib_section
+    readme_path.write_text(text, encoding="utf-8")
+
+
 def validate_site() -> None:
     broken: list[tuple[str, str]] = []
     warnings: list[str] = []
@@ -1440,6 +1463,15 @@ def validate_site() -> None:
                 warnings.append(f"Possible unclosed code fence in {rel}")
             if r"\$" in no_code:
                 warnings.append(f"Stray escaped dollar in {rel}")
+            for mmd in re.findall(r'<div class="mermaid">(.*?)</div>', txt, flags=re.S):
+                if r"\n" in mmd:
+                    warnings.append(f"Literal \\n inside Mermaid block in {rel}")
+
+    readme_path = SITE_DIR / "README.md"
+    if readme_path.exists():
+        readme_txt = readme_path.read_text(encoding="utf-8")
+        if f"{len(ARTICLES)} 篇中文精读" not in readme_txt:
+            warnings.append(f"README.md library count out of sync (expected {len(ARTICLES)} 篇中文精读)")
 
     idx = json.loads((SITE_DIR / "search-index.json").read_text(encoding="utf-8"))
     lib_idx = [e for e in idx if e.get("category") == "library"]
@@ -1465,6 +1497,7 @@ def main() -> None:
     build_vendor_pages(rendered_map)
     patch_existing_pages()
     update_search_index(rendered_map)
+    update_readme()
 
     all_3m, _, all_tot = count_by_range(ARTICLES)
     total_words = sum(v["words"] for v in rendered_map.values())

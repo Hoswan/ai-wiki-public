@@ -20,10 +20,10 @@
 
 ```mermaid
 flowchart LR
-    U["客户端 / 上传 CSV"] --> R["AgentCore Runtime (microVM)\nCoordinator · Planner · Supervisor\nCoder · Validator · Reporter"]
-    R -->|"HTTPS / Base64 两阶段"| ALB["内部 ALB\n(Health Check + Sticky Session)"]
-    ALB -->|"仅端口 8080"| F["AWS Fargate Task\n预构建 Docker 镜像(字体/pandas/pandoc)"]
-    R <-->|"S3 Gateway Endpoint\n外部记忆/人工反馈轮询"| S3["Amazon S3 (按 session_id 隔离)"]
+    U["客户端 / 上传 CSV"] --> R["AgentCore Runtime (microVM)<br/>Coordinator · Planner · Supervisor<br/>Coder · Validator · Reporter"]
+    R -->|"HTTPS / Base64 两阶段"| ALB["内部 ALB<br/>(Health Check + Sticky Session)"]
+    ALB -->|"仅端口 8080"| F["AWS Fargate Task<br/>预构建 Docker 镜像(字体/pandas/pandoc)"]
+    R <-->|"S3 Gateway Endpoint<br/>外部记忆/人工反馈轮询"| S3["Amazon S3 (按 session_id 隔离)"]
     F -->|"产物归档 & 执行日志"| S3
 ```
 
@@ -98,13 +98,13 @@ S3 在系统中身兼三重角色：**产物归档**、**跨智能体外部记�
 
 | 成本 / 耗时构成项 | 实测资源消耗 | 预估成本（USD） | 占总成本比例 |
 | :--- | :--- | :---: | :---: |
-| **Amazon Bedrock Token** | Sonnet 4.6 为主 + Haiku 4.5 部分调用 | **~$4.09** | **~98%** |
-| **AWS Fargate 容器** | 22.5 分钟 Sticky 保活（含 **79 次执行，总计 19.8 秒**） | **~$0.02** | **<1%** |
-| **AgentCore Runtime** | 仅 Active CPU **~20 秒**（I/O 等待免计费） | **<$0.01** | **<0.1%** |
-| **ALB / S3 / 数据传输** | 私有 VPC 内流转与归档 | **<$0.02** | **<1%** |
-| **单次会话总计** | 完整端到端分析 + DOCX 报告 | **~$4.13** | **100%** |
+| **Amazon Bedrock Token** | Sonnet 4.6 为主 + Haiku 4.5 部分调用 | **~USD 4.09** | **~98%** |
+| **AWS Fargate 容器** | 22.5 分钟 Sticky 保活（含 **79 次执行，总计 19.8 秒**） | **~USD 0.02** | **<1%** |
+| **AgentCore Runtime** | 仅 Active CPU **~20 秒**（I/O 等待免计费） | **<USD 0.01** | **<0.1%** |
+| **ALB / S3 / 数据传输** | 私有 VPC 内流转与归档 | **<USD 0.02** | **<1%** |
+| **单次会话总计** | 完整端到端分析 + DOCX 报告 | **~USD 4.13** | **100%** |
 
-> **震撼的比例关系与作者克制声明**：在这 79 次代码执行里，**代码真正跑的时间合计只有 19.8 秒，LLM 推理时间是代码执行时间的 61 倍，且 Token 吃掉了 ~98% 的总账单！** 换言之，为安全隔离和稳定性付出不到 **2%（约 $0.04–$0.05）** 的计算/存储溢价，几乎是白捡的工程保险。但作者非常严谨地强调：**这仅是单次会话的观测分布，并非架构前后的加速基准，也不能代表所有高吞吐计算负载**。
+> **震撼的比例关系与作者克制声明**：在这 79 次代码执行里，**代码真正跑的时间合计只有 19.8 秒，LLM 推理时间是代码执行时间的 61 倍，且 Token 吃掉了 ~98% 的总账单！** 换言之，为安全隔离和稳定性付出不到 **2%（约 USD 0.04–0.05）** 的计算/存储溢价，几乎是白捡的工程保险。但作者非常严谨地强调：**这仅是单次会话的观测分布，并非架构前后的加速基准，也不能代表所有高吞吐计算负载**。
 
 ---
 

@@ -107,7 +107,7 @@
           <span class="badge">🟠 Anthropic · #01</span>
           <span class="prio-badge prio-must">🔥 必读精研</span>
           <span>发布于 2026-12-21</span>
-          <span>约 2,775 字 · 7 个章节 · 预计阅读 7 分钟</span>
+          <span>约 2,784 字 · 7 个章节 · 预计阅读 7 分钟</span>
           <span class="tag-pill">产品 &amp; 实证</span><span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">自进化 &amp; 后训练</span>
         </div>
         <h1>Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</h1>
@@ -116,7 +116,7 @@
         <div class="detail-action-row">
           <a class="ext-btn" href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
           <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Anthropic 列表</a>
-          <a class="wiki-jump-btn" href="../../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
+          <a class="wiki-jump-btn" href="../../../concepts/recursive-self-improvement/">🔗 关联 Wiki：RSI 递归自我改进 →</a>
         </div>
       </header>
 
@@ -143,9 +143,9 @@
 <h2 id="sec-4">4. 增长漏斗效应：为什么 100× 算力投入只换来 9× 完工工作？</h2>
 <p>这是整篇报告最具工程穿透力的洞察。将 2026 年 1 月至 10 月的变化串联起来，会看到一条急剧收缩的<strong>研发吞吐漏斗</strong>：</p>
 <div class="diagram-box"><div class="mermaid">flowchart LR
-    A[&quot;Agent 支出（API 挂牌价）\n增长 ~100x&quot;] --&gt; B[&quot;人均代码变更行数\n增长 ~30x（11月达150x基准）&quot;]
-    B --&gt; C[&quot;人均完工工作量（Work Traces）\n增长 ~9x（中段50%区间 3x–25x）&quot;]
-    C --&gt; D[&quot;核心限制：隐性上下文、审批决策\n物理/集群算力与模糊目标定义&quot;]</div></div>
+    A[&quot;Agent 支出（API 挂牌价）&lt;br/&gt;增长 ~100x&quot;] --&gt; B[&quot;人均代码变更行数&lt;br/&gt;增长 ~30x（11月达150x基准）&quot;]
+    B --&gt; C[&quot;人均完工工作量（Work Traces）&lt;br/&gt;增长 ~9x（中段50%区间 3x–25x）&quot;]
+    C --&gt; D[&quot;核心限制：隐性上下文、审批决策&lt;br/&gt;物理/集群算力与模糊目标定义&quot;]</div></div>
 <p>这种“上游提速百倍、终端产出放大近十倍”的落差，在运筹学和系统工程中非常经典：<strong>加速流水线的某一段，往往只是把瓶颈转移到了下一段</strong>。报告用两类在“工作痕迹”和“系统日志”中同时出现的工作做了交叉核验（1 月→10 月）：</p>
 <ul><li><strong>软件工程类</strong>：Work Traces 显示人均产出增长约 <strong>11×</strong>，系统日志中的人均合并代码变更增长约 <strong>16×</strong>；</li><li><strong>模型实验类</strong>：Work Traces 显示增长约 <strong>8×</strong>，系统日志中的核心训练研究员发起训练 Run 增长约 <strong>4×</strong>。</li></ul>
 <p>当然，作者也极其坦诚地给出了两个极高杠杆的“少数派案例”——因为总体统计按<strong>人类投入时间加权</strong>而非按<strong>对 AI 进展的实际贡献加权</strong>，平均值可能低估了关键突破点的冲击：</p>
@@ -171,7 +171,7 @@
 <p>对工程团队而言，最大的启示是：<strong>把代码生成速度拉高 100 倍并不会自动带来 100 倍的研发产出，反而会把瓶颈狠狠推向“清晰验收基准”、“隐性上下文供给”、“安全/监控闸门”与“人类的 2% 筛选品味”</strong>。谁能先把自己的研发与评测流程从 fuzzy 变 crisp，谁才能吃满 AL4 时代的复利。</p>
 <hr />
 <h2 id="sec-7">原文出处与阅读延伸</h2>
-<ul><li><strong>原文标题</strong>：<em>How AI is changing AI research</em></li><li><strong>发布时间</strong>：2026 年 12 月 21 日</li><li><strong>发布团队</strong>：Anthropic Research</li><li><strong>原文直链</strong>：&lt;<a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">https://www.anthropic.com/research/ai-changing-ai-research</a>&gt;</li><li><strong>站内延伸</strong>：<a href="../../../concepts/harness-engineering/">Harness Engineering 词条</a> · <a href="../../../papers/meta-harness/">Meta-Harness 与 RRSI</a></li></ul>
+<ul><li><strong>原文标题</strong>：<em>How AI is changing AI research</em></li><li><strong>发布时间</strong>：2026 年 12 月 21 日</li><li><strong>发布团队</strong>：Anthropic Research</li><li><strong>原文直链</strong>：&lt;<a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">https://www.anthropic.com/research/ai-changing-ai-research</a>&gt;</li><li><strong>站内延伸</strong>：<a href="../../../concepts/recursive-self-improvement/">RSI 递归自我改进</a> · <a href="../../../comparisons/rsi-landscape-2026/">2026 RSI 行业全景</a> · <a href="../../../concepts/harness-engineering/">Harness Engineering 词条</a></li></ul>
       </article>
 
       <nav class="stepper" aria-label="上下篇切换">

@@ -47,9 +47,9 @@ Anthropic 首先统计了 **Research、Safety 与 Inference** 三大团队研究
 
 ```mermaid
 flowchart LR
-    A["Agent 支出（API 挂牌价）\n增长 ~100x"] --> B["人均代码变更行数\n增长 ~30x（11月达150x基准）"]
-    B --> C["人均完工工作量（Work Traces）\n增长 ~9x（中段50%区间 3x–25x）"]
-    C --> D["核心限制：隐性上下文、审批决策\n物理/集群算力与模糊目标定义"]
+    A["Agent 支出（API 挂牌价）<br/>增长 ~100x"] --> B["人均代码变更行数<br/>增长 ~30x（11月达150x基准）"]
+    B --> C["人均完工工作量（Work Traces）<br/>增长 ~9x（中段50%区间 3x–25x）"]
+    C --> D["核心限制：隐性上下文、审批决策<br/>物理/集群算力与模糊目标定义"]
 ```
 
 这种“上游提速百倍、终端产出放大近十倍”的落差，在运筹学和系统工程中非常经典：**加速流水线的某一段，往往只是把瓶颈转移到了下一段**。报告用两类在“工作痕迹”和“系统日志”中同时出现的工作做了交叉核验（1 月→10 月）：
@@ -110,4 +110,4 @@ Work Traces 数据构建与交叉校验口径（Appendix D / E）
 - **发布时间**：2026 年 12 月 21 日
 - **发布团队**：Anthropic Research
 - **原文直链**：<https://www.anthropic.com/research/ai-changing-ai-research>
-- **站内延伸**：[Harness Engineering 词条](../../../concepts/harness-engineering/) · [Meta-Harness 与 RRSI](../../../papers/meta-harness/)
+- **站内延伸**：[RSI 递归自我改进](../../../concepts/recursive-self-improvement/) · [2026 RSI 行业全景](../../../comparisons/rsi-landscape-2026/) · [Harness Engineering 词条](../../../concepts/harness-engineering/)

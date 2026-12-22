@@ -100,7 +100,7 @@
       </nav>
 
       <section class="hero-box">
-        <span class="badge">默认聚焦最近 3 个月（20 篇 · 2026.09–12） · 全库共 42 篇 / 135,794 字</span>
+        <span class="badge">默认聚焦最近 3 个月（20 篇 · 2026.09–12） · 全库共 42 篇 / 135,809 字</span>
         <h1>📚 大厂前沿论文与工程文库</h1>
         <p>
           精选 <strong>Anthropic、OpenAI、Google DeepMind 与 AWS / Amazon Science</strong> 的核心 AI/Agent 工程博客与研究论文，<strong>每日自动巡检增量入库</strong>。当前默认按时间倒序仅展示最近 3 个月（2026-09-23 至 2026-12-22，共 20 篇），也可在下方一键切回近 6 个月或全部时间；每篇均配独立分章节完整中文详读页。
@@ -183,7 +183,7 @@
     <span class="badge">🟠 Anthropic</span>
     <span class="digest-date">2026-12-21</span>
     <span class="prio-badge prio-must">🔥 必读精研</span>
-    <span class="reading-meta-pill">7 章 · 约 2,775 字</span>
+    <span class="reading-meta-pill">7 章 · 约 2,784 字</span>
     <span class="tag-pill">产品 &amp; 实证</span><span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">自进化 &amp; 后训练</span>
   </div>
   <div class="overview-row-top">
@@ -267,13 +267,13 @@
     <a class="read-full-btn" href="./google/google-gemini-decision-2/">📖 阅读全文中文详读 →</a>
     <a class="ext-btn" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model" target="_blank" rel="noopener">英文原文 ↗</a>
   </div>
-</article><article class="overview-row" data-card="1" data-date="2026-12-15" data-vendor="aws" data-prio="high" data-themes="harness,runtime,safety" data-search="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 Harness engineering in practice: moving Deep Insight from development to production AWS &amp; Amazon Science 2026-12-15 多智能体数据分析系统在本地单机运行顺畅，一旦上线生产便遭遇并发资源争抢、生成代码隔离边界缺失、30 分钟以上长会话难以人工干预、敏感数据出网合规及成本黑箱等现实卡点。 编排与执行彻底解耦：AgentCore Runtime（microVM 隔离、8 小时会话、Active CPU 计费）负责多智能体编排；AWS Fargate 自定义代码解释器（构建期固化字体与依赖缓存）通过 ALB Sticky Session 承载重 CPU/内存分析代码。 Base64 两阶段注入与无损反馈：write_and_execute_tool 将写盘（ASCII 安全 Base64 解码）与执行（BASH timeout）拆开以规避多层转义灾难，并将 stderr 与警告原样回传支撑脚本自修复。 S3 外置记忆 + 轻量 HITL + 四层安全组私有 VPC：以 S3 统一承载产物归档、all_results.txt 外部记忆与 3 秒轮询/5 分钟超时的计划审批反馈；100% 私有子网搭配 6 类 VPC Endpoint 与单向安全组链封锁公网暴露。 单次 22.5 分钟追踪会话（79 次 Fargate 执行）：代码耗时仅 19.8 秒，LLM 推理时间是代码执行的 61× 成本结构（估算 ~$4.13）：Bedrock Token 约 $4.09（~98%），Fargate ~$0.02（&lt;1%），AgentCore Active CPU &lt;$0.01（&lt;0.1%） 无损 stderr 反馈在单次会话中驱动 Agent 自主重写修复 2 个失败脚本（注：单次观测样本，非跨负载基准） 1. 从 PoC 到生产的鸿沟：Deep Insight 与三大基础设施决策 2. 决策一：编排与执行彻底解耦（AgentCore vs AWS Fargate） 2.1 构建期环境固化与 ALB 会话连续性 2.2 Base64 两阶段代码注入（防多层转义灾难） 2.3 错误与警告原样回传（赋能自修复） 3. 决策二：S3 外置状态与“无额外队列”的人工反馈轮询 4. 决策三：100% 私有 VPC 与四层安全组单向白名单链 5. 最硬核的账本：22.5 分钟追踪会话的耗时与成本拆解 6. 开发态 vs 生产态对照与五条落地清单 原文出处与阅读延伸 Harness &amp; 脚手架 沙箱 &amp; 运行时 安全 &amp; 治理">
+</article><article class="overview-row" data-card="1" data-date="2026-12-15" data-vendor="aws" data-prio="high" data-themes="harness,runtime,safety" data-search="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 Harness engineering in practice: moving Deep Insight from development to production AWS &amp; Amazon Science 2026-12-15 多智能体数据分析系统在本地单机运行顺畅，一旦上线生产便遭遇并发资源争抢、生成代码隔离边界缺失、30 分钟以上长会话难以人工干预、敏感数据出网合规及成本黑箱等现实卡点。 编排与执行彻底解耦：AgentCore Runtime（microVM 隔离、8 小时会话、Active CPU 计费）负责多智能体编排；AWS Fargate 自定义代码解释器（构建期固化字体与依赖缓存）通过 ALB Sticky Session 承载重 CPU/内存分析代码。 Base64 两阶段注入与无损反馈：write_and_execute_tool 将写盘（ASCII 安全 Base64 解码）与执行（BASH timeout）拆开以规避多层转义灾难，并将 stderr 与警告原样回传支撑脚本自修复。 S3 外置记忆 + 轻量 HITL + 四层安全组私有 VPC：以 S3 统一承载产物归档、all_results.txt 外部记忆与 3 秒轮询/5 分钟超时的计划审批反馈；100% 私有子网搭配 6 类 VPC Endpoint 与单向安全组链封锁公网暴露。 单次 22.5 分钟追踪会话（79 次 Fargate 执行）：代码耗时仅 19.8 秒，LLM 推理时间是代码执行的 61× 成本结构（估算 ~USD 4.13）：Bedrock Token 约 USD 4.09（~98%），Fargate ~USD 0.02（&lt;1%），AgentCore Active CPU &lt;USD 0.01（&lt;0.1%） 无损 stderr 反馈在单次会话中驱动 Agent 自主重写修复 2 个失败脚本（注：单次观测样本，非跨负载基准） 1. 从 PoC 到生产的鸿沟：Deep Insight 与三大基础设施决策 2. 决策一：编排与执行彻底解耦（AgentCore vs AWS Fargate） 2.1 构建期环境固化与 ALB 会话连续性 2.2 Base64 两阶段代码注入（防多层转义灾难） 2.3 错误与警告原样回传（赋能自修复） 3. 决策二：S3 外置状态与“无额外队列”的人工反馈轮询 4. 决策三：100% 私有 VPC 与四层安全组单向白名单链 5. 最硬核的账本：22.5 分钟追踪会话的耗时与成本拆解 6. 开发态 vs 生产态对照与五条落地清单 原文出处与阅读延伸 Harness &amp; 脚手架 沙箱 &amp; 运行时 安全 &amp; 治理">
   <div class="digest-meta">
     <span class="digest-idx">#06</span>
     <span class="badge">🟡 AWS &amp; Amazon Science</span>
     <span class="digest-date">2026-12-15</span>
     <span class="prio-badge prio-high">⭐ 高价值参考</span>
-    <span class="reading-meta-pill">7 章 · 约 2,671 字</span>
+    <span class="reading-meta-pill">7 章 · 约 2,677 字</span>
     <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
   </div>
   <div class="overview-row-top">

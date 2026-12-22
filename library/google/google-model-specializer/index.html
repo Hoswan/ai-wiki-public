@@ -133,11 +133,11 @@
 <h2 id="sec-2">2. 解耦多智能体架构：独立 <code>Auditor Agent</code> 的硬否决权</h2>
 <p>Model Specializer 并没有让一个万能单 Agent 包办所有流程，而是拆成四个职责分离的角色，核心工程亮点是专治 Agent 顽疾——<strong>“自评偏差（self-evaluation bias）”与幻觉报喜</strong>的独立审计层：</p>
 <div class="diagram-box"><div class="mermaid">flowchart LR
-    U[&quot;领域专家\n数据路径 + 自然语言目标&quot;] --&gt; P[&quot;Processor Agent\n数据体检、去重、分布与泄漏识别&quot;]
-    P --&gt; R[&quot;Researcher Agent\n检索论文/基准/最佳实践\n路由 SFT vs APO vs 传统基线&quot;]
-    R --&gt; C[&quot;Coder Agent\n在隔离沙箱执行清洗/切分/训练/评测&quot;]
-    C --&gt;|&quot;真实沙箱执行回执\n(Tool Execution Receipts)&quot;| A[&quot;Auditor Agent（独立硬否决）\n核对指标证据、查验数据隐患&quot;]
-    A -- &quot;无回执证据或忽略隐患\nHard Veto 打回&quot; --&gt; C
+    U[&quot;领域专家&lt;br/&gt;数据路径 + 自然语言目标&quot;] --&gt; P[&quot;Processor Agent&lt;br/&gt;数据体检、去重、分布与泄漏识别&quot;]
+    P --&gt; R[&quot;Researcher Agent&lt;br/&gt;检索论文/基准/最佳实践&lt;br/&gt;路由 SFT vs APO vs 传统基线&quot;]
+    R --&gt; C[&quot;Coder Agent&lt;br/&gt;在隔离沙箱执行清洗/切分/训练/评测&quot;]
+    C --&gt;|&quot;真实沙箱执行回执&lt;br/&gt;(Tool Execution Receipts)&quot;| A[&quot;Auditor Agent（独立硬否决）&lt;br/&gt;核对指标证据、查验数据隐患&quot;]
+    A -- &quot;无回执证据或忽略隐患&lt;br/&gt;Hard Veto 打回&quot; --&gt; C
     A -- &quot;校验通过&quot; --&gt; O[&quot;可追溯定制模型与评估报告&quot;]</div></div>
 <p>这种设计的关键在于<strong>权限与证据解耦</strong>：</p>
 <ul><li>单个 Agent 自己跑实验又自己总结时，极易编造不存在的涨点或在没真正跑代码的情况下“脑补执行”；</li><li><strong>Auditor Agent 完全独立运作</strong>，逐条把汇报里宣称的指标与<strong>隔离沙箱实际输出的执行回执</strong>做交叉核验。只要发现某项涨点缺乏真实日志锚点、或前期探明的数据隐患被忽略，Auditor 立即行使<strong>硬否决（hard veto）</strong>阻断交付。</li></ul>

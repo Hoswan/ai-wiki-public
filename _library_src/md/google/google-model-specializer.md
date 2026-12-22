@@ -14,11 +14,11 @@ Model Specializer 并没有让一个万能单 Agent 包办所有流程，而是�
 
 ```mermaid
 flowchart LR
-    U["领域专家\n数据路径 + 自然语言目标"] --> P["Processor Agent\n数据体检、去重、分布与泄漏识别"]
-    P --> R["Researcher Agent\n检索论文/基准/最佳实践\n路由 SFT vs APO vs 传统基线"]
-    R --> C["Coder Agent\n在隔离沙箱执行清洗/切分/训练/评测"]
-    C -->|"真实沙箱执行回执\n(Tool Execution Receipts)"| A["Auditor Agent（独立硬否决）\n核对指标证据、查验数据隐患"]
-    A -- "无回执证据或忽略隐患\nHard Veto 打回" --> C
+    U["领域专家<br/>数据路径 + 自然语言目标"] --> P["Processor Agent<br/>数据体检、去重、分布与泄漏识别"]
+    P --> R["Researcher Agent<br/>检索论文/基准/最佳实践<br/>路由 SFT vs APO vs 传统基线"]
+    R --> C["Coder Agent<br/>在隔离沙箱执行清洗/切分/训练/评测"]
+    C -->|"真实沙箱执行回执<br/>(Tool Execution Receipts)"| A["Auditor Agent（独立硬否决）<br/>核对指标证据、查验数据隐患"]
+    A -- "无回执证据或忽略隐患<br/>Hard Veto 打回" --> C
     A -- "校验通过" --> O["可追溯定制模型与评估报告"]
 ```
 
