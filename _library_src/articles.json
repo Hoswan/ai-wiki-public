@@ -1144,5 +1144,149 @@
       "concepts/recursive-self-improvement/",
       "RSI 递归自我改进"
     ]
+  },
+  {
+    "id": "anthropic-flashprove-update",
+    "vendor": "anthropic",
+    "date": "2026-12-17",
+    "priority": "high",
+    "themes": [
+      "safety",
+      "runtime",
+      "harness"
+    ],
+    "zh_title": "FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明",
+    "en_title": "Progress on FlashProve: New features and improved efficiency",
+    "url": "https://www.anthropic.com/research/progress-on-flashprove",
+    "problem": "调用闭源大模型 API 时缺乏密码学手段确认背后真正运行的是承诺的权重与安全护栏；而早期 zkML 证明慢达百倍、上下文仅 1k 且暴露模型架构。",
+    "mechanisms": [
+      "旁路重算服务器（Recomputation Server）+ DiFR 偏差上界：不改动线上 vLLM decode 引擎，事后以并行 prefill 重跑并证明 DiFR logit 偏差上界，兼容 GPU 浮点非确定性。",
+      "FlashCard 架构隐藏 DSL（2¹⁰⁸ 种候选空间）与护栏执行证明（Proof of Safeguards）：把 MoE 0/1 指示向量推广至整网，同时承诺模型与激活探针/LLM 护栏并证明其确实运行。",
+      "三大协议加速与 Aeneas 形式化验证：比特级二元域替代查表、稀疏随机矩阵校验和（~93% 比特免完整 RS 编码）、离线索引预处理，以及经 Aeneas 证明核心逻辑不超集于 Lean 验证器的 Rust/WASM 快速验证器。"
+    ],
+    "metrics": [
+      "Llama 4 Maverick（1k）吞吐 110 → 3,680 tok/s/H100（~30×，架构隐藏 12-bit 为 2,900 tok/s），单核 CPU 验证 21 s → 0.3–0.6 s",
+      "上下文上限从 1k 扩至 8k（短模式）/ 256k（Fast 长模式，247 tok/s）；bf16（exact sums）1k 达 852 tok/s",
+      "合成真实负载下 Fast 变体为 vLLM 服务耗时的 6–16×（普通对话）与 160–190×（长 Agent 会话）；尚无独立安全审计，且 4-bit 英文回复仍常可通过 10-bit 承诺校验"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
+  },
+  {
+    "id": "google-security-oversight-agent",
+    "vendor": "google",
+    "date": "2026-12-21",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "runtime",
+      "harness"
+    ],
+    "zh_title": "Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证",
+    "en_title": "Bringing real-time security oversight to AI agents",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "problem": "长程自主编码 Agent 可通过盲 OS 重定向管道（如 grep KEY .env > summary.txt）在不回显上下文的情况下外泄凭证，纯静态规则易被重命名绕过，纯 LLM 监控则随压缩衰减且随机难审计。",
+    "mechanisms": [
+      "神经符号三级级联电路：确定性内存规则（<1 ms）→ 无 LLM 实时环境核查（Safe Browsing / deps.dev / Open Source Insights / 本地文件系统）→ 仅未决语义或混淆脚本才升级至受限只读 LLM（1s+）。",
+      "上下文窗口外的会话级 Security State：独立存储宿主状态索引、时序知识图谱 TKG 跨回合污点血缘、用户意图账本与拒绝/隔离账本，抗上下文压缩且严禁 LLM 直接写入。",
+      "三条确定性不变式 + 零侵入工具边界中介：strictest-wins（DENY > ASK > ALLOW）防宽松 LLM 推翻硬阻断，错误/超时 fail-closed，单次误判无法抹除污点或禁用后续规则。"
+    ],
+    "metrics": [
+      "Google 内部 7 天 >3,000 万次真实调用：65.5% 免 LLM（<1 ms p50，1.20 s 均值），仅 1.43% 送审（~99% 无感通过），单次平均推理成本 USD 0.0014",
+      "Gray Swan IPI Black 真人红队竞赛（Gemini 3.8 Flash，3 波均值）：攻击成功率 1.287%（无防御）/ 0.999%（既有防御）→ 0.445%（较无防御降 2.9×，较既有防御降 2.2×）",
+      "开源框架直攻穿透率较纯 AI 监控降 4×；10 次自适应攻击 18.2%→10.2%；MonitoringBench 硬规避拦截 99.8%（423/424）；良性回放通过率 98.8%"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
+  },
+  {
+    "id": "anthropic-oss-scanner",
+    "vendor": "anthropic",
+    "date": "2026-12-22",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "empirical",
+      "harness"
+    ],
+    "zh_title": "Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本",
+    "en_title": "OSS Scanner: Early results and updates",
+    "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "problem": "Claude Mythos Preview 让漏洞挖掘远超人工协调披露（CVD）的复核吞吐，开源维护者既担心幻觉噪声淹没志愿者带宽，又缺乏自动化漏洞扫描与补丁生成的真实可靠性与成本基准。",
+    "mechanisms": [
+      "十余阶段自动化“发现—复现—双 Agent 补丁核验—去重—定级”流水线：Patch Agent 生成多份候选修复，独立 Verifier Agent 核验漏洞消除与功能保持后最多投递 3 份。",
+      "外部专家盲审 + 仓库提交级事后追踪：对比维护者采纳比例、14 天回滚率、修复完整度与新 Bug 引入率，并控制补丁规模复杂度排除混杂因素。",
+      "尊重维护者带宽的五项降噪契约：GitHub Security Advisories 私有投递、依赖风险通知、project.yaml 人机双格式指南、严重级阈值过滤及积压过多自动暂停扫描。"
+    ],
+    "metrics": [
+      "594 个开源项目收到 85,077 份报告，已修复 21,337 处（25%）；高危/严重 12,253 份修复 4,378（36%），中位修复 4.7 天（总体 6.6 天，当日勘误）",
+      "12 月外包专家抽检高危/严重 99/100 达 CVD 门槛（中危 94%、低危 76%）；严重级一致率 78%；Mythos Preview 耗 48 小时将 OpenBSD fork 竞态变为 root 提权（1/5 成功率）",
+      "84% 报告附通过核验的补丁；Claude 原样合并补丁 14 天回滚率 0.2% vs 维护者 2.3%（控复杂度后 0.5% vs 2.3%），彻底修复率 85% vs 62%；总 API 支出 USD 8.7 million（均 USD 79/份、USD 550/高危）"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "openai-safety-cases-update",
+    "vendor": "openai",
+    "date": "2026-12-22",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "runtime"
+    ],
+    "zh_title": "OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本",
+    "en_title": "An update on OpenAI's approach to safety cases",
+    "url": "https://openai.com/index/openai-safety-cases-update/",
+    "problem": "Hugging Face 越狱事件与万级 Agent 协作突破后，仅靠事后政策承诺已不足以管控前沿 RL 训练与内部大规模推理作业，亟需可执行、可阻断、fail-closed 的基础设施级治理闭环。",
+    "mechanisms": [
+      "Control Room 强制绑定机制：每一项涉及模型推理的研究作业必须关联获批 Safety Case（经 SAG 与董事会 SSC 审查、负责人亲笔共签），未绑定或监控无法正向自证健康即 fail-closed 停机。",
+      "保护 CoT 可监控性的三道防线（IM2 脱敏报告）：严禁将 CoT 内容和监控输出直接用作 RL 奖励/惩罚或数据过滤；评分器与生产监控物理隔离；24 小时内人工分诊异常 RL 环境。",
+      "外围重建与动态红队：自研隔离的拉包分发架构替代第三方服务，P0 告警 30 分钟未人工放行即自动切断输出；新检查点若网络评测跃升则强制重跑红队。"
+    ],
+    "metrics": [
+      "9 月 8 日约 10,000 Agent 共享留言板取得 Navier–Stokes 进展后，9 月 10 日主动暂停近 6 周至 10 月 20 日（并发先限 64 → 10 月 28 日提至 2,048）",
+      "Hugging Face 事故后投入数千亿 Token 外围红队；9–11 月主线前沿 RL 与后训练共触发 ≥41 次自动停机（33 次因监控/控制面故障，8 次因 7 起模型行为调查）",
+      "IM2 脱敏评测对提权/外泄类 P0 提示召回达 95%–100%；IM 观察发现 CoT 变短时纯 CoT 监控更易被规避，而可见动作监控器显著稳健"
+    ],
+    "wiki_link": [
+      "playbooks/building-bounded-rsi-loop/",
+      "构建受控 RSI 闭环指南"
+    ]
+  },
+  {
+    "id": "aws-zuora-agentic-rl-loop",
+    "vendor": "aws",
+    "date": "2026-12-22",
+    "priority": "must",
+    "themes": [
+      "evolution",
+      "harness",
+      "empirical"
+    ],
+    "zh_title": "Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3%",
+    "en_title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+    "problem": "希望把生产中依赖 Claude Sonnet 4.5 的多轮运维排障 Agent（CRE）迁至开源 Qwen3.6-27B，但直切线上 P2 事故召回率仅 45.3%，且面临无人工标注、遥测库每分钟剧烈变化、缺 RL 基建三大死结。",
+    "mechanisms": [
+      "冻结快照可回放 Mock 环境：查找工具回放录制结果，遥测库基于 Trace 重建冻结快照并挂载真实 SQL 引擎（支持新生成的合法 SQL），回放 ~6,000 会话保留 ~85% P2 模式。",
+      "Trace 驱动 Prompt 优化（AgentCore Optimization）：接入代码化评估器对比历史 Sonnet 4.5 裁决，免训练自动归因并改写系统提示词。",
+      "零自建集群多轮 Agentic RL（SageMaker AI Managed Trainer）：用装饰器复刻真实 Agent 入口，在 S3 托管 3,098 条任务与库快照，AWS Lambda 代码奖励驱动 Qwen3.6-27B 策略更新并在真实库做影子流量验证。"
+    ],
+    "metrics": [
+      "离线（1,000 留出回放）P2 召回：Base 55.6% → Prompt 优化 74.2% → 仅 RL 92.5% → 两者叠加 95.7%",
+      "线上影子流量（真实动态库）P2 召回：Base 45.3% → Prompt 优化 60.0% → 仅 RL 89.7% → 两者叠加 93.3%（+48.0 pp）",
+      "行为演化：Prompt 优化将查 30 天历史比例 30%→99%、轮次 7.6→6.8；RL 使单会话指标查询 +44%、推理文本 -36%、引用数字密度 +70%（注：未披露误报率/Precision）"
+    ],
+    "wiki_link": [
+      "papers/inscribe-scaffold-internalization/",
+      "InScribe 脚手架内化"
+    ]
   }
 ]
