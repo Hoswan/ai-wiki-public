@@ -9,4 +9,4 @@
 
 ## 新增栏目
 
-- 📚 **大厂前沿论文与工程文库（42 篇中文精读 · 近 3 月 20 篇）**：`https://hoswan.github.io/ai-wiki-public/library/`（Anthropic 11 / OpenAI 12 / Google 10 / AWS 9）
+- 📚 **大厂前沿论文与工程文库（47 篇中文精读 · 近 3 月 25 篇）**：`https://hoswan.github.io/ai-wiki-public/library/`（Anthropic 13 / OpenAI 13 / Google 11 / AWS 10）
