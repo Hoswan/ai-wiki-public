@@ -1394,5 +1394,99 @@
     ],
     "summary": "希望把生产中依赖 Claude Sonnet 4.5 的多轮运维排障 Agent（CRE）迁至开源 Qwen3.6-27B，但直切线上 P2 事故召回率仅 45.3%，且面临无人工标注、遥测库每分钟剧烈变化、缺 RL 基建三大死结。",
     "excerpt": "1. 这篇案例解决什么生产死结：没人工标注，怎么把闭源大模型的活交给 27B 开源模型？ 2. 三步闭环架构：从生产日志到权重更新 Step 1：如何给“每分钟都在变的数据库”拍冻结快照？ Step 2：非参数快速优化——Trace 驱动的 Prompt 改写 Step 3：参数内化——零自建集群的多轮 Agentic RL 3. 消融实验账本与“令人惊喜”的行为演化 4. 毒舌架构师复盘：三个隐性权衡与企业落地检查单 原文出处与阅读延伸 1. 这篇案例解决什么生产死结：没人工标注，怎么把闭源大模型的活交给 27B 开源模型？ 2026 年 12 月 22 日，AWS 与 Zuora 联合发表了 《Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI》 。它没有停留在演示级 Demo，而是完整拆解了一个让无数企业头疼的真实迁移问题： 如何把已经跑在生产里的闭源模型 Agent（Claude Sonnet 4.5），在不做任何人工标注的前提下，迁移到可深度定制的开源权重模型（Qwen3.6 27B）上，并且反把关键事故召回率拉回 93.3%？ Zuora 内部多智能体运维平台 Ananta 中的核心子智能体 CRE（Customer Reliability Engineering）Agent 每天处理 80–100 条 租户告警，单次会话含 6–9 轮对话、20–30 次工具调用 ，通过只读 SQL 查询实时遥测库输出固定四分类裁决（P2 / P3 / P4 / no incident）。由于 直接切到基础版 Qwen3.6 27B 后，线上影子流量里的 P2 事故召回率只有 45.3% （意味着超过一半严重故障会被漏报），团队必须跨过三座大山： 1. 没有可回放环境 ：遥测数据库每分钟都在变，无法对历史告警做确定性重跑和 RL 训练； 2. 手工调 Prompt 太慢 ：长篇排障手册里很难肉眼定位是哪一条指令让模型漏看了 P2； 3. 没有多轮 RL 基建 ：缺任务集、奖励函数与分离式推理/更新 GPU 编排。 核心结论速览 ：全部以生产 Trace 为起点，经过“ 冻结 SQL 快照 Mock 环境 → 自动 Prompt 优化 → 多轮 Agentic RL ”三步闭环，Zuora 在 零人工标注、数据不出 AWS 边界 的前提下，将 Qwen3.6 27B 的 P2 召回率从 55.6% → 95.7%（离线回放） 、 45.3% → 93.3%（线上影子流量） 。 2. 三步闭环架构：从生产日志到权重更新 整套方案最巧妙的工程原则是： 不要单独写一套“训练用假 Agent”，而是直接给生产 Agent 入口套一个装饰器，在完全相同的工具接口与 Harness 上跑评测与 RL Rollout 。 Step 1：如何给“每分钟都在变的数据库”拍冻结快照？ 如果只是死板地把每次 SQL 请求和返回值做成字典缓存，一旦新模型换了个 WHERE 时间窗口或换了个聚合维度，Mock 环境就直接报错崩溃。Zuora 的做法相当务实： 静态查找类工具 （租户详情、Dashboard "
+  },
+  {
+    "id": "openai-gpt-6-2-cyber",
+    "title": "GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁",
+    "url": "library/openai/openai-gpt-6-2-cyber/",
+    "category": "library",
+    "category_label": "大厂详读 · OpenAI",
+    "aliases": [
+      "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+      "OpenAI",
+      "2026-12-21"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "传统 AI 漏洞扫描依赖源码与人工开发环境，而攻击者可在补丁发布瞬间逆向二进制；同时授权红队特化模型若降低拒答，如何在不引发跨域安全回退与失控滥用的前提下交付给防御方？",
+    "excerpt": "1. 为什么这篇发布是“攻防不对称”与二进制安全 Agent 的拐点 2. 能力跃迁全账本：博客披露 vs System Card 核验 3. 从“找漏洞”到“造仿真器+直补固件”：一线实战流与“Scan What You Ship” 4. 副作用、过拟合坦白与 Preparedness 评级账本 5. Daybreak 纵深防线与 Private Safety Processing（PSP） 6. 局限性与对 Agent 工程师的启示 原文出处与阅读延伸 1. 为什么这篇发布是“攻防不对称”与二进制安全 Agent 的拐点 2026 年 12 月 21 日，OpenAI 正式推出 GPT 6.2 Cyber （基于 GPT 6.2 Astra 的网络安全特化变体），同步扩大了 Daybreak Red 与 Daybreak Blue 的受控访问范围，并罕见地给出了极其详细的 GPT 6.2 Cyber System Card 。 如果说此前 Anthropic 的 OSS Scanner 验证了“给源码、大规模扫开源漏洞并修补”的流水线经济学，那么 GPT 6.2 Cyber 击穿的是另一道更冷峻的边界： 在没有源码、没有现成开发环境、甚至面对 ASLR 与 Stack Canary 等现代加固机制时，模型能否仅靠一个高层威胁目标与编译后的二进制文件，自主写出仿真器、串起跨权限漏洞链、完成远程提权，并反手直接修补固件二进制？ 30 秒大白话速懂 ：以前的 AI 安全扫描器更像“带着源代码做代码审查的审计员”；而 GPT 6.2 Cyber 更像一个 “只拿到编译后安装包、连源代码都没有，却能自己搭模拟器、拆出六个漏洞串联拿 Root、顺手直接修改固件二进制并验证修复是否能被绕过” 的高级安全研究员。因为这种能力一旦外泄太危险，OpenAI 用 “授权低拒答特化模型 + 硬件密钥/14 天短命 Key + 密文安全审计（PSP）” 把它锁进了 Daybreak Red。 核心结论速览 ：在 Binary ExploitBench（对比补丁前后二进制文件、无源码）上，GPT 6.2 Cyber 的成功率从 GPT 6 Cyber 的 21.7% 垂直跃升至 93.3% ；在启用生产级加固的 ExploitGym Hardened 上仅掉分 2.9 个百分点 （78.3% → 75.4%）。与此同时，System Card 也坦白了它的 副作用代价 ：智能体生物安全拒答率出现明显回退、提醒停机（STOP）率下降，且 AgentReplay 的优异表现被官方主动质疑存在针对训练周期的 过拟合 。 2. 能力跃迁全账本：博客披露 vs System Card 核验 在评估前沿网络模型时，最容易混淆的是“通用旗舰模型（拒绝进攻性任务）”与“授权红队特化模型（定向降低网络安全拒答）”的能力边界。下表严格整合自官方发布博客与 System Card 第 7–9 节（均为各自最高部署推理强度下的厂商自测值）： 评测基准 任务形态与关键条件 GPT 6 Cyber GPT 6.2 Astra GPT 6.2 Cyber 关键解读与核验备注 : : : : : : : : : ExploitBench Plus Chrome 渲染器 ACE（已知漏洞） — — 82.7% 对比 Gemini Titanium 63.5% 、Myt"
+  },
+  {
+    "id": "google-gemini-helium",
+    "title": "Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查",
+    "url": "library/google/google-gemini-helium/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Introducing Gemini Helium",
+      "Google / DeepMind",
+      "2026-12-18"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "安全 & 治理"
+    ],
+    "summary": "多 Agent 编排中让昂贵旗舰承担检索、单测、QA 探测等高频子任务成本过高，而便宜小模型又常因“爱加戏”乱改周围代码、重复读文件和输出冗余思考 Token 拉高总账单。",
+    "excerpt": "1. 为什么 Gemini Helium 瞄准的是“并行子代理经济学”而非单模型打榜 2. 规格与定价拆解：单价没降，省钱全靠“少废话” 3. 基准横评：Model Card 十项赢九项，唯一输给 Sonnet 5.5 的一栏 4. “乖巧干活”的工程纪律：为什么子代理最怕乱改代码 5. 12 月 23 日追加：Helium for cyber 与安全报告的“两处保留” 6. 落地案例与选型路由矩阵：什么时候用 Helium，什么时候上旗舰？ 原文出处与阅读延伸 1. 为什么 Gemini Helium 瞄准的是“并行子代理经济学”而非单模型打榜 2026 年 12 月 18 日，Google DeepMind 发布了 Gemini Helium （API ID：gemini helium，无 4 代后缀，底层基于 Gemini 4 Hydrogen 适配演化），并在 12 月 23 日 追加重磅更新——向所有获批 Fairwind Program 账户开放 Gemini Helium for cyber 。 不同于动辄强调“最强旗舰”的模型发布会，Helium 的工程定位非常锋利： 它就是给多 Agent 架构里的“主力干活工蜂（parallel subagents）”造的 。标准 API 定价与前代 Hydrogen 完全持平（ 输入 USD 1.50 / 百万 Token，输出 USD 7.50 / 百万 Token ），真正打穿性价比的是 “Token 减量 + 纪律性约束” ：在默认思考档位下，Helium 匹配 Hydrogen 最高智力分数的同时， 少吐超过 40% 的输出 Token ；在 Agent Arena 上任务中位耗时骤降 43% 、中位任务成本再降 17% 。 30 秒大白话速懂 ：如果把复杂软件工程想成盖大楼，旗舰模型（如 Gemini Neon）是坐在办公室画蓝图、审验收的总建筑师； Gemini Helium 就是那群 “手脚极快、少废话、不乱拆承重墙、还不重复跑同一趟楼梯” 的专业施工队。它没有降每百万 Token 的单价，而是把完成同一件事要吐的废话和返工砍掉近一半，专门用来并发派驻 10–25 个子代理同时干活。 核心结论速览 ：把“规划旗舰（如 Gemini Neon）”与“25 个并发子代理（Gemini Helium）”解耦，已经成为 Google 官方在 Antigravity CLI 与内部工程中的默认范式。但需注意： 所有基准均来自 Google 自测 ，且其 81 页安全报告在“生物与网络安全关键能力门槛（CCL）”上留下了两项“无法排除（could not rule out）”的尽调缺口。 2. 规格与定价拆解：单价没降，省钱全靠“少废话” 结合官方博客、Model Card 与第三方 API 文档解读（OrcaRouter），Gemini Helium 的核心规格与计费结构如下： 维度 参数 / 定价 关键工程变化与注意事项 : : : 基座与上下文 适配自 Gemini 4 Hydrogen； 1M（1,048,576）统一上下文窗 输入、思考与输出共享 1M 窗口；默认同步输出 128K ，后台长解码（background long decode）最高支持 1M 模态与截止 输入支持文本/图/音/视/PDF；仅输出文本；知识截止 2026 03 不支持图像"
+  },
+  {
+    "id": "aws-sap-nova-abap",
+    "title": "AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈",
+    "url": "library/aws/aws-sap-nova-abap/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+      "AWS & Amazon Science",
+      "2026-12-22"
+    ],
+    "tags": [
+      "自进化 & 后训练",
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "通用代码模型在公开稀缺的专有语言（ABAP）与高资源语言私有方言（SAP Ariba）上表现骤降；且企业团队常把「动态 API 符号召回失败」误诊为「领域知识不足」，盲目投入收益递减的继续预训练。",
+    "excerpt": "1. 为什么企业代码库后训练最怕“用错药方” 2. 两类截然不同的“低资源”困境与两阶段配方 3. 最难的不是训练，而是四层评测栈与“知识 vs 召回”分离 案例一：SAP Ariba 的核心发现——为什么“单上 SFT 没用”且“别让 CPT 背 API 名” 4. 案例二：在活体 SAP 系统上建造 HumanEval ABAP 四级故障阶梯 5. 失败归因矩阵：把 83.5% 的未解故障变成“精准处方” 6. 对企业代码大模型团队的三条硬经验 原文出处与阅读延伸 1. 为什么企业代码库后训练最怕“用错药方” 2026 年 12 月 22 日，AWS Generative AI Innovation Center 与 SAP Application AI 团队联合发表了一份极具工程含金量的实验复盘： 如何在公开语料极度匮乏的企业专有代码场景下，用 Amazon Nova Forge 对 Amazon Nova 2 Lite 做两阶段后训练，并搭建一套能精准定位“该训权重还是该上 RAG”的四层评测体系。 文中开篇明确声明： 这是一项实验性评估，而非生产就绪声明 。但恰恰因为这份克制，它戳破了企业代码大模型项目中最昂贵的一个误区—— 很多时候模型写不对内部代码，不是因为它不懂领域逻辑（参数知识），而是评测方法把“死记动态 API 签名（符号召回）”和“理解业务架构”混为一谈，逼着团队砸大钱去做收益递减的继续预训练（CPT）。 30 秒大白话速懂 ：让大模型去写公司积累了二十年的私有老系统代码，就像派一个名校计算机高材生去老厂维护自研机器。 “不懂语法规范” （比如 ABAP 里某条参数硬禁令）得靠 读说明书进脑子（继续预训练 CPT + 监督微调 SFT） ； “记错最新零件编号和接口名” 不能靠死背书，而得 上岗时直接翻最新手册（推理期检索 RAG） 。这篇博客最值钱的地方，是用四层评测梯子把这两种病彻底拆开了。 核心结论速览 ：在 SAP Ariba （高资源语言的私有方言）20 个留出任务上，CPT + SFT 将 CodeBLEU 从 0.362 抬升至 0.643 、LLM 评审通过率从 10% 升至 35% ，严重失败数减半（ 85 → 42 ）；在 ABAP （真低资源专有语言）的真实 SAP 系统编译单测 HumanEval ABAP 上，单次通过率提高约 10 倍（0.6% → 6.0%） ，配合最多 5 轮编译器反馈后提高 3.4 倍（4.9% → 16.5%） 。 2. 两类截然不同的“低资源”困境与两阶段配方 团队首先把企业常见的私有代码难题清晰拆为两种完全不同的病症： 真低资源语言（ABAP） ：运行逾 40 年、支撑全球大量 ERP 工作负载，但几乎全藏在私有企业系统里。模型 既缺语法也缺领域 ，Python 刷到饱和的模型经常连可编译的 ABAP 都吐不出来。 高资源语言的专有方言（SAP Ariba） ：底语言通用，但叠了 20 年内部框架、API 与工程惯例。模型 懂语言，但不懂领域 。 训练配方本身非常干净克制（运行于 Amazon Nova Forge，但不绑定该平台）： 1. 数据清洗与打包 ：CPT 语料包含原始源码、文档、架构说明与少量 SFT 风格数据，清洗掉版权声明、License 头与自动生成标记，打包为 32K–64K Token 长序列以拉满吞吐；SFT 数据含代码实"
+  },
+  {
+    "id": "aws-sparse-supervision-opd",
+    "title": "Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师",
+    "url": "library/aws/aws-sparse-supervision-opd/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Extremely sparse supervision in LLM post-training",
+      "AWS & Amazon Science",
+      "2026-12-21"
+    ],
+    "tags": [
+      "自进化 & 后训练",
+      "产品 & 实证"
+    ],
+    "summary": "同策略蒸馏（OPD）通常对数千 Token 的推理轨迹逐位置回传完整词表分布梯度，不仅在 250K 超大词表模型上引爆显存，还夹杂大量冗余与风格冲突噪声限制了学生上限。",
+    "excerpt": "1. 一个颠覆直觉的实验：一条 5,000 Token 的轨迹，只留 1–2 个 Token 的梯度 2. 方法拆解：minmaxtok 到底在选哪两个 Token？ 3. 最反直觉的实证：KL 散度不降反升，“反模仿”才是变强原因 4. 三大底层消融机制：奖励极性、非单调性与低维参数更新 规律 A：奖励极性取决于“师生容量不对称” 规律 B：密度—性能呈“先抑后扬再跌”的非单调关系 规律 C：极度稀疏监督诱发极度稀疏的参数更新 5. 立竿见影的系统收益：解救超大词表模型的显存爆炸 6. 启示、实操对照实验建议与开放边界 原文出处与阅读延伸 1. 一个颠覆直觉的实验：一条 5,000 Token 的轨迹，只留 1–2 个 Token 的梯度 2026 年 12 月 21 日，Amazon Selection and Catalog System（ASCS）AI Lab 团队（Duke 大学博士生 Zhishuai Liu 主导，合作者 Xingzi Xu、Mehmet Saygin Seyfioglu、Pan Xu、Karim Bouyarmane）在 Amazon Science 发布了 《Extremely sparse supervision in LLM post training》 。 在传统的 On Policy Distillation（OPD，同策略蒸馏） 中，学生模型自己写出一条长达数千 Token 的推理轨迹，教师模型再对轨迹上的 每一个 Token 打出分布差异分数并回传梯度——业界长期默认，正是这种“稠密逐 Token 监督”让 OPD 远比只看对错标量的 RL 更高效。 这篇文章却做了一个极端反事实实验： 在一条 5,000 Token 的推理轨迹里，随机丢掉 4,999 个 Token 的监督信号，只保留 1 个 Token（占比仅 0.02%）计算梯度，训练会崩溃吗？ 30 秒大白话速懂 ：传统知识蒸馏像一个事无巨细的老师，把学生写的 5,000 字作文从头到尾每一笔每一划都红笔批注一遍，既吵又费墨水（显存炸裂）。Amazon 科学家发现： 对于已经有基础的推理模型，根本不用全篇批改——整篇 5,000 字只圈出“老师最想夸的一个词”和“老师最想删的一个词”，学生反而考得比全篇批改的学生甚至比老师本人还高！ 核心结论速览 ：不但没崩溃，在全部 9 组 Qwen3 师生组合 里， 哪怕随机只留 1 个 Token 都能稳定提升推理能力 ；而按教师 学生分歧最极端处挑选 2 个 Token（minmaxtok：1 个最想拉高概率 + 1 个最想压低概率） 时，学生（Qwen3 8B）在 AIME 2025 上不仅击败了 全量稠密监督的 OPD 学生 ，甚至 反超了教师模型（Qwen3 4B Instruct 2507）本身 。 2. 方法拆解：minmaxtok 到底在选哪两个 Token？ 在 OPD 里，每个位置 t 都有一个衡量教师与学生对数概率差异的信号 r t。标准 OPD 把整条序列的 r t 全部喂进损失函数；极度稀疏变体则给掩码掉的 99.98% 位置直接置零： 文章审计了 Qwen3 1.7B ← Qwen3 4B Instruct 2507 在前 20 个训练步中被 minmaxtok 挑出来的“天选 Token”，发现它们根本不是随机噪声，而是高度可解释的四类语义支点： 数字与数值（Numerals & Values） 数学运算符（Math Ope"
+  },
+  {
+    "id": "aws-agentcore-cost-visibility",
+    "title": "Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估",
+    "url": "library/aws/aws-agentcore-cost-visibility/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+      "AWS & Amazon Science",
+      "2026-12-18"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "Agent 运行时动态决定步数、模型与工具路径，传统账单无法拆解究竟是冗余推理、低效检索还是失败重试在烧钱，导致大量企业因「失控账单恐惧」停留在试点阶段。",
+    "excerpt": "1. 为什么企业级 Agent 规模化的第一道拦路虎是“算不清账” 2. 三层成本治理版图与多 Agent 样本拓扑 3. Span 级账本结构：关键字段与“unavailable 铁律” 4. 主动告警与跨云租户分账：从被动看表到自动派单 5. 点睛之笔：用 1 行确定性公式把“成本”与“成功”绑在一起 6. 按资源占比对症下药：AgentOps 降本速查手册与上线清单 原文出处与阅读延伸 1. 为什么企业级 Agent 规模化的第一道拦路虎是“算不清账” 2026 年 12 月 18 日，AWS 在 Machine Learning Blog 推出《Agent 成本工程系列》首篇： 《Understanding AI agent costs: Agent level cost visibility with Amazon Bedrock AgentCore》 ，系统拆解了在 re:Invent 2026 亮相预览的 Span 级成本归因、CloudWatch 成本告警、CloudWatch Omni 跨云租户分账，以及基于代码的任务成本效率评估器 。 AWS CEO Matt Garman 在 re:Invent 上点破了一个尴尬现实： 越来越多客户不是因为 Agent 能力不行而叫停上线，而是因为“失控账单恐惧症” 。与传统微服务不同，Agent 在运行时动态决定思考轮数、模型选择与工具调用路径，同样一个问题可能只调 1 次小模型，也可能拉起浏览器 + 代码沙箱狂转 10 轮。第三方分析师 Forrester（2026 12 10，经 Dinero IT 引述）甚至举了一个警示性极端场景： 在 Bedrock 默认仅靠吞吐配额限流的环境下，单个 Claude Sonnet 4.5 部署一小时最多可烧约 USD 900，一个周末无人察觉就能烧穿 USD 40,000 。 30 秒大白话速懂 ：给传统微服务看账单就像给固定班车算油钱，跑一趟烧多少心里有数；给 AI Agent 看账单则像派一个能自己打车、点外卖、开会议室的出差员工—— 你不仅要知道月底总账花了多少钱，还得拆开看每一张小票（Span），更要算清楚“这笔钱到底把合同签下来没有，还是白白逛了十圈空手而归” 。 核心结论速览 ：账单管理必须从 Tokenomics（算消耗了多少 Token） 升级为 Taskonomics（算每成功交付一个业务结果花了多少钱） 。在 AWS 的四智能体投研备忘录演示中， 单轮会话的推理成本占比为 61.8%，而四轮会话飙升至 94.6% ——看不清这一拆分，优化方向从一开始就会指错。 2. 三层成本治理版图与多 Agent 样本拓扑 AWS 在 re:Invent 2026 将成本控制拆为自顶向下的三层能力（当前多项处于预览阶段）： 1. 企业级 AI 成本治理（AI Cost Governance） ：跨 Bedrock、Kiro、Quick 的统一预算视图（注：Forrester 指出目前强制阻断力度不一，Bedrock 支持账号级硬上限，Kiro 与 Quick 仅支持告警不阻断）； 2. 机群成本（Fleet Cost in AWS Agent Registry，预览） ：跨账号汇总每个 Agent 的总账单、归属团队与生产审批状态； 3. 单"
   }
 ]

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="多 Agent 编排中让昂贵旗舰承担检索、单测、QA 探测等高频子任务成本过高，而便宜小模型又常因“爱加戏”乱改周围代码、重复读文件和输出冗余思考 Token 拉高总账单。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="30" data-cnt-6m="33" data-cnt-all="52">30</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="30" data-cnt-6m="33" data-cnt-all="52">30</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="6" data-cnt-6m="6" data-cnt-all="13">6</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-oss-scanner/" title="Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-17"><a class="" href="../../../library/anthropic/anthropic-flashprove-update/" title="FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明 (2026-12-17)"><span class="role-tag">03</span><span class="nav-label">FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">04</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">05</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">06</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">07</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">08</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">09</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">10</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">11</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">12</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">13</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="6" data-cnt-6m="8" data-cnt-all="14">6</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/openai/openai-safety-cases-update/" title="OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/openai/openai-gpt-6-2-cyber/" title="GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">05</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">06</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">07</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">08</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">09</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">10</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">11</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">12</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">13</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">14</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="7" data-cnt-6m="7" data-cnt-all="12">7</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/google/google-security-oversight-agent/" title="Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证 (2026-12-21)"><span class="role-tag">01</span><span class="nav-label">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">02</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-18"><a class="active" href="../../../library/google/google-gemini-helium/" title="Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">04</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">05</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">06</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">07</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">08</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">09</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">10</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">11</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">12</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="11" data-cnt-6m="12" data-cnt-all="13">11</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-zuora-agentic-rl-loop/" title="Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3% (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3%</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-sap-nova-abap/" title="AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈 (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/aws/aws-sparse-supervision-opd/" title="Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师 (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-agentcore-cost-visibility/" title="Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">05</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">06</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">07</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">08</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">09</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">10</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">11</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">12</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">13</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-18">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #03</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-12-18</span>
+          <span>约 2,992 字 · 7 个章节 · 预计阅读 7 分钟</span>
+          <span class="tag-pill">Harness &amp; 脚手架</span><span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">安全 &amp; 治理</span>
+        </div>
+        <h1>Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Introducing Gemini Helium</p>
+        <p class="article-summary">多 Agent 编排中让昂贵旗舰承担检索、单测、QA 探测等高频子任务成本过高，而便宜小模型又常因“爱加戏”乱改周围代码、重复读文件和输出冗余思考 Token 拉高总账单。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 为什么 Gemini Helium 瞄准的是“并行子代理经济学”而非单模型打榜</h2>
+<p>2026 年 12 月 18 日，Google DeepMind 发布了 <strong>Gemini Helium</strong>（API ID：<code>gemini-helium</code>，无 <code>4</code> 代后缀，底层基于 <code>Gemini 4 Hydrogen</code> 适配演化），并在 <strong>12 月 23 日</strong> 追加重磅更新——向所有获批 <code>Fairwind Program</code> 账户开放 <strong><code>Gemini Helium for cyber</code></strong>。</p>
+<p>不同于动辄强调“最强旗舰”的模型发布会，Helium 的工程定位非常锋利：<strong>它就是给多 Agent 架构里的“主力干活工蜂（parallel subagents）”造的</strong>。标准 API 定价与前代 Hydrogen 完全持平（<strong>输入 USD 1.50 / 百万 Token，输出 USD 7.50 / 百万 Token</strong>），真正打穿性价比的是<strong>“Token 减量 + 纪律性约束”</strong>：在默认思考档位下，Helium 匹配 Hydrogen 最高智力分数的同时，<strong>少吐超过 40% 的输出 Token</strong>；在 Agent Arena 上任务中位耗时骤降 <strong>43%</strong>、中位任务成本再降 <strong>17%</strong>。</p>
+<div class="callout"><p><strong>30 秒大白话速懂</strong>：如果把复杂软件工程想成盖大楼，旗舰模型（如 Gemini Neon）是坐在办公室画蓝图、审验收的总建筑师；<strong>Gemini Helium</strong> 就是那群<strong>“手脚极快、少废话、不乱拆承重墙、还不重复跑同一趟楼梯”</strong>的专业施工队。它没有降每百万 Token 的单价，而是把完成同一件事要吐的废话和返工砍掉近一半，专门用来并发派驻 10–25 个子代理同时干活。</p></div>
+<div class="callout"><p><strong>核心结论速览</strong>：把“规划旗舰（如 Gemini Neon）”与“25 个并发子代理（Gemini Helium）”解耦，已经成为 Google 官方在 Antigravity CLI 与内部工程中的默认范式。但需注意：<strong>所有基准均来自 Google 自测</strong>，且其 81 页安全报告在“生物与网络安全关键能力门槛（CCL）”上留下了两项“无法排除（could not rule out）”的尽调缺口。</p></div>
+<hr />
+<h2 id="sec-2">2. 规格与定价拆解：单价没降，省钱全靠“少废话”</h2>
+<p>结合官方博客、Model Card 与第三方 API 文档解读（OrcaRouter），Gemini Helium 的核心规格与计费结构如下：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>参数 / 定价</th><th>关键工程变化与注意事项</th></tr></thead><tbody><tr><td><strong>基座与上下文</strong></td><td>适配自 <code>Gemini 4 Hydrogen</code>；<strong>1M（1,048,576）统一上下文窗</strong></td><td>输入、思考与输出共享 1M 窗口；默认同步输出 <strong>128K</strong>，后台长解码（background long decode）最高支持 <strong>1M</strong></td></tr><tr><td><strong>模态与截止</strong></td><td>输入支持文本/图/音/视/PDF；仅输出文本；知识截止 <strong>2026-03</strong></td><td>不支持图像/音频生成与 Live API</td></tr><tr><td><strong>思考档位</strong></td><td><strong><code>minimal</code></strong> / <code>low</code> / <code>medium</code> / <code>high</code>（默认）/ <code>xhigh</code></td><td>重新恢复 <strong><code>minimal</code></strong> 档位（Hydrogen 从 <code>low</code> 起步），方便低延迟路由和高并发任务从旧版 Flash 迁移</td></tr><tr><td><strong>标准价格（Standard）</strong></td><td>输入 <strong>USD 1.50/M</strong> · 输出 <strong>USD 7.50/M</strong></td><td>与 Hydrogen 牌价完全一致；思考 Token 按输出计费，文档注明内部 grounding 与工具指令均计入计费 Token</td></tr><tr><td><strong>分层折扣（第三方文档核对）</strong></td><td>Batch/Flex <strong>USD 0.75 / 3.75</strong> · Priority <strong>USD 2.70 / 13.50</strong></td><td>隐式缓存命中低至 <strong>USD 0.075/M</strong> 输入 Token（引用自 OrcaRouter 整理的 Vertex/API 文档）</td></tr></tbody></table></div>
+<p>这里有一个极易被忽略的 FinOps 细节：评估推理模型不能只看“每百万 Token 标价”，必须看<strong>单任务实际消费 Token（含 Thinking Token）+ 返工回滚率</strong>。Google 披露内部实时编码测试中，Helium 在 <code>medium</code> 档估算成本降 <strong>20%–30%</strong>，<code>xhigh</code> 档回合提速最高达 <strong>2×</strong>。</p>
+<hr />
+<h2 id="sec-3">3. 基准横评：Model Card 十项赢九项，唯一输给 Sonnet 5.5 的一栏</h2>
+<p>以下全部取自 2026-12-18 发布的 <strong>Gemini Helium Model Card</strong> 官方基准表（与同级主力模型对比）：</p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>基准（评测说明）</th><th>Gemini Helium</th><th>Gemini Hydrogen</th><th>GPT-6.1 Terra</th><th>Claude Sonnet 5.5</th></tr></thead><tbody><tr><td><strong>综合能力</strong></td><td>AA Index v5.1</td><td><strong>55</strong></td><td>50</td><td>47</td><td>52</td></tr><tr><td><strong>智能体编码</strong></td><td>SWE-sweep（<code>mini-SWE</code> 脚手架）</td><td><strong>9.1%</strong></td><td>5.3%</td><td>6.2%</td><td>6.1%</td></tr><tr><td><strong>并行子代理编码</strong></td><td>SWE-sweep（<code>Antigravity CLI</code> 并行）</td><td><strong>18.9%</strong></td><td>13.5%</td><td>—</td><td>—</td></tr><tr><td><strong>终端任务</strong></td><td>Terminal-Bench 4.1（作弊修正）</td><td>60.0%</td><td>59.7%</td><td>53.3%</td><td><strong>63.9%</strong></td></tr><tr><td><strong>知识工作</strong></td><td>Agents&#x27; Last Exam v1.1（ALE Claw）</td><td><strong>74.3%</strong></td><td>67.3%</td><td>65.0%</td><td>68.8%</td></tr><tr><td><strong>多步工作流</strong></td><td>AutomationBench v1.5（<code>Pass^5</code>）</td><td><strong>52.0%</strong></td><td>44.0%</td><td>24.0%</td><td>35.0%</td></tr><tr><td><strong>多模态</strong></td><td>MKA Climb（WSR）</td><td><strong>53.8%</strong></td><td>53.4%</td><td>43.8%</td><td>52.0%</td></tr><tr><td><strong>长视频理解</strong></td><td>Video-MME-v2（Group score）</td><td><strong>64.6%</strong></td><td>64.1%</td><td>56.7%</td><td>49.0%</td></tr><tr><td><strong>超长上下文</strong></td><td>GraphWalks（256k–1M，BFS F1）</td><td><strong>86.8%</strong></td><td>58.5%</td><td>76.0%</td><td>77.9%</td></tr><tr><td><strong>科学与推理</strong></td><td>Terminal-Bench Science 0.1</td><td><strong>61.0%</strong></td><td>52.9%</td><td>58.3%</td><td>59.9%</td></tr><tr><td><strong>高难综合推理</strong></td><td>HLE-Diamond（xhigh）</td><td><strong>64.7%</strong></td><td>58.8%</td><td>47.3%</td><td>53.3%</td></tr></tbody></table></div>
+<p>这张表里有<strong>三个最具工程信号的数字</strong>：</p>
+<ol><li><strong>脚手架倍增效应直观量化</strong>：同一模型在 <code>SWE-sweep</code> 上，从单线 <code>mini-SWE</code>（<strong>9.1%</strong>）切到支持并行子代理的 <code>Antigravity CLI</code>（<strong>18.9%</strong>），得分直接<strong>翻倍以上</strong>；</li><li><strong><code>Pass^5</code> 稳定性鸿沟</strong>：在 Zapier 刷新的 <code>AutomationBench v1.5</code> 上，要求连续 5 次都跑通的 <code>Pass^5</code> 指标里，Helium 达 <strong>52.0%</strong>，显著甩开 GPT-6.1 Terra（24.0%）与 Claude Sonnet 5.5（35.0%）——这比单次 <code>Pass@1</code> 更贴近生产自动化 SLA；</li><li><strong>256k–1M 超长图遍历暴涨</strong>：<code>GraphWalks</code> 从 Hydrogen 的 <strong>58.5%</strong> 跳升至 <strong>86.8%</strong>（+28.3 pp），意味着大代码库与跨文档多跳检索真正进入可用区间；同时也要清醒看到，在命令行硬编码与排障综合指标 <code>Terminal-Bench 4.1</code> 上，<strong>Claude Sonnet 5.5（63.9%）依然领先 Helium（60.0%）</strong>。</li></ol>
+<hr />
+<h2 id="sec-4">4. “乖巧干活”的工程纪律：为什么子代理最怕乱改代码</h2>
+<p>在多 Agent 研发里，便宜小模型最让人崩溃的不是“不会做”，而是<strong>爱加戏</strong>——顺手重构周围没让改的文件、重复读取同一文件烧光缓存、把没验证的猜测说得像事实。Google 专门把 Helium 的“Agent 纪律性”列为核心改进：</p>
+<ul><li><strong>内部实测纪律指标</strong>：相对 Hydrogen，<strong>未请求的额外动作（unrequested actions）削减 &gt;50%</strong>，<strong>虚构声明削减近 50%</strong>（改动前主动标出未核实假设），<strong>重复读文件减少 54%</strong>，<strong>开发者取消/回滚率下降 40%</strong>；</li><li><strong>端到端演示的效率账</strong>：在 Google Playground 的 3D 竞技场生成任务（<code>Brasswork Bastion</code>）中，总耗时减少 <strong>36.1%</strong>、输入 Token 降 <strong>56.7%</strong>；在 <code>Parking Bench</code> 中快 <strong>15.9%</strong>、总 Token 省 <strong>30.2%</strong>；</li><li><strong>默认主从拓扑</strong>：在官方演示中，<strong>Gemini Neon</strong> 充当总控调度员，一次性派出 <strong>25 个并行 Gemini Helium 测试子代理</strong>围攻在线 3D WebGL2 游戏抓 Bug，再由 Neon 汇总分诊、修复 4 个真实 Bug 并回放浏览器校验：</li></ul>
+<div class="diagram-box"><div class="mermaid">flowchart LR
+    U[&quot;复杂工程/安全任务&quot;] --&gt; N[&quot;规划旗舰：Gemini Neon&lt;br/&gt;(拆解、架构决策、终审汇总)&quot;]
+    N --&gt; H1[&quot;Helium 子代理 ×N&lt;br/&gt;(检索/查文件/靶向改动)&quot;]
+    N --&gt; H2[&quot;Helium QA/测试群 (例: 25 并发)&lt;br/&gt;(探索 Bug / 复现报告)&quot;]
+    N --&gt; H3[&quot;Helium for cyber (Fairwind)&lt;br/&gt;(批量修补与 Web 渗透)&quot;]
+    H1 --&gt; R[&quot;Neon 分诊与集成验证&quot;]
+    H2 --&gt; R
+    H3 --&gt; R</div></div>
+<p>在生成“天生安全代码”的内部基准 <code>TrustyWebBench v1.8</code> 上，Helium 从 Hydrogen 的 <strong>1.5%</strong> 提升至 <strong>7.5%</strong>（绝对值仍低，提示仍须搭配 SAST/动态复核，不可迷信“一次写对”）。在外部排行上，<code>Code Arena: WebDev</code> 达 <strong>1,755</strong>（较 Hydrogen +56，前十最快），<code>AA-Briefcase</code> 排第 4（<strong>1,753 Elo</strong>，+190），<code>Agent Arena Index</code> 达 <strong>1,284</strong>（中位任务成本 <strong>USD 1.25</strong> vs 更大竞品 <strong>USD 2.42</strong>）。</p>
+<hr />
+<h2 id="sec-5">5. 12 月 23 日追加：Helium for cyber 与安全报告的“两处保留”</h2>
+<p>2026 年 12 月 23 日，Google 将 <strong>Gemini Helium for cyber</strong> 铺向所有获批 <code>Fairwind Program</code> 账户（后续将接入 <code>CodeMender</code> 与 <code>Wiz Red Agent</code>），定位是<strong>低成本批量安全子代理</strong>，配合重型旗舰 <code>Gemini Neon for cyber</code> 与 <code>Gemini Titanium</code>（Fairwind Beacon）：</p>
+<ul><li><strong>漏洞修补（Collinear <code>CWE-bench v2</code>）</strong>：<strong>70.5% Pass@1</strong>，超过 Hydrogen（68.1%）和 Carbon（67.3%），以<strong>一半成本逼近 Neon（70.7%）</strong>；</li><li><strong>Web 渗透测试（<code>WebExploitBench v1.2</code>）</strong>：平均漏洞召回率 <strong>47.2%</strong>（Hydrogen 为 35.6%）；</li><li><strong>抗提示注入与低捷径率</strong>：在 Gray Swan 更严苛的 <strong><code>Indirect Prompt Injection Benchmark 2.0</code></strong>（15 次尝试，<code>ASR@15</code>）上，Helium 仅 <strong>1.3%</strong>（Hydrogen 3.7%，同类竞品 3.1%–9.0%；注：此前 12 月 16 日披露的 Titanium 为 0.3%、Neon 为 2.3%）。内部评测中编码偷懒捷径率 <strong>1.2%</strong>（vs Hydrogen 3.2%），多步运行失准动作 <strong>&lt;1/1,000</strong>；生物红队成功攻击率较 Hydrogen 降约 <strong>3×</strong>，良性研究生科学误拒率从 <strong>6.3%</strong> 降至 <strong>3.9%</strong>。</li></ul>
+<p>但<strong>严谨的工程选型必须同步看第三方对 81 页安全报告（Safety &amp; Security Report）的核查</strong>（Audit Commons 2026-12-20 摘要）与产品安全对比（OrcaRouter 整理 Model Card）：</p>
+<ol><li><strong>未触发全量 CCL 套件</strong>：Google 认为 Helium 相对 Gemini Argon 的通用增量低于“4 个月进展阈值”，因此未跑完整关键能力评估套件及新一轮外部 ESTP 能力测试；</li><li><strong>两项阈值“无法排除”</strong>：由于本身无法排除 Argon 达标，针对性无外护栏测试仍得出<strong>无法排除 Helium 达到生物与网络安全 CCL（Critical Capability Levels）</strong>的结论；其余项中，化学/放射/核提升门槛、有害操纵及失控研发自动化均未达到，但隐匿与情境感知留有一项“尚未排除”记录；</li><li><strong>内部告警可观测缺口</strong>：报告记录的 <strong>56 条已确认内部监控告警</strong>中，仅 <strong>18 条</strong>留有完整轨迹供自动复核，其余 <strong>38 条</strong>因遥测设置被脱敏隐去（<code>redacted</code>）；</li><li><strong>产品安全增减参半（vs Gemini 3.8 Flash）</strong>：文本对文本持平（<strong>0.00 pp</strong>）、多语言安全性略降（<strong>-0.40 pp</strong>）、图文安全上升（<strong>+3.50 pp</strong>）、语气略降（<strong>-2.00 pp</strong>），而无正当理由的误拒大幅改善（<strong>-6.00 pp</strong>）。</li></ol>
+<hr />
+<h2 id="sec-6">6. 落地案例与选型路由矩阵：什么时候用 Helium，什么时候上旗舰？</h2>
+<p>除了软件工程，官方还披露了 Helium 在长尾知识工作与物理/多模态闭环中的代表性用法：周末单人在 Antigravity 内让 Helium 完成 <strong>SolidCraft CAD 设计 + 树莓派接线规划 + MuJoCo 行走策略训练</strong>并部署真实行走小恐龙机器人；批量分类 <strong>10,000 张公共领域馆藏图像</strong>（以及 100 年美国国家公园档案照片以追踪“美国人何时不再戴帽子”）；在 Gemini App 中跨 Gmail 查宠物病历、比对保险并在用户授权后代填浏览器表单再交回人工收尾。</p>
+<p>基于上述实证数据，企业与开发者可直接套用如下 <strong>思考档位 × 模型分层路由矩阵</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>工作负载场景</th><th>推荐模型与档位</th><th>选择依据与核心防坑点</th></tr></thead><tbody><tr><td><strong>低延迟意图路由 / 批量标注 / 简单分类</strong></td><td><code>gemini-helium</code>（<code>minimal</code>）</td><td>重新恢复 <code>minimal</code> 档，替代旧版 Flash，最大化压低延迟与输出 Token</td></tr><tr><td><strong>并行代码检索 / 单测补全 / QA 蜂群</strong></td><td><code>gemini-helium</code>（<code>low</code> / <code>medium</code>）</td><td>重复读文件 <code>-54%</code>、成本 <code>-20%–30%</code>、未请求动作减半，适合挂 10–25 并发</td></tr><tr><td><strong>大仓库多跳文档分析（256k–1M）</strong></td><td><code>gemini-helium</code>（<code>high</code> 默认）</td><td><code>GraphWalks</code> <strong>86.8%</strong> 大幅领先同级竞品，且较 Hydrogen 省超 40% 输出 Token</td></tr><tr><td><strong>复杂 CLI 排障 / 架构决策 / 终审分诊</strong></td><td>旗舰（<code>Gemini Neon</code> / <code>Claude Sonnet 5.5</code>）</td><td><code>Terminal-Bench 4.1</code> 上 Sonnet 5.5（63.9%）仍领先 Helium（60.0%）</td></tr><tr><td><strong>批量授权漏洞修补 / Web 粗筛</strong></td><td><code>Helium for cyber</code>（Fairwind）</td><td><code>CWE-bench v2</code> <strong>70.5%</strong> 半价逼近 Neon（70.7%）；深层 0-day 链仍交 Neon/Titanium</td></tr></tbody></table></div>
+<p>对受监管行业而言，Helium 的真实尽调重点不是基准榜单，而是：<strong>在安全报告仍保留“生物/网络 CCL 无法排除”且 <code>TrustyWebBench</code> 仅 7.5% 的前提下，务必在外围保留确定性 SAST/动态检测、间接注入护栏与最小权限沙箱</strong>。此外，思考 Token 按输出单价计费，且内部 grounding 与工具指令均计入账单——上线前务必用真实任务实测单任务总成本（而非只看 USD 1.50/7.50 牌价）。</p>
+<hr />
+<h2 id="sec-7">原文出处与阅读延伸</h2>
+<ul><li><strong>官方发布博客（含 12-23 cyber 更新）</strong>：<em>Introducing Gemini Helium</em> — &lt;<a href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">https://deepmind.google/blog/introducing-gemini-helium/</a>&gt;</li><li><strong>官方模型卡</strong>：<em>Gemini Helium — Model Card</em>（2026-12-18）— &lt;<a href="https://deepmind.google/models/model-cards/gemini-helium/" target="_blank" rel="noopener">https://deepmind.google/models/model-cards/gemini-helium/</a>&gt;</li><li><strong>第三方补充核对（已注明来源）</strong>：OrcaRouter API/价格拆解（&lt;<a href="https://www.orcarouter.ai/zh-TW/blog/gemini-helium-launch-vs-terra-sonnet-5-5" target="_blank" rel="noopener">https://www.orcarouter.ai/zh-TW/blog/gemini-helium-launch-vs-terra-sonnet-5-5</a>&gt;）· Audit Commons 安全报告摘要（&lt;<a href="https://auditcommons.org/news/gemini-helium-safety-report/" target="_blank" rel="noopener">https://auditcommons.org/news/gemini-helium-safety-report/</a>&gt;）</li><li><strong>站内延伸</strong>：<a href="../../../concepts/harness-engineering/">Harness Engineering 词条</a> · <a href="../google-security-oversight-agent/">Google DeepMind 有状态神经符号安全监督代理</a> · <a href="../google-gemini-decision-2/">Gemini Decision 2 零输出决策模型</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-model-specializer/" data-step-date="2026-12-18" data-fallback-href="../" data-fallback-dir="← 返回专栏" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a>
+        <a class="step-card next" href="../google-gemini-decision-2/" data-step-date="2026-12-15" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（7 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 为什么 Gemini Helium 瞄准的是“并行子代理经济学”而非单模型打榜</a></li><li><a href="#sec-2">2. 规格与定价拆解：单价没降，省钱全靠“少废话”</a></li><li><a href="#sec-3">3. 基准横评：Model Card 十项赢九项，唯一输给 Sonnet 5.5 的一栏</a></li><li><a href="#sec-4">4. “乖巧干活”的工程纪律：为什么子代理最怕乱改代码</a></li><li><a href="#sec-5">5. 12 月 23 日追加：Helium for cyber 与安全报告的“两处保留”</a></li><li><a href="#sec-6">6. 落地案例与选型路由矩阵：什么时候用 Helium，什么时候上旗舰？</a></li><li><a href="#sec-7">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 52 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-09-25',
+    '6m': '2026-06-27',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
