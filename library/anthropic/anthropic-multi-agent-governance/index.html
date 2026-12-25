@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：The political economy of multi-agent governance</p>
         <p class="article-summary">当组织内部同时运行数百乃至数千个自主 Agent 共享代码库、API 配额与沟通频道时，即便单个 Agent 完全对齐，群体层面仍会涌现经典的社会科学「集体行动失灵」。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Anthropic 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmulti-agent-governance" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 Anthropic 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">Anthropic 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">引言：用政治经济学治理成百上千个 AI Agent</h2>
 <p><strong>政治经济学（Political Economy）</strong> 研究的核心命题之一是：<strong>即便群体里的每个个体都怀有共同目标且行事理性，集体仍可能陷入灾难性的失败。</strong> 2026 年 12 月 9 日，Anthropic 社会影响团队（Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli）发表了这篇极具开创性的研究：随着 Anthropic 内部已经大规模运转着从数个到数千个 AI Agent 组成的协作团队，人类社会历经数百年总结出的经典集体失灵现象，正在多智能体系统中原样重演。</p>
 <p>团队系统梳理了五类经典集体失灵（其中四类已在 Anthropic 内部生产系统真实发生），并借用政治经济学文献中的制度工具（规则、流程与激励）在受控实验中进行复现与干预测试（涵盖 <strong>Claude Haiku 5.5、Sonnet 5.5、Opus 5.5</strong>）。全篇最核心的实证发现出人意料却极具工程指导意义：<strong>精准、规定性的制度指令（targeted, prescriptive directions）对 Agent 效果最好；而人类社会常用的经济激励（如按次收费）与同侪制裁（peer sanctions）往往彻底失灵。</strong></p>
@@ -207,7 +224,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -215,8 +232,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -257,6 +274,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

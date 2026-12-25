@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -139,8 +139,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 离线（1,000 留出回放）P2 召回：Base 55.6% → Prompt 优化 74.2% → 仅 RL 92.5% → 两者叠加 95.7%</span><span class="metric-chip">📊 线上影子流量（真实动态库）P2 召回：Base 45.3% → Prompt 优化 60.0% → 仅 RL 89.7% → 两者叠加 93.3%（+48.0 pp）</span><span class="metric-chip">📊 行为演化：Prompt 优化将查 30 天历史比例 30%→99%、轮次 7.6→6.8；RL 使单会话指标查询 +44%、推理文本 -36%、引用数字密度 +70%（注：未披露误报率/Precision）</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-zuora-agentic-rl-loop/">📖 阅读全文中文详读（5 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-zuora-agentic-rl-loop/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fzuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/inscribe-scaffold-internalization/">🔗 关联 Wiki：InScribe 脚手架内化 →</a>
     </div>
     <span class="reading-meta-pill">约 2,530 字</span>
@@ -163,8 +164,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 SAP Ariba（20 留出任务）：Mean CodeBLEU 0.362 → 0.643，LLM 评审通过率 10% → 35%，严重失败数 85 → 42（单做 SFT 几乎无效）</span><span class="metric-chip">📊 HumanEval-ABAP（164 题活体 SAP）：单次通过率 0.6% → 6.0%（~10×）；含最多 5 轮编译器反馈 4.9% → 16.5%（3.4×）</span><span class="metric-chip">📊 通用能力零遗忘（HumanEval 86.0%→87.2%，IFEval 87.6%→88.2%）；5 轮后未解 137 题中语法错 65%、接口不匹配 16.8%、单测逻辑错 16.8%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-sap-nova-abap/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-sap-nova-abap/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fhow-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,823 字</span>
@@ -187,8 +189,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 全部 9 组 Qwen3 师生配对（含大生小师）仅随机留 1 个 Token 均稳定提升推理；minmaxtok 在 AIME 2025（Qwen3-8B ← Qwen3-4B-Instruct-2507）反超稠密 OPD 与教师本人</span><span class="metric-chip">📊 泛化至代码推理（LiveCodeBench v6 OOD / Eurus-RL-Code）、跨模型家族及 RLVR（PPO）范式</span><span class="metric-chip">📊 消融揭示奖励极性与师生容量不对称相关（强生偏正奖励、弱生偏负奖励）；负奖励极值 Token 多数语法数学正确但偏离教师偏好</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-sparse-supervision-opd/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-sparse-supervision-opd/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.amazon.science%2Fblog%2Fextremely-sparse-supervision-in-llm-post-training" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/inscribe-scaffold-internalization/">🔗 关联 Wiki：InScribe 脚手架内化 →</a>
     </div>
     <span class="reading-meta-pill">约 2,529 字</span>
@@ -211,8 +214,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 四智能体投研备忘录演示：推理占单轮会话估算成本 61.8%、四轮会话高达 94.6%，占比直接决定降本切入点</span><span class="metric-chip">📊 外部警示（Forrester 2026-12-10，经 Dinero IT 引述）：默认仅靠吞吐配额限流时单个 Claude Sonnet 4.5 极端可烧约 USD 900/小时、周末超 USD 40,000</span><span class="metric-chip">📊 口径边界：估算基于 AWS 公开牌价（不含私有折扣），指标开启前无历史回填且仅用于运维优化而非财务对账</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-agentcore-cost-visibility/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-agentcore-cost-visibility/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Funderstanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,609 字</span>
@@ -235,8 +239,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 单次 22.5 分钟追踪会话（79 次 Fargate 执行）：代码耗时仅 19.8 秒，LLM 推理时间是代码执行的 61×</span><span class="metric-chip">📊 成本结构（估算 ~USD 4.13）：Bedrock Token 约 USD 4.09（~98%），Fargate ~USD 0.02（&lt;1%），AgentCore Active CPU &lt;USD 0.01（&lt;0.1%）</span><span class="metric-chip">📊 无损 stderr 反馈在单次会话中驱动 Agent 自主重写修复 2 个失败脚本（注：单次观测样本，非跨负载基准）</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-deep-insight-harness/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-deep-insight-harness/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fharness-engineering-in-practice-moving-deep-insight-from-development-to-production%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,677 字</span>
@@ -259,8 +264,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Smart Routing 普遍降本 40–50%（Monday.com 实测降低 57%）</span><span class="metric-chip">📊 自动化 Agent 评估成本压低 10×；Amazon Ergo 1.1T/55B 开源权重面向高吞吐企业推理</span><span class="metric-chip">📊 完整覆盖「预算硬停 → 影子发现 → 一键熔断 → 有状态护栏 → 外置 Stash」企业机群闭环</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-reinvent-2026-fleets/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-reinvent-2026-fleets/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Freinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 2,781 字</span>
@@ -283,8 +289,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 原生对接三大支付网络，Stripe 场景相比多轮跳转式结账减少 42% Token 消耗</span><span class="metric-chip">📊 密码学签名授权 + 零凭证入窗，为高价值不可逆金融动作立下工程标杆</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-agentcore-payments/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-agentcore-payments/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fagentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 2,528 字</span>
@@ -307,8 +314,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 四层独立边界：算力隔离 + 有状态污点策略 + 占位符零凭证暴露 + VPC/DNS 出口封锁</span><span class="metric-chip">📊 Agent 进程全程只能看到占位符 Token，真实 API Key 仅在 Gateway 出口外层注入</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-strands-box-isolation/">📖 阅读全文中文详读（5 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-strands-box-isolation/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fdeploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
     </div>
     <span class="reading-meta-pill">约 2,687 字</span>
@@ -331,8 +339,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 直接挑战「技能库/记忆库只会单调增长收益」的流行假设，实证遗忘与淘汰机制不可或缺</span><span class="metric-chip">📊 为非参数 Runtime 自进化（MemRL / ACE 等）指明「外部真值日志仲裁 + 跨任务信念失效检测」方向</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-arc-agi-3-thoughts/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-arc-agi-3-thoughts/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2610.11450v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2610.11450v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/runtime-nonparametric-self-evolution/">🔗 关联 Wiki：运行时非参数自进化 →</a>
     </div>
     <span class="reading-meta-pill">约 4,083 字</span>
@@ -355,8 +364,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 汇总 7 项 2026 顶会/Workshop 方法（SALT、MURPHY、RAD、Projected Distillation、PINT、AHEAD、ExecTune）</span><span class="metric-chip">📊 统一映射至同一 RL-与-蒸馏数学模板，覆盖白盒权重微调与黑盒外挂引导两类工业场景</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-sample-efficient-post-training/">📖 阅读全文中文详读（10 章） →</a>
-      <a class="ext-btn" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-sample-efficient-post-training/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.amazon.science%2Fblog%2Ftoward-sample-efficient-agentic-post-training" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/azr-and-seal/">🔗 关联 Wiki：AZR 与 SEAL →</a>
     </div>
     <span class="reading-meta-pill">约 3,496 字</span>
@@ -379,8 +389,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 启动速度提升 15×（&lt;2 秒，支持最大 10GB 容器镜像），单会话算力扩 4×（最高 8 vCPU / 32GB 内存）</span><span class="metric-chip">📊 多轮间隙自动回收闲置内存，单会话内存消耗最多降低 68%</span><span class="metric-chip">📊 真实企业实测：Mission Cloud 推理冷启动快 35%、调用成本降 17%；Zuora 单次调用内存占用降约 60%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-agentcore-nextgen/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-agentcore-nextgen/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Frun-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 2,745 字</span>
@@ -403,8 +414,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Opus 4.8 单次生成仅 0%（60 题子集）/ 6%（150 题）→ 接入 NKI-Agent 闭环飙升至 77.3%</span><span class="metric-chip">📊 SFT 微调后的 30B 小模型（Qwen3-Coder-30B-A3B）以 1/100 成本拿到 25.0%，反超同工具下的 Claude Sonnet 4（15.0%）</span><span class="metric-chip">📊 发表于 ICML 2026 DL4C Workshop，实测验证二元编译奖励 GRPO 无法优于 SFT</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-nki-agent/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.amazon.science/publications/nki-agent-domain-specific-fine-tuning-and-agentic-tool-use-for-neuron-kernel-generation" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-nki-agent/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2607.04395v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2607.04395v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
     </div>
     <span class="reading-meta-pill">约 3,815 字</span>
@@ -427,8 +439,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 构建可工程落地的三区动态放权模型，精准平衡「自动化效率」与「人类可控感」</span><span class="metric-chip">📊 与 Anthropic 实证发现的「老手转向主动监控」趋势形成高度互补的交互理论底座</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./aws-step-back-agents/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.amazon.science/blog/designing-ai-agents-that-know-when-to-step-back" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./aws-step-back-agents/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.amazon.science%2Fblog%2Fdesigning-ai-agents-that-know-when-to-step-back" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.amazon.science/blog/designing-ai-agents-that-know-when-to-step-back" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 3,341 字</span>
@@ -479,7 +492,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../assets/app.js"></script>
@@ -487,8 +500,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);

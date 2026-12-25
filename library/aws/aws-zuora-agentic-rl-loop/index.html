@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI</p>
         <p class="article-summary">希望把生产中依赖 Claude Sonnet 4.5 的多轮运维排障 Agent（CRE）迁至开源 Qwen3.6-27B，但直切线上 P2 事故召回率仅 45.3%，且面临无人工标注、遥测库每分钟剧烈变化、缺 RL 基建三大死结。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fzuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../papers/inscribe-scaffold-internalization/">🔗 关联 Wiki：InScribe 脚手架内化 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 这篇案例解决什么生产死结：没人工标注，怎么把闭源大模型的活交给 27B 开源模型？</h2>
 <p>2026 年 12 月 22 日，AWS 与 Zuora 联合发表了 <strong>《Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI》</strong>。它没有停留在演示级 Demo，而是完整拆解了一个让无数企业头疼的真实迁移问题：<strong>如何把已经跑在生产里的闭源模型 Agent（Claude Sonnet 4.5），在不做任何人工标注的前提下，迁移到可深度定制的开源权重模型（Qwen3.6-27B）上，并且反把关键事故召回率拉回 93.3%？</strong></p>
 <p>Zuora 内部多智能体运维平台 <strong>Ananta</strong> 中的核心子智能体 <strong>CRE（Customer Reliability Engineering）Agent</strong> 每天处理 <strong>80–100 条</strong>租户告警，单次会话含 <strong>6–9 轮对话、20–30 次工具调用</strong>，通过只读 SQL 查询实时遥测库输出固定四分类裁决（<code>P2</code> / <code>P3</code> / <code>P4</code> / <code>no incident</code>）。由于<strong>直接切到基础版 Qwen3.6-27B 后，线上影子流量里的 P2 事故召回率只有 45.3%</strong>（意味着超过一半严重故障会被漏报），团队必须跨过三座大山：</p>
@@ -199,7 +216,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -207,8 +224,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -249,6 +266,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

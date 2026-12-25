@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -139,8 +139,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Google 内部 7 天 &gt;3,000 万次真实调用：65.5% 免 LLM（&lt;1 ms p50，1.20 s 均值），仅 1.43% 送审（~99% 无感通过），单次平均推理成本 USD 0.0014</span><span class="metric-chip">📊 Gray Swan IPI Black 真人红队竞赛（Gemini 3.8 Flash，3 波均值）：攻击成功率 1.287%（无防御）/ 0.999%（既有防御）→ 0.445%（较无防御降 2.9×，较既有防御降 2.2×）</span><span class="metric-chip">📊 开源框架直攻穿透率较纯 AI 监控降 4×；10 次自适应攻击 18.2%→10.2%；MonitoringBench 硬规避拦截 99.8%（423/424）；良性回放通过率 98.8%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-security-oversight-agent/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-security-oversight-agent/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Fbringing-real-time-security-oversight-to-ai-agents%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
     </div>
     <span class="reading-meta-pill">约 2,708 字</span>
@@ -163,8 +164,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 13 个跨领域数据集评估：98% 时间遵循合理 ML 规范；5 轮对话、&lt;1.5 小时（最快 ~45 分钟）完成端到端流程</span><span class="metric-chip">📊 5 大核心任务 76% 运行实现提升（开源平均 +11.7 pts，API 平均 +7.5 pts）：Civil Comments +29.37/+21.65 pts、MedFact +19.62 pts、TrialGPT +8.14 pts、TNER BC5CDR +12.32 pts</span><span class="metric-chip">📊 150 次三类画像压测中，双层防御将整体失败率降 2/3（14.7%→5.3%），Novice 24%→4%，Skeptical 16%→8%，Confused 强推脏词表保持 96.0% 通过率</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-model-specializer/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-model-specializer/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fresearch.google%2Fblog%2Fbeyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
     </div>
     <span class="reading-meta-pill">约 2,902 字</span>
@@ -187,8 +189,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Standard 牌价 USD 1.50/7.50 每百万 Token（与 Hydrogen 持平）；Agent Arena 中位耗时 -43%、成本 -17%（USD 1.25 vs 大竞品 USD 2.42）</span><span class="metric-chip">📊 Model Card 10 项赢 9 项：AA Index v5.1 55、SWE-sweep 9.1%（Antigravity CLI 并行 18.9%）、AutomationBench Pass^5 52.0%、GraphWalks 256k–1M 86.8%；仅 Terminal-Bench 4.1 60.0% 低于 Sonnet 5.5（63.9%）</span><span class="metric-chip">📊 12-23 cyber：CWE-bench v2 70.5%、WebExploitBench v1.2 47.2%、IPI 2.0 ASR@15 1.3%；第三方核查 81 页安全报告指出生物/网络 CCL 无法排除且 56 条告警中 38 条脱敏不可读</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-gemini-helium/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-gemini-helium/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fintroducing-gemini-helium%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,992 字</span>
@@ -211,8 +214,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 端到端延迟仅 120–170 ms；定价 $0.10 / 1M 输入 Token，$0 输出 Token</span><span class="metric-chip">📊 Artificial Analysis Decision Index 并列全球 #1（79 分，较前代大涨 +13 分）</span><span class="metric-chip">📊 上线至今已累计完成超 300 亿次生产级决策打分</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-gemini-decision-2/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-gemini-decision-2/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fgemini-decision-2%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
     </div>
     <span class="reading-meta-pill">约 2,553 字</span>
@@ -235,8 +239,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 定价 $3/1M 输入（缓存 $0.15/1M，95% 折扣）、$15/1M 输出；较 Gemini 4 Carbon 提速 3×、成本仅 60%</span><span class="metric-chip">📊 Agent Arena Index（4,200+ 真实会话）全球 #2（1336 分）、可操控性 #2；Vending-Bench 2 长程经营 #1（$16,843）</span><span class="metric-chip">📊 Terminal-Bench Science 70.5%、RiemannBench 84.0%、HLE-Diamond 71.3%，Google Antigravity 内测创最低编造率</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-gemini-4-neon/">📖 阅读全文中文详读（8 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-4-neon/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-gemini-4-neon/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fintroducing-gemini-4-neon%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 3,108 字</span>
@@ -259,8 +264,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 横向全景映射 16 个 2025–2026 代表性自进化 Harness 系统（含 Meta-Harness、DGM/MGM、RRSI、HarnessBank、MoSIB 等）</span><span class="metric-chip">📊 跨模型实验证明「结构化运行时护栏」可跨模型迁移，而特定模型 Prompt 词句常触发排名反转</span><span class="metric-chip">📊 SWE-bench Lite 实证：带门控模块化演化以极低 Token 成本超越 Prompt 反思与全包重写</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-self-improving-harnesses/">📖 阅读全文中文详读（8 章） →</a>
-      <a class="ext-btn" href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-self-improving-harnesses/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2611.22299v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
     </div>
     <span class="reading-meta-pill">约 4,498 字</span>
@@ -283,8 +289,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 单步优化即可将 GLM-5 / Gemini 3.5 Flash 在 WorkBuddy-Bench 提升 +11.5、JobBench +4.5、LAB +11.8 个百分点</span><span class="metric-chip">📊 并行探索 k=5 在跨领域评测中击败 Meta-Harness，同时将平均执行步数缩短 14–16%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-harness-squared/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://arxiv.org/abs/2610.14224" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-harness-squared/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2610.14224v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2610.14224v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
     </div>
     <span class="reading-meta-pill">约 4,060 字</span>
@@ -307,8 +314,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 系统分析 100 万条真实 Coding Agent 轨迹：绝大多数标红事件源于需求误解或「过度热心（Overeagerness）」而非蓄意恶意</span><span class="metric-chip">📊 形成业内最具系统性的 D1–D4 × R1–R3 分级 AI Control 工程演进路线图</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-securing-agents/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/securing-the-future-of-ai-agents/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-securing-agents/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Fsecuring-the-future-of-ai-agents%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/securing-the-future-of-ai-agents/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
     </div>
     <span class="reading-meta-pill">约 3,765 字</span>
@@ -331,8 +339,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Google Spanner LSM-Tree 写放大降 20%，编译器存储省 9%，下一代 TPU 硅片电路已正式集成</span><span class="metric-chip">📊 交流最优潮流（AC-OPF）电网可行性从 14% 飙升至 &gt;88%；Willow 量子电路错误率降 10 倍；DeepConsensus DNA 错误率降 30%</span><span class="metric-chip">📊 商业落地：Klarna 训练提速 2×、FM Logistic 路由增效 +10.4%、Schrödinger 分子力场提速 ~4×</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-alphaevolve-impact/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-alphaevolve-impact/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Falphaevolve-impact%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
     </div>
     <span class="reading-meta-pill">约 3,184 字</span>
@@ -355,8 +364,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 IMO-ProofBench Advanced 最高达 90%，同时显著降低推理算力消耗</span><span class="metric-chip">📊 完全自主产出首篇数学研究论文（Feng26），并解决 4 道长期开放的 Erdős 猜想问题</span><span class="metric-chip">📊 在 18 个科研瓶颈中成功辅助 ICLR 2026 论文并推翻一个悬置 10 年的次模优化猜想</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-aletheia-deep-think/">📖 阅读全文中文详读（5 章） →</a>
-      <a class="ext-btn" href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-aletheia-deep-think/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Faccelerating-mathematical-and-scientific-discovery-with-gemini-deep-think%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
     </div>
     <span class="reading-meta-pill">约 3,091 字</span>
@@ -379,8 +389,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 在 145 个 TextArena 游戏中消除 100% 非法动作，使 Gemini-2.5-Flash 越级击败 Gemini-2.5-Pro</span><span class="metric-chip">📊 在 16 个单人游戏中，自动合成的纯代码策略零推理成本击败 Gemini-2.5-Pro 与 GPT-5.2-High</span><span class="metric-chip">📊 直击 Kaggle 国际象棋实证痛点：78% 败因是非法走法而非棋力不足</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-autoharness/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-autoharness/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2603.03329v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2603.03329v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
     </div>
     <span class="reading-meta-pill">约 3,421 字</span>
@@ -403,8 +414,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 5 本配套工程白皮书 + 实战 Codelab，构成 Google 官方 ADK + MCP + A2A 架构全景参考</span><span class="metric-chip">📊 清晰定义 Memory 三步闭环：记忆提取 → 运行时检索引入 → 个性化推理</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./google-5day-agents-whitepapers/">📖 阅读全文中文详读（8 章） →</a>
-      <a class="ext-btn" href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./google-5day-agents-whitepapers/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.kaggle.com%2Flearn-guide%2F5-day-agents" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文课程页 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.kaggle.com/learn-guide/5-day-agents" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 5,442 字</span>
@@ -454,7 +466,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../assets/app.js"></script>
@@ -462,8 +474,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);

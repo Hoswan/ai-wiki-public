@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore</p>
         <p class="article-summary">Agent 运行时动态决定步数、模型与工具路径，传统账单无法拆解究竟是冗余推理、低效检索还是失败重试在烧钱，导致大量企业因「失控账单恐惧」停留在试点阶段。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Funderstanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 为什么企业级 Agent 规模化的第一道拦路虎是“算不清账”</h2>
 <p>2026 年 12 月 18 日，AWS 在 Machine Learning Blog 推出《Agent 成本工程系列》首篇：<strong>《Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore》</strong>，系统拆解了在 re:Invent 2026 亮相预览的 <strong>Span 级成本归因、CloudWatch 成本告警、CloudWatch Omni 跨云租户分账，以及基于代码的任务成本效率评估器</strong>。</p>
 <p>AWS CEO Matt Garman 在 re:Invent 上点破了一个尴尬现实：<strong>越来越多客户不是因为 Agent 能力不行而叫停上线，而是因为“失控账单恐惧症”</strong>。与传统微服务不同，Agent 在运行时动态决定思考轮数、模型选择与工具调用路径，同样一个问题可能只调 1 次小模型，也可能拉起浏览器 + 代码沙箱狂转 10 轮。第三方分析师 Forrester（2026-12-10，经 Dinero IT 引述）甚至举了一个警示性极端场景：<strong>在 Bedrock 默认仅靠吞吐配额限流的环境下，单个 Claude Sonnet 4.5 部署一小时最多可烧约 USD 900，一个周末无人察觉就能烧穿 USD 40,000</strong>。</p>
@@ -218,7 +235,7 @@ attributes.session.id                      = finres-lifelike3-20261201-2214-...<
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -226,8 +243,8 @@ attributes.session.id                      = finres-lifelike3-20261201-2214-...<
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -268,6 +285,6 @@ attributes.session.id                      = finres-lifelike3-20261201-2214-...<
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

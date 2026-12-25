@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Introducing the Agents API &amp; The next evolution of the Agents SDK</p>
         <p class="article-summary">团队从零手写长时 Agent 往往在上下文压缩、并发子智能体编排、工具检索与容器生命周期管理上反复踩坑，且把密钥和运行逻辑塞进沙箱带来严重稳定性与安全隐患。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 OpenAI 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://openai.com/zh-Hans-CN/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer" title="原作者发布的中文版本（新窗口）">中文全文 · 官方 ↗</a>
+      <a class="source-en" href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 OpenAI 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener">OpenAI 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」前往发布方的简体中文页面。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <div class="callout"><p>编者导读：2026 年，OpenAI 分两步将自家打磨成熟的 Codex 智能体基础设施全面对外开放——先是在 <strong>4 月 15 日</strong>推出 <strong>Agents SDK 重大升级（<code>openai-agents&gt;=0.14.0</code>）</strong>，将模型原生 Harness、统一 <code>Manifest</code> 工作区抽象与“Harness 和算力解耦”的原生沙箱执行交到开发者手中；随后在 <strong>9 月 10 日</strong>发布 <strong>Agents API（公测）</strong>，让开发者只需单次 API 调用即可在云端拉起由 OpenAI 全权运维、且随新模型同步演进的开源 Codex Harness，配齐自动上下文压缩、工具按需检索（Tool Search）、编程式工具调用与并行子智能体编排。本文综合深度编译两篇官方发布原文，完整呈现 OpenAI Agent 平台的两阶段架构蓝图。</p></div>
 <p>在将 Codex 与 ChatGPT for Work 推向全球数百万用户的过程中，OpenAI 总结出了一条朴素但极其关键的工程结论：<strong>要让长周期智能体在生产环境中真正好用，单靠最强模型远远不够</strong>。实用级智能体必须同时具备两根支柱：其一是能够精细管理上下文、高效调度海量工具并协调多子智能体的 <strong>Model-Native Harness（模型原生脚手架）</strong>；其二是能让智能体稳定运行数小时乃至数天、安全读写文件、执行代码并持久化中间结果的<strong>受控沙箱基础设施</strong>。</p>
 <p>在 Agents SDK 升级之前，开发者在从原型走向生产时往往陷入“不可能三角”：</p>
@@ -260,7 +277,7 @@ const session = await client.beta.agents.sessions.create({
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -268,8 +285,8 @@ const session = await client.beta.agents.sessions.create({
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -310,6 +327,6 @@ const session = await client.beta.agents.sessions.create({
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：AlphaEvolve: scaling impact across fields</p>
         <p class="article-summary">演化 Coding Agent 到底是只适合刷数学竞赛纪录的论文玩具，还是能真正进驻超大规模生产基础设施与商业系统的工程利器？</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Falphaevolve-impact%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../papers/alphaevolve/">🔗 关联 Wiki：AlphaEvolve 精读 →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://deepmind.google/blog/alphaevolve-impact/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 一周年全景：从算法发现实验室走向全行业生产引擎</h2>
 <p>2025 年 5 月，Google DeepMind 首次发布 <strong>AlphaEvolve</strong>——一款由 Gemini 驱动、面向科学计算与底层系统算法的进化型编码智能体（evolutionary coding agent）。首期发布展示了它在矩阵乘法等数学开放问题与 Google 内部基础设施试点优化上的突破。</p>
 <p>整整一年后，2026 年 5 月 7 日，AlphaEvolve 团队发布一周年影响力深度报告 <em>AlphaEvolve: How our Gemini-powered coding agent is scaling impact across fields</em>。文章核心主线清晰：算法已渗透到现代社会与工程基础设施的毛细血管，<strong>AlphaEvolve 在过去 12 个月中完成了从“试点验证”到“核心生产组件 + Google Cloud 企业商业化 API”的全面跃迁</strong>，并在四大战线交付了硬核量化成果：</p>
@@ -207,7 +224,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -215,8 +232,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -257,6 +274,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

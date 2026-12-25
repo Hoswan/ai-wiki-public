@@ -653,6 +653,38 @@ tbody tr:hover td { background: color-mix(in srgb, var(--bg-subtle) 65%, transpa
   font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;
 }
 .source-notice strong { color: var(--text-secondary); }
+#digest { scroll-margin-top: 5rem; }
+.zh-full, .source-en, .read-full-btn { min-height: 38px; box-sizing: border-box; }
+.zh-full { font-weight: 650; }
+.source-en {
+  display: inline-flex; align-items: center; color: var(--text-secondary);
+  font-size: 0.82rem; font-weight: 550; padding: 0 0.24rem;
+}
+.reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; margin-top: 0.85rem; }
+.reader-tools .wiki-jump-btn { background: transparent; padding: 0; border: 0; color: var(--accent); }
+.local-reader { margin-top: 0.6rem; color: var(--text-secondary); }
+.local-reader summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.local-reader textarea {
+  box-sizing: border-box; display: block; width: 100%; resize: vertical; padding: 0.8rem;
+  font: inherit; margin: 0.65rem 0; color: var(--text); border-radius: 6px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+}
+.local-reader button { font-family: inherit; cursor: pointer; }
+.local-reader button:disabled { cursor: wait; opacity: 0.6; }
+.local-reader [hidden] { display: none; }
+.local-reader [role=status] { display: block; margin-top: 0.5rem; }
+.translation-pair { padding: 1rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.translation-pair p { white-space: pre-wrap; margin: 0; line-height: 1.8; color: var(--text); font-size: 1rem; }
+.translation-pair p[lang=en] { font: 0.94rem/1.6 Georgia, serif; color: var(--text-muted); margin-bottom: 0.55rem; }
+.zh-only p[lang=en] { display: none; }
+@media (max-width: 600px) {
+  .topbar:has(.library-search) .brand, .topbar:has(.library-search) .theme-btn { white-space: nowrap; }
+  .library-search span, .library-search kbd { display: none; }
+  .library-search::before { content: "搜索"; }
+  .overview-row-actions, .digest-links, .detail-action-row { column-gap: 0.45rem; }
+  .zh-full, .read-full-btn { padding: 0.36rem 0.55rem; }
+  .source-en { padding: 0; }
+}
 
 .overview-row {
   padding: 1rem 1.15rem; border-radius: 12px;
