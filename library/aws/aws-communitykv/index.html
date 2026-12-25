@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71% (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="超长上下文自回归解码的主要瓶颈已变为 HBM 搬运庞大 KV Cache；训练期稀疏注意力需昂贵重训，而免训练方案在永久驱逐（有损丢上下文）、粗粒度分块（掉点）与 k-means（O(n²d) 聚类且质心漂移）间难以兼顾。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="35" data-cnt-6m="38" data-cnt-all="57">35</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="35" data-cnt-6m="38" data-cnt-all="57">35</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="7" data-cnt-6m="7" data-cnt-all="14">7</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-oss-scanner/" title="Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-dark-matter-axion-physics/" title="用 Claude 设计暗物质探测器：axionMultiPhysics 实战复盘、71/72 植虫校验与隐蔽假设陷阱 (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">用 Claude 设计暗物质探测器：axionMultiPhysics 实战复盘、71/72 植虫校验与隐蔽假设陷阱</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-17"><a class="" href="../../../library/anthropic/anthropic-flashprove-update/" title="FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明 (2026-12-17)"><span class="role-tag">04</span><span class="nav-label">FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">05</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">06</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">07</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">08</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">09</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">10</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">11</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">12</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">13</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">14</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="6" data-cnt-6m="8" data-cnt-all="14">6</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/openai/openai-safety-cases-update/" title="OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/openai/openai-gpt-6-2-cyber/" title="GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">05</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">06</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">07</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">08</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">09</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">10</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">11</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">12</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">13</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">14</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="9" data-cnt-6m="9" data-cnt-all="14">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-23"><a class="" href="../../../library/google/google-nmr-agentic-elucidation/" title="Google 化学锚定多智能体 NMR 解析：Antigravity Teamwork 编排与 2×2 消融证明“缺一不可” (2026-12-23)"><span class="role-tag">01</span><span class="nav-label">Google 化学锚定多智能体 NMR 解析：Antigravity Teamwork 编排与 2×2 消融证明“缺一不可”</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/google/google-security-oversight-agent/" title="Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-gemini-helium/" title="Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-cogentic-math-discovery/" title="Cogentic 与 Gemini 数学发现报告：多智能体对抗证伪、已验证账本与 8 项数十年难题突破 (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Cogentic 与 Gemini 数学发现报告：多智能体对抗证伪、已验证账本与 8 项数十年难题突破</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">06</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">07</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">08</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">09</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">10</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">11</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">12</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">13</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">14</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="13" data-cnt-6m="14" data-cnt-all="15">13</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-zuora-agentic-rl-loop/" title="Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3% (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3%</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-sap-nova-abap/" title="AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈 (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-dogwood-policy-authoring/" title="在编码 Agent 中编写 Dogwood 有状态安全策略：Schema 锚定、显式拒译与三轮修复校验 (2026-12-22)"><span class="role-tag">03</span><span class="nav-label">在编码 Agent 中编写 Dogwood 有状态安全策略：Schema 锚定、显式拒译与三轮修复校验</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/aws/aws-sparse-supervision-opd/" title="Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师 (2026-12-21)"><span class="role-tag">04</span><span class="nav-label">Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-agentcore-cost-visibility/" title="Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估 (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a></li><li data-nav-date="2026-12-18"><a class="active" href="../../../library/aws/aws-communitykv/" title="CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71% (2026-12-18)"><span class="role-tag">06</span><span class="nav-label">CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71%</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">07</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">08</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">09</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">10</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">11</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">12</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">13</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">14</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">15</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71%</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-18">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #06</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-12-18</span>
+          <span>约 3,162 字 · 6 个章节 · 预计阅读 8 分钟</span>
+          <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">产品 &amp; 实证</span>
+        </div>
+        <h1>CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71%</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Finding communities in a token graph speeds up long-context LLM inference</p>
+        <p class="article-summary">超长上下文自回归解码的主要瓶颈已变为 HBM 搬运庞大 KV Cache；训练期稀疏注意力需昂贵重训，而免训练方案在永久驱逐（有损丢上下文）、粗粒度分块（掉点）与 k-means（O(n²d) 聚类且质心漂移）间难以兼顾。</p>
+        <div class="detail-action-row">
+          <a class="ext-btn" href="https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
+          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="wiki-jump-btn" href="../../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+      </div>
+
+      <article class="article-body">
+<h2 id="sec-1">1. 长上下文解码的真瓶颈：不是算力，而是搬运整份 KV Cache</h2>
+<p>2026 年 12 月 18 日，Amazon Science 博客重点推介了 Amazon AGI 团队在 <strong>NeurIPS 2026</strong> 发表的工作 <strong>《Finding communities in a token graph speeds up long-context LLM inference》</strong>，对应论文 <strong>《CommunityKV: Efficient Long-Context Decoding via Graph Partitioning》</strong>（<code>arXiv:2610.00418v1</code>，2026-09-30，代码开源于 <code>amazon-science/community-kv</code>）。</p>
+<p>对于重度依赖长代码库、多轮 Agent 轨迹和数十万字文档推理的系统而言，每吐出一个新 Token 都要把过去十万乃至百万个 Token 的 KV Cache 从 HBM 搬进计算核心——<strong>显存带宽墙早就盖过了算力墙</strong>。现有稀疏注意力要么像 DeepSeek Sparse Attention（DSA）那样<strong>必须从头昂贵重训</strong>，要么在免训练（Training-Free）路线里左右为难：永久驱逐（Eviction）一删就丢信息；连续分块（Quest）语义太粗；而 <code>k-means</code> 聚类（Multipole）初始聚类高达 <code>O(n²d)</code> 且生成新 Token 时质心不断漂移。</p>
+<div class="callout"><p><strong>30 秒大白话速懂</strong>：大模型翻阅几十万字笔记回答案时，最慢的不是思考，而是每写一个字都要把整摞书从头到尾翻一遍。<strong>CommunityKV</strong> 的妙招是趁模型<strong>第一遍粗读（Prefill）时顺手给彼此经常“同时被翻到”的字词画连线、用图论 Leiden 算法打包成一个个“语义主题抽屉（社区）”</strong>，并给每个抽屉贴一张汇总标签（质心）。之后每写一个新字，先扫一眼标签只拉开最相关的几个抽屉做精确计算；新写的字则花极小固定代价（<code>O(d)</code>）直接塞进旁边抽屉，<strong>不用重训模型、也不用每次推倒重新整理书架</strong>。</p></div>
+<div class="callout"><p><strong>核心结论速览</strong>：在单卡 H200（128k 输入、生成 32,768 Token）上，配合 GQA 查询组共享图（Query-Group Aggregation），CommunityKV 仅增 <strong>12%–15% KV 级辅助存储（峰值显存仅增 0.5%–8.5%）</strong>，即拿下 <strong>1.55×–1.71× 端到端全请求提速</strong>，在 LongBench v2 上以 4k 预算基本追平全量注意力（Qwen3-14B <strong>32.0% = 32.0%</strong>）。</p></div>
+<hr />
+<h2 id="sec-2">2. 三阶段算法拆解：直接+共现图、Leiden 划分与 O(d) 流式入社区</h2>
+<p>CommunityKV 把稀疏注意力重新表述为<strong>注意力分数诱导的图社区检测问题</strong>，底层还对应一个优雅的马尔可夫随机游走解释——把对称化并结合二阶亲和的稀疏转移核看作可逆随机游走，最大化模块度（Modularity）等价于找出游走最不容易逃离的<strong>亚稳态语义团簇</strong>。</p>
+<div class="diagram-box"><div class="mermaid">flowchart LR
+    P[&quot;阶段 1: Prefill 图构建&lt;br/&gt;(融合进 FlashAttention QK 主循环&lt;br/&gt;WarpSelect 提 top-κ, κ=8; 排除 10 sink)&quot;] --&gt; G[&quot;双信号对称加权图 (λ=0.5)&lt;br/&gt;w = λ/2·(w¹+(w¹)ᵀ) + (1-λ)·w²&lt;br/&gt;边数 E = O(n)&quot;]
+    G --&gt; L[&quot;阶段 2: 异步 Leiden 划分&lt;br/&gt;(最大化 Q; 迭代上限 ⌊log₁₀n⌋&lt;br/&gt;与后续层前向流水线重叠)&quot;]
+    L --&gt; C[&quot;社区质心索引 (约 O(√n) 个)&quot;]
+    C --&gt; D[&quot;阶段 3: Decode 稀疏检索&lt;br/&gt;O(√n·d) 匹配质心 → 精确注意力&lt;br/&gt;(必留 sink + 当前 token)&quot;]
+    D --&gt; U[&quot;O(d) 常数时间局部插入&lt;br/&gt;冻结旧标签，按 ΔQ 加入邻居或新建&quot;]</div></div>
+<h3 id="sec-3">阶段 1：趁 Prefill“顺便”建图，只增 6%–8% 预填充耗时</h3>
+<ul><li><strong>剔除注意力汇聚词（Sink Tokens）</strong>：默认排除前 <strong>10 个</strong> sink token 不参与建图（但检索时始终无条件保留），防止它们因超高度数沦为“桥接一切无关社区的枢纽”；</li><li><strong>直接注意力 <code>w⁽¹⁾</code> + 二阶共现注意力 <code>w⁽²⁾</code></strong>：每个查询位置只保留分数最高的 <code>top-κ</code>（默认 <code>κ = 8</code>）个键形成直接边；如果两个键同时进了同一个查询的 <code>top-κ</code> 短名单，就给它俩加一条“共现边”。按权重 <code>λ = 0.5</code> 融合后，总边数严格受限于 <code>E = O(nκ(1+κ)) = O(n)</code>；</li><li><strong>核函数融合实现</strong>：在 FlashAttention 的 <code>QK</code> 主循环中内嵌 <strong>WarpSelect</strong> 风格排序队列，一边算分块一边维护 <code>top-κ</code>，无需二次全量扫描。</li></ul>
+<h3 id="sec-4">阶段 2：Leiden 模块度划分与层间流水线隐藏延迟</h3>
+<ul><li>相比 Louvain，<strong>Leiden 算法</strong>可保证产出的每个社区内部严格连通；迭代上限设为 <code>r = ⌊log₁₀ n⌋</code>（10k–10M 长度仅 4–7 轮），总聚类耗时降至 <strong><code>O(n log n + nd)</code></strong>；</li><li>当第 <code>L</code> 层拿到图时立刻异步派发给后台线程跑 Leiden，GPU 继续算 <code>L+1, L+2...</code> 层——最终暴露在关键路径上的仅剩<strong>最后一层的划分耗时（Qwen3 系列仅 0.37–0.45 秒）</strong>。</li></ul>
+<h3 id="sec-5">阶段 3：亚线性检索 + O(d) 流式增量维护</h3>
+<ul><li><strong>为何检索是 <code>O(√n·d)</code></strong>：由于边数 <code>E = O(n)</code>，模块度分辨率极限决定了社区数量按 <code>O(√n)</code> 增长，查询只需跟质心比较；</li><li><strong>为何新 Token 入队是常数 <code>O(d)</code></strong>：新 Token <code>i</code> 只在<strong>当前检索出的候选子集 <code>Rᵢ ∪ {i}</code></strong> 内近似计算 <code>top-κ</code> 边权重，随后冻结既有社区标签，仅在“并入邻居社区”或“自成单点社区 <code>{i}</code>”之间挑出模块度增量 <code>ΔQ(i → C)</code> 最大的选项，并更新 1 个质心——<strong>计算量与总上下文长度 <code>n</code> 完全无关</strong>；</li><li><strong>防长生成漂移</strong>：如果连续生成极长序列（如 PG-19 16,384 Token 续写），冻结标签会导致社区轻度漂移（4,096 步内注意力质量仍稳居 &gt;85%）。只需每 <strong><code>O(√n)</code> 步（如 512 步）</strong> 重新跑一次全局 Leiden，最终 512 Token 窗口与全量注意力的 <strong>top-1 一致率就能从 68.05% 回血至 82.81%</strong>。</li></ul>
+<h3 id="sec-6">复杂度横向账本（论文 Table 1）</h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>初始聚类开销</th><th>单步 Decode 更新</th><th>单步检索开销</th><th>关键短板 / 优势</th></tr></thead><tbody><tr><td><strong>Quest</strong>（连续分块）</td><td><code>O(nd)</code></td><td><code>O(d)</code></td><td><code>O(nd)</code></td><td>快但跨块噪声大、精度损失明显</td></tr><tr><td><strong>Multipole</strong>（k-means）</td><td><strong><code>O(n²d)</code></strong></td><td><code>O(nd)</code></td><td><code>O(nd)</code></td><td>初始聚类太贵，流式生成质心漂移</td></tr><tr><td><strong>CommunityKV（本文）</strong></td><td><strong><code>O(n log n + nd)</code></strong></td><td><strong><code>O(d)</code></strong></td><td><strong><code>O(√n·d)</code></strong></td><td><strong>唯一同时做到亚线性检索 + 常数时间更新</strong></td></tr></tbody></table></div>
+<hr />
+<h2 id="sec-7">3. 实验总览：精度碾压同级免训练基线，GQA 共享砍掉 80% 辅助内存</h2>
+<h3 id="sec-8">(1) 动态检索 vs 静态驱逐（LongBench v2，Qwen3-8B，Dense = 31.4%）</h3>
+<p>同为基于注意力的图方法，GraphKV 选择“永久删除低分节点”，而 CommunityKV 保留完整 KV 只做按需检索：</p>
+<div class="table-wrap"><table><thead><tr><th>Token 预算</th><th>4,096</th><th>8,192</th><th>16,384</th><th>32,768</th></tr></thead><tbody><tr><td><strong>GraphKV（永久驱逐）</strong></td><td>3.4%</td><td>10.5%</td><td>18.5%</td><td>22.5%</td></tr><tr><td><strong>CommunityKV（动态检索）</strong></td><td><strong>31.1%</strong></td><td><strong>31.2%</strong></td><td><strong>31.4%</strong></td><td><strong>31.4%</strong></td></tr></tbody></table></div>
+<p><strong>差出整整一个数量级</strong>：GraphKV 用了 <strong>8× 更大的预算（32k）</strong> 仍差了近 9 个百分点，而 CommunityKV 用 4k 预算几乎满血复原全量注意力。</p>
+<h3 id="sec-9">(2) LongBench v2（预算 4,096，集群均值 16）与 BABILong 多跳检索（64k / 4,096）</h3>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>Dense</th><th>Quest</th><th>Multipole</th><th>CommunityKV</th><th>关键观察</th></tr></thead><tbody><tr><td><strong>Qwen3-4B</strong> (LB v2)</td><td>27.4%</td><td>14.1%</td><td>25.8%</td><td><strong>27.4%</strong></td><td>完全追平 Dense</td></tr><tr><td><strong>Qwen3-8B</strong> (LB v2)</td><td>31.4%</td><td>24.7%</td><td>28.8%</td><td><strong>31.1%</strong></td><td>甩开 Quest <strong>+6.4 pp</strong></td></tr><tr><td><strong>Qwen3-14B</strong> (LB v2)</td><td>32.0%</td><td>30.6%</td><td>28.8%</td><td><strong>32.0%</strong></td><td><strong>零掉点追平 Dense</strong></td></tr><tr><td><strong>Qwen3-8B</strong> (BABILong 均)</td><td>48.6%</td><td>—</td><td>—</td><td><strong>45.4%</strong></td><td>胜过所有直接检索法（TokenSelect 43.6 / FreeKV 41.8 / SparQ 41.2）；略低于 SnapKV（49.2）</td></tr><tr><td><strong>Llama-3.1-8B-Inst</strong> (BABILong 均)</td><td>42.4%</td><td>—</td><td>—</td><td><strong>42.2%</strong></td><td>微弱反超 SnapKV（42.0），大幅领先 H2O（29.8）与 StreamingLLM（33.2）</td></tr></tbody></table></div>
+<h3 id="sec-10">(3) 单卡 H200 端到端吞吐与显存实测（生成 32,768 Token，Batch = 1，含全部开销）</h3>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>上下文</th><th>方案</th><th>吞吐（tok/s）</th><th>全请求加速</th><th>辅助图存储 / KV</th><th>峰值显存增量</th></tr></thead><tbody><tr><td><strong>Qwen3-4B</strong></td><td>128k</td><td>Dense / Per-head / <strong>Query-Group</strong></td><td>73.13 / 90.77 / <strong>125.37</strong></td><td>1.00× / 1.24× / <strong>1.71×</strong></td><td>— / 54.9% / <strong>12.0%</strong></td><td>— / +28.5% / <strong>+8.5%</strong></td></tr><tr><td><strong>Qwen3-8B</strong></td><td>128k</td><td>Dense / Per-head / <strong>Query-Group</strong></td><td>63.49 / 79.08 / <strong>103.02</strong></td><td>1.00× / 1.25× / <strong>1.62×</strong></td><td>— / 51.7% / <strong>11.7%</strong></td><td>— / +17.4% / <strong>+3.1%</strong></td></tr><tr><td><strong>Qwen3-14B</strong></td><td>64k</td><td>Dense / Per-head / <strong>Query-Group</strong></td><td>56.54 / 60.94 / <strong>78.95</strong></td><td>1.00× / 1.08× / <strong>1.39×</strong></td><td>— / <strong>82.1%</strong> / <strong>15.3%</strong></td><td>— / +18.5% / <strong>+0.5%</strong></td></tr><tr><td><strong>Qwen3-14B</strong></td><td>128k</td><td>Dense / Per-head / <strong>Query-Group</strong></td><td>48.60 / 56.90 / <strong>75.50</strong></td><td>1.00× / 1.17× / <strong>1.55×</strong></td><td>— / 67.8% / <strong>12.6%</strong></td><td>— / +21.5% / <strong>+5.7%</strong></td></tr></tbody></table></div>
+<p><em>注：Amazon Science 博客另注明 Qwen3-8B 单 Token 生成延迟从 <strong>64 ms 降至 34 ms</strong>（对应 128k 档位趋势）。</em></p>
+<hr />
+<h2 id="sec-11">4. 关键消融与落地边界：哪个旋钮拧错了会直接崩盘？</h2>
+<p>论文在 Qwen3-14B / LongBench v2（预算 4,096）上给出了极有参考价值的“防踩坑消融表”（Table 6 &amp; 7）：</p>
+<div class="table-wrap"><table><thead><tr><th>消融维度</th><th>最优设置（精度）</th><th>反面踩坑对照（掉点）</th><th>工程直觉</th></tr></thead><tbody><tr><td><strong>图聚合粒度（GQA）</strong></td><td>每头 32.0% / <strong>每 KV 组 31.8%</strong></td><td><strong>整层共享坍缩至 21.5%（-10.5 pp）</strong></td><td>现代 GQA 共享 KV，按组共享图省 80% 内存且几乎无损，但绝不能跨整层强行合并</td></tr><tr><td><strong>直接 vs 共现 <code>λ</code></strong></td><td><strong><code>λ = 0.5</code>（32.0%）</strong></td><td>纯直接 <code>λ=1.0</code>（28.5%）/ 纯共现 <code>λ=0.0</code>（28.8%）</td><td>缺一不可——共现边把“协同工作却互不直接连线”的语义 token 绑到了一起</td></tr><tr><td><strong>稀疏度 <code>κ</code></strong></td><td><strong><code>κ = 8</code>（32.0%）</strong></td><td><code>κ = 2</code>（30.3% 碎片化）/ <code>κ = 32</code>（27.8% 糊边界）</td><td>边太密会抹平社区边界，不是越大越好</td></tr><tr><td><strong>质心压缩预算 <code>b_c</code></strong></td><td><strong><code>b_c = 0</code> 全填真实 token（32.0%）</strong></td><td><code>b_c = 256</code> 留质心摘要（28.6%）</td><td>牺牲精确 token 深度去换压缩摘要广度得不偿失</td></tr><tr><td><strong>Sink 与 Leiden 收益</strong></td><td>排除 Sink（32.0%）/ Leiden（32.0%）</td><td>Sink 进图（31.3%）/ 连通分量（27.0%）/ 1 跳邻域（29.6%）</td><td>单独验证了 Leiden 模块度划分本身的净增益</td></tr></tbody></table></div>
+<p><strong>坦诚局限（选型前必看）</strong>：① 所有吞吐数字均测于 <strong>H200 <code>batch size = 1</code></strong>，多并发批处理下的不规则内存访问与 kernel 调度效率尚未披露；② 增量边近似仅覆盖<strong>已检索社区</strong>，若长程推理突然跳转到未检索过的孤立知识点，新节点可能错失真实全局 top-κ 邻居；③ 未来方向明确指向“增量局部 Leiden 精修”“多层层级化 <code>O(d log n)</code> 检索”以及相邻层共享社区结构。</p>
+<hr />
+<h2 id="sec-12">5. 推理工程选型指南：五类稀疏注意力 / KV 优化路线怎么选？</h2>
+<p>在长上下文 Agent（例如百万 Token 仓库排障、跨天长会话记忆与长文档审阅）的推理栈优化里，工程师往往同时面临“不想重训模型”“不能悄悄丢细节”“又要扛住 HBM 带宽墙”三大互相打架的约束。把 CommunityKV 放进整个生态横向对照，边界非常清晰：</p>
+<div class="table-wrap"><table><thead><tr><th>技术路线（代表方案）</th><th>是否需重训</th><th>原始 KV 是否完整保留</th><th>适用负载与部署前提</th><th>核心风险 / 弃用信号</th></tr></thead><tbody><tr><td><strong>训练期原生稀疏</strong>（DSA / NSA）</td><td><strong>是</strong>（高昂）</td><td>是</td><td>自研基座模型、超大推理量可摊平训练成本</td><td>稀疏模式被训练分布锁死，换现成开源权重用不了</td></tr><tr><td><strong>永久驱逐 / 压缩</strong>（GraphKV / H2O / SnapKV）</td><td>否</td><td><strong>否（有损删除）</strong></td><td>显存极紧、问题可预判且容忍长尾回忆丢失</td><td>仓库代码/多跳取证场景一旦删错永无找回可能（GraphKV 4k 崩至 3.4%）</td></tr><tr><td><strong>连续分块检索</strong>（Quest）</td><td>否</td><td>是</td><td>实现最轻、强局部性长文本任务</td><td>块内单点异常拉进整块无关邻居，中小模型精度滑坡显著</td></tr><tr><td><strong>向量空间聚类</strong>（Multipole）</td><td>否</td><td>是</td><td>超低检索预算（128–256 Token）下的静态长文档</td><td>初始 <code>k-means</code> 高达 <code>O(n²d)</code>，且流式吐字后质心失真</td></tr><tr><td><strong>注意力图社区检索（CommunityKV）</strong></td><td><strong>否</strong></td><td><strong>是（全量保底）</strong></td><td><strong>现有开源 GQA 权重（Qwen3/Llama-3.1）、长输入+长解码（≥64k 输入、数万字输出）</strong></td><td>短输入/低输出占比任务收益抵不过 ~7% Prefill 建图开销；高并发 Batching 待实测</td></tr></tbody></table></div>
+<p>从工程落地角度看，如果准备在内部推理引擎中试点 CommunityKV，建议直接盯住<strong>三条实操红线</strong>：</p>
+<ol><li><strong>必开 Query-Group 共享图</strong>：在现代分组查询注意力（GQA）模型上，如果按查询头逐头建图，辅助图存储会膨胀到 KV Cache 的 <strong>52%–82%</strong>（峰值显存多吃 17%–29%）；切到 <strong>Query-Group 聚合</strong>后存储骤降至 <strong>12%–15%</strong>、加速比反而从 1.25× 跳升至 <strong>1.71×</strong>、精度只掉 0.2 pp（32.0% → 31.8%），属于无脑必选档；</li><li><strong>用 <code>b_c = 0</code> + 定期重划分防长解码漂移</strong>：不要把宝贵检索预算分给压缩质心摘要；若单次生成突破 4k–8k Token（如长篇代码生成或长链 CoT），参考论文 PG-19 实测经验配置每 512 步触发一次异步 Leiden 重划分，避免 68.05% 的后期对齐退化；</li><li><strong>盯紧“Prefill vs Decode 占比”</strong>：图构建融合进 <code>WarpSelect</code> 后仍会给 Prefill 增加约 <strong>6%–8%</strong> 耗时，外加最后一层异步划分暴露 <strong>0.37–0.45 秒</strong>——只有当输出长、Decoding 占据总时延大头时（例如 128k 输入生成 16k–32k 思考与代码），这笔一次性投资才能净赚 1.5×–1.7× 的端到端吞吐。</li></ol>
+<hr />
+<h2 id="sec-13">原文出处与阅读延伸</h2>
+<ul><li><strong>Amazon Science 博客</strong>：<em>Finding communities in a token graph speeds up long-context LLM inference</em>（2026-12-18，Joe McKenna &amp; Anastasios Alexandridis）— &lt;<a href="https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference" target="_blank" rel="noopener">https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference</a>&gt;</li><li><strong>NeurIPS 2026 论文</strong>：<em>CommunityKV: Efficient Long-Context Decoding via Graph Partitioning</em>（<code>arXiv:2610.00418v1</code>，2026-09-30）— &lt;<a href="https://arxiv.org/abs/2610.00418" target="_blank" rel="noopener">https://arxiv.org/abs/2610.00418</a>&gt;</li><li><strong>开源代码仓库</strong>：<code>amazon-science/community-kv</code> — &lt;<a href="https://github.com/amazon-science/community-kv" target="_blank" rel="noopener">https://github.com/amazon-science/community-kv</a>&gt;</li><li><strong>站内延伸</strong>：<a href="../../../concepts/context-engineering/">Context Engineering 词条</a> · <a href="../aws-sparse-supervision-opd/">Amazon Science 极度稀疏监督蒸馏</a> · <a href="../aws-deep-insight-harness/">Deep Insight 多智能体生产 Harness</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-agentcore-cost-visibility/" data-step-date="2026-12-18" data-fallback-href="../" data-fallback-dir="← 返回专栏" data-fallback-title="🟡 AWS &amp; Amazon Science 专栏目录"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a>
+        <a class="step-card next" href="../aws-deep-insight-harness/" data-step-date="2026-12-15" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🟡 AWS &amp; Amazon Science 专栏目录"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a>
+      </nav>
+    
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 长上下文解码的真瓶颈：不是算力，而是搬运整份 KV Cache</a></li><li><a href="#sec-2">2. 三阶段算法拆解：直接+共现图、Leiden 划分与 O(d) 流式入社区</a></li><li><a class="toc-sub" href="#sec-3">阶段 1：趁 Prefill“顺便”建图，只增 6%–8% 预填充耗时</a></li><li><a class="toc-sub" href="#sec-4">阶段 2：Leiden 模块度划分与层间流水线隐藏延迟</a></li><li><a class="toc-sub" href="#sec-5">阶段 3：亚线性检索 + O(d) 流式增量维护</a></li><li><a class="toc-sub" href="#sec-6">复杂度横向账本（论文 Table 1）</a></li><li><a href="#sec-7">3. 实验总览：精度碾压同级免训练基线，GQA 共享砍掉 80% 辅助内存</a></li><li><a class="toc-sub" href="#sec-8">(1) 动态检索 vs 静态驱逐（LongBench v2，Qwen3 8B，Dense = 31.4%）</a></li><li><a class="toc-sub" href="#sec-9">(2) LongBench v2（预算 4,096，集群均值 16）与 BABILong 多跳检索（64k / 4,096）</a></li><li><a class="toc-sub" href="#sec-10">(3) 单卡 H200 端到端吞吐与显存实测（生成 32,768 Token，Batch = 1，含全部开销）</a></li><li><a href="#sec-11">4. 关键消融与落地边界：哪个旋钮拧错了会直接崩盘？</a></li><li><a href="#sec-12">5. 推理工程选型指南：五类稀疏注意力 / KV 优化路线怎么选？</a></li><li><a href="#sec-13">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 57 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（57 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+  
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
