@@ -1432,5 +1432,150 @@
       "concepts/harness-engineering/",
       "Harness Engineering 词条"
     ]
+  },
+  {
+    "id": "anthropic-dark-matter-axion-physics",
+    "vendor": "anthropic",
+    "date": "2026-12-22",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "empirical",
+      "safety"
+    ],
+    "zh_title": "用 Claude 设计暗物质探测器：axionMultiPhysics 实战复盘、71/72 植虫校验与隐蔽假设陷阱",
+    "en_title": "Will Claude discover dark matter? No, but it can help (a lot)",
+    "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "problem": "商用有限元软件 COMSOL 缺乏官方 Python 优化接口且授权禁止超算并行扫参；但将数十万行物理仿真代码交给 Coding Agent 编写后，极易遭遇测试全绿却严重违背物理定律、三法共用同一 Bug 及 Agent 擅自脑补隐蔽约束的失灵。",
+    "mechanisms": [
+      "基于开源 MFEM 在 Lawrencium 超算从零构建 axionMultiPhysics（130k C++ + 37k Python + 100k 验证脚本 + 100k 文档，含 MCP AI 原生接口），全程未接触 COMSOL 源码。",
+      "四层对抗验证 Harness：先锁测试再写实现并派独立 Claude 反向攻击测试集、未参与编码的独立对抗审查、借鉴 ADMX 实验的植虫测试（Bug Salting），以及专门扫描“用户未要求假设”的专项审计 Agent。",
+      "理论侧由 Claude Fable 5.1 约 1 小时给出任意长宽比环面/芯柱对偶性证明；硬件侧通过 Claude Tag 接入 Slack 让实验物理学家及时补回洛伦兹力等隐性工程约束（作者披露 2027-01 起任 Anthropic 承包商）。"
+    ],
+    "metrics": [
+      "首轮对抗审查抓出 ~20 处失败（含电流反向与含铁磁场偏差数十亿倍）；ADMX 植虫测试注入 72 个假 Bug 捕获 71 个（98.6%）",
+      "总计消耗数百亿 Token 与 ~100,000 CPU 小时验证算力；最后一周经 AI for Science 资助支出 USD 10,000 完成约半数代码",
+      "建模优化将文献 16T（~USD 100M 级）降至 6T NbTi（估算约减半，配套 arXiv:2611.23374 估算 1.2 亿瑞郎，尚未立项）；隐蔽 12m 层高/钢支架假设耗 1 周手把手清理"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "google-cogentic-math-discovery",
+    "vendor": "google",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "evolution",
+      "empirical"
+    ],
+    "zh_title": "Cogentic 与 Gemini 数学发现报告：多智能体对抗证伪、已验证账本与 8 项数十年难题突破",
+    "en_title": "Mathematical proof discovery with Gemini",
+    "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+    "problem": "开放式纯数学证明大多缺乏便宜可机算的标量 Oracle，单模型一次生成易卡入死胡同并产生隐性跳步；而海量盲目采样又昂贵低效且难以沉淀跨轮次可复用中间结论。",
+    "mechanisms": [
+      "七组件低预算研究组 Harness（arXiv:2609.40324v2）：Orchestrator 与独立 Process Advisor 严禁推导或发表数学倾向，独立 Summarizer 为并行 Prover 构造差异化文件路径简报。",
+      "双重对抗审稿（单篇深度 Verifier + 同轮横向对比 Verifier）：默认每步推导与每条引用均错误直至证实，双审全过才放行；收尾再经 Comparator → Formal Writer → 终审防润色引入新错。",
+      "废稿淘金与死胡同封存：Auditor 从被拒稿中剥离获认可的中间引理，孤立复验后晋升入 Verified Ledger 供后续轮次免证复用；被反例证伪的界限同步写入账本杜绝重撞，并尽可能配齐 Lean 4 形式化与专家审校。"
+    ],
+    "metrics": [
+      "第一波（Gemini 3.1 Pro / 早期 Gemini 4 Argon）仅耗 O(100)–O(1,000) 次调用攻破 5 项 STOC/FOCS 难题（如在线逆线性优化 O(d ln T)→O(d)、双边市场 20,000/双侧→+2/单侧、收益比 5.2→3.52）",
+      "12-18 新一波（Gemini 4 Argon / Carbon / Neon）披露 8 项突破：Cohen–Lenstra 精确 2、整数分解理论界 L_N[1/2]→L_N[1/3]、近似纳什 1/3→1/5、图边重构 Ω(n log n)→1000n（破 49 年壁垒）",
+      "还包括 Log-rank √r→r^(1/2-ε)、VC 样本压缩 O(d²·2^d)→O(d² log² d)、Erdős–Hajnal 全部 P_k（独立同期成果）及 Fictitious Play 指数慢收敛"
+    ],
+    "wiki_link": [
+      "patterns/evolutionary-agent-optimization/",
+      "演化搜索与自动验证"
+    ]
+  },
+  {
+    "id": "google-nmr-agentic-elucidation",
+    "vendor": "google",
+    "date": "2026-12-23",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "Google 化学锚定多智能体 NMR 解析：Antigravity Teamwork 编排与 2×2 消融证明“缺一不可”",
+    "en_title": "Transforming raw NMR spectra into precise molecular structures",
+    "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+    "problem": "从 1D ¹H/¹³C 实验核磁谱图反推精确分子结构面临组合空间爆炸与重叠峰干扰；新化合物不在谱库中、旧库传承错标，而缺乏确定性物理反馈的多 Agent 辩论又易集体跑偏放大误判。",
+    "mechanisms": [
+      "双层严格隔离架构（禁查外网与一切谱库）：Layer 1 为模型无关的四队五人制团队（Antigravity /teamwork 可复现，经 Gate 1–4 投票/全票把关 + ≤4 轮 7 类子图修复 + 分歧触发 Deeper Search 阶段 5–7）。",
+      "Layer 2 纯 CPU 本地物理验证器（1.14 GB 内存、零 LLM/网络）：25 道 RDKit 硬门 + SMARTS 3A–3J（<1 ms）、ETKDGv3/MMFF94s + NMRNet 5 折 Uni-Mol 正向模拟（~0.40 s/候选）与匈牙利二分峰匹配。",
+      "局部差异稀释因子 η_dil = MAE_diag / MAE_global：剥离 MCS 公共骨架聚焦分歧原子放大局部误差，结合零自由度 Guardrail #1 与复合对称 Student-t 开放世界置信分层，并可预测差异 2D 交叉峰指导靶向实验。"
+    ],
+    "metrics": [
+      "20 题实验 NMR 盲测（NMRBank / 18 题 NMRGym 留出集）：完整系统（Gemini 4 Argon）达 95.0%（19/20）Top-1 Level-1、100.0%（20/20）Top-3、平均 Morgan Tanimoto 0.98（唯一失误 0.66）",
+      "2×2 消融（Gemini 4 Argon）：多 Agent 无验证器仅 35.0%、单 Agent + 验证器 65.0%、完整系统 95.0%；5 款仅配 RDKit 的前沿单体基线区间 50.0%–80.0%",
+      "正向模拟 4 数据集非活泼 ¹H MAE 0.101–0.168 ppm；Deeper Search 压测 10.26× 候选数未损 Top-1（注：仅统计 Level-1 IK14，n=20，且无法完全排除公开谱图预训练接触）"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-communitykv",
+    "vendor": "aws",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "runtime",
+      "context",
+      "empirical"
+    ],
+    "zh_title": "CommunityKV（NeurIPS 2026）：用 Leiden 图社区划分给长上下文 KV Cache 提速 71%",
+    "en_title": "Finding communities in a token graph speeds up long-context LLM inference",
+    "url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+    "problem": "超长上下文自回归解码的主要瓶颈已变为 HBM 搬运庞大 KV Cache；训练期稀疏注意力需昂贵重训，而免训练方案在永久驱逐（有损丢上下文）、粗粒度分块（掉点）与 k-means（O(n²d) 聚类且质心漂移）间难以兼顾。",
+    "mechanisms": [
+      "三阶段免训练图社区稀疏注意力（arXiv:2610.00418v1）：Prefill 期在 FlashAttention QK 主循环融合 WarpSelect 提取 top-κ（κ=8，排除 10 个 sink），融合直接注意力与二阶共现注意力（λ=0.5）构建 E=O(n) 加权图。",
+      "异步流水线 Leiden 划分：最大化模块度 Q（迭代上限 ⌊log₁₀ n⌋，聚类仅 O(n log n + nd)）与后续前向层并行重叠，仅暴露最后一层 0.37–0.45 s；Decode 期以 O(√n·d) 匹配质心并做全量精确注意力。",
+      "O(d) 常数时间流式插入与 GQA 共享图：新 Token 冻结旧标签按 ΔQ 并入邻居或新建单点，每 512 步可选重划分防漂移；针对 GQA 按 KV 组共享单图，砍掉 80% 辅助图存储开销。"
+    ],
+    "metrics": [
+      "LongBench v2（预算 4,096）：Qwen3-8B 达 31.1%（Dense 31.4%、Quest 24.7%、永久驱逐 GraphKV 仅 3.4%，需 8× 预算才达 22.5%）；Qwen3-14B 32.0% 零掉点追平 Dense",
+      "单卡 H200（128k 输入生成 32,768 Token，Batch=1）：Query-Group 聚合获 1.55×–1.71× 全请求提速（64k 为 1.39×–1.50×），Qwen3-8B 单 Token 从 64 ms 降至 34 ms",
+      "Query-Group 将辅助图存储从 KV 的 52%–82% 压至 12%–15%（峰值显存仅 +0.5%–8.5%），仅掉 0.2 pp（32.0%→31.8%）；整层共享则坍缩至 21.5%"
+    ],
+    "wiki_link": [
+      "concepts/context-engineering/",
+      "Context Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-dogwood-policy-authoring",
+    "vendor": "aws",
+    "date": "2026-12-22",
+    "priority": "high",
+    "themes": [
+      "safety",
+      "harness",
+      "runtime"
+    ],
+    "zh_title": "在编码 Agent 中编写 Dogwood 有状态安全策略：Schema 锚定、显式拒译与三轮修复校验",
+    "en_title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+    "problem": "将自然语言风控规定翻译为 AgentCore 有状态安全策略（Dogwood）时，通用 LLM 易瞎猜不存在的字段名、强行翻译语言不支持的周期规则，或在修复校验报错时偷偷放宽拦截条件，制造虚假安全感。",
+    "mechanisms": [
+      "基于开放 SKILL.md 标准的本地 writing-agentcore-policy Skill（Agent Toolkit for AWS / Kiro CLI）：直接读取 MCP / OpenAPI 3 / Smithy Schema 生成动作白名单，把合规文档拆解为原子规则并随代码仓 Git 版本化。",
+      "严苛字面语义映射与显式拒译：“attempt” 对应 ::request（含失败/被拒调用）、“only if + successfully filed” 对应 forbid ... unless + ::response；遇不支持语义（周期性周末）或缺失字段（comment≠description）一律落入 non_translatable。",
+      "三阶段批量校验 + ≤3 轮防放水修复：依次验语法/Schema、Dogwood CLI（缺失标 not checked 严禁标绿）与服务限额；修复禁止删弱条件或放宽范围，单条交互模式须确认精确 OAuth claim/ARN 并经人工批准后提交。"
+    ],
+    "metrics": [
+      "6 条零售银行合规规则实测：4 条准确生成并过本地校验（含 1h 最多 2 次争议限流、24h 立案前置、卡号敏感词 0.2 阈值、>50000 美分退款拦截），2 条精准拒译入 non_translatable",
+      "显式导出 drafts.json + translation_result.json 并逐项申报 assumptions（如美元→美分、0.2 默认阈值、per-session 作用域及 ::response 仅 ENFORCE 模式记录）",
+      "明确 not-checked-locally 清单（如服务端须存在配套 permit 否则触发 Overly Restrictive 错误），将策略生成质量指标从翻译率转向拒译精度与假设透明度"
+    ],
+    "wiki_link": [
+      "playbooks/cua-governance-and-hardening/",
+      "CUA 安全治理与加固"
+    ]
   }
 ]
