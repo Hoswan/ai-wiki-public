@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Introducing Gemini Helium</p>
         <p class="article-summary">多 Agent 编排中让昂贵旗舰承担检索、单测、QA 探测等高频子任务成本过高，而便宜小模型又常因“爱加戏”乱改周围代码、重复读文件和输出冗余思考 Token 拉高总账单。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fintroducing-gemini-helium%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://deepmind.google/blog/introducing-gemini-helium/" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 为什么 Gemini Helium 瞄准的是“并行子代理经济学”而非单模型打榜</h2>
 <p>2026 年 12 月 18 日，Google DeepMind 发布了 <strong>Gemini Helium</strong>（API ID：<code>gemini-helium</code>，无 <code>4</code> 代后缀，底层基于 <code>Gemini 4 Hydrogen</code> 适配演化），并在 <strong>12 月 23 日</strong> 追加重磅更新——向所有获批 <code>Fairwind Program</code> 账户开放 <strong><code>Gemini Helium for cyber</code></strong>。</p>
 <p>不同于动辄强调“最强旗舰”的模型发布会，Helium 的工程定位非常锋利：<strong>它就是给多 Agent 架构里的“主力干活工蜂（parallel subagents）”造的</strong>。标准 API 定价与前代 Hydrogen 完全持平（<strong>输入 USD 1.50 / 百万 Token，输出 USD 7.50 / 百万 Token</strong>），真正打穿性价比的是<strong>“Token 减量 + 纪律性约束”</strong>：在默认思考档位下，Helium 匹配 Hydrogen 最高智力分数的同时，<strong>少吐超过 40% 的输出 Token</strong>；在 Agent Arena 上任务中位耗时骤降 <strong>43%</strong>、中位任务成本再降 <strong>17%</strong>。</p>
@@ -201,7 +218,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -209,8 +226,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -251,6 +268,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

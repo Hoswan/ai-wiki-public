@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Migrating our Messages API to Rust</p>
         <p class="article-summary">面对 1,800 倍流量暴涨，Claude 一周就能生成核心 Rust 重写代码，但在零停机、需求持续迭代且不可窥探客户明文的线上系统里，真正的瓶颈已从「代码生成」反转成「等价性验证」。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Anthropic 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmigrating-api-to-rust" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 Anthropic 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">Anthropic 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">引言：当“生成代码”变得比“验证等价性”更容易</h2>
 <p>在许多经典难题（如数独求解或数学形式化证明）中，都存在显著的 <strong>Generator–Verifier Gap（生成—验证鸿沟）</strong>：找出答案极难，但核验答案对错极快。过去诸多前沿 AI 工程项目正是借着这道鸿沟借力打力——只要有可靠测试或证明助手把关，Claude 就能大胆攻坚。</p>
 <p>但当 Claude 能力强到开始接管<strong>运行中的核心生产系统重构</strong>时，局势彻底倒挂：<strong>生成代码反而比验证代码容易得多</strong>。在真实线上服务中，客户往往隐性依赖着测试集之外的边缘怪癖，“正确”的定义极难穷举。2026 年 11 月 25 日，Anthropic 工程团队详述了将承接全量外部客户及 Claude Code / Cowork 核心流量的 <strong>Messages API 从 Python 全面迁移至 Rust</strong> 的史诗级工程。</p>
@@ -209,7 +226,7 @@ rust: 190 bytes       ← 缺陷指纹（Rust 产长）</code></pre></div>
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -217,8 +234,8 @@ rust: 190 bytes       ← 缺陷指纹（Rust 产长）</code></pre></div>
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -259,6 +276,6 @@ rust: 190 bytes       ← 缺陷指纹（Rust 产长）</code></pre></div>
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

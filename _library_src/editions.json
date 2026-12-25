@@ -1,0 +1,68 @@
+{
+  "openai-codex-loop": {
+    "zh": "https://openai.com/zh-Hans-CN/index/unrolling-the-codex-agent-loop/"
+  },
+  "openai-codex-app-server": {
+    "zh": "https://openai.com/zh-Hans-CN/index/unlocking-the-codex-harness/"
+  },
+  "openai-harness-engineering": {
+    "zh": "https://openai.com/zh-Hans-CN/index/harness-engineering/"
+  },
+  "openai-misalignment-monitoring": {
+    "zh": "https://openai.com/zh-Hans-CN/index/how-we-monitor-internal-coding-agents-misalignment/"
+  },
+  "openai-running-codex-safely": {
+    "zh": "https://openai.com/zh-Hans-CN/index/running-codex-safely/"
+  },
+  "openai-transforming-work": {
+    "zh": "https://openai.com/zh-Hans-CN/index/how-agents-are-transforming-work/"
+  },
+  "openai-huggingface-incident": {
+    "zh": "https://openai.com/zh-Hans-CN/index/hugging-face-incident-and-the-road-ahead/"
+  },
+  "openai-agents-api": {
+    "zh": "https://openai.com/zh-Hans-CN/index/introducing-the-agents-api/"
+  },
+  "openai-ironclad-cua": {
+    "zh": "https://openai.com/zh-Hans-CN/index/advancing-computer-use-with-ironclad/"
+  },
+  "openai-codex-sandbox": {
+    "zh": "https://openai.com/zh-Hans-CN/index/inside-the-codex-sandbox/"
+  },
+  "google-5day-agents-whitepapers": {
+    "course": true
+  },
+  "google-autoharness": {
+    "full_text": "https://arxiv.org/html/2603.03329v1"
+  },
+  "google-harness-squared": {
+    "full_text": "https://arxiv.org/html/2610.14224v1"
+  },
+  "google-gemini-4-neon": {
+    "full_text": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+  },
+  "google-gemini-decision-2": {
+    "full_text": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+  },
+  "aws-nki-agent": {
+    "full_text": "https://arxiv.org/html/2607.04395v1"
+  },
+  "aws-arc-agi-3-thoughts": {
+    "full_text": "https://arxiv.org/html/2610.11450v1"
+  },
+  "openai-human-oversight-research": {
+    "zh": "https://openai.com/zh-Hans-CN/index/human-oversight-of-ai-research/"
+  },
+  "openai-intelligent-ui": {
+    "zh": "https://openai.com/zh-Hans-CN/index/how-we-built-intelligent-ui/"
+  },
+  "openai-safety-cases-update": {
+    "zh": "https://openai.com/zh-Hans-CN/index/openai-safety-cases-update/"
+  },
+  "openai-gpt-6-2-cyber": {
+    "zh": "https://openai.com/zh-Hans-CN/index/introducing-gpt-6-2-cyber/"
+  },
+  "google-gemini-helium": {
+    "full_text": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  }
+}

@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</p>
         <p class="article-summary">普通静态权限列表（能读库 + 能发邮件）挡不住经典的「致命组合（Lethal Trifecta）」数据外泄——Agent 先读取客户隐私，随后被 Prompt Injection 诱导发邮件寄出。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fdeploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">背景与发布背景：把“纵深防御”装进几条 CLI 命令</h2>
 <p>AI Agent 最具生产力的时刻，往往也是它最难被信任的时刻——当它能够执行 Shell 命令、编写并运行代码、调用外部 API 以及修改生产系统时，一旦推理出错或遭遇提示词注入劫持，就可能越权读取敏感文件、向恶意主机外泄数据，甚至窃取凭证并在别处滥用。真正遏制一个失控 Agent，意味着<strong>即使 Agent 主动试图绕过防线，边界依然牢不可破</strong>。</p>
 <p>此前，AWS 于 2026 年 10 月推出了开源沙箱 <strong>Strands Box</strong>（开发者预览版），将操作系统级隔离与面向 Agent 及工具设计的开源治理语言 <strong>Dogwood</strong> 深度融合；11 月初 Strands Box 正式登陆 Linux，支持在 AgentCore Runtime 与 Amazon EKS 上运行，但彼时开发者仍需手工打包镜像、拼接并编排一系列 AWS 云资源。</p>
@@ -241,7 +258,7 @@ agentcore logs runtime --name agent --since 15m \
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -249,8 +266,8 @@ agentcore logs runtime --name agent --since 15m \
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -291,6 +308,6 @@ agentcore logs runtime --name agent --since 15m \
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

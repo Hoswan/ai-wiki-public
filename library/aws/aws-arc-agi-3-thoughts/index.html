@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Tracing the thoughts of a coding agent playing ARC-AGI-3: Lessons for continual learning</p>
         <p class="article-summary">冻结模型仅靠读写文件系统笔记与脚本在连续未知抽象任务中做「无参数持续学习」时，其信念究竟如何演化、又为何会系统性翻车？</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2610.11450v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2610.11450v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../patterns/runtime-nonparametric-self-evolution/">🔗 关联 Wiki：运行时非参数自进化 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/publications/tracing-the-thoughts-of-a-coding-agent-playing-arc-agi-3-lessons-for-continual-learning" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 引言：当持续学习不再靠“改权重”，而是写在文件目录里</h2>
 <p>传统机器学习将<strong>持续学习（Continual Learning）</strong>定义为：在任务序列上不断更新参数化模型，同时抵抗对早期能力的灾难性遗忘（catastrophic forgetting），核心矛盾围绕<strong>稳定性—可塑性权衡（stability–plasticity trade-off）</strong>展开。然而，建立在<strong>冻结基座大模型（frozen foundation model）</strong>与固定 Harness 之上的 Coding Agent，正在以一种完全不同的非参数方式求解同一个难题——模型权重纹丝不动，它必须在运行中自主决定：<strong>把知识存在哪里？以及当任务突变时，如何处理旧知识？</strong></p>
 <p>AWS 研究团队（Chen Wu、Josh Passenger、Yin Song）在 NeurIPS 2026 CL4FMAgents Workshop 发表的这篇论文中，基于 <code>PRO-LONG</code>（Fox et al., 2026）的程序化记忆（programmatic memory）设计构建了一个 Coding Agent，让它在完全零说明的交互式抽象推理基准 <strong>ARC-AGI-3</strong> 上闯关。该 Agent 在轮次之间不保留任何隐式内存，全部状态仅存于一个游戏专属目录的 <strong>Python 脚本</strong>与<strong>文本笔记</strong>之中，而 Harness 负责把每一步动作与棋盘观察完整追加写入 <code>logs.txt</code>。</p>
@@ -205,7 +222,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -213,8 +230,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -255,6 +272,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

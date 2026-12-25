@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Toward sample-efficient agentic post-training</p>
         <p class="article-summary">标准 GRPO 在多步 Agent 强化学习中只看最终成败发同一份奖励——导致「找到 Bug 的搜索」与「改坏构建的误编辑」拿到完全相同的梯度信号，样本效率极低。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.amazon.science%2Fblog%2Ftoward-sample-efficient-agentic-post-training" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../papers/azr-and-seal/">🔗 关联 Wiki：AZR 与 SEAL →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.amazon.science/blog/toward-sample-efficient-agentic-post-training" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">问题引入：稀疏终局奖励下的信用分配困境</h2>
 <p>大语言模型正越来越多地作为多步决策 Agent 部署到真实软件工程场景中——例如通过阅读代码文件、运行测试、反复编辑来修复一个复杂 Bug。在海量文本预训练之后，当前最主流的能力精调路径是<strong>基于可验证奖励的强化学习（RL with verifiable rewards）</strong>：让 Agent 尝试解题，由外部程序（如单元测试）给出最终判定，再依据该分数更新模型。</p>
 <p>然而，这种范式面临一个致命的样本效率瓶颈：<strong>评分往往只在整个长链路任务彻底结束时才会出现</strong>。在当前标准的优化算法 <strong>GRPO（Group-Relative Policy Optimization）</strong> 中，一次尝试（rollout）里的每一个动作都被迫平摊同一个终局奖励——精准定位到 Bug 的那次搜索，和随后不小心把构建搞崩的那次错误编辑，最终拿到的是<strong>完全相同的信用信号</strong>。为了分辨不同步骤的真实贡献，传统做法只能靠砸算力生成海量额外 rollout，成本极其高昂。</p>
@@ -208,7 +225,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -216,8 +233,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -258,6 +275,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：How AI is changing AI research</p>
         <p class="article-summary">当前沿 AI 模型深度参与自身研发时，代码与实验量暴增究竟在多大程度上转化为真实研发加速？哪些环节依然卡在人类手里？风险缓解工作是否正被模型开发甩开？</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Anthropic 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fai-changing-ai-research" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/recursive-self-improvement/">🔗 关联 Wiki：RSI 递归自我改进 →</a>
+          <a class="nav-link" href="../">← 返回 Anthropic 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">Anthropic 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 为什么这篇报告值得与 OpenAI 报告对照精读</h2>
 <p>2026 年 12 月 21 日，Anthropic 继此前关于递归自我改进（RSI）与 AI 研发速度的讨论后，发布了一份极具史料价值的内部一手遥测更新——<strong>《How AI is changing AI research》</strong>。如果说三天前 OpenAI 发布的《Staying in the loop》聚焦于“人类研究者还能否看懂 Codex 做了什么决定”，那么 Anthropic 这份报告则把镜头拉远到整个前沿实验室的组织与研发漏斗：<strong>当每个研究员对 Agent 的日均支出在一年内暴涨 100 倍、几乎所有合入主干的代码都由内部 Agent 编写时，研发流程里究竟什么变快了、什么成了新瓶颈、人类又被推向了哪里？</strong></p>
 <div class="callout"><p><strong>核心结论速览</strong>：截至 2026 年 11 月底，Anthropic 的中位数研究员 Agent 日支出较 1 月增长约 <strong>100 倍</strong>，覆盖 <strong>542 条 AI R&amp;D 工作流</strong>的自动化指数中约<strong>一半（~50%）已进入 AL4（人类充当管理者）</strong>，但<strong>没有任何一条工作流达到 AL5（完全自治）</strong>；同时，研发产出呈明显的“漏斗收窄”特征——<strong>100× 支出 → 30× 人均代码行 → 9× 人均完工工作量</strong>。</p></div>
@@ -204,7 +221,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -212,8 +229,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -254,6 +271,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

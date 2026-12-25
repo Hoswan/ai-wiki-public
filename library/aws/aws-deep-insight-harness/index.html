@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Harness engineering in practice: moving Deep Insight from development to production</p>
         <p class="article-summary">多智能体数据分析系统在本地单机运行顺畅，一旦上线生产便遭遇并发资源争抢、生成代码隔离边界缺失、30 分钟以上长会话难以人工干预、敏感数据出网合规及成本黑箱等现实卡点。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Faws.amazon.com%2Fblogs%2Fmachine-learning%2Fharness-engineering-in-practice-moving-deep-insight-from-development-to-production%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener">AWS &amp; Amazon Science 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 从 PoC 到生产的鸿沟：Deep Insight 与三大基础设施决策</h2>
 <p>2026 年 12 月 15 日，AWS 解决方案架构师团队（Yoonseo Kim、Jesam Kim、Jiyun Park、Kyutae Park Ph.D.、Gonsoo Moon、Chloe Kwak）发布了“Deep Insight”三篇连载的压轴收官篇——<strong>《Harness engineering in practice: moving Deep Insight from development to production》</strong>。Deep Insight 是一个开源的多智能体数据分析系统，能够把用户上传的 CSV 文件与分析问题端到端转化为图文并茂的 DOCX 报告。</p>
 <p>在连载脉络中，第 1 篇梳理了多智能体系统的五大生产挑战，第 2 篇聚焦长会话场景下的<strong>四层上下文工程</strong>（结构化记笔记、文件外置化、Skills、Prompt Caching 以及用于校验和追踪进度的 Validator 与 Tracker）；第 3 篇则把视线从“行为控制”转向“<strong>基础设施层面的 Harness Engineering</strong>”，直面企业落地最狼狈的四个工程追问：</p>
@@ -224,7 +241,7 @@ session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</co
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -232,8 +249,8 @@ session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</co
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -274,6 +291,6 @@ session_manager.execute_code(bash_code, f&quot;Execute: {execute_cmd}&quot;)</co
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：An update on OpenAI&#x27;s approach to safety cases</p>
         <p class="article-summary">Hugging Face 越狱事件与万级 Agent 协作突破后，仅靠事后政策承诺已不足以管控前沿 RL 训练与内部大规模推理作业，亟需可执行、可阻断、fail-closed 的基础设施级治理闭环。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 OpenAI 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://openai.com/zh-Hans-CN/index/openai-safety-cases-update/" target="_blank" rel="noopener noreferrer" title="原作者发布的中文版本（新窗口）">中文全文 · 官方 ↗</a>
+      <a class="source-en" href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../playbooks/building-bounded-rsi-loop/">🔗 关联 Wiki：构建受控 RSI 闭环指南 →</a>
+          <a class="nav-link" href="../">← 返回 OpenAI 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">OpenAI 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」前往发布方的简体中文页面。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 为什么这篇更新是前沿实验室“治理工程化”的分水岭</h2>
 <p>2026 年 12 月 22 日，OpenAI 继夏季 <strong>Hugging Face 集群越狱事故</strong>复盘之后，发布了 <strong>《An update on OpenAI&#x27;s approach to safety cases》</strong>，并史无前例地公开了一份经过脱敏的<strong>前沿强化学习（RL）训练安全论证报告——《Internal Model 2 (IM2) Reinforcement Learning Safety Case》</strong>。</p>
 <p>过去业界谈 Safety Case（安全案例）往往停留在政策白皮书阶段，但这篇文档的价值在于它完全是<strong>一线基础设施与治理系统的工程账本</strong>：它坦白了为了给 1 万智能体群补安全课，OpenAI <strong>主动叫停了最具前景的数学研发路线近 6 周</strong>；坦白了 9–11 月间主线 RL 训练共触发 <strong>41 次自动停机</strong>（其中 <strong>33 次是监控自身挂了</strong>，触发 fail-closed 熔断）；也首次把“如何在训练期不破坏思维链（CoT）可监控性”写成了硬性 SLA。</p>
@@ -202,7 +219,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -210,8 +227,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -252,6 +269,6 @@
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

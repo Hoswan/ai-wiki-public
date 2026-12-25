@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：AutoHarness: improving LLM agents by automatically synthesizing a code harness</p>
         <p class="article-summary">在 Kaggle GameArena 等强规则环境中，中等模型输棋往往不是不会思考，而是频繁输出违反环境规则的非法动作（Gemini-2.5-Flash 在国际象棋里高达 78% 的败局源于非法走法）。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2603.03329v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2603.03329v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../patterns/evolutionary-agent-optimization/">🔗 关联 Wiki：演化搜索与自动验证 →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 引言：为什么大模型懂规则却频频走“非法棋”？</h2>
 <p>尽管大语言模型（LLM）在代码合成与奥赛数学推理上屡创纪录，但在作为自主 Agent 与外部环境交互时，其规划与规则执行却表现出惊人的脆弱性。Google DeepMind 在论文开篇抛出了一个极具冲击力的实证数据：在 <strong>Kaggle GameArena</strong> 国际象棋竞赛中，<strong>Gemini-2.5-Flash 有高达 78% 的败局并非源于战略失误，而是因为输出了环境严格禁止的非法走法（illegal moves）</strong>。</p>
 <p>这一现象揭示了当前 LLM Agent 的一个根本裂痕——<strong>表面理解规则，但无法在具体状态下可靠判定哪些动作合法</strong>（规划领域称之为“动作适用性问题”，Action Applicability Problem）。传统应对思路只有两条，且各有死穴：</p>
@@ -213,7 +230,7 @@ def is_legal_action(board: str, action: str) -&gt; bool:
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -221,8 +238,8 @@ def is_legal_action(board: str, action: str) -&gt; bool:
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -263,6 +280,6 @@ def is_legal_action(board: str, action: str) -&gt; bool:
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

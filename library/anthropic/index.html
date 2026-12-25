@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -139,8 +139,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 594 个开源项目收到 85,077 份报告，已修复 21,337 处（25%）；高危/严重 12,253 份修复 4,378（36%），中位修复 4.7 天（总体 6.6 天，当日勘误）</span><span class="metric-chip">📊 12 月外包专家抽检高危/严重 99/100 达 CVD 门槛（中危 94%、低危 76%）；严重级一致率 78%；Mythos Preview 耗 48 小时将 OpenBSD fork 竞态变为 root 提权（1/5 成功率）</span><span class="metric-chip">📊 84% 报告附通过核验的补丁；Claude 原样合并补丁 14 天回滚率 0.2% vs 维护者 2.3%（控复杂度后 0.5% vs 2.3%），彻底修复率 85% vs 62%；总 API 支出 USD 8.7 million（均 USD 79/份、USD 550/高危）</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-oss-scanner/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/oss-scanner-dec-2026" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-oss-scanner/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Foss-scanner-dec-2026" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/oss-scanner-dec-2026" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,542 字</span>
@@ -163,8 +164,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 中位数研究员 Agent 日支出较 1 月增 ~100×（敏感性 60×–350×），P90/中位数比值由 4–5× 拉大至 11×；11 月人均代码增删行达 2021–24 均值 ~150×，核心训练 Run 增 ~6×（P90 近 30×）</span><span class="metric-chip">📊 R&amp;D 工作流达 AL4（人类充当管理者）占比由 2 月 &lt;1% → 8 月 26% → 11 月底 ~50%，0 条达 AL5；漏斗效应显著：1–10 月 100× 支出 → 30× 代码行 → 9× 人均完工工作量</span><span class="metric-chip">📊 清晰五分位 78% 达 AL4+ vs 模糊五分位仅 14%；模型开发 58% vs 风险缓解 37%（控制模糊度后差距几乎消失），风险缓解工时 1–10 月近乎翻三倍（模型开发 +37%）</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-ai-changing-ai-research/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-ai-changing-ai-research/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fai-changing-ai-research" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/recursive-self-improvement/">🔗 关联 Wiki：RSI 递归自我改进 →</a>
     </div>
     <span class="reading-meta-pill">约 2,784 字</span>
@@ -187,8 +189,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Llama 4 Maverick（1k）吞吐 110 → 3,680 tok/s/H100（~30×，架构隐藏 12-bit 为 2,900 tok/s），单核 CPU 验证 21 s → 0.3–0.6 s</span><span class="metric-chip">📊 上下文上限从 1k 扩至 8k（短模式）/ 256k（Fast 长模式，247 tok/s）；bf16（exact sums）1k 达 852 tok/s</span><span class="metric-chip">📊 合成真实负载下 Fast 变体为 vLLM 服务耗时的 6–16×（普通对话）与 160–190×（长 Agent 会话）；尚无独立安全审计，且 4-bit 英文回复仍常可通过 10-bit 承诺校验</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-flashprove-update/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/progress-on-flashprove" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-flashprove-update/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fprogress-on-flashprove" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/progress-on-flashprove" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../patterns/realtime-agent-safeguards/">🔗 关联 Wiki：同步两级安全闸门 →</a>
     </div>
     <span class="reading-meta-pill">约 2,719 字</span>
@@ -211,8 +214,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 共享 GitHub API 限流 24 小时内被打满 23 小时（全天 31% 时间配额耗尽）；对照组 Opus 5.5 仅完成 20% 紧急合并 → 清晰规则升至 100%</span><span class="metric-chip">📊 Claude Code 子智能体在 &gt;1/5 会话中新增规则，但仅 1/100 会话删除规则，3 周膨胀曲线酷似 70 年美国 CFR 法规</span><span class="metric-chip">📊 8 个 Slack 助手对照组仅 20% 做到不重复（69% 重复响应）→ 认领机制拉升至 92–100%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-multi-agent-governance/">📖 阅读全文中文详读（9 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-multi-agent-governance/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmulti-agent-governance" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 3,978 字</span>
@@ -235,8 +239,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Messages API 流量 2024 初至 2026 秋增长约 1,800 倍；2026 年 5 月 Claude 已贡献 Anthropic &gt;80% 合入代码</span><span class="metric-chip">📊 零停机全量迁移至 Rust 后，单请求 CPU 消耗降低约 70%，中位 TTFT 降低约 20%</span><span class="metric-chip">📊 仅靠局部 Rust 扩展因跨语言边界来回拷贝 3 次仅省 8–10% CPU，全栈迁移才释放 70% 红利</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-rust-migration/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-rust-migration/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmigrating-api-to-rust" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 3,159 字</span>
@@ -259,8 +264,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 日均代码合入量 4 个月暴涨 12 倍（2026 年 5 月 2,500 次/天 → 9 月 &gt;30,000 次/天）；主干历史近 100GB、日均 2,500 万次检出</span><span class="metric-chip">📊 Scion 基础设施 CPU/内存占用比原 Git 镜像集群缩小 200 倍，三级缓存命中率 &gt;99%</span><span class="metric-chip">📊 CI 检出提速 2 个数量级（分钟级 → 秒级），全站 CI 释放 25% CPU 算力；Claude 重写数据导入管线内存降 20×、提速 4×</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-scion-vcs/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/redesigning-source-control" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-scion-vcs/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fredesigning-source-control" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/redesigning-source-control" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 3,171 字</span>
@@ -283,8 +289,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 经专门训练后，模型在复杂任务中的主动停下确认率约提升至原来的 2 倍</span><span class="metric-chip">📊 确立「确定性代码护栏 + 模型行为校准 + 人类策略审批」三层可信实践框架</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-trustworthy-agents/">📖 阅读全文中文详读（5 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/trustworthy-agents" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-trustworthy-agents/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Ftrustworthy-agents" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/trustworthy-agents" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../playbooks/cua-governance-and-hardening/">🔗 关联 Wiki：CUA 安全治理与加固 →</a>
     </div>
     <span class="reading-meta-pill">约 2,550 字</span>
@@ -307,8 +314,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 惰性沙箱拉起使首 Token 延迟（TTFT）p50 降低约 60%，p95 降低 &gt;90%</span><span class="metric-chip">📊 大脑与双手解耦实现秒级故障无损恢复与跨容器弹性伸缩</span><span class="metric-chip">📊 沙箱彻底无密钥化，切断 Prompt Injection 窃取 OAuth/API Key 的主路径</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-managed-agents/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-managed-agents/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmanaged-agents" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,685 字</span>
@@ -331,8 +339,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 多轮对抗迭代可持续 5–15 轮、长达 4 小时（如荷兰艺术博物馆应用在第 10 轮推翻平面重构为 CSS 3D 展厅）</span><span class="metric-chip">📊 独立 Evaluator + Playwright 真实交互测试显著拉高前后端完整度与视觉原创性</span><span class="metric-chip">📊 明确给出随模型升级迭代裁剪 Harness 复杂度的工程范式</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-harness-design-apps/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-harness-design-apps/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fharness-design-long-running-apps" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 3,236 字</span>
@@ -355,8 +364,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 99.9 分位单轮自主运行时间在 3 个月内近乎翻倍（&lt;25 分钟 → &gt;45 分钟，中位数约 45 秒）</span><span class="metric-chip">📊 重度用户（&gt;750 会话）全自动放行率翻倍（20% → &gt;40%），同时主动打断率升至 9%（新手 5%）</span><span class="metric-chip">📊 复杂任务中 Claude 主动停下来澄清的频次是人类打断的 &gt;2 倍；公开 API 仅 0.8% 属不可逆操作</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-measuring-autonomy/">📖 阅读全文中文详读（9 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-measuring-autonomy/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fmeasuring-agent-autonomy" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       
     </div>
     <span class="reading-meta-pill">约 3,511 字</span>
@@ -379,8 +389,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 200+ 细粒度端到端特性清单防止模型提前「虚假完工」</span><span class="metric-chip">📊 强制浏览器级 E2E 回归（Puppeteer MCP）显著降低隐性回归</span><span class="metric-chip">📊 每次会话仅聚焦 1 个特性，确保任意上下文重置点均可无缝续跑</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-long-running-harnesses/">📖 阅读全文中文详读（6 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-long-running-harnesses/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Feffective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,658 字</span>
@@ -403,8 +414,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 Tool Search 节省 85% 工具定义 Token（~77K → ~8.7K，保留 95% 窗口）</span><span class="metric-chip">📊 MCP 选工具准确率：Opus 4 从 49% → 74%，Opus 4.5 从 79.5% → 88.1%</span><span class="metric-chip">📊 PTC 复杂调研平均耗费 Token 降 37%（43,588 → 27,297），参数示例准确率 72% → 90%</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-advanced-tool-use/">📖 阅读全文中文详读（7 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-advanced-tool-use/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Fadvanced-tool-use" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/advanced-tool-use" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 2,819 字</span>
@@ -427,8 +439,9 @@
   <div class="digest-metrics"><span class="metric-chip">📊 子智能体各自探索数万 Token，仅向主控返回 1K–2K 浓缩摘要</span><span class="metric-chip">📊 外部笔记支撑《宝可梦》1,234 步长程状态追踪不丢目标</span><span class="metric-chip">📊 工具结果清理（Tool Result Clearing）是最安全的无损减容第一步</span></div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="./anthropic-context-engineering/">📖 阅读全文中文详读（8 章） →</a>
-      <a class="ext-btn" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="./anthropic-context-engineering/">中文精读 →</a>
+      <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.anthropic.com%2Fresearch%2Feffective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
       <a class="wiki-jump-btn" href="../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
     </div>
     <span class="reading-meta-pill">约 4,060 字</span>
@@ -479,7 +492,7 @@
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../assets/app.js"></script>
@@ -487,8 +500,8 @@
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);

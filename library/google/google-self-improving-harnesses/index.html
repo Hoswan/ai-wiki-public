@@ -30,7 +30,7 @@
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -114,17 +114,34 @@
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses</p>
         <p class="article-summary">2026 年爆发了 Meta-Harness、Self-Harness、RRSI、DGM、ModularRSI 等十余种自改进脚手架系统，但缺乏统一抽象，且无约束整包重写极易过拟合训练集、引爆 Token 甚至篡改评测器。</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 Google / DeepMind 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Farxiv.org%2Fhtml%2F2611.22299v1" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
           <a class="wiki-jump-btn" href="../../../papers/meta-harness/">🔗 关联 Wiki：Meta-Harness 与 RRSI →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="https://arxiv.org/html/2611.22299v1" target="_blank" rel="noopener">Google / DeepMind 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 <h2 id="sec-1">1. 引言：从“手工搓胶水”到自改进智能体 Harness 的三代演进</h2>
 <p>一个基础模型能否在真实代码库、命令行、桌面 GUI 或科研工作流中成为可靠的自主智能体，<strong>对其外围运行时软件（Agent Harness）的依赖程度不亚于模型权重本身</strong>。Google 研究者 <strong>Deep Shah</strong> 与 <strong>Nehal Kathrotia</strong> 在 2026 年 11 月发表的这篇综述暨架构框架论文（<em>Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses</em>，arXiv:2611.22299v1）中指出，跨编码、终端与电脑操作（Computer-Use）的受控评测已经证明了三个铁律：</p>
 <ol><li><strong>Harness 决定失败模式与数量级成本差异</strong>：同一模型跑在不同生产 Harness 里，其主导失败模式（不测就退出、死循环执行失败命令、上下文溢出、跳过验证）跟随 Harness 而非模型家族变化；每解决一题消耗的 Token 数在不同 Harness 间可相差整整一个数量级。</li><li><strong>对弱模型兜底、为强模型解锁上限</strong>：在短程任务上 Harness 补齐弱模型短板；在长程仓库级任务上，Harness 的状态追踪、多步规划与验证钩子则帮助强模型攻克其单打独斗无法完成的难题。</li><li><strong>不存在通吃所有模型的单一静态 Harness</strong>：不同模型在工具格式、指令遵循与探索/行动权衡上习惯迥异，为 A 模型精调的 Harness 换到 B 模型上常引发<strong>榜单排名倒挂（rank reversals）</strong>；即便底层模型固定，人工维护的 Harness 迭代也频繁停滞或在老任务上引入回归。</li></ol>
@@ -229,7 +246,7 @@ subject to:
   </div>
 
   <footer class="site-footer">
-    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-24）
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（52 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-25）
   </footer>
 
   <script type="module" src="../../../assets/app.js"></script>
@@ -237,8 +254,8 @@ subject to:
 <script>
 (function () {
   const CUTOFFS = {
-    '3m': '2026-09-25',
-    '6m': '2026-06-27',
+    '3m': '2026-09-26',
+    '6m': '2026-06-28',
     'all': '0000-00-00',
   };
   const params = new URLSearchParams(window.location.search);
@@ -279,6 +296,6 @@ subject to:
   });
 })();
 </script>
-
+<script defer src="../../../assets/reader.js"></script>
 </body>
 </html>

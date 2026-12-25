@@ -3,7 +3,7 @@
 Portable, data-driven generator for Hoswan AI Wiki's Big-Tech Frontier Reading Library (/library/).
 
 Reads:
-  - _library_src/articles.json
+  - _library_src/articles.json and _library_src/editions.json (verified Chinese / full-text URLs)
   - _library_src/md/<vendor>/<id>.md
 
 Generates:
@@ -24,6 +24,7 @@ import json
 import re
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlencode, urlsplit
 
 SRC_DIR = Path(__file__).resolve().parent
 SITE_DIR = SRC_DIR.parent
@@ -113,6 +114,49 @@ for _a in ARTICLES:
 VENDOR_ARTICLES = {
     v["slug"]: [a for a in ARTICLES if a["vendor"] == v["slug"]] for v in VENDORS
 }
+
+# Only link editions that have been checked for a Chinese article body.
+# New items without an edition use the translator, never a guessed locale URL.
+EDITIONS = json.loads((SRC_DIR / "editions.json").read_text(encoding="utf-8"))
+if set(EDITIONS) - {a["id"] for a in ARTICLES}:
+    raise ValueError("Unknown article in editions.json")
+
+
+def reading_links(a: dict) -> tuple[str, str, str]:
+    edition = EDITIONS.get(a["id"], {})
+    source = edition.get("full_text", a["url"])
+    if source.startswith("https://arxiv.org/abs/"):
+        source = source.replace("/abs/", "/html/", 1)
+    chinese = edition.get("zh")
+    for url in (source, chinese or source):
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError(f"Invalid reading URL for {a['id']}")
+    if chinese:
+        return source, chinese, "中文全文 · 官方"
+    query = urlencode({"sl": "en", "tl": "zh-CN", "hl": "zh-CN", "u": source})
+    label = "中文课程页 · 机翻" if edition.get("course") else "中文全文 · 机翻"
+    return source, f"https://translate.google.com/translate?{query}", label
+
+
+def reading_actions(a: dict) -> str:
+    source, chinese, label = reading_links(a)
+    provider = "原作者发布的中文版本" if "zh" in EDITIONS.get(a["id"], {}) else "使用 Google 翻译打开原网页"
+    return (
+        f'<a class="ext-btn zh-full" href="{esc(chinese)}" target="_blank" rel="noopener noreferrer" '
+        f'title="{provider}（新窗口）">{label} ↗</a>\n'
+        f'      <a class="source-en" href="{esc(source)}" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>'
+    )
+
+
+def reading_note(a: dict) -> str:
+    edition = EDITIONS.get(a["id"], {})
+    if "zh" in edition:
+        return "「中文全文」前往发布方的简体中文页面。"
+    if edition.get("course"):
+        return "这是一套课程。机翻仅覆盖课程页，白皮书和练习需从课程页单独打开。"
+    return "「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。"
+
 
 LIBRARY_CSS = """
 /* === LIBRARY STYLES START === */
@@ -286,6 +330,38 @@ LIBRARY_CSS = """
   font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;
 }
 .source-notice strong { color: var(--text-secondary); }
+#digest { scroll-margin-top: 5rem; }
+.zh-full, .source-en, .read-full-btn { min-height: 38px; box-sizing: border-box; }
+.zh-full { font-weight: 650; }
+.source-en {
+  display: inline-flex; align-items: center; color: var(--text-secondary);
+  font-size: 0.82rem; font-weight: 550; padding: 0 0.24rem;
+}
+.reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; margin-top: 0.85rem; }
+.reader-tools .wiki-jump-btn { background: transparent; padding: 0; border: 0; color: var(--accent); }
+.local-reader { margin-top: 0.6rem; color: var(--text-secondary); }
+.local-reader summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.local-reader textarea {
+  box-sizing: border-box; display: block; width: 100%; resize: vertical; padding: 0.8rem;
+  font: inherit; margin: 0.65rem 0; color: var(--text); border-radius: 6px;
+  background: var(--bg-elevated); border: 1px solid var(--border-strong);
+}
+.local-reader button { font-family: inherit; cursor: pointer; }
+.local-reader button:disabled { cursor: wait; opacity: 0.6; }
+.local-reader [hidden] { display: none; }
+.local-reader [role=status] { display: block; margin-top: 0.5rem; }
+.translation-pair { padding: 1rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.translation-pair p { white-space: pre-wrap; margin: 0; line-height: 1.8; color: var(--text); font-size: 1rem; }
+.translation-pair p[lang=en] { font: 0.94rem/1.6 Georgia, serif; color: var(--text-muted); margin-bottom: 0.55rem; }
+.zh-only p[lang=en] { display: none; }
+@media (max-width: 600px) {
+  .topbar:has(.library-search) .brand, .topbar:has(.library-search) .theme-btn { white-space: nowrap; }
+  .library-search span, .library-search kbd { display: none; }
+  .library-search::before { content: "搜索"; }
+  .overview-row-actions, .digest-links, .detail-action-row { column-gap: 0.45rem; }
+  .zh-full, .read-full-btn { padding: 0.36rem 0.55rem; }
+  .source-en { padding: 0; }
+}
 
 .overview-row {
   padding: 1rem 1.15rem; border-radius: 12px;
@@ -878,7 +954,7 @@ def render_shell(
         </a>
       </div>
       <div class="topbar-actions">
-        <button class="search-trigger" id="search-trigger" type="button" aria-label="站内搜索">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
           <span>🔍 搜索词条 / 文库...</span>
           <kbd>/</kbd>
         </button>
@@ -1020,17 +1096,33 @@ def build_detail_pages(rendered_map: dict[str, dict]) -> None:
         <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：{esc(a["en_title"])}</p>
         <p class="article-summary">{esc(a["problem"])}</p>
         <div class="detail-action-row">
-          <a class="ext-btn" href="{esc(a["url"])}" target="_blank" rel="noopener">阅读官方英文原文 ↗</a>
-          <a class="btn-secondary" style="padding:0.32rem 0.72rem;font-size:0.8rem;" href="../">← 返回 {esc(v["name"])} 列表</a>
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          {reading_actions(a)}
+        </div>
+        <div class="reader-tools">
           {wiki_btn}
+          <a class="nav-link" href="../">← 返回 {esc(v["name"])} 列表</a>
         </div>
       </header>
 
       <div class="source-notice">
-        <strong>📖 分章节中文详读说明：</strong>本页依据 <a href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(v["name"])} 官方原文</a> 的真实章节结构逐章深度编译，完整还原核心架构、技术机制、代码示例与实证数据；原文版权归原作者及发布机构所有，如需精确逐字引文请直达上方英文原文。
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。{reading_note(a)}
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
       </div>
 
-      <article class="article-body">
+      <article class="article-body" id="digest">
 {info["html"]}
       </article>
 
@@ -1050,7 +1142,7 @@ def build_detail_pages(rendered_map: dict[str, dict]) -> None:
                 sidebar_html=build_sidebar(root_prefix, slug, active_article_id=a["id"]),
                 main_html=main_html,
                 toc_html=toc_html,
-                extra_script=DETAIL_SYNC_SCRIPT,
+                extra_script=DETAIL_SYNC_SCRIPT + '<script defer src="../../../assets/reader.js"></script>',
             )
             (out_dir / "index.html").write_text(html_text, encoding="utf-8")
 
@@ -1090,8 +1182,8 @@ def render_digest_card(idx: int, a: dict, info: dict, root_prefix: str) -> str:
   <div class="digest-metrics">{metrics}</div>
   <div class="digest-footer">
     <div class="digest-links">
-      <a class="read-full-btn" href="{detail_href}">📖 阅读全文中文详读（{info["h2_count"]} 章） →</a>
-      <a class="ext-btn" href="{esc(a["url"])}" target="_blank" rel="noopener">英文原文 ↗</a>
+      <a class="read-full-btn" href="{detail_href}">中文精读 →</a>
+      {reading_actions(a)}
       {wiki_btn}
     </div>
     <span class="reading-meta-pill">约 {info["words"]:,} 字</span>
@@ -1145,8 +1237,8 @@ def build_overview_page(rendered_map: dict[str, dict]) -> None:
   <p class="overview-row-en">{esc(a["en_title"])}</p>
   <p class="overview-row-problem">{esc(a["problem"])}</p>
   <div class="overview-row-actions">
-    <a class="read-full-btn" href="{detail_href}">📖 阅读全文中文详读 →</a>
-    <a class="ext-btn" href="{esc(a["url"])}" target="_blank" rel="noopener">英文原文 ↗</a>
+    <a class="read-full-btn" href="{detail_href}">中文精读 →</a>
+    {reading_actions(a)}
   </div>
 </article>""")
 
@@ -1159,7 +1251,7 @@ def build_overview_page(rendered_map: dict[str, dict]) -> None:
         <span class="badge">默认聚焦最近 3 个月（{all_3m} 篇 · {RANGE_3M_LABEL}） · 全库共 {all_tot} 篇 / {total_words:,} 字</span>
         <h1>📚 大厂前沿论文与工程文库</h1>
         <p>
-          精选 <strong>Anthropic、OpenAI、Google DeepMind 与 AWS / Amazon Science</strong> 的核心 AI/Agent 工程博客与研究论文，<strong>每日自动巡检增量入库</strong>。当前默认按时间倒序仅展示最近 3 个月（{CUTOFF_3M} 至 {TODAY.isoformat()}，共 {all_3m} 篇），也可在下方一键切回近 6 个月或全部时间；每篇均配独立分章节完整中文详读页。
+          精选 <strong>Anthropic、OpenAI、Google DeepMind 与 AWS / Amazon Science</strong> 的核心 AI/Agent 工程博客与研究论文，<strong>每日自动巡检增量入库</strong>。当前默认按时间倒序仅展示最近 3 个月（{CUTOFF_3M} 至 {TODAY.isoformat()}，共 {all_3m} 篇），也可在下方一键切回近 6 个月或全部时间；「中文精读」查看 AI 整理的要点与分析，「中文全文」打开官方中文版或由 Google 翻译原网页。
         </p>
       </section>
 
@@ -1197,7 +1289,7 @@ def build_overview_page(rendered_map: dict[str, dict]) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     html_text = render_shell(
         title=f"大厂前沿论文与工程文库 (近3月 {all_3m} 篇 / 共 {all_tot} 篇)",
-        description=f"Anthropic、OpenAI、Google DeepMind、AWS 精选 {all_tot} 篇 AI/Agent 论文与工程博客分章节完整中文详读库。",
+        description=f"Anthropic、OpenAI、Google DeepMind、AWS 精选 {all_tot} 篇 AI/Agent 论文与工程博客，提供中文精读、中文阅读入口和英文原文。",
         root_prefix=root_prefix,
         layout_class="hub-layout",
         sidebar_html=build_sidebar(root_prefix, "overview"),
@@ -1373,7 +1465,7 @@ def patch_existing_pages() -> None:
                 f'<h2 class="topic-portal-title"><span>📚</span>大厂前沿论文与工程文库（默认近 3 月 {all_3m} 篇 · 全库 {all_tot} 篇）</h2>'
                 '<a class="btn-primary" href="./library/">进入文库总览 →</a>'
                 '</div>'
-                f'<p class="topic-portal-desc">Anthropic、OpenAI、Google DeepMind、AWS &amp; Amazon Science 一手工程博客与论文完整分章节中文详读（每日自动追踪上新），默认聚焦最近 3 个月（{CUTOFF_3M} ~ {TODAY.isoformat()}），可一键切换全部时间。</p>'
+                f'<p class="topic-portal-desc">Anthropic、OpenAI、Google DeepMind、AWS &amp; Amazon Science 一手工程博客与论文，提供中文精读、中文阅读入口和英文原文（每日自动追踪上新），默认聚焦最近 3 个月（{CUTOFF_3M} ~ {TODAY.isoformat()}），可一键切换全部时间。</p>'
                 '<div class="companion-chips">'
                 '<span class="companion-chips-label">按厂商直达：</span>'
                 f'{v_chips_html}'
@@ -1423,6 +1515,9 @@ def update_readme() -> None:
         "## 新增栏目\n\n"
         f"- 📚 **大厂前沿论文与工程文库（{all_tot} 篇中文精读 · 近 3 月 {all_3m} 篇）**："
         f"`https://hoswan.github.io/ai-wiki-public/library/`（{vendor_summary}）\n"
+        "\n文库将 AI 精读、官方中文或网页机翻、英文原文分开显示。支持本机翻译的浏览器还可粘贴英文逐段对照。\n"
+        "\n新增文章默认提供 Google 网页翻译。核验官方中文正文后，可在 `_library_src/editions.json` 按文章 ID 登记 `zh`。"
+        "论文与摘要分别发布时，使用 `full_text` 指向完整 HTML。更新后运行 `python3 _library_src/build_library.py --validate`。\n"
     )
     text = readme_path.read_text(encoding="utf-8")
     if re.search(r"^## 新增栏目\b", text, flags=re.M):
@@ -1476,6 +1571,21 @@ def validate_site() -> None:
     idx = json.loads((SITE_DIR / "search-index.json").read_text(encoding="utf-8"))
     lib_idx = [e for e in idx if e.get("category") == "library"]
     bad_urls = [e["url"] for e in lib_idx if "#" in e["url"] or not (SITE_DIR / e["url"] / "index.html").exists()]
+
+    # Check each article in all three surfaces, including the URL inside the translator query.
+    overview = (SITE_DIR / "library/index.html").read_text(encoding="utf-8")
+    for v in VENDORS:
+        vendor = SITE_DIR / "library" / v["slug"]
+        listing = (vendor / "index.html").read_text(encoding="utf-8")
+        for a in VENDOR_ARTICLES[v["slug"]]:
+            detail = (vendor / a["id"] / "index.html").read_text(encoding="utf-8")
+            for page in (overview, listing, detail):
+                if reading_actions(a) not in page:
+                    warnings.append(f"Missing reading links for {a['id']}")
+            if 'id="digest"' not in detail or 'src="../../../assets/reader.js"' not in detail:
+                warnings.append(f"Missing reader for {a['id']}")
+    if not (SITE_DIR / "assets/reader.js").is_file():
+        warnings.append("Missing reader.js")
 
     if broken or warnings or detail_pages != len(ARTICLES) or len(lib_idx) != len(ARTICLES) or bad_urls:
         raise RuntimeError(
