@@ -2,7 +2,7 @@
 
 2026 年 12 月 18 日，Google DeepMind 发布了 **Gemini Helium**（API ID：`gemini-helium`，无 `4` 代后缀，底层基于 `Gemini 4 Hydrogen` 适配演化），并在 **12 月 23 日** 追加重磅更新——向所有获批 `Fairwind Program` 账户开放 **`Gemini Helium for cyber`**。
 
-不同于动辄强调“最强旗舰”的模型发布会，Helium 的工程定位非常锋利：**它就是给多 Agent 架构里的“主力干活工蜂（parallel subagents）”造的**。标准 API 定价与前代 Hydrogen 完全持平（**输入 USD 1.50 / 百万 Token，输出 USD 7.50 / 百万 Token**），真正打穿性价比的是**“Token 减量 + 纪律性约束”**：在默认思考档位下，Helium 匹配 Hydrogen 最高智力分数的同时，**少吐超过 40% 的输出 Token**；在 Agent Arena 上任务中位耗时骤降 **43%**、中位任务成本再降 **17%**。
+不同于动辄强调“最强旗舰”的模型发布会，Helium 的工程定位非常锋利：**它就是给多 Agent 架构里的“主力干活工蜂（parallel subagents）”造的**。标准 API 定价与前代 Hydrogen 完全持平（**输入 USD 1.50 / 百万 Token，输出 USD 7.50 / 百万 Token**），真正打穿性价比的是**“Token 减量 + 纪律性约束”**：在默认思考档位下，Helium 匹配 Hydrogen 最高智力分数的同时，**少吐超过 40% 的输出 Token**；在 Agent Arena 上相较 Hydrogen，任务中位耗时骤降 **43%**、中位任务成本再降 **17%**。
 
 > **30 秒大白话速懂**：如果把复杂软件工程想成盖大楼，旗舰模型（如 Gemini Neon）是坐在办公室画蓝图、审验收的总建筑师；**Gemini Helium** 就是那群**“手脚极快、少废话、不乱拆承重墙、还不重复跑同一趟楼梯”**的专业施工队。它没有降每百万 Token 的单价，而是把完成同一件事要吐的废话和返工砍掉近一半，专门用来并发派驻 10–25 个子代理同时干活。
 
@@ -70,7 +70,7 @@ flowchart LR
     H3 --> R
 ```
 
-在生成“天生安全代码”的内部基准 `TrustyWebBench v1.8` 上，Helium 从 Hydrogen 的 **1.5%** 提升至 **7.5%**（绝对值仍低，提示仍须搭配 SAST/动态复核，不可迷信“一次写对”）。在外部排行上，`Code Arena: WebDev` 达 **1,755**（较 Hydrogen +56，前十最快），`AA-Briefcase` 排第 4（**1,753 Elo**，+190），`Agent Arena Index` 达 **1,284**（中位任务成本 **USD 1.25** vs 更大竞品 **USD 2.42**）。
+在生成“天生安全代码”的内部基准 `TrustyWebBench v1.8` 上，Helium 从 Hydrogen 的 **1.5%** 提升至 **7.5%**（绝对值仍低，提示仍须搭配 SAST/动态复核，不可迷信“一次写对”）。在外部排行上，`Code Arena: WebDev` 达 **1,755**（较 Hydrogen +56，前十最快），`AA-Briefcase` 排第 4（**1,753 Elo**，+190），`Agent Arena Index` 达 **1,284**（中位任务成本 **USD 1.25**，比更大竞品的 **USD 2.42** 低约 48.3%，这里换了对照组）。
 
 ---
 

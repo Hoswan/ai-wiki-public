@@ -1,3 +1,7 @@
+## 阅读导引
+
+> **30 秒大白话速懂**　每轮请求都把历史对话带上，前面完全相同的部分有机会复用。工具清单哪怕只换了顺序，也可能使后面的内容需要重新处理。
+
 > 编者导读：本文为 OpenAI Codex 核心技术揭秘系列的首篇，由 Technical Staff 成员 Michael Bolin 撰写，首次将 OpenAI 跨平台本地软件智能体 Codex CLI 背后的“Agent Loop（智能体循环）”与上下文构造机制完整展开，深入剖析了 Responses API 交互、无状态 ZDR 设计、Prompt Caching 缓存命中工程以及上下文自动压缩（Compaction）等一线实践细节。
 
 自 2025 年 4 月首次发布 Codex CLI 以来，OpenAI 团队在如何构建可靠、高效且安全的本地软件工程智能体方面积累了大量实战经验。在 OpenAI 的产品体系中，“Codex”涵盖了 Codex CLI、Codex Cloud 与 Codex VS Code 扩展等一系列形态，而支撑所有这些体验的底层核心逻辑被称为 **Codex Harness**（本文与 Codex CLI 交替使用）。作为该系列的首篇文章，作者完整拆解了驱动 Codex 运转的底层引擎——**Agent Loop**，展示了 Harness 如何在用户、大语言模型与本地工具之间进行精密编排。
@@ -152,8 +156,8 @@ Responses API 本身提供可选的 `previous_response_id` 参数来避免重复
 ### 2. 把推理成本从平方级压回线性级：Prompt Caching 的严苛纪律
 在 Agent 运行中，模型采样计算成本远高于网络传输 JSON 的带宽开销，因此 **Prompt Caching** 是将推理开销从 `O(N²)` 降至 `O(N)` 的生命线。由于缓存仅在 **精确前缀匹配（Exact Prefix Match）** 时命中，工具定义与静态指令必须固定在 Prompt 最前端且保持逐字节一致。
 
-> **工程警示（Codex 真实踩坑）**：以下任何中途变动都会导致昂贵的 Cache Miss（缓存失效）：
-> 1. 会话中途增删或重排可用工具列表——Codex 早期接入 MCP 工具时，就曾因**未按固定顺序枚举工具**引发严重缓存未命中；更棘手的是 MCP Server 支持通过 `notifications/tools/list_changed` 动态变更工具表，如果在长对话中途直接响应它，会瞬间击穿缓存；
+> **工程警示（Codex 真实踩坑）**：以下中途变动都可能导致昂贵的 Cache Miss（缓存失效）：
+> 1. 会话中途增删或重排可用工具列表——Codex 早期接入 MCP 工具时，就曾因**未按固定顺序枚举工具**引发严重缓存未命中；更棘手的是 MCP Server 支持通过 `notifications/tools/list_changed` 动态变更工具表，如果在长对话中途直接响应它，可能让变动位置之后的前缀无法复用；
 > 2. 会话中途切换目标模型（会连带改变第 3 项的模型专属指令）；
 > 3. 直接修改早期消息中的沙箱配置、审批模式或当前工作目录。
 

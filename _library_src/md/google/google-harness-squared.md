@@ -1,5 +1,7 @@
 ## 1. 引言：开放世界 Harness 递归自改进面临的“两堵高墙”
 
+> **30 秒大白话速懂**　同一套改进方案在三场考试里各自拿到的最好增幅，可能来自不同选手。选模型时应沿着同一行核对基线和步数，避免拼出不存在的最佳配置。
+
 在 `Agent = Model + Harness` 的现代范式下，即便底层大语言模型权重完全冻结，外围执行脚手架（Harness——包括提示词、护栏、记忆、技能、工具指南、确定性脚本、子智能体与中间件）的优劣也足以决定任务成败。当 Agent 从封闭的代码仓库迈向多文件财务对账、复杂办公交付与高风险法律审查等**开放世界（open-world）**任务流时，靠工程师手工针对每个新场景微调 Harness 早已难以为继，由此催生了 **Harness 递归自改进（Recursive Self-Improvement, RSI）** 赛道。
 
 然而，Google Cloud AI Research 与西北大学团队（Ruiyao Xu、Yanfei Chen、Zhongying CuiZhu、Bhavana Dalvi Mishra、Yifei Ming、Han Yu、Rujun Han、Chen-Yu Lee、Tomas Pfister）在论文开篇一针见血地指出，现有 Harness RSI 方法一走出封闭测试集就会撞上两堵紧耦合的高墙：
@@ -112,7 +114,7 @@ R_{t+1} = Update(R_t, H_t*, D_t)
 | | **+ Parallel Rec. ($k=5$)** | **+4.2 (28.4)** | **+6.7 (78.1)** | **+3.1 (27.9)** | **+4.8 (70.7)** |
 
 三大关键实验发现尤为震撼：
-1. **稳定全面碾压基线且执行步数更精简**：单步 Harness²（$k=1$）在全部 4 组配置、3 大基准上全线正收益（最高 WorkBuddy **+11.5**、JobBench **+4.5**、LAB **+11.8pp**），且多数情况下反而减少了最终执行步数 `#Steps`；反观 Harness Scaling 在 12 个组合中竟有 7 个倒退，ReasoningBank 在代码任务上最高暴跌 6.6 分。
+1. **分别比较各组配置与对应基线**：单步 Harness²（$k=1$）在全部 4 组配置、3 大基准上全线正收益（最高 WorkBuddy **+11.5**、JobBench **+4.5**、LAB **+11.8pp**），且多数情况下反而减少了最终执行步数 `#Steps`；反观 Harness Scaling 在 12 个组合中竟有 7 个倒退，ReasoningBank 在代码任务上最高暴跌 6.6 分。
 2. **“好脚手架胜过强模型”实证**：在 WorkBuddy-Bench 上，仅一步 Harness² 就把较弱的 **GLM-5 推升至 75.7（OpenCode）和 75.3（Codex）**，直接反超了原版更强的 **Gemini 3.5 Flash 基线（72.4 与 74.5）**。
 3. **并行递归进一步放大收益**：$k=5$ 并行递归在 $k=1$ 之上再度追加 WorkBuddy `+2.9~3.9`、JobBench `+3.0~4.2`、LAB `+2.6~6.7pp`。
 
