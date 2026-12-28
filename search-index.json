@@ -1488,5 +1488,100 @@
     ],
     "summary": "Agent 运行时动态决定步数、模型与工具路径，传统账单无法拆解究竟是冗余推理、低效检索还是失败重试在烧钱，导致大量企业因「失控账单恐惧」停留在试点阶段。",
     "excerpt": "1. 为什么企业级 Agent 规模化的第一道拦路虎是“算不清账” 2. 三层成本治理版图与多 Agent 样本拓扑 3. Span 级账本结构：关键字段与“unavailable 铁律” 4. 主动告警与跨云租户分账：从被动看表到自动派单 5. 点睛之笔：用 1 行确定性公式把“成本”与“成功”绑在一起 6. 按资源占比对症下药：AgentOps 降本速查手册与上线清单 原文出处与阅读延伸 1. 为什么企业级 Agent 规模化的第一道拦路虎是“算不清账” 2026 年 12 月 18 日，AWS 在 Machine Learning Blog 推出《Agent 成本工程系列》首篇： 《Understanding AI agent costs: Agent level cost visibility with Amazon Bedrock AgentCore》 ，系统拆解了在 re:Invent 2026 亮相预览的 Span 级成本归因、CloudWatch 成本告警、CloudWatch Omni 跨云租户分账，以及基于代码的任务成本效率评估器 。 AWS CEO Matt Garman 在 re:Invent 上点破了一个尴尬现实： 越来越多客户不是因为 Agent 能力不行而叫停上线，而是因为“失控账单恐惧症” 。与传统微服务不同，Agent 在运行时动态决定思考轮数、模型选择与工具调用路径，同样一个问题可能只调 1 次小模型，也可能拉起浏览器 + 代码沙箱狂转 10 轮。第三方分析师 Forrester（2026 12 10，经 Dinero IT 引述）甚至举了一个警示性极端场景： 在 Bedrock 默认仅靠吞吐配额限流的环境下，单个 Claude Sonnet 4.5 部署一小时最多可烧约 USD 900，一个周末无人察觉就能烧穿 USD 40,000 。 30 秒大白话速懂 ：给传统微服务看账单就像给固定班车算油钱，跑一趟烧多少心里有数；给 AI Agent 看账单则像派一个能自己打车、点外卖、开会议室的出差员工—— 你不仅要知道月底总账花了多少钱，还得拆开看每一张小票（Span），更要算清楚“这笔钱到底把合同签下来没有，还是白白逛了十圈空手而归” 。 核心结论速览 ：账单管理必须从 Tokenomics（算消耗了多少 Token） 升级为 Taskonomics（算每成功交付一个业务结果花了多少钱） 。在 AWS 的四智能体投研备忘录演示中， 单轮会话的推理成本占比为 61.8%，而四轮会话飙升至 94.6% ——看不清这一拆分，优化方向从一开始就会指错。 2. 三层成本治理版图与多 Agent 样本拓扑 AWS 在 re:Invent 2026 将成本控制拆为自顶向下的三层能力（当前多项处于预览阶段）： 1. 企业级 AI 成本治理（AI Cost Governance） ：跨 Bedrock、Kiro、Quick 的统一预算视图（注：Forrester 指出目前强制阻断力度不一，Bedrock 支持账号级硬上限，Kiro 与 Quick 仅支持告警不阻断）； 2. 机群成本（Fleet Cost in AWS Agent Registry，预览） ：跨账号汇总每个 Agent 的总账单、归属团队与生产审批状态； 3. 单"
+  },
+  {
+    "id": "anthropic-dark-matter-axion-physics",
+    "title": "用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？",
+    "url": "library/anthropic/anthropic-dark-matter-axion-physics/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "Will Claude discover dark matter? No, but it can help (a lot)",
+      "Anthropic",
+      "2026-12-22"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "产品 & 实证",
+      "安全 & 治理"
+    ],
+    "summary": "同一段底层代码出错，三种求解方法也可能给出一致的错误答案。设计优化还有另一个盲点，模型自行添加的约束可能提前排除可行方案。",
+    "excerpt": "1. 从“替代 COMSOL”到一场真实的科学编码 Harness 压力测试 2. 科学背景与工程动因：为什么非得自研 axionMultiPhysics？ 3. 核心工程复盘：从“全绿幻觉”到四层对抗验证 Harness 4. 最隐蔽的失灵模式：“擅自脑补 + 跨会话遗忘来源” 5. 理论证明、账本经济学与证据边界核查 原文出处与阅读延伸 1. 从“替代 COMSOL”到一场真实的科学编码 Harness 压力测试 2026 年 12 月 22 日，Anthropic 刊载了伯克利物理学家 Ben Safdi 的项目回顾。团队想用低温超导探测器 CAL 寻找轴子，在制造硬件之前，先借助 Claude 编写仿真软件，比较不同结构的物理性能与成本。 30 秒大白话速懂 想象你请助手挑最合适的厂房，它悄悄加了一条“设备最高只能有十二米”。即使随后算对了每一笔费用，有一类设计也已经在起点被淘汰。作者遇到过类似的问题。检查程序时，除了算式和测试，还得逐条追问每个限制是谁提出的。 核心结论速览 【官方披露】作者报告，一个未参与开发的 Claude 会话在首晚发现约 20 处失败。另一次测试中，审查流程找到了 72 个故意植入的错误中的 71 个。这个比例只衡量这批人为错误。项目约 37 万行的规模统计包含代码、验证脚本和文档。文末披露作者将于 2027 年 1 月起担任 Anthropic 承包商。 2. 科学背景与工程动因：为什么非得自研 axionMultiPhysics？ 寻找弦论预言的超轻轴子，本质上是造一台在接近绝对零度下运行的巨型环形超导磁体（像一个冰冻甜甜圈），用铌片拾取轴子激发的微弱等效电流，再接上可调谐 LC 电路像拧收音机旋钮一样逐频段扫描。 探测器阶段 尺寸 / 频率范围 磁场与工程状态 角色定位 : : : : ABRACADABRA 10cm 掌心大小（2018，MIT 合作） 宽频监听概念验证 已完成的历史原型 CAL Pathfinder 约半米高， ~120 MHz （略高于 FM） 9 Tesla 磁体；伯克利建造中，计划 2027 年初 首次运行 据作者所知，有望成为首个采用 AI 生成设计的轴子实验，仍在建造中 完整版 CAL（目标） 多米级（AM 频段 0.5–1.7 MHz 及更低） 文献原方案 16 Tesla （约 USD 100M 级）→ 优化方案 6 Tesla 铌钛（NbTi） 尚未获资助 ；配套论文建模估算成本约减半 此前团队依赖商用有限元软件 COMSOL Multiphysics 评估不同几何构型，但在伯克利面临三大工程死结： 1. 接入极慢 ：必须亲自去化学系机房或走龟速 VPN； 2. 缺乏原生 Python 优化接口 ：只能靠 GUI 或 MATLAB 驱动，难以接入 Python 数值寻优算法； 3. 许可证封锁并行 ：化学系授权禁止在超算集群上大规模并发扫描参数空间。 于是 2026 年初秋，Ben Safdi 在劳伦斯伯克利国家实验室的 Lawrencium 超算上打开 Claude Code ，用 Claude Opus 5.5 基于开源有限元框架 MFEM 从物理第一性原理重写一套开源多物理场求解器—— 全程超算上没有安装 COMS"
+  },
+  {
+    "id": "google-cogentic-math-discovery",
+    "title": "Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？",
+    "url": "library/google/google-cogentic-math-discovery/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Mathematical proof discovery with Gemini",
+      "Google / DeepMind",
+      "2026-12-18"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "自进化 & 后训练",
+      "产品 & 实证"
+    ],
+    "summary": "自然语言证明很难用一个廉价分数判断正确性。多轮写作要解决的难题，是如何把已经核实的局部结论同尚未确认的提议分开。",
+    "excerpt": "1. 从单次灵感闪现到“数学研究组”式多智能体编排 2. 编辑、作者和审阅者怎样分工 3. 系统论文里的五个案例与调用预算 4. 一份稿件通过检查，具体意味着什么 5. 与同行路线的横向对照，以及“验证快过理解”的隐忧 原文出处与阅读延伸 1. 从单次灵感闪现到“数学研究组”式多智能体编排 2026 年 12 月 18 日，Google Research 发布了 Gemini 辅助数学研究的阶段性总结。理解它的一个入口，是先回看早期的 Cogentic 系统论文。本文只讨论多智能体如何组织稿件、分配复核工作，以及读者如何判断一项结果获得了哪种验证。 如果只看博客，很容易把它误读成又一次“模型突然变聪明了”的榜单新闻；但联动精读其底层系统论文 《Cogentic: Multi Agent Orchestration for Automated Proof Discovery》 （arXiv:2609.40324v2，2026 10 01），就会发现真正的工程秘密在于一套 极其克制的“低预算科研小组”Harness ：它不靠上万次盲目采样，而是用 O(100) 到 O(1,000) 次模型调用 ，让编排器“闭嘴不算数学”、让多个摘要员给出差异化简报、把被拒稿里的有效引理捞出来单独立账、再由独立流程顾问动态纠偏。 30 秒大白话速懂 ：让一个天才单独闭门憋世纪难题，往往卡在一个小洞里就走死胡同，甚至自己写错一步还自我感觉良好。 Cogentic 把 AI 拆成了一个真实数学系课题组 ：老板（Orchestrator）只管分任务 绝不插手算题 ，文献组查资料，多组博士生（Provers）分头试不同方向，两个极其毒舌的审稿人（Verifiers） 默认每一步都是错的 ；哪怕一整篇证明被拒了，审计员也会把里面 对的那几条引理单独抠出来存进公共黑板（Verified Ledger） ，下一轮直接站在这块砖头上往上砌。 核心结论速览 【官方披露】系统论文介绍的首批五项结果均由领域专家独立核实。后续博客描述的验证路径包括人类专家审阅或 Lean 4 机器检查。流程内部的两个审稿角色与外部专家承担不同责任，不能把内部投票当作独立确认，也不能推定每项成果都同时接受了两种外部核查。 2. 编辑、作者和审阅者怎样分工 与 AlphaEvolve 那类高度依赖“便宜、忠实、可机算数值打分器（Oracle）”的程序演化系统不同， 纯数学证明大多没有现成的标量奖励函数 。arXiv:2609.40324v2 披露的 Cogentic Harness 专门围绕“自然语言证明 + 共享磁盘工作区 + 轮次级对抗迭代”设计： 这套架构中有 五个极具反直觉价值的 Harness 设计细节 ： 1. 编排器与顾问双双禁止“发表数学观点” ：Orchestrator 只管状态跟踪、配额切分、共识判定； Process Advisor 是独立出来的跨轮元智能体（因为 Orchestrator 忙于并发调度，没有上下文窗口通读全量历史日志），负责发现“某类步骤反复偷工减料”“某审稿人漏检了另一审稿人抓到的错”并调整规范。 论文明确硬规定：两"
+  },
+  {
+    "id": "google-nmr-agentic-elucidation",
+    "title": "Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？",
+    "url": "library/google/google-nmr-agentic-elucidation/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Transforming raw NMR spectra into precise molecular structures",
+      "Google / DeepMind",
+      "2026-12-23"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "不同候选结构可能对应相近的谱图。要判断多智能体协作的价值，需要在同一模型上分开比较有无验证器、单人和团队四种设置。",
+    "excerpt": "1. 把多智能体和验证器的影响分开看 2. 为什么要“断网无数据库盲解”，还要尽量省掉 2D NMR？ 3. 两层隔离架构：Layer 1 多智能体 × Layer 2 纯 CPU 物理裁判 Layer 1：四队五人制闭环 + 防早停协议 Layer 2：四个极具工程美感的验证原语 4. 基准成绩、2×2 消融与诚实的统计边界 5. 实战切片与工程迁移：从 Target 1 案例看“工具接地”如何拯救复杂推理 原文出处与阅读延伸 1. 把多智能体和验证器的影响分开看 2026 年 12 月 23 日，Google Research 发布博客 《Transforming raw NMR spectra into precise molecular structures》 ，同步配合技术报告 《Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data》 （arXiv:2612.28288v2，2026 12 18），介绍了一套把 确定性化学规则 + 3D 物理正向模拟 + Google Antigravity /teamwork 多智能体编排 结合起来的盲测分子结构解析系统。 作者比较了两件事。第一，固定模型后，单个助手换成一组助手能多解出几道题？第二，给助手增加可以对照实测数据的验证器，答案又会怎样变化？要回答这两个问题，需要读论文第 14 页的两张表，尤其要保留只用 RDKit 的单体对照。 30 秒大白话速懂 想象根据一段录音猜是哪件乐器。可以让几个人各自猜一次，也可以给他们一个能模拟候选乐器声音的工具，让他们拿猜想和录音逐段比对。这里比较的就是“多找几个人”和“增加一次对照”这两个选择。 核心结论速览 【官方披露】在这 20 个样本上，固定 Gemini 4 Argon，仅用 RDKit 时，单体与团队的首选命中分别为 50% 和 35%。配备 NMR 验证器后分别为 65% 和 95%。评判对象限于分子连接关系。这组观察不足以证明缺少验证器时团队协作普遍有害。 2. 为什么要“断网无数据库盲解”，还要尽量省掉 2D NMR？ 传统的自动 NMR 解析主要靠“搜谱库（PubChem / NIST / nmrshiftdb2）”或单遍自回归序列解码，但 Google 团队出于两个现实痛点，给 Agent 上了 严苛的断网隔离锁（禁查一切外网与谱库） ： 1. 新合成药物与未知天然产物根本不在谱库里 ：一旦走出训练分布或碰上高分子量/复杂环系，单遍解码器第一步闭错环，后面就会雪崩出非法化合价或错骨架； 2. 老谱库会传承历史错标 ：已发表文献里长期存在立体构型与峰归属错误，检索系统只会高置信度地复读旧错。 另一方面，常规 1D ¹H 核磁靠高丰度（99.98%）几秒钟就能测完，但精细的 2D 异核实验（gHMBC、HSQC TOCSY）受限于 ¹³C 仅 1.1% 的天然丰度（相邻双 ¹³C–¹³C 概率更低至 1.2 × 10⁻⁴ ），高场机时动辄数小时。因此这套流水线的实用目标，就是尽量只靠 1D ¹H/¹³C 锁定精确结构；万一真的遇到 1D 无法区分的近似异构体，再自动计算差异化模拟 2D 交叉峰，指导化学家只补做最关键的靶向 2D 实验。 3. 两层隔离架构："
+  },
+  {
+    "id": "aws-communitykv",
+    "title": "CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71%",
+    "url": "library/aws/aws-communitykv/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Finding communities in a token graph speeds up long-context LLM inference",
+      "AWS & Amazon Science",
+      "2026-12-18"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "Context & 记忆",
+      "产品 & 实证"
+    ],
+    "summary": "长上下文解码中，读取历史键值占用大量显存带宽。能否保留原始缓存，又只为每一步取回当前需要的部分？",
+    "excerpt": "1. 解码时怎样少读一些历史键值 2. 三阶段算法拆解：直接+共现图、Leiden 划分与 O(d) 流式入社区 阶段 1：趁 Prefill“顺便”建图，只增 6%–8% 预填充耗时 阶段 2：Leiden 模块度划分与层间流水线隐藏延迟 阶段 3：亚线性检索 + O(d) 流式增量维护 复杂度横向账本（论文 Table 1） 3. 实验总览：精度碾压同级免训练基线，GQA 共享砍掉 80% 辅助内存 (1) 动态检索 vs 静态驱逐（LongBench v2，Qwen3 8B，Dense = 31.4%） (2) LongBench v2（预算 4,096，集群均值 16）与 BABILong 多跳检索（64k / 4,096） (3) 单卡 H200 端到端吞吐与显存实测（生成 32,768 Token，Batch = 1，含全部开销） 4. 关键消融与落地边界：哪个旋钮拧错了会直接崩盘？ 5. 推理工程选型指南：五类稀疏注意力 / KV 优化路线怎么选？ 原文出处与阅读延伸 1. 解码时怎样少读一些历史键值 2026 年 12 月 18 日，Amazon Science 博客重点推介了 Amazon AGI 团队在 NeurIPS 2026 发表的工作 《Finding communities in a token graph speeds up long context LLM inference》 ，对应论文 《CommunityKV: Efficient Long Context Decoding via Graph Partitioning》 （arXiv:2610.00418v1，2026 09 30，代码开源于 amazon science/community kv）。 在小批量、长上下文的解码场景中，逐步读取整份 KV Cache 可能受限于显存带宽。现有方法各有代价。原生稀疏注意力需要训练适配，有些可以采用继续预训练。永久驱逐会丢掉以后可能需要的信息，连续分块容易把不相关的内容读进来，向量聚类则要处理建索引的时间和生成过程中的质心变化。 30 秒大白话速懂 ：大模型翻阅几十万字笔记回答案时，最慢的不是思考，而是每写一个字都要把整摞书从头到尾翻一遍。 CommunityKV 的妙招是趁模型 第一遍粗读（Prefill）时顺手给彼此经常“同时被翻到”的字词画连线、用图论 Leiden 算法打包成一个个“语义主题抽屉（社区）” ，并给每个抽屉贴一张汇总标签（质心）。之后每写一个新字，先扫一眼标签只拉开最相关的几个抽屉做精确计算；新写的字则花极小固定代价（O(d)）直接塞进旁边抽屉， 不用重训模型、也不用每次推倒重新整理书架 。 核心结论速览 【官方披露】在单卡 H200、批量 1、输入 128k 且生成 32,768 个 Token 的条件下，按查询组共享图的三个模型相对各自的全注意力基线取得 1.55–1.71 倍吞吐。最高值来自 Qwen3 4B。另一张质量表中，Qwen3 14B 逐头建图得 32.0%，组内共享得 31.8%。部署前要决定自己愿意用多少额外内存换取速度。 2. 三阶段算法拆解：直接+共现图、Leiden 划分与 O(d) 流式入社区 CommunityKV 把稀疏注意力重新表述为 注意力分数诱导的图社区检测问题 ，底层还对应一个优雅的马尔可夫随机游走解释——把对称化并结合二阶亲和的稀疏转移核看作可逆随机游走，最大化模块度（Modularity）等价于找出游走最不容易逃离的 亚稳态语义团簇 。 阶段 1：趁 Prefill“顺便”建图，只增 6%–8% 预填充耗时 剔除注意力汇聚词（Sink Tokens） ：默认排除前 10 个 sink token 不参与建图（但检索时始终无条件保留），防止它们因超高度数沦为“桥接一切无关社区的枢纽”； 直接注意力 w⁽¹⁾ + 二阶共现注意力 w⁽²⁾ ：每"
+  },
+  {
+    "id": "aws-dogwood-policy-authoring",
+    "title": "用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？",
+    "url": "library/aws/aws-dogwood-policy-authoring/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+      "AWS & Amazon Science",
+      "2026-12-22"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "Harness & 脚手架",
+      "沙箱 & 运行时"
+    ],
+    "summary": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
+    "excerpt": "1. 先核对工具字段，再翻译业务规则 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 3. 零售银行示例中四条策略的逐项检查 规则 1：频次限流（\"attempt\" → 必须统计 ::request） 规则 2：前置依赖（\"only if\" + \"successfully filed\" → forbid ... unless + ::response） 规则 3 与 规则 4：自由文本护栏 + 工具单位转换 4. 两类“拒译样本”与上线报告核查清单 5. 本地 Skill 与托管版如何分工？单条交互模式与企业落地启示 原文出处与阅读延伸 1. 先核对工具字段，再翻译业务规则 2026 年 12 月 22 日，AWS 在 Machine Learning Blog 发表 《Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore》 （作者：Rui Dong、Sandesh Swamy）。此前 AWS 已开源有状态策略语言 Dogwood （支持跨时间窗口限流、前置步骤校验与累计额度拦截，区别于无状态的单次权限列表）并提供了托管版 Policy Authoring；本次核心增量是推出符合开放 SKILL.md 标准的 writing agentcore policy Skill （通过 Agent Toolkit for AWS 安装，文中用 Kiro CLI 演示，也适用于任何兼容 SKILL.md 的编码 Agent），让开发者 直接在写工具代码的工作区里，把合规文档翻译成可随 Git 版本化管理的 Dogwood 策略 。 30 秒大白话速懂 ：风控团队往往交给你一页 Word 规定（比如“1 小时最多提 2 次争议、退款前必须先立案、单笔超 500 美元拦住”）。过去让 AI 帮忙翻译成防火墙代码，最怕出现两种“隐形地雷”： 一种是把 comment 瞎猜成 description 字段，语法全绿却审错了地方；另一种是把“周末禁止退款”硬糊弄成一段语义跑偏的规则 。AWS 这个 Skill 的设计精髓是 “宁可把不会翻的单独拎出来拒译，也绝不沉默猜字段；所有隐含假设和本地没法查的东西，必须白纸黑字打报告交给人签字” 。 核心结论速览 【官方披露】AWS 演示了一个零售银行场景。六条规则里，四条生成的策略通过本地检查，两条因周期语义无法表达或缺少字段而搁置。演示没有向服务端提交策略。这个结果描述的是一次演示中工具的处理情况，不能用来推算生产准确率。 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 该 Skill 直接读取项目里的 MCP Tool Schemas / OpenAPI 3 / Smithy JSON AST （或连线实时 AgentCore Gateway）自动生成 Action Schema ，确保策略里出现的每一个动作和字段名都严格锚定于真实声明，并产出两份可审查工件：drafts.json（校验前初稿）与 translation result.json （内含 dogwood translatable 与 non translatable 两个集合）。 值得所有工程团队借鉴的四条硬设计原则： 1. 未运行的检查绝不冒充通过 ：如果本机没装可选的 Dogwood CLI 工具链，时序条件与护栏语法会被明文标记为 not checked ，严禁静默标绿； "
   }
 ]

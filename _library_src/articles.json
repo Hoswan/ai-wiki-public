@@ -1432,5 +1432,150 @@
       "concepts/harness-engineering/",
       "Harness Engineering 词条"
     ]
+  },
+  {
+    "id": "anthropic-dark-matter-axion-physics",
+    "vendor": "anthropic",
+    "date": "2026-12-22",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "empirical",
+      "safety"
+    ],
+    "zh_title": "用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？",
+    "en_title": "Will Claude discover dark matter? No, but it can help (a lot)",
+    "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "problem": "同一段底层代码出错，三种求解方法也可能给出一致的错误答案。设计优化还有另一个盲点，模型自行添加的约束可能提前排除可行方案。",
+    "mechanisms": [
+      "团队基于 MFEM 构建 axionMultiPhysics，在伯克利超算上批量验证。商用软件的使用限制来自团队当时的许可证和环境。",
+      "把写测试、实现、审查和有意植入缺陷的检验分开，另行核对用户从未要求的假设。",
+      "实验人员复核受力和加工约束，避免把仿真结果直接当作硬件验证。"
+    ],
+    "metrics": [
+      "首轮独立会话发现约 20 处失败。另一次审查发现了人为植入的 72 处缺陷中的 71 处，约 98.6%",
+      "作者估计累计消耗数百亿 Token，验证约用 10 万 CPU 小时。末周消耗约 USD 10,000 的资助额度",
+      "未经确认的 12 米层高排除了一类设计。作者花约一周清理假设，探测器成本仍为建模估算"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "google-cogentic-math-discovery",
+    "vendor": "google",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "evolution",
+      "empirical"
+    ],
+    "zh_title": "Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？",
+    "en_title": "Mathematical proof discovery with Gemini",
+    "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+    "problem": "自然语言证明很难用一个廉价分数判断正确性。多轮写作要解决的难题，是如何把已经核实的局部结论同尚未确认的提议分开。",
+    "mechanisms": [
+      "编排器负责分配任务，流程顾问检查协作方式。独立摘要员按方向准备差异化简报。",
+      "逐稿审查与同轮横向比较分开进行。被退回的稿件可保留单独复核通过的中间结论。",
+      "公开结果的外部核查包括领域专家审阅或 Lean 4 形式化检查，具体方式因成果而异。"
+    ],
+    "metrics": [
+      "首篇系统论文列出 5 项经领域专家独立核验的结果，多数问题使用数百次量级的模型调用，最难的问题约为千次量级",
+      "12 月博客汇总后续成果。首篇论文的调用量不能直接套用到后续工作",
+      "作者未用这些案例单独测出增加一名审稿者或引入账本的净贡献"
+    ],
+    "wiki_link": [
+      "patterns/evolutionary-agent-optimization/",
+      "演化搜索与自动验证"
+    ]
+  },
+  {
+    "id": "google-nmr-agentic-elucidation",
+    "vendor": "google",
+    "date": "2026-12-23",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？",
+    "en_title": "Transforming raw NMR spectra into precise molecular structures",
+    "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+    "problem": "不同候选结构可能对应相近的谱图。要判断多智能体协作的价值，需要在同一模型上分开比较有无验证器、单人和团队四种设置。",
+    "mechanisms": [
+      "由不同角色提出和审阅候选，本地验证器独立计算候选与观测的差异。所有测试对象都运行三种搜索配置，分歧分析为事后分组。",
+      "用化学约束筛选候选，再对模拟结果与观测进行匹配。局部分歧单独评估，避免平均误差掩盖关键差别。",
+      "Level-1 以 IK14 衡量连接关系。完整团队的计算预算高于单体，不能把结果直接外推到三维构型或一般样本。"
+    ],
+    "metrics": [
+      "表 3b 固定 Gemini 4 Argon，仅用 RDKit 时单体 10/20、团队 7/20，加入验证器后分别为 13/20 和 19/20",
+      "表 3a 仅用 RDKit 的五个单体中，Neon 16/20、Opus 5.5 Max 和 Carbon 各 15/20、GPT-6-Astra Max 11/20、Argon 10/20",
+      "完整系统 Level-1 首选 19/20、前三 20/20。样本中一半特意选择难题，未独立复现"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-communitykv",
+    "vendor": "aws",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "runtime",
+      "context",
+      "empirical"
+    ],
+    "zh_title": "CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71%",
+    "en_title": "Finding communities in a token graph speeds up long-context LLM inference",
+    "url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+    "problem": "长上下文解码中，读取历史键值占用大量显存带宽。能否保留原始缓存，又只为每一步取回当前需要的部分？",
+    "mechanisms": [
+      "预填充阶段用注意力关系及共现关系构建稀疏图，利用 Leiden 划分社区。",
+      "生成时先用质心挑选社区，再在入选的键值上计算注意力。新 Token 增量入图，长输出可定期重新划分。",
+      "按查询头独立建图或在查询组内共享图，在相同模型和工作负载下分别比较内存、吞吐及质量。"
+    ],
+    "metrics": [
+      "单卡 H200、批量 1、128k 输入及生成 32,768 Token。查询组共享相对 Dense 的吞吐倍数，Qwen3 的 4B、8B、14B 依次为 1.71、1.62、1.55",
+      "同一 128k 设置下，共享图的峰值显存增量按上述模型顺序为 8.5%、3.1%、5.7%",
+      "LongBench v2、预算 4,096 时，Qwen3-14B 每头建图与 Dense 均为 32.0%，查询组共享为 31.8%"
+    ],
+    "wiki_link": [
+      "concepts/context-engineering/",
+      "Context Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-dogwood-policy-authoring",
+    "vendor": "aws",
+    "date": "2026-12-22",
+    "priority": "high",
+    "themes": [
+      "safety",
+      "harness",
+      "runtime"
+    ],
+    "zh_title": "用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？",
+    "en_title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+    "problem": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
+    "mechanisms": [
+      "在代码库中读取工具接口定义，拆分规则，再把能表达的条款映射为动作和条件。",
+      "按请求和成功响应区分尝试与结果。语义不支持或字段缺失时单列为 non_translatable，并列出假设。",
+      "逐项报告本地语法、接口、工具与限额检查的覆盖情况。保留尚未执行的服务端检查和人工批准环节。"
+    ],
+    "metrics": [
+      "AWS 零售银行示例的 6 条规则中，4 条草案通过本地检查，另外 2 条因缺少字段或无法表达而搁置。示例没有提交策略",
+      "金额按美分计，超过 USD 500 对应大于 50,000 美分。恰好等于阈值时只说明这一条件未命中",
+      "本地校验结果不能证明生产策略之间没有冲突，也不能估算真实业务的误拦或漏拦比例"
+    ],
+    "wiki_link": [
+      "playbooks/cua-governance-and-hardening/",
+      "CUA 安全治理与加固"
+    ]
   }
 ]

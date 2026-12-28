@@ -333,6 +333,7 @@ LIBRARY_CSS = """
 #digest { scroll-margin-top: 5rem; }
 .zh-full, .source-en, .read-full-btn { min-height: 38px; box-sizing: border-box; }
 .zh-full { font-weight: 650; }
+#digest :not(pre) > code { overflow-wrap: anywhere; }
 .source-en {
   display: inline-flex; align-items: center; color: var(--text-secondary);
   font-size: 0.82rem; font-weight: 550; padding: 0 0.24rem;
