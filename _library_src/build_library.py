@@ -975,7 +975,7 @@ def render_shell(
     </aside>
 
     <main class="main-content">
-{main_html}
+{main_html.rstrip()}
     </main>
 
     {toc_html}
@@ -1000,7 +1000,7 @@ def render_shell(
   </footer>
 
   <script type="module" src="{root_prefix}assets/app.js"></script>
-  {extra_script}
+{extra_script.strip()}
 </body>
 </html>
 """

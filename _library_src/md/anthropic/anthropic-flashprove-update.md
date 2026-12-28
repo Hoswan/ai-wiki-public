@@ -1,5 +1,7 @@
 ## 1. 为什么 AI 服务需要密码学“验明正身”
 
+> **30 秒大白话速懂**　对比两张性能表时，先看每批同时处理了多少请求，以及各自采用的精度。批量和精度一起变化时，只能比较两套完整配置的吞吐。
+
 当你调用闭源大模型 API 时，你只能看到吐出来的 Token，却没有任何密码学手段确认背后真的跑着商家承诺的那个权重、或者真的过了承诺的安全护栏——服务端完全可能偷换成便宜小模型、遭遇入侵篡改回复，甚至在未来全球前沿模型治理协议里虚报算力/模型用途。
 
 2026 年 12 月 17 日，Anthropic 联合 EPFL、MIT、StarkWare 等密码学研究者（Alessandro Chiesa、Miranda Christ、Giacomo Fenzi、Roy Rinberg 等），发布了开源研究原型 **FlashProve** 的重大更新——**《Progress on FlashProve: New features and improved efficiency》**。如果说 11 月初版证明了“给 400B 大模型做零知识推理证明（zkSNARK）在技术上可行”，那么 12 月新版则同时实现了四大跃迁：**吞吐暴涨约 30×、支持最高 256k 长上下文、用 DSL 隐藏模型架构并证明安全护栏确实执行过、以及推出经 Aeneas 形式化验证的 Rust/WebAssembly 极速验证器**。

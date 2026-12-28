@@ -1,5 +1,7 @@
 ## 1. 引言：从 CUDA 到 AWS Trainium/Inferentia 的内核生成鸿沟
 
+> **30 秒大白话速懂**　写完算子就交卷，和允许编译、检查结果、再修改，是两种不同的考法。比较工具的作用时，先对齐试卷，再看多做对了几道题。
+
 大模型规模的持续膨胀推高了对硬件原生算子内核（Kernel）的极致优化需求。NVIDIA GPU 依托数十年的 CUDA 生态积淀与成熟编译器，已经孕育出 `KernelBench` 和 `CUDA-Agent`（Wu/Dai et al., 2026）等前沿 Agent 化算子生成方案——后者在 6,000 个合成 CUDA 任务上采用 PPO 训练执行反馈 Agent，在 KernelBench 上取得相对 `torch.compile` 高达 92%–100% 的加速胜率。
 
 然而，对于 **AWS Trainium** 和 **Inferentia** 等新兴 AI 专用加速器，自动化内核生成领域几乎处于空白状态。虽然 AWS 提供了基于 Python 的底层编程接口 **Neuron Kernel Interface（NKI）**，但直接编写正确且高效的 NKI 内核面临四重迥异于 CUDA 的硬核门槛：
