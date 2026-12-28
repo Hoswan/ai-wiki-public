@@ -22,6 +22,9 @@ import argparse
 import html
 import json
 import re
+import shutil
+import subprocess
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -1596,6 +1599,29 @@ def validate_site() -> None:
     print(f"VALIDATION PASSED: {detail_pages} detail pages, 0 broken links, 0 warnings, {len(idx)} search entries.")
 
 
+def validate_daily_additions() -> None:
+    """Apply the incremental checks to the original scheduled build command."""
+    if not (SITE_DIR / ".git").exists() or not shutil.which("git"):
+        return  # The static-site generator also works from a source archive.
+    branch = subprocess.check_output(
+        ["git", "branch", "--show-current"], cwd=SITE_DIR, text=True
+    ).strip()
+    if branch.startswith("chore/daily-library-"):
+        base = "origin/main"
+    elif subprocess.run(
+        ["git", "diff", "--quiet", "HEAD", "--", "_library_src/articles.json"],
+        cwd=SITE_DIR,
+    ).returncode == 1:
+        # Some jobs edit the library before creating their PR branch.
+        base = "HEAD"
+    else:
+        return
+    subprocess.run(
+        [sys.executable, str(SRC_DIR / "check_new_articles.py"), "--base", base],
+        cwd=SITE_DIR, check=True,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Hoswan AI Wiki /library/ pages.")
     parser.add_argument("--validate", action="store_true", help="Run strict site validation after build.")
@@ -1617,6 +1643,7 @@ def main() -> None:
         f"cutoffs: 3m={CUTOFF_3M}, 6m={CUTOFF_6M})."
     )
     if args.validate:
+        validate_daily_additions()
         validate_site()
 
 
