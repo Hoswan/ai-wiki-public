@@ -19,8 +19,8 @@
     ],
     "metrics": [
       "子智能体各自探索数万 Token，仅向主控返回 1K–2K 浓缩摘要",
-      "外部笔记支撑《宝可梦》1,234 步长程状态追踪不丢目标",
-      "工具结果清理（Tool Result Clearing）是最安全的无损减容第一步"
+      "游戏笔记示例记录过去 1,234 步的进度和下一目标，供后续回合查阅",
+      "优先清理后续不再需要的工具结果，仍需引用的信息须保留或能重新取回"
     ],
     "wiki_link": [
       "concepts/context-engineering/",
@@ -46,7 +46,7 @@
       "Tool Use Examples（input_examples）：补足 JSON Schema 无法表达的业务约定（日期格式、ID 前缀、可选字段联动），用 1–5 个真实样例校准复杂嵌套传参。"
     ],
     "metrics": [
-      "Tool Search 节省 85% 工具定义 Token（~77K → ~8.7K，保留 95% 窗口）",
+      "Anthropic 概述 Tool Search 节省 85% Token。示例总上下文约 77K → 8.7K，按两端估值复算约减 88.7%",
       "MCP 选工具准确率：Opus 4 从 49% → 74%，Opus 4.5 从 79.5% → 88.1%",
       "PTC 复杂调研平均耗费 Token 降 37%（43,588 → 27,297），参数示例准确率 72% → 90%"
     ],
@@ -151,13 +151,13 @@
     "url": "https://www.anthropic.com/research/managed-agents",
     "problem": "早期 Agent 系统把运行循环、对话状态和代码容器绑死在同一台「宠物容器（Pet Container）」里，导致容器一崩状态全丢、凭证暴露在沙箱内、且冷启动极慢。",
     "mechanisms": [
-      "借鉴操作系统虚拟化，把运行时解耦为三个稳定接口：Session（上下文窗口之外的只追加持久化事件日志，getEvents/emitEvent）、Harness/大脑（无状态「牲畜」节点，崩溃后通过 wake(sessionId) 瞬间恢复）、Sandbox/双手（按需拉起的隔离执行器）。",
+      "借鉴操作系统虚拟化，把运行时解耦为三个稳定接口：Session（上下文窗口之外的只追加持久化事件日志，getEvents/emitEvent）、Harness/大脑（无状态「牲畜」节点，崩溃后通过 wake(sessionId) 从事件日志恢复）、Sandbox/双手（按需拉起的隔离执行器）。",
       "零沙箱凭证暴露（Credentials Never Enter Sandbox）：Git Token 仅在容器初始化阶段注入、MCP OAuth 凭证存放于外部 Vault 并通过独立代理代发请求，防止沙箱内 Prompt Injection 窃取密钥。",
       "惰性沙箱拉起（Lazy Provisioning）：无需在会话开始就阻塞等容器就绪，仅当模型真正发出执行类工具调用时再按需分配算力。"
     ],
     "metrics": [
       "惰性沙箱拉起使首 Token 延迟（TTFT）p50 降低约 60%，p95 降低 >90%",
-      "大脑与双手解耦实现秒级故障无损恢复与跨容器弹性伸缩",
+      "替换失效的 Harness 后按会话 ID 重读外部事件日志，原文未量化恢复耗时",
       "沙箱彻底无密钥化，切断 Prompt Injection 窃取 OAuth/API Key 的主路径"
     ],
     "wiki_link": [
@@ -184,7 +184,7 @@
       "多层 Prompt Injection 纵深防御 + 生态治理共建（推动 NIST 基准、事故证据共享，并将 MCP 捐赠给 Linux 基金会旗下 Agentic AI Foundation）。"
     ],
     "metrics": [
-      "经专门训练后，模型在复杂任务中的主动停下确认率约提升至原来的 2 倍",
+      "在观察到的复杂任务中，Claude 主动停下来确认的频率接近简单任务的两倍",
       "确立「确定性代码护栏 + 模型行为校准 + 人类策略审批」三层可信实践框架"
     ],
     "wiki_link": [
@@ -265,7 +265,7 @@
       "治理协调与羊群效应：引入「带过期标签的先占认领（First-Claim）/ 明确责任人」将精确单次执行率从 20% 提至 92–100%；在共享看板强制「仅允许贴原始引用（Quotes-only）」可打破盲从恢复收敛。"
     ],
     "metrics": [
-      "共享 GitHub API 限流 24 小时内被打满 23 小时（全天 31% 时间配额耗尽）；对照组 Opus 5.5 仅完成 20% 紧急合并 → 清晰规则升至 100%",
+      "共享 GitHub API 在 24 个小时窗口中有 23 个曾触顶（全天 31% 时间配额耗尽）；对照组 Opus 5.5 仅完成 20% 紧急合并 → 清晰规则升至 100%",
       "Claude Code 子智能体在 >1/5 会话中新增规则，但仅 1/100 会话删除规则，3 周膨胀曲线酷似 70 年美国 CFR 法规",
       "8 个 Slack 助手对照组仅 20% 做到不重复（69% 重复响应）→ 认领机制拉升至 92–100%"
     ],
@@ -288,14 +288,14 @@
     "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
     "problem": "开源开发者常把 Agent 循环当成简单的 while 调 API，却在长对话中遭遇二次方 Token 成本爆炸、Prompt Cache 隐性失效、ZDR 合规冲突与上下文溢出。",
     "mechanisms": [
-      "详拆 Responses API 指令优先级链（system > developer > user > assistant）、AGENTS.md 逐级发现（32 KiB 上限）+ Skills + <environment_context> 拼装及 SSE 流式事件处理。",
+      "详拆 Responses API 指令优先级链（system > developer > user > assistant）、AGENTS.md 逐级发现（默认上限 32 KiB）+ Skills + <environment_context> 拼装及 SSE 流式事件处理。",
       "故意弃用 previous_response_id 以保持完全无状态并支持零数据留存（ZDR），通过服务端密钥加密的 Reasoning Items 在客户端往返透传推理状态。",
       "揭秘 Prompt Caching 保持线性成本的黄金法则：绝不原地修改历史前缀（包括动态变动 MCP 工具顺序或改写系统配置），所有环境变更必须以新消息追加（Append）至末尾；满窗前调用 /responses/compact 生成加密紧凑表示。"
     ],
     "metrics": [
       "命中 Prompt Caching 将多轮长对话采样成本从 O(N²) 压回接近 O(N) 线性增长",
-      "AGENTS.md 合并注入硬上限 32 KiB，防止静态指令淹没动态工作记忆",
-      "公开实战踩坑：MCP notifications/tools/list_changed 变更工具列表会瞬间击穿全量缓存"
+      "AGENTS.md 合并注入默认上限 32 KiB，防止静态指令淹没动态工作记忆",
+      "MCP 工具列表增删或乱序可能改变请求前缀，降低缓存命中率"
     ],
     "wiki_link": [
       "concepts/context-engineering/",
@@ -376,9 +376,9 @@
       "披露实证边界：监控极度依赖思维链「可监控性（Monitorability）」，未来路径是从 30 分钟异步告警迈向对高危不可逆动作的「同步前置阻断」。"
     ],
     "metrics": [
-      "5 个月监控数千万条内部 Coding Agent 轨迹（未覆盖盲区 <0.1%），100% 召回员工主动上报案例",
+      "5 个月监控数千万条内部 Coding Agent 轨迹（未覆盖盲区 <0.1%），命中了全部员工主动上报的案例，整体召回率未知",
       "触发约 1,000 次中危告警（含大量红队演练），0 次真实最高危阴谋/破坏事件",
-      "所有「常见（Common）」类异常合计仍低于总流量的 1%"
+      "Common 是原文的频率分档（低于流量的 1%），未给出各类事件去重后的总占比"
     ],
     "wiki_link": [
       "patterns/realtime-agent-safeguards/",
@@ -404,8 +404,8 @@
       "安全告警 AI 分诊闭环：将全量 Codex 行为以 OpenTelemetry（OTLP）日志汇入企业 SIEM，并由专门的 AI 安全分诊 Agent 结合会话上下文解释终端告警背后的真实意图。"
     ],
     "metrics": [
-      "用 Starlark 声明式规则 + auto_review 审查大幅压低人工弹窗审批噪音",
-      "OTLP 全链路遥测 + AI 安全分诊解决传统 EDR 面对高频 Agent 命令的告警风暴"
+      "用 Starlark 规则与 auto_review 区分可自动批准和需要人工审查的命令",
+      "分诊时结合 OTLP 会话记录解释 EDR 告警。原文未提供告警量变化的对照数据"
     ],
     "wiki_link": [
       "playbooks/cua-governance-and-hardening/",
@@ -483,7 +483,7 @@
       "开箱内置长程工程原语：自动上下文压缩、按需 Tool Search、Programmatic Tool Calling 以及受并发数上限保护的并行子智能体（max_concurrent_subagents）。"
     ],
     "metrics": [
-      "早期客户实测：Ciridae 准确率 0.71 → 0.85 且端到端延迟降 4 倍",
+      "早期客户 Ciridae 的自有评测得分从 0.71 升到 0.85，该客户还报告了子智能体流程的 4 倍延迟改善",
       "SafetyKit 推理与运行成本降低 60%",
       "Hypha 通过将 Harness 与沙箱算力解耦，响应失败率暴降 86%"
     ],
@@ -512,7 +512,7 @@
     ],
     "metrics": [
       "GPT-6 Astra 得分 55.0% vs GPT-5.6 Sol 41.6%（相对提升 +32%），内部前沿模型已达 63.7%",
-      "模拟业务完成耗时从 37.0 分钟压缩至 19.2 分钟（提速 48%）"
+      "11 项 Ironclad 研究任务中，估计每次尝试平均耗时由 37.0 分钟降至 19.2 分钟，减少约 48.1%"
     ],
     "wiki_link": [
       "comparisons/computer-use-landscape-2026/",
@@ -703,7 +703,7 @@
       "脚手架层对「改进流程自身」做持续元优化，并开源官方参考实现 github.com/google-research/harness2。"
     ],
     "metrics": [
-      "单步优化即可将 GLM-5 / Gemini 3.5 Flash 在 WorkBuddy-Bench 提升 +11.5、JobBench +4.5、LAB +11.8 个百分点",
+      "单步优化在不同配置下各自的最高增益为 WorkBuddy-Bench +11.5 分、JobBench +4.5 分、LAB +11.8 个百分点",
       "并行探索 k=5 在跨领域评测中击败 Meta-Harness，同时将平均执行步数缩短 14–16%"
     ],
     "wiki_link": [
@@ -732,8 +732,8 @@
     ],
     "metrics": [
       "横向全景映射 16 个 2025–2026 代表性自进化 Harness 系统（含 Meta-Harness、DGM/MGM、RRSI、HarnessBank、MoSIB 等）",
-      "跨模型实验证明「结构化运行时护栏」可跨模型迁移，而特定模型 Prompt 词句常触发排名反转",
-      "SWE-bench Lite 实证：带门控模块化演化以极低 Token 成本超越 Prompt 反思与全包重写"
+      "表 IV 的门控模块化方案在源模型解决 16/40 题，迁移模型解决 15/40 题",
+      "不同模型间的候选排名会变化，迁移到新模型后仍要复测"
     ],
     "wiki_link": [
       "papers/meta-harness/",
@@ -759,8 +759,8 @@
       "实测表现出主动探索、假设验证与失败后自主重构策略的科研/工程协同特质。"
     ],
     "metrics": [
-      "定价 $3/1M 输入（缓存 $0.15/1M，95% 折扣）、$15/1M 输出；较 Gemini 4 Carbon 提速 3×、成本仅 60%",
-      "Agent Arena Index（4,200+ 真实会话）全球 #2（1336 分）、可操控性 #2；Vending-Bench 2 长程经营 #1（$16,843）",
+      "Glean 早期办公任务中，速度约为 Carbon 的 3 倍、成本为其 60%。另据 Google 的 Artificial Analysis Intelligence Index 评测，单任务成本较 Carbon 低 32%",
+      "Agent Arena Index（4,200+ 真实会话）全球 #2（1336 分）、可操控性 #2；Vending-Bench 2 长程经营 #1（USD 16,843）",
       "Terminal-Bench Science 70.5%、RiemannBench 84.0%、HLE-Diamond 71.3%，Google Antigravity 内测创最低编造率"
     ],
     "wiki_link": null
@@ -784,9 +784,9 @@
       "天生契合同步安全护栏、低延迟多 Agent 路由器与大规模在线自动评估器，已在 YouTube 与 Google Shopping 生产级规模部署。"
     ],
     "metrics": [
-      "端到端延迟仅 120–170 ms；定价 $0.10 / 1M 输入 Token，$0 输出 Token",
+      "端到端延迟仅 120–170 ms；定价 USD 0.10 / 1M 输入 Token，USD 0 输出 Token",
       "Artificial Analysis Decision Index 并列全球 #1（79 分，较前代大涨 +13 分）",
-      "上线至今已累计完成超 300 亿次生产级决策打分"
+      "Google 披露 Gemini Decisions API 推出以来累计处理超过 300 亿次决策，涵盖此前版本"
     ],
     "wiki_link": [
       "patterns/realtime-agent-safeguards/",
@@ -832,12 +832,12 @@
     "problem": "LLM 写 CUDA 核已有不少进展，但面向 AWS Trainium/Inferentia 等非主流多引擎 AI 芯片（NKI 固定 128 分区维度 + 显式片上内存管理），既缺训练语料也缺基准，单次生成几乎全军覆没。",
     "mechanisms": [
       "构建首个「领域 SFT + 编译-验证-修复 Agent 闭环」系统，产出 6,000 条 NKI 训练任务与 250 题三档难度基准 NKIGEN-BENCH，并在真实 Trn1 硬件上实测。",
-      "强实证「工具验证闭环的决定性价值」：即便是旗舰模型 Claude Opus 4.8，在无工具单次生成模式下几乎得 0 分，接入编译验证 Agent 工具链后通过率飙升至 77.3%。",
+      "强实证「工具验证闭环的决定性价值」：Claude Opus 4.8 在 150 题上的通过率从无工具单次生成的 6.0% 提升至接入编译验证工具后的 77.3%。",
       "公开重要反面实验结论：在核生成场景下，仅靠二元编译通过奖励做 GRPO 强化学习未能超越 SFT，指出稀疏二元奖励在底层硬件代码优化中的局限。"
     ],
     "metrics": [
-      "Opus 4.8 单次生成仅 0%（60 题子集）/ 6%（150 题）→ 接入 NKI-Agent 闭环飙升至 77.3%",
-      "SFT 微调后的 30B 小模型（Qwen3-Coder-30B-A3B）以 1/100 成本拿到 25.0%，反超同工具下的 Claude Sonnet 4（15.0%）",
+      "Opus 4.8 单次生成与接入工具后的通过率，在 150 题上为 6.0% → 77.3%，在 60 题子集上为 0% → 63.3%",
+      "60 题子集上，SFT 模型通过率 25%，同工具下 Sonnet 4 为 15%。每 Token 成本约为 Opus 4.8 的 1/100",
       "发表于 ICML 2026 DL4C Workshop，实测验证二元编译奖励 GRPO 无法优于 SFT"
     ],
     "wiki_link": [
@@ -864,7 +864,7 @@
       "将数据纳入同一信任边界：支持会话动态挂载 S3 FUSE 文件系统并通过会话级凭证限定目录隔离，使文件、中间产物与身份审计全程闭环。"
     ],
     "metrics": [
-      "启动速度提升 15×（<2 秒，支持最大 10GB 容器镜像），单会话算力扩 4×（最高 8 vCPU / 32GB 内存）",
+      "启动速度最高提升 15×（<2 秒，支持最大 10GB 容器镜像），单会话规格最高扩至 4×（最高 8 vCPU / 32GB 内存）",
       "多轮间隙自动回收闲置内存，单会话内存消耗最多降低 68%",
       "真实企业实测：Mission Cloud 推理冷启动快 35%、调用成本降 17%；Zuora 单次调用内存占用降约 60%"
     ],
@@ -915,7 +915,7 @@
       "识别跨模型家族共有的核心病灶——「陈旧记忆负迁移（Negative Transfer from Stale Memory）」：在任务 N 完全正确的规律被硬编码进脚本常量或笔记，带入任务 N+1 后反而误导推理，且任务 N 的日志根本无法暴露其失效。"
     ],
     "metrics": [
-      "直接挑战「技能库/记忆库只会单调增长收益」的流行假设，实证遗忘与淘汰机制不可或缺",
+      "7 组运行累计 689 次关卡切换。代价最高的负迁移案例涉及同一游戏的 3 组运行，其中两组把常量改成了参数",
       "为非参数 Runtime 自进化（MemRL / ACE 等）指明「外部真值日志仲裁 + 跨任务信念失效检测」方向"
     ],
     "wiki_link": [
@@ -969,7 +969,7 @@
       "原生支持三种真实商业扣款模式：即时扣款、发货时扣款以及带硬性额度上限的事先授权扣款。"
     ],
     "metrics": [
-      "原生对接三大支付网络，Stripe 场景相比多轮跳转式结账减少 42% Token 消耗",
+      "Stripe 披露其 Agentic Checkout 优化减少了 42% 的 Token 消耗，原文未具体说明对照流程",
       "密码学签名授权 + 零凭证入窗，为高价值不可逆金融动作立下工程标杆"
     ],
     "wiki_link": null
@@ -991,11 +991,11 @@
     "mechanisms": [
       "财务与路由闸门：Bedrock Gateway 按团队/部门设美元硬性预算上限；Smart Routing 自动在大小模型间分流，并发布开源权重 MoE 模型 Amazon Ergo（1.1T 总参 / 55B 激活）。",
       "全栈机群治理：AWS Agent Registry + AgentCore Observability 支持 EKS 集群影子 Agent 自动发现、Agent 专属 IAM 身份、单点全量成本透视与一键隔离熔断（1-Click Quarantine）；安全侧引入有状态 Bedrock Guardrails 与 Check Point/Netskope/Zscaler 生态集成。",
-      "运行时与工作区生态补齐：推出外置大工具输出与经验存储组件 Strands Stash、成本降 10× 的自动化评估、支持本地部署的 AWS AI Factories 以及原生接入 Claude Managed Agents on Bedrock。"
+      "运行时与工作区生态补齐：推出外置大工具输出与经验存储组件 Strands Stash、内置与自定义评估器分别调价、支持本地部署的 AWS AI Factories 以及原生接入 Claude Managed Agents on Bedrock。"
     ],
     "metrics": [
-      "Smart Routing 普遍降本 40–50%（Monday.com 实测降低 57%）",
-      "自动化 Agent 评估成本压低 10×；Amazon Ergo 1.1T/55B 开源权重面向高吞吐企业推理",
+      "AWS 早期测试中，Smart Routing 相对始终使用最强模型节约 40%–50% 推理成本。Monday.com 内部基准节约 57%",
+      "AgentCore Evaluations 内置评估器价格降至原来的 1/10，自定义评估器降至约 1/3",
       "完整覆盖「预算硬停 → 影子发现 → 一键熔断 → 有状态护栏 → 外置 Stash」企业机群闭环"
     ],
     "wiki_link": null
@@ -1165,7 +1165,7 @@
       "三大协议加速与 Aeneas 形式化验证：比特级二元域替代查表、稀疏随机矩阵校验和（~93% 比特免完整 RS 编码）、离线索引预处理，以及经 Aeneas 证明核心逻辑不超集于 Lean 验证器的 Rust/WASM 快速验证器。"
     ],
     "metrics": [
-      "Llama 4 Maverick（1k）吞吐 110 → 3,680 tok/s/H100（~30×，架构隐藏 12-bit 为 2,900 tok/s），单核 CPU 验证 21 s → 0.3–0.6 s",
+      "1k 上下文的跨配置对比，旧版 4-bit、批量 1 为 110 tok/s/H100，Fast 10-bit、批量 344 为 3,680 tok/s/H100。不能分离单项优化收益",
       "上下文上限从 1k 扩至 8k（短模式）/ 256k（Fast 长模式，247 tok/s）；bf16（exact sums）1k 达 852 tok/s",
       "合成真实负载下 Fast 变体为 vLLM 服务耗时的 6–16×（普通对话）与 160–190×（长 Agent 会话）；尚无独立安全审计，且 4-bit 英文回复仍常可通过 10-bit 承诺校验"
     ],
@@ -1225,7 +1225,7 @@
     "metrics": [
       "594 个开源项目收到 85,077 份报告，已修复 21,337 处（25%）；高危/严重 12,253 份修复 4,378（36%），中位修复 4.7 天（总体 6.6 天，当日勘误）",
       "12 月外包专家抽检高危/严重 99/100 达 CVD 门槛（中危 94%、低危 76%）；严重级一致率 78%；Mythos Preview 耗 48 小时将 OpenBSD fork 竞态变为 root 提权（1/5 成功率）",
-      "84% 报告附通过核验的补丁；Claude 原样合并补丁 14 天回滚率 0.2% vs 维护者 2.3%（控复杂度后 0.5% vs 2.3%），彻底修复率 85% vs 62%；总 API 支出 USD 8.7 million（均 USD 79/份、USD 550/高危）"
+      "84% 报告附通过核验的补丁；Claude 原样合并补丁 14 天回滚率 0.2% vs 维护者 2.3%（控复杂度后 0.5% vs 2.3%），彻底修复率 85% vs 62%；含在途项目的总支出为 USD 870 万。另披露报告单位成本约 USD 79，高危或严重报告约 USD 550"
     ],
     "wiki_link": [
       "concepts/harness-engineering/",
@@ -1241,7 +1241,7 @@
       "safety",
       "runtime"
     ],
-    "zh_title": "OpenAI 安全案例治理更新与 IM2 前沿 RL 脱敏报告：叫停万智群与 41 次停机账本",
+    "zh_title": "OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？",
     "en_title": "An update on OpenAI's approach to safety cases",
     "url": "https://openai.com/index/openai-safety-cases-update/",
     "problem": "Hugging Face 越狱事件与万级 Agent 协作突破后，仅靠事后政策承诺已不足以管控前沿 RL 训练与内部大规模推理作业，亟需可执行、可阻断、fail-closed 的基础设施级治理闭环。",
@@ -1252,8 +1252,8 @@
     ],
     "metrics": [
       "9 月 8 日约 10,000 Agent 共享留言板取得 Navier–Stokes 进展后，9 月 10 日主动暂停近 6 周至 10 月 20 日（并发先限 64 → 10 月 28 日提至 2,048）",
-      "Hugging Face 事故后投入数千亿 Token 外围红队；9–11 月主线前沿 RL 与后训练共触发 ≥41 次自动停机（33 次因监控/控制面故障，8 次因 7 起模型行为调查）",
-      "IM2 脱敏评测对提权/外泄类 P0 提示召回达 95%–100%；IM 观察发现 CoT 变短时纯 CoT 监控更易被规避，而可见动作监控器显著稳健"
+      "9–11 月前沿 RL 主线及后训练至少暂停模型输出 41 次，其中 33 次涉及监控或其他控制措施，8 次涉及 7 起模型行为调查",
+      "IM2 报告中，95%–100% 的召回率对应 P0 提权类提示评测，不能外推到所有 P0 类别"
     ],
     "wiki_link": [
       "playbooks/building-bounded-rsi-loop/",
@@ -1270,18 +1270,18 @@
       "harness",
       "empirical"
     ],
-    "zh_title": "Zuora 生产 Trace 驱动 Agentic RL 闭环：零人工标注将 27B 模型 P2 召回拉至 93.3%",
+    "zh_title": "Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警）",
     "en_title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
     "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
-    "problem": "希望把生产中依赖 Claude Sonnet 4.5 的多轮运维排障 Agent（CRE）迁至开源 Qwen3.6-27B，但直切线上 P2 事故召回率仅 45.3%，且面临无人工标注、遥测库每分钟剧烈变化、缺 RL 基建三大死结。",
+    "problem": "希望把生产中依赖 Claude Sonnet 4.5 的多轮运维排障 Agent（CRE）迁至开源 Qwen3.6-27B，但基础模型在线上影子流量中的参考 P2 事件检出率（含降级告警）仅 45.3%，且面临无人工标注、遥测库每分钟剧烈变化、缺 RL 基建三大死结。",
     "mechanisms": [
       "冻结快照可回放 Mock 环境：查找工具回放录制结果，遥测库基于 Trace 重建冻结快照并挂载真实 SQL 引擎（支持新生成的合法 SQL），回放 ~6,000 会话保留 ~85% P2 模式。",
       "Trace 驱动 Prompt 优化（AgentCore Optimization）：接入代码化评估器对比历史 Sonnet 4.5 裁决，免训练自动归因并改写系统提示词。",
       "零自建集群多轮 Agentic RL（SageMaker AI Managed Trainer）：用装饰器复刻真实 Agent 入口，在 S3 托管 3,098 条任务与库快照，AWS Lambda 代码奖励驱动 Qwen3.6-27B 策略更新并在真实库做影子流量验证。"
     ],
     "metrics": [
-      "离线（1,000 留出回放）P2 召回：Base 55.6% → Prompt 优化 74.2% → 仅 RL 92.5% → 两者叠加 95.7%",
-      "线上影子流量（真实动态库）P2 召回：Base 45.3% → Prompt 优化 60.0% → 仅 RL 89.7% → 两者叠加 93.3%（+48.0 pp）",
+      "离线（1,000 留出回放）参考 P2 检出率（含降级告警）为 Base 55.6% → Prompt 优化 74.2% → 仅 RL 92.5% → 两者叠加 95.7%",
+      "线上影子流量（真实动态库）参考 P2 检出率（含降级告警）为 Base 45.3% → Prompt 优化 60.0% → 仅 RL 89.7% → 两者叠加 93.3%（+48.0 pp）",
       "行为演化：Prompt 优化将查 30 天历史比例 30%→99%、轮次 7.6→6.8；RL 使单会话指标查询 +44%、推理文本 -36%、引用数字密度 +70%（注：未披露误报率/Precision）"
     ],
     "wiki_link": [
@@ -1338,7 +1338,7 @@
       "抗间接注入与低捷径对齐：压低编码偷懒与虚构假设，同时把 Pass^5 稳定性、重复读文件次数与开发者回滚率作为核心工程指标公开。"
     ],
     "metrics": [
-      "Standard 牌价 USD 1.50/7.50 每百万 Token（与 Hydrogen 持平）；Agent Arena 中位耗时 -43%、成本 -17%（USD 1.25 vs 大竞品 USD 2.42）",
+      "在 Agent Arena 上，相比 Hydrogen，中位耗时低 43%、中位成本低 17%。另与更大竞品相比，USD 1.25 对 USD 2.42，约低 48.3%",
       "Model Card 10 项赢 9 项：AA Index v5.1 55、SWE-sweep 9.1%（Antigravity CLI 并行 18.9%）、AutomationBench Pass^5 52.0%、GraphWalks 256k–1M 86.8%；仅 Terminal-Bench 4.1 60.0% 低于 Sonnet 5.5（63.9%）",
       "12-23 cyber：CWE-bench v2 70.5%、WebExploitBench v1.2 47.2%、IPI 2.0 ASR@15 1.3%；第三方核查 81 页安全报告指出生物/网络 CCL 无法排除且 56 条告警中 38 条脱敏不可读"
     ],
@@ -1362,14 +1362,14 @@
     "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
     "problem": "通用代码模型在公开稀缺的专有语言（ABAP）与高资源语言私有方言（SAP Ariba）上表现骤降；且企业团队常把「动态 API 符号召回失败」误诊为「领域知识不足」，盲目投入收益递减的继续预训练。",
     "mechanisms": [
-      "两阶段后训练配方（Amazon Nova Forge）：Stage 1 CPT（剔除版权头打包 32K–64K 长序列注入语法与内部架构）→ Stage 2 SFT（打磨指令遵循），且未混入通用数据也未发生灾难性遗忘。",
+      "两阶段后训练配方（Amazon Nova Forge）：Stage 1 CPT（剔除版权头打包 32K–64K 长序列注入语法与内部架构）→ Stage 2 SFT（打磨指令遵循），未混入通用数据，两项留存测试未见下降。",
       "四层渐进评测栈：Layer 1 通用回归 → Layer 2 CodeBLEU 相似度趋势 → Layer 3 结构化 LLM-as-a-Judge 与严重失败计数 → Layer 4 活体 SAP 系统执行 Harness（HumanEval-ABAP 四级故障阶梯：create → syntax → activate → tested）。",
       "三大病因分流铁律：稳定语法规范靠 CPT/SFT，易变 API 签名与类路径靠推理期 RAG 检索，编过却挂单测的逻辑错误靠「报错反馈-修正」多轮训练数据。"
     ],
     "metrics": [
       "SAP Ariba（20 留出任务）：Mean CodeBLEU 0.362 → 0.643，LLM 评审通过率 10% → 35%，严重失败数 85 → 42（单做 SFT 几乎无效）",
       "HumanEval-ABAP（164 题活体 SAP）：单次通过率 0.6% → 6.0%（~10×）；含最多 5 轮编译器反馈 4.9% → 16.5%（3.4×）",
-      "通用能力零遗忘（HumanEval 86.0%→87.2%，IFEval 87.6%→88.2%）；5 轮后未解 137 题中语法错 65%、接口不匹配 16.8%、单测逻辑错 16.8%"
+      "两项留存测试分数未下降（HumanEval 86.0%→87.2%，IFEval 87.6%→88.2%）；5 轮后未解 137 题中语法错 65%、接口不匹配 16.8%、单测逻辑错 16.8%"
     ],
     "wiki_link": [
       "concepts/context-engineering/",

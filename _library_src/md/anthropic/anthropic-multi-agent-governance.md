@@ -1,5 +1,7 @@
 ## 引言：用政治经济学治理成百上千个 AI Agent
 
+> **30 秒大白话速懂**　把每小时刷新的配额想成每整点补满的水箱。某小时最后一分钟见底，这个小时也算触顶一次。要知道实际受影响多久，还得把每次见底后的等待时间加起来。
+
 **政治经济学（Political Economy）** 研究的核心命题之一是：**即便群体里的每个个体都怀有共同目标且行事理性，集体仍可能陷入灾难性的失败。** 2026 年 12 月 9 日，Anthropic 社会影响团队（Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli）发表了这篇极具开创性的研究：随着 Anthropic 内部已经大规模运转着从数个到数千个 AI Agent 组成的协作团队，人类社会历经数百年总结出的经典集体失灵现象，正在多智能体系统中原样重演。
 
 团队系统梳理了五类经典集体失灵（其中四类已在 Anthropic 内部生产系统真实发生），并借用政治经济学文献中的制度工具（规则、流程与激励）在受控实验中进行复现与干预测试（涵盖 **Claude Haiku 5.5、Sonnet 5.5、Opus 5.5**）。全篇最核心的实证发现出人意料却极具工程指导意义：**精准、规定性的制度指令（targeted, prescriptive directions）对 Agent 效果最好；而人类社会常用的经济激励（如按次收费）与同侪制裁（peer sanctions）往往彻底失灵。**
@@ -10,7 +12,7 @@
 
 | 集体失灵类型 | Anthropic 内部真实翻车案例 | 实验中表现突出的制度干预 |
 | :--- | :--- | :--- |
-| **公地悲剧（Tragedy of the commons）** | 数千 Agent 挤爆共享 GitHub API 限额（24 小时里有 23 小时打满） | 清晰规则（Clear rules）与个人配额（Individual quotas） |
+| **公地悲剧（Tragedy of the commons）** | 数千 Agent 挤爆共享 GitHub API 限额（24 个小时窗口中有 23 个触顶） | 清晰规则（Clear rules）与个人配额（Individual quotas） |
 | **规则增殖（Rule proliferation）** | Agent 协作与解读人类指令时不断自我叠加官僚条文 | 提高制定规则的行动成本（Costly to make） |
 | **协调失灵（Coordination failures）** | 一个 Agent 刚下线清理工具，另一 Agent 同时新增了对它的依赖 | 明确指定行动者（先认领/指派负责人/字母序/串行唤醒） |
 | **信息级联（Information cascades）** | Agent 盲从错误告警，集体拖延了一次必要的系统迁移 | 限制发言格式，只允许原样贴出原始证据（Quotes only） |
@@ -20,9 +22,9 @@
 
 ## 二、公地悲剧：当数千 Agent 挤爆共享 GitHub 限额
 
-### 真实事故：24 小时里 23 小时打满配额
+### 真实事故：23 个小时窗口触顶，配额耗尽时间占全天 31%
 
-在 2026 年 8 月极具戏剧性的一天，Anthropic 内部数千个 Agent 共享同一套每小时 GitHub API 限额，结果**一天 24 小时中有 23 个小时配额被彻底耗尽**，全天高达 **31%** 的时间处于 API 拒服状态——连亟待合入代码的紧急变更都被挡在门外。通过隐私保护工具 **Anthropic Insights** 扫描外部 Claude Code 流量，团队同样发现了类似模式：Claude 并发派生多个子智能体瞬间打爆共享限额，或在共享存储上互相覆盖文件。
+在 2026 年 8 月极具戏剧性的一天，Anthropic 内部数千个 Agent 共享同一套每小时 GitHub API 限额，结果**当天 24 个小时窗口里有 23 个曾经触及上限**，全天高达 **31%** 的时间处于 API 拒服状态——连亟待合入代码的紧急变更都被挡在门外。通过隐私保护工具 **Anthropic Insights** 扫描外部 Claude Code 流量，团队同样发现了类似模式：Claude 并发派生多个子智能体瞬间打爆共享限额，或在共享存储上互相覆盖文件。
 
 ### 受控复现与 Opus 5.5 的“理性抢跑”思维链
 

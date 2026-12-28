@@ -1,6 +1,8 @@
 ## 课程定位与五日体系全景
 
-2025 年 11 月 10 日至 14 日，Google 与 Kaggle 联合举办了面向全球开发者的 **5-Day AI Agents Intensive Course with Google**（五日 AI Agent 强化课程），随后将其沉淀为永久免费的自学指南（Kaggle Learn Guide），并配套发布了五册系统级技术白皮书、NotebookLM 摘要播客、YouTube 每日专家直播与基于 Google **Agent Development Kit（ADK）** 的十余个可运行 Codelab。据公开报道，该课程首期即吸引逾 150 万名开发者注册，并产出了超过 11,000 份 Capstone 结业实战项目。
+> **30 秒大白话速懂**　把五天学习当成一次交付练习。先定义助手的职责，接上工具，教它保存进度，再用测试和上线监控确认它能把任务做完。课程网页与五册白皮书需要分别打开阅读。
+
+2025 年 11 月 10 日至 14 日，Google 与 Kaggle 联合举办了面向全球开发者的 **5-Day AI Agents Intensive Course with Google**（五日 AI Agent 强化课程），随后将其沉淀为永久免费的自学指南（Kaggle Learn Guide），并配套发布了五册系统级技术白皮书、NotebookLM 摘要播客、YouTube 每日专家直播与基于 Google **Agent Development Kit（ADK）** 的十余个可运行 Codelab。据 [Google 结课回顾](https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap/)，课程吸引逾 150 万名学习者，结业项目提交超过 11,000 份。
 
 与市面上碎片化的 Prompt 教程不同，Google 研究人员与一线架构师在五册白皮书中构建了一套从“单体推理模型”迈向“企业级多智能体生产集群”的完整工程方法论，贯穿五大核心模块：
 
@@ -185,6 +187,9 @@
 ---
 
 ## 原文出处与阅读延伸
+
+- [Google 结课回顾与项目统计](https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap/)
+- **分册阅读**　[Agent 入门](https://www.kaggle.com/whitepaper-introduction-to-agents)、[工具与 MCP 互操作](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability)、[会话与记忆](https://www.kaggle.com/whitepaper-context-engineering-sessions-and-memory)、[Agent 质量](https://www.kaggle.com/whitepaper-agent-quality)、[从原型到生产](https://www.kaggle.com/whitepaper-prototype-to-production)
 
 - **原文标题**：*5-Day AI Agents Intensive Course with Google*（含五册配套白皮书：*Introduction to Agents*、*Agent Tools & Interoperability with Model Context Protocol (MCP)*、*Context Engineering: Sessions & Memory*、*Agent Quality*、*Prototype to Production*）
 - **发布时间**：2025 年 11 月 10–14 日（首期直播课程与五册白皮书发布；随后转为常驻 Kaggle Learn Guide）

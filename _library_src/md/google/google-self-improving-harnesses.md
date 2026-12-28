@@ -1,5 +1,7 @@
 ## 1. 引言：从“手工搓胶水”到自改进智能体 Harness 的三代演进
 
+> **30 秒大白话速懂**　一份排障手册换了使用者还能帮多少忙？把任务固定下来，分别比较两位使用者拿到手册后的解决数，才能看清规则能否迁移。
+
 一个基础模型能否在真实代码库、命令行、桌面 GUI 或科研工作流中成为可靠的自主智能体，**对其外围运行时软件（Agent Harness）的依赖程度不亚于模型权重本身**。Google 研究者 **Deep Shah** 与 **Nehal Kathrotia** 在 2026 年 11 月发表的这篇综述暨架构框架论文（*Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses*，arXiv:2611.22299v1）中指出，跨编码、终端与电脑操作（Computer-Use）的受控评测已经证明了三个铁律：
 1. **Harness 决定失败模式与数量级成本差异**：同一模型跑在不同生产 Harness 里，其主导失败模式（不测就退出、死循环执行失败命令、上下文溢出、跳过验证）跟随 Harness 而非模型家族变化；每解决一题消耗的 Token 数在不同 Harness 间可相差整整一个数量级。
 2. **对弱模型兜底、为强模型解锁上限**：在短程任务上 Harness 补齐弱模型短板；在长程仓库级任务上，Harness 的状态追踪、多步规划与验证钩子则帮助强模型攻克其单打独斗无法完成的难题。
@@ -136,7 +138,7 @@ Stage 1 的核心任务是**精准剥离“Harness 缺陷”与“模型知识�
 在第 VII 节（Table IV），作者在一组严格切分的 **60 道 SWE-bench Lite 真实仓库 Bug 修复任务**上实证检验了上述统一框架：
 - **严格零泄露数据划分**：域内 `sympy/sympy` 分为开发集 `Dev N=12`、验证集 `Val N=8`、留出域内测试集 `held-out ID N=20`；跨仓库分布外测试集采用完全未见的 `django/django`（`held-out OOD N=20`），合计留出测试集 `N=40`。
 - **受控实验配置**：Part A 在冻结的 **Gemini 3.8 Flash** 上从完全相同的 Dev 轨迹摘要出发，由 Gemini 4 Carbon/Argon 担任优化器，施加 Stage-3 单题运行时 Token 上限 $B_{\text{tok}} = 110.0\text{k}$ 与最大 12 轮约束（作为起点，142 行原始 `Frozen Seed` 在 `Pass@1` 下仅解出域内 10.0% [2/20]、跨仓库 OOD 0.0% [0/20]、合计 5.0% [2/40]，单题均耗 114.8k Token，每解出一题高达 2,296.7k Token，且 OOD 未验证提前退出率达 15.0%）；Part B 则将 Part A 演化完毕并冻结的 Harness **零样本直接迁移至全新模型 Gemini 4 Argon** 检验跨模型泛化。
-- **核心验证结论**：实验全面验证了论文的中心命题——**带验证门禁的模块化演化（gated modular evolution）在域内、跨仓库 OOD 以及零样本迁移至 Gemini 4 Argon 上，均稳定且显著地击败了单纯的 Prompt 反思（prompt reflection）、无约束全量重写（full-harness rewrites）以及算力匹配的 Best-of-3 基线，同时将单任务与每解出题的 Token 成本压降至极低比例，并大幅消除了未验证提前退出**。
+- **论文表 IV 的对照结果**　带验证门禁的模块化演化在源模型上解决了 16/40 题（40%），迁移到 Gemini 4 Argon 后解决了 15/40 题（37.5%）。在这组样本中观察到的通过率高于表中对照方案。每多解决一题就改变 2.5 个百分点，单看汇总结果还不能判断差异是否有统计显著性。
 
 在第 VIII 节，作者展望了从“冻结权重上的 Harness 自演化”迈向**“模型权重与 Harness 代码联合协同设计（co-designing model weights and harness code）”**的终极愿景：未来基础模型后训练将不再脱离运行时孤立进行，而是与可演化的验证钩子、记忆架构和沙箱接口协同进化，并在严格只读安全边界与标准化多模型 OOD 评测的护航下走向大规模自主软件工程。
 
