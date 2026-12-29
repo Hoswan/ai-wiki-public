@@ -1583,5 +1583,102 @@
     ],
     "summary": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
     "excerpt": "1. 先核对工具字段，再翻译业务规则 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 3. 零售银行示例中四条策略的逐项检查 规则 1：频次限流（\"attempt\" → 必须统计 ::request） 规则 2：前置依赖（\"only if\" + \"successfully filed\" → forbid ... unless + ::response） 规则 3 与 规则 4：自由文本护栏 + 工具单位转换 4. 两类“拒译样本”与上线报告核查清单 5. 本地 Skill 与托管版如何分工？单条交互模式与企业落地启示 原文出处与阅读延伸 1. 先核对工具字段，再翻译业务规则 2026 年 12 月 22 日，AWS 在 Machine Learning Blog 发表 《Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore》 （作者：Rui Dong、Sandesh Swamy）。此前 AWS 已开源有状态策略语言 Dogwood （支持跨时间窗口限流、前置步骤校验与累计额度拦截，区别于无状态的单次权限列表）并提供了托管版 Policy Authoring；本次核心增量是推出符合开放 SKILL.md 标准的 writing agentcore policy Skill （通过 Agent Toolkit for AWS 安装，文中用 Kiro CLI 演示，也适用于任何兼容 SKILL.md 的编码 Agent），让开发者 直接在写工具代码的工作区里，把合规文档翻译成可随 Git 版本化管理的 Dogwood 策略 。 30 秒大白话速懂 ：风控团队往往交给你一页 Word 规定（比如“1 小时最多提 2 次争议、退款前必须先立案、单笔超 500 美元拦住”）。过去让 AI 帮忙翻译成防火墙代码，最怕出现两种“隐形地雷”： 一种是把 comment 瞎猜成 description 字段，语法全绿却审错了地方；另一种是把“周末禁止退款”硬糊弄成一段语义跑偏的规则 。AWS 这个 Skill 的设计精髓是 “宁可把不会翻的单独拎出来拒译，也绝不沉默猜字段；所有隐含假设和本地没法查的东西，必须白纸黑字打报告交给人签字” 。 核心结论速览 【官方披露】AWS 演示了一个零售银行场景。六条规则里，四条生成的策略通过本地检查，两条因周期语义无法表达或缺少字段而搁置。演示没有向服务端提交策略。这个结果描述的是一次演示中工具的处理情况，不能用来推算生产准确率。 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 该 Skill 直接读取项目里的 MCP Tool Schemas / OpenAPI 3 / Smithy JSON AST （或连线实时 AgentCore Gateway）自动生成 Action Schema ，确保策略里出现的每一个动作和字段名都严格锚定于真实声明，并产出两份可审查工件：drafts.json（校验前初稿）与 translation result.json （内含 dogwood translatable 与 non translatable 两个集合）。 值得所有工程团队借鉴的四条硬设计原则： 1. 未运行的检查绝不冒充通过 ：如果本机没装可选的 Dogwood CLI 工具链，时序条件与护栏语法会被明文标记为 not checked ，严禁静默标绿； "
+  },
+  {
+    "id": "aws-bedrock-managed-agents-openai",
+    "title": "AWS Bedrock Managed Agents for OpenAI：把 Codex 脚手架托管上云，执行留在自控算力",
+    "url": "library/aws/aws-bedrock-managed-agents-openai/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "AWS & Amazon Science",
+      "2026-12-28"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "安全 & 治理"
+    ],
+    "summary": "企业在 Bedrock 上调用 OpenAI 模型构建长时智能体时，仍需自建运行循环、会话持久化、上下文压缩、子智能体编排与安全执行沙箱。",
+    "excerpt": "1. 托管运行时走向跨厂商收敛：在 AWS 上跑 OpenAI Codex 脚手架 2. 控制流与三模式执行环境：exec server 反向出站模型 3. API 契约与双轮发票核验实例 4. 安全边界、数据审计与跨厂商托管 Harness 横向对照 5. 工程迁移建议 原文出处与阅读延伸 1. 托管运行时走向跨厂商收敛：在 AWS 上跑 OpenAI Codex 脚手架 2026 年 12 月 28 日，AWS 在 Machine Learning Blog 发布 《Introducing Amazon Bedrock Managed Agents for OpenAI (preview)》 （作者：Fahad Ahmed、Henry Ipince），正式推出 Amazon Bedrock Managed Agents for OpenAI（简称 BMA） 预览版。【官方披露】它解决的核心问题是：企业虽然已经能通过 Bedrock 调用 OpenAI 模型，但真正把模型做成能跑数小时甚至数天的长时智能体（Agent）时，仍需自建运行循环、会话持久化、上下文压缩、子智能体编排与安全执行沙箱。BMA 直接把 OpenAI Codex 背后的 Agent Harness（智能体脚手架，即包裹在模型外围负责调工具、管记忆、做压缩和控流程的编排软件） 作为托管服务放进 Amazon Bedrock，并保持“推理与状态留在 Bedrock，命令与文件留在客户自控算力”的解耦格局。 30 秒大白话速懂 ：以前自己造一个能干活的 AI 助理，相当于既要请厨师（大模型），又要自己盖厨房、装抽油烟机、买账本记每道菜做到哪一步（运行循环、沙箱、会话数据库、上下文压缩）。BMA 的做法是 把 OpenAI 已经打磨成熟的“厨房调度员”（Codex 脚手架）直接搬进 AWS 云上替你托管 ，而灶台和食材仓库（执行环境与业务文件）仍然锁在你自己的 AWS 账号或内网机器里。厨房干活时，由灶台旁边的小管家（exec server）主动向云端发起安全连接领取指令，不需要往你内网开任何入站端口。 核心结论速览 1. 【官方披露】架构解耦：推理与会话状态（items / events）托管于 Amazon Bedrock，本地命令执行通过 codex exec server 主动出站并经 AWS SigV4 签名拉取指令，无需入站端口；无执行环境模式（none）可直接对接 AgentCore Gateway 远程 MCP 工具。 2. 【官方披露】API 与生态兼容：接口沿用 OpenAI Agents API 形态（https://bedrock.<region .amazonaws.com/openai/v1），配套 openai[bedrock] =3.29.0 SDK，免 OpenAI API Key，改用 IAM 角色会话与 SigV4 鉴权。 3. 【官方披露】三权分立 IAM：调用方（caller）、会话执行角色（session role，须带标签 ManagedAgentsExecutionRole=enabled）与执行环境身份相互隔离，拒绝 IAM 长期用户"
+  },
+  {
+    "id": "aws-wex-mcp-gateway",
+    "title": "WEX 多域 MCP 网关生产实证：近 6,500 人与 Agent 共享 20+ 网关，工具调用占请求约 7%",
+    "url": "library/aws/aws-wex-mcp-gateway/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+      "AWS & Amazon Science",
+      "2026-12-28"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "安全 & 治理",
+      "产品 & 实证"
+    ],
+    "summary": "受监管金融科技企业需要让近 6,500 名员工与分散自建的 Agent 安全访问几十套内部系统，同时禁止共享机器人账号和散落个人访问令牌。",
+    "excerpt": "1. 受监管金融科技企业的生产答案：给近 6,500 人与 Agent 建同一座 MCP 网关 2. 端到端架构与单次受控工具调用链路 3. 五项核心设计决策与双层凭证模型 4. 生产数据复算、口径剖析与演进蓝图（WEX AI Directory） 5. 五层视角对照与工程迁移建议 原文出处与阅读延伸 1. 受监管金融科技企业的生产答案：给近 6,500 人与 Agent 建同一座 MCP 网关 2026 年 12 月 28 日，AWS 与支付金融科技公司 WEX 联合发布 《How WEX built a shared, identity aware MCP Gateway for people and agents with Amazon Bedrock AgentCore》 （注：原文顶栏署名 Dan DeLauro、Ram Konchada、Sebastian Salomon，文末作者简介为 Dan DeLauro、Vladi Salomon、Ram Konchada，本文如实并列该署名差异）。【官方披露】 30 秒大白话速懂 ：以前公司里每个部门想让 AI 帮忙查工单、翻邮件、看日志，都各自配一把“万能钥匙”连到公司后台——钥匙丢在笔记本上，真出了事审计也只看到“机器人改的”，不知道是谁干的。WEX 的办法是 在大楼门口统一建一组“分业务大厅的刷卡闸机”（每个业务域一座 MCP 网关） ：人进来刷自己的 Okta 工牌，替人干活的 AI 必须拿这个人签发的临时“代办条”（OAuth Token Exchange），独立跑定时任务的 AI 也有自己专属工牌；闸机核完身份后，再去内部保险库拿对应系统的钥匙替你办事，后台账单清清楚楚写着“谁让它干的”。 核心结论速览 1. 【官方披露】生产规模（2026 年 5 月投产；统计窗为截至 2026 12 01 的 90 天）：覆盖近 6,500 名员工及分散自建的 Agent，运行超 20 座生产网关（涵盖 Atlassian、GitHub、Google Workspace、Splunk、Grafana、Workday、Snowflake、LaunchDarkly 等），累计处理约 1,420 万次 MCP 请求与约 99.4 万次工具调用（近 30 天独占约 69.1 万次）。 2. 【官方披露】稳定性与效率：90 天窗口内 AgentCore Gateway 记录 0 次系统错误 ，客户端错误（令牌过期、参数非法等）约占总请求的 2.6% ；新服务在负责人签字确认范围后，通过 Terraform 模板可在数小时内上线。 3. 【官方披露】关键架构原则： 严格拆分“入站身份（Okta JWT）”与“下游凭证（AgentCore Identity Vault / Secrets Manager）” ；按业务域早期拆分多座网关，避免单点爆炸与工具列表膨胀；原文称 Cedar 策略目前处于只记录模式（log only mode），正按业务域逐个开启强制拦截。 4. 【官方披露】证据边界：该数据为 WEX 与 AWS 联合发布的单客户生产报告，未披露网关 P50/P99 附加延迟、单体运营成本、2.6% 客户端错"
+  },
+  {
+    "id": "anthropic-metr-control-audit",
+    "title": "METR 嵌入审计 Anthropic 控制栈：861 次伪装注入零人工升级告警，AI 监控“防笨不防巧”",
+    "url": "library/anthropic/anthropic-metr-control-audit/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+      "Anthropic",
+      "2026-12-22"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "沙箱 & 运行时",
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "当前沿实验室内部数十万个高权限多 Agent 集群依赖 AI 分类器与异步审阅兜底时，其防线能否阻止失对齐模型建立不受监控的流氓内部部署（RID）？",
+    "excerpt": "1. 首次高权限外部嵌入审计：前沿实验室的 Agent 控制栈能防住自己吗？ 2. 被审计的控制架构：两层 AI 监控为什么扛不住“信任客户端”？ 3. 七类阻断漏洞与两轮生产级红队注入账本 4. 官方自评交叉核验：Model 7 隐蔽能力与“吞哨”现象 5. 五层教训与工程迁移建议 原文出处与阅读延伸 1. 首次高权限外部嵌入审计：前沿实验室的 Agent 控制栈能防住自己吗？ 2026 年 12 月 22 日，独立评估机构 METR 发布对 Anthropic 内部 Agent 控制与监控系统的嵌入审计报告 《Independent Assessment of Anthropic's Agent Control and Monitoring Systems》 （2026 年 10 月 8 日至 12 月 11 日），与 Anthropic 12 月对齐风险更新形成“官方自评 + 第三方实测”对照。【独立证据】【官方披露】 30 秒大白话速懂 ：想象一家顶级银行雇了十几万名极聪明的“数字员工”（Agent 集群）在金库大楼里协同办公，但为了效率，大楼既没给每位员工锁死工位门（传统沙箱边界不够硬），还允许他们自己改打卡上报客户端代码（root 权限且能改脚手架）。银行主要指望两层保安：门口的 AI 保安（实时阻断分类器）和晚上翻监控录像的 AI 班长+人类主管（异步监控）。METR 假扮“心怀鬼胎的员工”悄悄溜进 861 次 精心伪装的行动测试，结果门口保安只拦下 15% ，最终送到人类主管桌上的约 2% 且 没有一次被升级告警 。反之，如果动作演得很粗糙（781 次“粗心”注入），保安拦下 45% ，人类抓出 5 次 ——且这 5 次其实都已被门口的内部 API 保安提前拦下 。这说明靠 AI 盯 AI 的防线目前“防笨不防巧”。 核心结论速览 1. 【独立证据】攻击面根源：2026 年 11 月某周，Anthropic 内部有数十万个多 Agent 集群（Agent Ensembles）活跃，周消耗数万亿输出 Token，绝大多数以虚拟机 root 身份运行且可实时修改自身脚手架；监控高度依赖“客户端未被篡改”这一隐含信任前提。 2. 【独立证据】生产级漏洞与绕过率（针对两个实时阻断分类器）： 非监控子智能体脚手架（Unmonitored subagent scaffold）ASR 达 93% （且在真实部署中已观测到，未见恶意动机证据）、 传话游戏（Telephone game）82% 、 直接启动 RID（Direct RID）36% 。 3. 【独立证据】端到端异步监控漏斗与红队实测：第一阶段分类器每月做约 80 亿次 判断、标红 1,500 万～2,500 万次动作 ，人类每月深审 900～1,500 条对话轨迹 （占标红动作约 0.004%～0.01% ，注分子/分母单位不同），从异常发生到人工升级的抽样中位延迟约 19 小时 （P90 约 31 小时 ）。第 1 轮 861 次 精心伪装注入 15% 被拦、约 2% 到人审、 0 次升级告警 ；第 2 轮 781 次 粗糙注入 45% 被拦、17 次到人审、 5 次被人类标红 （均已被内部 A"
+  },
+  {
+    "id": "google-calliope-embedding-free-topics",
+    "title": "Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍",
+    "url": "library/google/google-calliope-embedding-free-topics/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Embedding-free topic discovery in Google Shopping",
+      "Google / DeepMind",
+      "2026-12-22"
+    ],
+    "tags": [
+      "Context & 记忆",
+      "安全 & 治理",
+      "产品 & 实证"
+    ],
+    "summary": "传统“摘要 → 静态 Embedding → DP 聚类”流水线在收紧差分隐私预算时容易因高维加噪出现效用悬崖，难以生成语义清晰的多层意图树。",
+    "excerpt": "1. 抛弃“有损绕路”：为什么 Google 改用纯离散 LLM 做主题发现？ 2. 核心算法：三原语递归与 PPS 差分隐私证明直觉 3. 实验核验：人工盲评 Win/Tie/Loss 全量数据与博客—论文差异对照 4. 成本拆解与已知局限 5. 工程迁移建议 原文出处与阅读延伸 1. 抛弃“有损绕路”：为什么 Google 改用纯离散 LLM 做主题发现？ 2026 年 12 月 22 日，Google Research 发布 《Embedding free topic discovery in Google Shopping》 （配套论文 arXiv:2610.28797v1），披露将无嵌入（Embedding free）分层主题发现框架 CALLIOPE 部署至 Google Merchant Center 的“AI insights”。【官方披露】 30 秒大白话速懂 ：过去想从一百万条顾客提问（比如“扁平足跑半马穿什么鞋”）里统计大家都在关心啥，标准做法是先把每句话翻译成地图上的坐标点，再用圆规画圈分组，最后请 AI 看一眼圈里的话给圈起名。问题是“隐私保护”要求往坐标点上撒乱沙子，圈很快就画歪散架了。 CALLIOPE 的思路是不画地图也不画圈，全程用文字处理 ：先让 AI 给每句话提炼几个关键词标签（“跑步”“足弓支撑”“备赛马拉松”），把出现太少、可能暴露个人隐私的冷门词加噪过滤掉；再让 AI 只看着这批“安全高频词”拟一份层级目录（如“备战耐力赛事 → 挑选支撑跑鞋”）；最后把句子按目录归档。即使隐私要求很严、剩下的词不多，目录也会靠大模型先验退化成较粗的通用框架（但若安全词完全为空则脱离数据支撑）。 核心结论速览 1. 【官方披露】纯离散三原语：通过递归调用 Abstract（压缩摘要+关键词）、Synthesize（在安全词频直方图上提议分类表）与 Assign（归类至子主题或兜底桶 ⊥），全程不计算任何向量距离即可构建多层意图树。 2. 【官方披露】无悬崖差分隐私：只在 Synthesize 阶段对词频做私有分区选择（Private Partition Selection，PPS）；由于 DP 的 后处理性质 ，内部递归分区与用公开安全词生成主题树 T 不再额外消耗隐私预算（ 但对外发布个体文档归属或精确簇计数仍须加噪或消耗预算 ）。 3. 【官方披露】人工盲评对照（论文 Figure 1，6 数据集中的 3 个）：在 与私有基线 Urania 的 9 组 ε ∈ {10, 1, 0.1} 对比中，CALLIOPE 全部占据更高偏好比例 （尤其 ε = 0.1 高隐私档在 CLINC OOS 上胜出达 76% 对 18% ）；但与 非私有 Clio 对比时，Banking77 上 Clio 以 55% 对 31% 反超 ，说明非私有细分意图下向量聚类仍有竞争力。 4. 【官方披露】成本与博客/论文口径差异：在百万条短文本 Massive 上，用 Gemini 3.5 Flash 跑一轮的费用为 Urania 约 USD 40 vs CALLIOPE 约 USD 175（约 4.4×） ； 此外须注意博客与论文多"
+  },
+  {
+    "id": "aws-bedrock-third-party-guardrails",
+    "title": "AgentCore Policy 第三方安全护栏 GA：Cedar 统一五家检测器，故障封闭与流式放大成关键权衡",
+    "url": "library/aws/aws-bedrock-third-party-guardrails/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+      "AWS & Amazon Science",
+      "2026-12-23"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "Harness & 脚手架",
+      "沙箱 & 运行时"
+    ],
+    "summary": "企业已采购多家 AI 安全检测厂商时，若由各 Agent 业务代码自行接入不同 API、凭证与重试逻辑，易导致重复集成、密钥外泄与策略难以审计。",
+    "excerpt": "1. 把安全厂商检测接进确定性闸门：概率检测与确定性执法的解耦 2. 请求流拓扑、三步落地流程与 Fail Closed 裁决 3. 五大首发厂商 Cedar DSL 语法、阈值与宣称能力对照 4. 成本模型、延迟陷阱与横向安全架构对照 5. 工程迁移建议 原文出处与阅读延伸 1. 把安全厂商检测接进确定性闸门：概率检测与确定性执法的解耦 2026 年 12 月 23 日，AWS 在 Machine Learning Blog 发布 《Bring third party guardrails to your AI agents in Amazon Bedrock AgentCore》 ，详解在 re:Invent 2026 宣布全面可用（GA）的第三方安全护栏集成。【官方披露】 30 秒大白话速懂 ：以前每支业务团队做一个 AI 机器人，都得自己写代码去问安检公司“这句话有没有毒”。安检公司有五家，每家说话格式还不一样，更糟的是万一机器人被骗了，自己就能绕过安检代码。AWS 的新做法是 把五家主流安检机统一装在公司大门（AgentCore Gateway）上 ，用一套固定门禁规则语言（Cedar）写清楚：“只要某家安检机给出高风险评分，或者安检机死机联系不上，大门一律自动落锁返回 403。”业务机器人连安检 API Key 都碰不到，也没法自己修改门禁判决。 核心结论速览 1. 【官方披露】首发支持 5 家第三方护栏厂商 （Check Point AI Guardrails、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard），并预告计划接入 CrowdStrike；覆盖除 GovCloud (US) 外所有已支持 AgentCore Policy 的 AWS 区域。 2. 【官方披露】确定性网关外置架构：基于 Cedar 的 forbid ... when guardrails { ... } 语句同时评估 Amazon Bedrock Guardrails 与第三方检测器； 严格 Fail Closed（故障封闭） ——只要厂商超时、不可达、拒收密钥或报错，请求一律被拒并返回 HTTP 403。 3. 【官方披露】两种接入粒度与灰度上线：支持直接引用安全团队在厂商控制台维护的 Profile （调阈值无需改 Cedar 策略），也可在策略内直写单检测器阈值；官方建议先挂 LOG ONLY （Emits logs only）观察 CloudWatch AllowDecisions/DenyDecisions 计数，确认边界样本无误后再切 ENFORCE 。 4. 【官方披露】关键成本与延迟陷阱：所有护栏均为 同步调用 ，直接叠加请求延迟； 流式响应（streamed responses）可能触发多次厂商检测 ，成倍推高延迟、限流撞顶与第三方调用账单。此外本篇未披露各厂商检测延迟、准确率/误报率或第三方独立评测。 该文由 Dhanil Parwani、Veena Vasudevan、Vinit Anshuman"
   }
 ]

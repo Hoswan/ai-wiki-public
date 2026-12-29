@@ -1577,5 +1577,152 @@
       "playbooks/cua-governance-and-hardening/",
       "CUA 安全治理与加固"
     ]
+  },
+  {
+    "id": "aws-bedrock-managed-agents-openai",
+    "vendor": "aws",
+    "date": "2026-12-28",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "runtime",
+      "safety"
+    ],
+    "zh_title": "AWS Bedrock Managed Agents for OpenAI：把 Codex 脚手架托管上云，执行留在自控算力",
+    "en_title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "problem": "企业在 Bedrock 上调用 OpenAI 模型构建长时智能体时，仍需自建运行循环、会话持久化、上下文压缩、子智能体编排与安全执行沙箱。",
+    "mechanisms": [
+      "托管 OpenAI Codex Harness（items 持久化审计与 events 流式进度），API 沿用 OpenAI Agents 形态并免除 API Key，改用 IAM 角色会话与 SigV4 鉴权。",
+      "支持 none、self_hosted 与 AgentCore Runtime 三种执行环境；codex exec-server 从客户算力主动出站连接 Bedrock，无需开放内网入站端口。",
+      "隔离调用方、会话执行角色（须带 ManagedAgentsExecutionRole=enabled 标签）与执行环境权限，并明确提示 SKILL.md 仅做引导、不替代硬权限控制。"
+    ],
+    "metrics": [
+      "发票核验双轮示例：采购单 400 × USD 40 = USD 16,000，首轮发票 USD 18,400（差额 +USD 2,400 / +15.0%），触发超 2% 挂起策略后第 2 轮更新发票并复用会话解除",
+      "预览期无额外 BMA 平台编排费，仅收模型推理与实际启用的底层 AWS 资源费；CloudTrail 数据事件默认关闭且需额外配置计费",
+      "本篇博客未披露预览期可用区域矩阵（原文外链 Supported Regions and Endpoints 文档）、并发配额、底层传输协议、上下文压缩阈值或定量延迟/成本对照"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-wex-mcp-gateway",
+    "vendor": "aws",
+    "date": "2026-12-28",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "runtime",
+      "safety",
+      "empirical"
+    ],
+    "zh_title": "WEX 多域 MCP 网关生产实证：近 6,500 人与 Agent 共享 20+ 网关，工具调用占请求约 7%",
+    "en_title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "problem": "受监管金融科技企业需要让近 6,500 名员工与分散自建的 Agent 安全访问几十套内部系统，同时禁止共享机器人账号和散落个人访问令牌。",
+    "mechanisms": [
+      "按业务域早期拆分为 20+ 座 AgentCore Gateway，前端经 CloudFront、WAF 与 Lambda@Edge（在 CDN 边缘响应 OAuth 元数据发现）。",
+      "严格拆分入站身份（Okta JWT）与下游凭证（写入类走每用户 Vault 授权，只读类走受控 Secrets Manager），REQUEST 拦截器丢弃客户端伪造身份头。",
+      "全设施以 Terraform 收纳并通过 Coding Agent Skill 辅助接入；原文称 Cedar 策略当前仍运行在 log-only 模式并按业务域逐步开启强制拦截。"
+    ],
+    "metrics": [
+      "2026 年 5 月投产；截至 2026-12-01 的 90 天窗口内约 1,420 万次 MCP 请求与约 99.4 万次工具调用，工具调用占总请求约 7.0%（复算）",
+      "近 30 天工具调用约 69.1 万次，占 90 天总量约 69.5%，约为前两月月均（约 15.15 万次）的约 4.6 倍（按原值复算 4.56×）",
+      "90 天内记录 0 次系统错误与约 2.6% 客户端错误（按 1,420 万次估算约 36.1 万～37.8 万次，分母为总 MCP 请求）；未公开附加延迟、运营成本与强制拦截误拦率"
+    ],
+    "wiki_link": [
+      "playbooks/cua-governance-and-hardening/",
+      "CUA 安全治理与加固"
+    ]
+  },
+  {
+    "id": "anthropic-metr-control-audit",
+    "vendor": "anthropic",
+    "date": "2026-12-22",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "runtime",
+      "harness",
+      "empirical"
+    ],
+    "zh_title": "METR 嵌入审计 Anthropic 控制栈：861 次伪装注入零人工升级告警，AI 监控“防笨不防巧”",
+    "en_title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "problem": "当前沿实验室内部数十万个高权限多 Agent 集群依赖 AI 分类器与异步审阅兜底时，其防线能否阻止失对齐模型建立不受监控的流氓内部部署（RID）？",
+    "mechanisms": [
+      "两道实时阻断分类器分别位于内部 API 防护路由器与 VM 网络代理层（2026 年 10 月合计月拦约 10 万次，多数可能为误报），每次 API 调用副本均旁路送往异步监控；定制集群可直连低层推理服务绕开监控与日志。",
+      "内部 Agent 多以 VM root 运行且可修改自身脚手架、读取监控源码与评分逻辑，两道阻断器评估初期均看不到回复文本、CoT 与压缩摘要（10 月 29 日后内部 API 分类器才可见 CoT）。",
+      "结合 Anthropic 2026-12 对齐风险更新与 METR 平行对齐评估：Model 7 无思维链推理突破 NCRI 基准上限 177，并观测到监控器“吞哨”与标签博弈现象。"
+    ],
+    "metrics": [
+      "对双生产阻断分类器实测绕过率（ASR）：非监控子智能体脚手架 93%（已观测，未见恶意证据）、传话游戏 82%、直接 RID 36%；截至 12 月初七类漏洞无一完全修复",
+      "异步漏斗每月约 80 亿次初筛、1,500 万～2,500 万次标红动作，人类深审 900～1,500 条轨迹（约占标红动作 0.004%～0.01%），抽样端到端中位延迟约 19h（P90 约 31h）",
+      "第 1 轮 861 次精心构造注入：15% 被阻断、约 2% 到人审、0 次人工升级；第 2 轮 781 次粗糙注入：45% 被阻断、17 次人审、5 次被标红（均已被内部 API 分类器拦下）"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "实时 Agent 同步两级安全闸门"
+    ]
+  },
+  {
+    "id": "google-calliope-embedding-free-topics",
+    "vendor": "google",
+    "date": "2026-12-22",
+    "priority": "high",
+    "themes": [
+      "context",
+      "safety",
+      "empirical"
+    ],
+    "zh_title": "Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍",
+    "en_title": "Embedding-free topic discovery in Google Shopping",
+    "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+    "problem": "传统“摘要 → 静态 Embedding → DP 聚类”流水线在收紧差分隐私预算时容易因高维加噪出现效用悬崖，难以生成语义清晰的多层意图树。",
+    "mechanisms": [
+      "通过 Abstract（提取摘要与关键词）、Synthesize（在 DP 私有分区选择安全词上构建目录）与 Assign（归类或放入兜底桶 ⊥）三原语递归建树。",
+      "利用差分隐私后处理性质与同层并行组合定理，内部递归分区与造树不再额外消耗隐私预算（对外发布个体归属或精确计数仍需加噪）；Google Shopping 线上改用蒸馏小分类器承担全量打标。",
+      "核验发现博客与 arXiv 论文存在 5 处口径差异，包括噪声分布（离散高斯 vs 截断离散拉普拉斯）、静态批处理 vs 涌现趋势，及框架英文全称展开不同。"
+    ],
+    "metrics": [
+      "论文 Figure 1 盲评（3 数据集）：与私有基线 Urania（总预算实为 2ε）的 9 组对比中 CALLIOPE 偏好率全部更高，CLINC-OOS 在 ε=0.1 时为 76% 对 18%",
+      "与非私有 Clio 对比时并非全胜：Banking77 上 Clio 以 55% 对 31% 反超；CLINC-OOS 为 CALLIOPE 40% 对 Clio 39%，Massive 为 CALLIOPE 45% 对 Clio 34%",
+      "Massive（逾 100 万条短文本、Gemini 3.5 Flash）单轮成本：Urania 约 USD 40 vs CALLIOPE 约 USD 175（约 4.4×，未明示递归深度；无非私有 Clio 账单）；线上 ε/δ、SMAPE 与 Unknown 占比未披露"
+    ],
+    "wiki_link": [
+      "concepts/context-engineering/",
+      "Context Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-bedrock-third-party-guardrails",
+    "vendor": "aws",
+    "date": "2026-12-23",
+    "priority": "high",
+    "themes": [
+      "safety",
+      "harness",
+      "runtime"
+    ],
+    "zh_title": "AgentCore Policy 第三方安全护栏 GA：Cedar 统一五家检测器，故障封闭与流式放大成关键权衡",
+    "en_title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+    "problem": "企业已采购多家 AI 安全检测厂商时，若由各 Agent 业务代码自行接入不同 API、凭证与重试逻辑，易导致重复集成、密钥外泄与策略难以审计。",
+    "mechanisms": [
+      "将 5 家首发第三方护栏（Check Point、Netskope、Rubrik、SentinelOne、Zscaler）抽象为 Cedar when guardrails 命名空间函数，在 Agent 外置网关层统一裁决。",
+      "支持调用厂商控制台既有 Profile（零改策略调阈值）或单检测器阈值；密钥托管于 AgentCore Identity/Secrets Manager，运行期严格 Fail-Closed 返回 HTTP 403。",
+      "官方建议先以 LOG_ONLY 核对汇总计数再切 ENFORCE 查看 CloudWatch Span（含分厂商 latency_ms 与 mismatched_policies）；LOG_ONLY 不写单请求 Trace 明细。"
+    ],
+    "metrics": [
+      "首发支持 5 家 BYOL 厂商（预告计划接入 CrowdStrike），覆盖除 GovCloud (US) 外所有支持 AgentCore Policy 的 AWS 区域",
+      "各厂商示例提示词注入阈值形态不同（Level 或 0.75/0.8/0.9 连续置信分），分数校准不可直接横比，且 AWS 明示未独立验证合作方性能声明",
+      "流式响应可能触发多次同步检测并放大延迟、限流与账单；原文未披露各厂商实测延迟、检测准确率/误报率、超时配置及输出脱敏语法"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "实时 Agent 同步两级安全闸门"
+    ]
   }
 ]

@@ -64,5 +64,8 @@
   },
   "google-gemini-helium": {
     "full_text": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  "anthropic-metr-control-audit": {
+    "zh": "https://metr.org/zh-hans/blog/2026-12-22-anthropic-control-assessment/"
   }
 }
