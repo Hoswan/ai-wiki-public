@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="传统“摘要 → 静态 Embedding → DP 聚类”流水线在收紧差分隐私预算时容易因高维加噪出现效用悬崖，难以生成语义清晰的多层意图树。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="8" data-cnt-6m="8" data-cnt-all="15">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-oss-scanner/" title="Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-dark-matter-axion-physics/" title="用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？ (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-metr-control-audit/" title="METR 嵌入审计 Anthropic 控制栈：861 次伪装注入零人工升级告警，AI 监控“防笨不防巧” (2026-12-22)"><span class="role-tag">03</span><span class="nav-label">METR 嵌入审计 Anthropic 控制栈：861 次伪装注入零人工升级告警，AI 监控“防笨不防巧”</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">04</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-17"><a class="" href="../../../library/anthropic/anthropic-flashprove-update/" title="FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明 (2026-12-17)"><span class="role-tag">05</span><span class="nav-label">FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">06</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">07</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">09</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">10</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">11</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">12</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">13</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">14</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">15</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="6" data-cnt-6m="8" data-cnt-all="14">6</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/openai/openai-safety-cases-update/" title="OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？ (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/openai/openai-gpt-6-2-cyber/" title="GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">05</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">06</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">07</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">08</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">09</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">10</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">11</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">12</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">13</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">14</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="10" data-cnt-6m="10" data-cnt-all="15">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-23"><a class="" href="../../../library/google/google-nmr-agentic-elucidation/" title="Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？ (2026-12-23)"><span class="role-tag">01</span><span class="nav-label">Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？</span></a></li><li data-nav-date="2026-12-22"><a class="active" href="../../../library/google/google-calliope-embedding-free-topics/" title="Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍 (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/google/google-security-oversight-agent/" title="Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证 (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-gemini-helium/" title="Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-cogentic-math-discovery/" title="Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？ (2026-12-18)"><span class="role-tag">06</span><span class="nav-label">Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">07</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">09</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">10</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">11</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">12</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">13</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">14</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">15</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="16" data-cnt-6m="16" data-cnt-all="18">16</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-28"><a class="" href="../../../library/aws/aws-bedrock-managed-agents-openai/" title="AWS Bedrock Managed Agents for OpenAI：把 Codex 脚手架托管上云，执行留在自控算力 (2026-12-28)"><span class="role-tag">01</span><span class="nav-label">AWS Bedrock Managed Agents for OpenAI：把 Codex 脚手架托管上云，执行留在自控算力</span></a></li><li data-nav-date="2026-12-28"><a class="" href="../../../library/aws/aws-wex-mcp-gateway/" title="WEX 多域 MCP 网关生产实证：近 6,500 人与 Agent 共享 20+ 网关，工具调用占请求约 7% (2026-12-28)"><span class="role-tag">02</span><span class="nav-label">WEX 多域 MCP 网关生产实证：近 6,500 人与 Agent 共享 20+ 网关，工具调用占请求约 7%</span></a></li><li data-nav-date="2026-12-23"><a class="" href="../../../library/aws/aws-bedrock-third-party-guardrails/" title="AgentCore Policy 第三方安全护栏 GA：Cedar 统一五家检测器，故障封闭与流式放大成关键权衡 (2026-12-23)"><span class="role-tag">03</span><span class="nav-label">AgentCore Policy 第三方安全护栏 GA：Cedar 统一五家检测器，故障封闭与流式放大成关键权衡</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-zuora-agentic-rl-loop/" title="Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警） (2026-12-22)"><span class="role-tag">04</span><span class="nav-label">Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警）</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-sap-nova-abap/" title="AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈 (2026-12-22)"><span class="role-tag">05</span><span class="nav-label">AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-dogwood-policy-authoring/" title="用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？ (2026-12-22)"><span class="role-tag">06</span><span class="nav-label">用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/aws/aws-sparse-supervision-opd/" title="Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师 (2026-12-21)"><span class="role-tag">07</span><span class="nav-label">Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-agentcore-cost-visibility/" title="Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估 (2026-12-18)"><span class="role-tag">08</span><span class="nav-label">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-communitykv/" title="CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71% (2026-12-18)"><span class="role-tag">09</span><span class="nav-label">CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71%</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">10</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">11</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">12</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">13</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">14</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">15</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">16</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">17</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">18</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-22">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #02</span>
+          <span class="prio-badge prio-high">⭐ 高价值参考</span>
+          <span>发布于 2026-12-22</span>
+          <span>约 3,329 字 · 6 个章节 · 预计阅读 8 分钟</span>
+          <span class="tag-pill">Context &amp; 记忆</span><span class="tag-pill">安全 &amp; 治理</span><span class="tag-pill">产品 &amp; 实证</span>
+        </div>
+        <h1>Google CALLIOPE 无嵌入分层主题发现：强差分隐私下稳住效用，但单轮成本约为 Urania 的 4.4 倍</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Embedding-free topic discovery in Google Shopping</p>
+        <p class="article-summary">传统“摘要 → 静态 Embedding → DP 聚类”流水线在收紧差分隐私预算时容易因高维加噪出现效用悬崖，难以生成语义清晰的多层意图树。</p>
+        <div class="detail-action-row">
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fresearch.google%2Fblog%2Fembedding-free-topic-discovery-in-google-shopping%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
+          <a class="wiki-jump-btn" href="../../../concepts/context-engineering/">🔗 关联 Wiki：Context Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
+      </div>
+
+      <article class="article-body" id="digest">
+<h2 id="sec-1">1. 抛弃“有损绕路”：为什么 Google 改用纯离散 LLM 做主题发现？</h2>
+<p>2026 年 12 月 22 日，Google Research 发布 <strong>《Embedding-free topic discovery in Google Shopping》</strong>（配套论文 <code>arXiv:2610.28797v1</code>），披露将无嵌入（Embedding-free）分层主题发现框架 <strong>CALLIOPE</strong> 部署至 Google Merchant Center 的“AI insights”。【官方披露】</p>
+<div class="callout"><p><strong>30 秒大白话速懂</strong>：过去想从一百万条顾客提问（比如“扁平足跑半马穿什么鞋”）里统计大家都在关心啥，标准做法是先把每句话翻译成地图上的坐标点，再用圆规画圈分组，最后请 AI 看一眼圈里的话给圈起名。问题是“隐私保护”要求往坐标点上撒乱沙子，圈很快就画歪散架了。<strong>CALLIOPE 的思路是不画地图也不画圈，全程用文字处理</strong>：先让 AI 给每句话提炼几个关键词标签（“跑步”“足弓支撑”“备赛马拉松”），把出现太少、可能暴露个人隐私的冷门词加噪过滤掉；再让 AI 只看着这批“安全高频词”拟一份层级目录（如“备战耐力赛事 → 挑选支撑跑鞋”）；最后把句子按目录归档。即使隐私要求很严、剩下的词不多，目录也会靠大模型先验退化成较粗的通用框架（但若安全词完全为空则脱离数据支撑）。</p></div>
+<div class="callout"><p><strong>核心结论速览</strong> 1. 【官方披露】纯离散三原语：通过递归调用 <code>Abstract</code>（压缩摘要+关键词）、<code>Synthesize</code>（在安全词频直方图上提议分类表）与 <code>Assign</code>（归类至子主题或兜底桶 <code>⊥</code>），全程不计算任何向量距离即可构建多层意图树。 2. 【官方披露】无悬崖差分隐私：只在 <code>Synthesize</code> 阶段对词频做私有分区选择（Private Partition Selection，PPS）；由于 DP 的<strong>后处理性质</strong>，内部递归分区与用公开安全词生成主题树 <code>T</code> 不再额外消耗隐私预算（<strong>但对外发布个体文档归属或精确簇计数仍须加噪或消耗预算</strong>）。 3. 【官方披露】人工盲评对照（论文 Figure 1，6 数据集中的 3 个）：在<strong>与私有基线 Urania 的 9 组 <code>ε ∈ {10, 1, 0.1}</code> 对比中，CALLIOPE 全部占据更高偏好比例</strong>（尤其 <code>ε = 0.1</code> 高隐私档在 <code>CLINC-OOS</code> 上胜出达 <strong>76% 对 18%</strong>）；但与<strong>非私有 Clio</strong> 对比时，<code>Banking77</code> 上 <strong>Clio 以 55% 对 31% 反超</strong>，说明非私有细分意图下向量聚类仍有竞争力。 4. 【官方披露】成本与博客/论文口径差异：在百万条短文本 <code>Massive</code> 上，用 <code>Gemini 3.5 Flash</code> 跑一轮的费用为 Urania <strong>约 <code>USD 40</code></strong> vs CALLIOPE <strong>约 <code>USD 175</code>（约 <code>4.4×</code>）</strong>；<strong>此外须注意博客与论文多处口径差异</strong>——包括噪声分布（离散高斯 vs 截断离散拉普拉斯）、静态批处理 vs 涌现趋势，甚至框架英文全称展开也不相同。</p></div>
+<p>这篇博客由 Alexander Knop、Aymane Lotfi 撰写，介绍 Google 如何在数百个零售类目（正文中段亦称“over a hundred product categories”）与数百万条商业查询上落地 CALLIOPE；配套论文 <strong>《CALLIOPE: Private Insights into AI Use, Without Embeddings》</strong>（2026 年 10 月 20 日，14 位作者，Google Research / Google / Google DeepMind）则给出完整算法、差分隐私证明与实验。在传统混合架构（如 Anthropic <strong>Clio</strong> 与 Google 前作 <strong>Urania</strong>）中，工程师通常“LLM 提摘要 → 静态 Embedding 模型（如 <code>gemini-embedding-001</code>）投影聚类（<code>k-means</code> / <code>DP k-means</code> / <code>HDBSCAN</code>） → LLM 给质心起名”。论文直斥之为<strong>“有损绕路（lossy detour）”</strong>：静态向量空间会抹平细粒度语义、漏掉新趋势，更关键的是引入严格<strong>差分隐私（Differential Privacy，DP）</strong>后，往高维几何质心加噪会引发陡峭“效用悬崖”，隐私预算 <code>ε</code> 收紧时簇边界便迅速坍缩。</p>
+<hr />
+<h2 id="sec-2">2. 核心算法：三原语递归与 <code>PPS</code> 差分隐私证明直觉</h2>
+<p>CALLIOPE 将文档语料库 <code>D = {d₁, ..., dₙ}</code> 转换为树形主题层级 <code>H</code>，核心是把不可控的大规模无监督聚类拆成有界输入的三项 LLM 原子操作（论文 Algorithm 1 与 Algorithm 3）：【官方披露】</p>
+<div class="diagram-box"><div class="mermaid">flowchart TD
+    D[&quot;原始语料 D&lt;br/&gt;(查询 / 对话 / 评论)&quot;] --&gt; Abs[&quot;1. Abstract(d)&lt;br/&gt;LLM 提取简短摘要 S_d + 关键词集合 K_d&lt;br/&gt;(每篇截断至最多 c 个关键词)&quot;]
+    Abs --&gt; Hist[&quot;词频直方图聚合&lt;br/&gt;对每个关键词计数 + 噪声&quot;]
+    Hist --&gt; PPS[&quot;DP 私有分区选择 (PPS)&lt;br/&gt;仅保留 noisy count &gt; τ 的词&lt;br/&gt;再取 top m_key 个安全词 K_safe&quot;]
+    PPS --&gt; Syn[&quot;2. Synthesize(K_safe, t*)&lt;br/&gt;LLM 拟定互斥完备子主题表 T&lt;br/&gt;(DP 后处理性质：内部无额外隐私损耗)&quot;]
+    Syn --&gt; Policy[&quot;生产附加：LLM 合规审校&lt;br/&gt;(过滤敏感/违规节点)&quot;]
+    Policy --&gt; Ass[&quot;3. Assign(S_d, t*, T)&lt;br/&gt;归入 T 或兜底桶 (⊥ / Uncovered / Unknown+Other)&lt;br/&gt;(线上用蒸馏小分类器降本)&quot;]
+    Ass -- &quot;深度未达 ℓ_max&lt;br/&gt;按子集 P_t 并行递归&quot; --&gt; Hist</div></div>
+<p>为了直观理解隐私保护是如何工作的，下面是基于论文 <code>Algorithm 1</code> 与 <code>Algorithm 3</code> 整理的<strong>示意性伪代码</strong>（【编辑推演】非官方开源实现，未运行验证）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code># 示意性伪代码：依据 arXiv:2610.28797v1 Algorithm 1 &amp; 3 整理（未运行）
+def private_keyword_selection(keyword_sets, eps, delta, c, m_key):
+    # 单篇最多贡献 c 个词，控制敏感度
+    a = eps / c
+    tau = math.ceil(c * (1 + math.log(c / delta) / eps))
+    counts = defaultdict(lambda: sample_truncated_dlap(a, tau))  # 论文: DLap_tau(a)
+    for K in keyword_sets:
+        for k in sample_at_most(K, c):
+            counts[k] += 1
+    safe = {k: v for k, v in counts.items() if v &gt; tau}
+    return top_k(safe, m_key)
+
+def build_hierarchy(abstractions, parent_topic, depth_left, eps_per_level, delta_per_level):
+    if depth_left == 0:
+        return {parent_topic}
+    # 注：簇大小估计用纯 eps-DP 离散拉普拉斯（delta=0），此处简化示意仅将 eps 平分
+    safe_kw = private_keyword_selection(
+        [a.keywords for a in abstractions], eps_per_level / 2, delta_per_level, c, m_key
+    )
+    # 后处理性质：若 safe_kw 为空，LLM 仅凭先验给出粗粒度主题，不泄露样本（但脱离数据支撑）
+    subtopics = llm_synthesize(safe_kw, parent_topic, noisy_size_estimate)
+    parts = {t: [] for t in subtopics + [&quot;⊥&quot;]}
+    for a in abstractions:
+        parts[assign(a.summary, parent_topic, subtopics)].append(a)  # 生产中为蒸馏分类器
+    return union(build_hierarchy(parts[t], parent_topic + [t], depth_left - 1, ...) for t in parts)</code></pre></div>
+<p>从 Theorem 2.2 可以一眼看出隐私预算怎么记账：<strong>同一层的各个子主题互不相交，符合“并行组合（Parallel Composition）”定理</strong>，因此整层只消耗一份 <code>(ε_ℓ, δ_ℓ)</code>；跨越 <code>ℓ_max</code> 层时按顺序组合求和：<code>ε = Σ ε_ℓ</code>、<code>δ = Σ δ_ℓ</code>（论文实验里把总 <code>ε</code> 平分到各层，每层再平分给关键词筛选与簇大小估算）。在 <strong>Google Shopping 生产工程</strong>里还多了三层务实补丁：① 强制 Prompt 按<strong>“购物情境/动机（why）”而非“商品名词（what）”</strong>命名（如“为婚礼穿搭”而非“运动鞋”），且将兜底桶细分为 <code>Unknown</code>（缺情境的纯商品名）与 <code>Other</code>（博客示意图亦写作 <code>Uncovered</code>）；② 增设自动化 <strong>LLM 合规审计器</strong>裁剪违规节点；③ <strong>离线用 LLM 合成安全主题树，线上训练轻量蒸馏分类器</strong>给大规模查询打标，并用聚合分布的 <strong>SMAPE</strong> 误差评估宏趋势保真度。【官方披露】</p>
+<hr />
+<h2 id="sec-3">3. 实验核验：人工盲评 Win/Tie/Loss 全量数据与博客—论文差异对照</h2>
+<p>论文在 6 个公开数据集（<code>Massive</code> &gt;1M 条、<code>CLINC-OOS</code> ~23K、<code>Banking77</code> ~13K、<code>Emotion</code> ~20K、<code>IMDB</code> ~50K、<code>Reuters</code> ~21K）上用 <code>gemini-3.5-flash</code>（嵌入基线额外配 <code>gemini-embedding-001</code>）对比了 <code>Clio</code>（非私有）、<code>Urania</code>（DP 向量聚类）与 <code>CALLIOPE</code>（<code>ε ∈ {0.1, 1, 10}, δ = 10⁻⁶</code>）；注：Figure 1 仅展示了其中 3 个数据集的人工盲评结果（原文未说明为何未覆盖其余 3 个）。【官方披露】</p>
+<p><strong>注意一个关键实验口径陷阱</strong>：论文明确说明 <strong>Urania 标记的 <code>ε</code> 同时用于聚类和关键词聚合两处，总预算实际为 <code>2ε</code></strong>；而 CALLIOPE 标记的 <code>ε</code> 是跨所有层级的<strong>总预算</strong>。也就是说在同等标称值下，CALLIOPE 面对的隐私约束其实更严。下面是论文 <strong>Figure 1 人工盲评 Side-by-Side 偏好比例</strong>（<code>Win / Tie / Loss %</code>，每行加总均核验为 <code>100%</code>；注：纯文本提取未保留加粗标记，故本文不逐格标注哪些达到 <code>p &lt; 0.05</code> 双侧符号检验显著性）：</p>
+<div class="table-wrap"><table><thead><tr><th>数据集</th><th>对比组（标称 <code>ε</code>）</th><th>配置 <code>(d, k)</code></th><th>首方胜</th><th>平局</th><th>对方胜</th></tr></thead><tbody><tr><td><strong>Banking77</strong></td><td>CALLIOPE vs URANIA (<code>ε=10</code>)</td><td><code>d=3 / k=80</code></td><td><strong>48%</strong></td><td>27%</td><td>25%</td></tr><tr><td><strong>Banking77</strong></td><td>CALLIOPE vs URANIA (<code>ε=1</code>)</td><td><code>d=3 / k=20</code></td><td><strong>43%</strong></td><td>26%</td><td>31%</td></tr><tr><td><strong>Banking77</strong></td><td>CALLIOPE vs URANIA (<code>ε=0.1</code>)</td><td><code>d=2 / k=40</code></td><td><strong>50%</strong></td><td>7%</td><td>43%</td></tr><tr><td><strong>Banking77</strong></td><td>CALLIOPE (<code>ε=10</code>) vs <strong>CLIO (非私有)</strong></td><td><code>d=3 / k=77</code></td><td><strong>31%</strong></td><td>14%</td><td><strong>55%</strong></td></tr><tr><td><strong>Banking77</strong></td><td>URANIA (<code>ε=10</code>) vs CLIO (非私有)</td><td><code>k=80 / k=77</code></td><td>17%</td><td>17%</td><td>66%</td></tr><tr><td><strong>CLINC-OOS</strong></td><td>CALLIOPE vs URANIA (<code>ε=10</code>)</td><td><code>d=2 / k=15</code></td><td><strong>56%</strong></td><td>16%</td><td>28%</td></tr><tr><td><strong>CLINC-OOS</strong></td><td>CALLIOPE vs URANIA (<code>ε=1</code>)</td><td><code>d=2 / k=30</code></td><td><strong>46%</strong></td><td>19%</td><td>35%</td></tr><tr><td><strong>CLINC-OOS</strong></td><td>CALLIOPE vs URANIA (<code>ε=0.1</code>)</td><td><code>d=2 / k=7</code></td><td><strong>76%</strong></td><td>6%</td><td>18%</td></tr><tr><td><strong>CLINC-OOS</strong></td><td>CALLIOPE (<code>ε=10</code>) vs CLIO (非私有)</td><td><code>d=2 / k=30</code></td><td><strong>40%</strong></td><td>21%</td><td>39%</td></tr><tr><td><strong>CLINC-OOS</strong></td><td>URANIA (<code>ε=10</code>) vs CLIO (非私有)</td><td><code>k=15 / k=30</code></td><td>29%</td><td>19%</td><td>52%</td></tr><tr><td><strong>Massive</strong></td><td>CALLIOPE vs URANIA (<code>ε=10</code>)</td><td><code>d=4 / k=1174</code></td><td><strong>59%</strong></td><td>17%</td><td>24%</td></tr><tr><td><strong>Massive</strong></td><td>CALLIOPE vs URANIA (<code>ε=1</code>)</td><td><code>d=4 / k=1174</code></td><td><strong>47%</strong></td><td>21%</td><td>32%</td></tr><tr><td><strong>Massive</strong></td><td>CALLIOPE vs URANIA (<code>ε=0.1</code>)</td><td><code>d=4 / k=293</code></td><td><strong>60%</strong></td><td>13%</td><td>27%</td></tr><tr><td><strong>Massive</strong></td><td>CALLIOPE (<code>ε=10</code>) vs CLIO (非私有)</td><td><code>d=4 / k=1174</code></td><td><strong>45%</strong></td><td>21%</td><td>34%</td></tr><tr><td><strong>Massive</strong></td><td>URANIA (<code>ε=10</code>) vs CLIO (非私有)</td><td><code>k=1174 / k=1174</code></td><td>28%</td><td>20%</td><td>52%</td></tr></tbody></table></div>
+<p>读完这张全量表，有两项<strong>比官博更冷静的结论</strong>：① 在<strong>高隐私 DP 场景</strong>（尤其 <code>ε = 0.1</code>），CALLIOPE 相对私有向量聚类 Urania 的优势清晰（<code>CLINC-OOS</code> 76% vs 18%、<code>Massive</code> 60% vs 27%）；且 <code>Guess-Odd-One</code> 两者持平、<strong><code>Guess-Cluster</code>（给簇描述与一组样本，猜所属簇）</strong>CALLIOPE 明显领先，因为其主题名本就面向语义生成。② 然而<strong>面对非私有 Clio</strong> 时并非全胜——在细粒度 77 类银行意图 <code>Banking77</code> 上非私有向量聚类以 55% vs 31% 反超带 DP 的 CALLIOPE（而在 <code>CLINC-OOS</code> 与 <code>Massive</code> 上则为 CALLIOPE 40% vs Clio 39%、CALLIOPE 45% vs Clio 34%），<strong>不能将其宣传为在无隐私约束任务上全面取代向量聚类</strong>。</p>
+<p>更值得警惕的是我们核验发现的 <strong>5 处博客与论文口径差异</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>Google Research 博客（2026-12-22）</th><th>arXiv 论文 <code>2610.28797v1</code>（2026-10-20）</th></tr></thead><tbody><tr><td>噪声分布机制</td><td>离散高斯噪声 <code>N_Z(0, σ²)</code></td><td>Algorithm 3 截断离散拉普拉斯 <code>DLap_τ(a)</code> + 离散拉普拉斯簇大小估计</td></tr><tr><td>在线/新趋势能力</td><td>强调“superior emergent trend detection”</td><td>§6 明确局限：<strong>仅支持静态批处理（static batches）</strong>，流式增量更新列为未来工作</td></tr><tr><td>隐私保护粒度与 <code>ε</code></td><td>未披露 Google Shopping 线上使用的 <code>ε / δ</code>（文内亦有一处 <code>preprocessing property</code> 笔误）</td><td>实验测文档级 DP（非用户级 person-level DP），<code>ε ∈ {0.1, 1, 10}, δ = 10⁻⁶</code></td></tr><tr><td>基准数据与产品指标</td><td>称覆盖数百零售类目与数百万查询，未给 SMAPE</td><td>6 个公开数据集均为非购物文本，不含 Merchant Center 实测误差与 <code>Unknown</code> 桶占比</td></tr><tr><td>框架英文全称展开</td><td><em>Conversational Architecture for LLM-Led Iterative Organization and Partitioning Engine</em></td><td><em>Clustering &amp; Abstraction via LLM-Led Iterative Ontology and Partitioning Engine</em></td></tr></tbody></table></div>
+<hr />
+<h2 id="sec-4">4. 成本拆解与已知局限</h2>
+<p>论文第 6 节给出了诚实的账单对照：在 <strong><code>Massive</code>（逾 100 万条短语句）</strong> 上用低价模型 <code>Gemini 3.5 Flash</code> 全流程跑一轮，<strong>Urania 约耗 <code>USD 40</code>，CALLIOPE 约耗 <code>USD 175</code>（基于近似报价复算约为 <code>4.4×</code>，按近似报价计算比值 <code>4.375</code> / <code>+337.5%</code>，且原文未明示该账单对应的递归深度 <code>ℓ_max</code> 与簇规模）</strong>。【官方披露】原因很直接：<code>Assign</code> 阶段必须对每条文档按层深度反复调用 LLM 分类，而向量聚类算完一次嵌入后只跑廉价的 <code>k-means</code>。论文附录 G（Table 1）的具体输入/输出 Token 分项因抓取截断未逐项核实【待核实】，但机制上成本瓶颈公式为【编辑推演】：<code>总成本 ≈ N × Abstract + Σ_ℓ (节点数 × Synthesize) + N × ℓ_max × Assign</code>。Google Shopping 线上的解法非常务实——<strong>只用 LLM 做 <code>Abstract</code> 与 <code>Synthesize</code> 造树，而把随流量 <code>N</code> 线性飙升的 <code>Assign</code> 替换为蒸馏小分类器</strong>。</p>
+<p>同样不能忽视四个边界限制：① <strong>文档级 vs 用户级 DP</strong>：同一位用户若反复发 20 条相似查询，文档级 DP 只保护单条不泄露，若要保护整个人需升级到用户级（person-level）隐私预算与贡献裁剪；② <strong>评测指标本身非 DP</strong>：论文提醒，直接对外发布聚类质量指标或样本到主题的映射不满足 DP，生产若展示统计报告仍需对簇计数加噪；③ <strong>兜底桶 <code>Unknown</code> / <code>Other</code> 盲区</strong>：购物博客未公开有多少查询因缺少情境词落入 <code>Unknown</code>——若该比例偏高，展示给商家的“意图洞察”代表性就会大打折扣；④ <strong>上游集中风险未解</strong>：DP 仅保护最终聚合输出不反推原文，不解决模型推理时的数据集中存储与第三方处理风险。</p>
+<hr />
+<h2 id="sec-5">5. 工程迁移建议</h2>
+<p><strong>值得直接借鉴</strong>：① 面向敏感对话/客服/Agent 轨迹日志做宏观分析时，用 <strong>“LLM 提关键词 → DP 分区选择 → LLM 造目录 → 小模型全量分类”</strong> 替代强行调参的 <code>DP k-means</code>；② 利用 DP <strong>后处理性质</strong>隔离敏感频次统计与下游内部造树推理，避免逐文档反复消耗隐私预算；③ 为无监督分类强制加上 <strong><code>Unknown</code> / <code>Other</code> 兜底桶</strong>，防止模型对缺乏上下文的短词强行编造动机（若无隐私要求，也可对照非私有无嵌入基线如 <code>TopicGPT</code>）。</p>
+<p><strong>适合采用 / 不适合采用</strong>：适合强合规要求、非结构化长对话/查询不断演化的意图分析与日志洞察（如客服反馈挖掘、Agent 使用轨迹安全观测，类似 Anthropic Clio 的强隐私升级版）。不适合对成本极其敏感、无隐私合规要求且类别高度固定的离线聚类任务——如 <code>Banking77</code> 实验所示，非私有场景下成熟 Embedding + <code>k-means</code>（Clio）在细分意图上表现依旧突出，且省去了多层逐文档 LLM <code>Assign</code>（<strong>注：论文 §6 的 <code>约 USD 40 vs USD 175</code> 实测仅针对 DP 基线 Urania，未公开非私有 Clio 账单</strong>）。此外，<strong>若你要落地流式实时主题发现，CALLIOPE 仍需自行设计增量词表与滑动隐私预算分配</strong>。</p>
+<hr />
+<h2 id="sec-6">原文出处与阅读延伸</h2>
+<ul><li><strong>Google Research 官方博客</strong>：<em>Embedding-free topic discovery in Google Shopping</em>（2026-12-22，Alexander Knop &amp; Aymane Lotfi）— <a href="https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/" target="_blank" rel="noopener">英文原文</a></li><li><strong>配套学术论文（核心机制与实验出处）</strong>：<em>CALLIOPE: Private Insights into AI Use, Without Embeddings</em>（<code>arXiv:2610.28797v1</code>，2026-10-20，Edith Cohen 等 14 人）— <a href="https://arxiv.org/html/2610.28797v1" target="_blank" rel="noopener">arXiv HTML 全文</a></li><li><strong>前作参考</strong>：<em>Urania: Differentially Private Insights into AI Use</em>（<code>arXiv:2506.04681v2</code>，COLM 2025）— <a href="https://arxiv.org/abs/2506.04681" target="_blank" rel="noopener">arXiv 摘要</a></li><li><strong>证据说明</strong>：本文正文基于 Google Research 博客全文及 <code>arXiv:2610.28797v1</code> 第 1–15 页（含 Algorithm 1–3、Theorem 2.2、Figure 1 人工盲评数据及 §6 成本）核验；论文附录 G（Table 1）精确 Token 明细与 Appendix E 量化曲线因抽取截断未引用；博客与论文的噪声分布、流式能力及英文全称差异已如实并列。</li><li><strong>站内延伸</strong>：<a href="../../../concepts/context-engineering/">Context Engineering 词条</a> · <a href="../google-model-specializer/">Google Model Specializer：多智能体自动化微调</a> · <a href="../../anthropic/anthropic-measuring-autonomy/">Anthropic：实践中的 AI Agent 自主性实证测量</a> · <a href="../../aws/aws-agentcore-cost-visibility/">AgentCore Span 级成本可观测与四象限评估</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-nmr-agentic-elucidation/" data-step-date="2026-12-23" data-fallback-href="../" data-fallback-dir="← 返回专栏" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？</span></a>
+        <a class="step-card next" href="../google-security-oversight-agent/" data-step-date="2026-12-21" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a>
+      </nav>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 抛弃“有损绕路”：为什么 Google 改用纯离散 LLM 做主题发现？</a></li><li><a href="#sec-2">2. 核心算法：三原语递归与 PPS 差分隐私证明直觉</a></li><li><a href="#sec-3">3. 实验核验：人工盲评 Win/Tie/Loss 全量数据与博客—论文差异对照</a></li><li><a href="#sec-4">4. 成本拆解与已知局限</a></li><li><a href="#sec-5">5. 工程迁移建议</a></li><li><a href="#sec-6">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 62 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（62 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-29）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-09-30',
+    '6m': '2026-07-02',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+<script defer src="../../../assets/reader.js"></script>
+</body>
+</html>
