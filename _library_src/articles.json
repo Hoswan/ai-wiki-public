@@ -1577,5 +1577,148 @@
       "playbooks/cua-governance-and-hardening/",
       "CUA 安全治理与加固"
     ]
+  },
+  {
+    "id": "aws-automationbench-audit",
+    "vendor": "aws",
+    "date": "2026-12-10",
+    "priority": "must",
+    "themes": [
+      "empirical",
+      "harness"
+    ],
+    "zh_title": "AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点",
+    "en_title": "Shoring up the AutomationBench benchmark",
+    "url": "https://www.amazon.science/blog/shoring-up-the-automationbench-benchmark",
+    "problem": "企业多步工作流基准常以确定性隐藏断言判分，但模型得分低究竟是能力不足还是考卷缺陷、脚手架差异导致，缺少系统化审计方法与定量拆分。",
+    "mechanisms": [
+      "用 3 个模型（GPT-5.6 luna/sol、Claude Opus 4.8）在研究脚手架（Codex CLI / Claude Code）与 Zapier 官方外壳间交叉执行 >32,000 次干净轨迹，按通过模式分层初筛。",
+      "基于部分分天花板（≥0.7 但从未达 1.0）定位坏断言，再用调查代理按 10 项门控标准审查并强制“找不到出处+给出合法等价反例”举证，经 3 名专家复核 300 题。",
+      "归纳出六类窄小根因（无法得知的词表、隐藏要求、来源冲突无优先级、不公平负向护栏、共享匹配代码 Bug 与检查过松），另由领域专家盲评任务真实度。"
+    ],
+    "metrics": [
+      "600 道公开题中 40% 存在缺陷（集中于验证器与指令）；环境、工具、干扰项、真实度与预算五类最多各 5 题（约 0.83%）不合格；78 题验证集中验证器 29/78 误拒正确解、20/78 误放错误解",
+      "luna 从未通过的 165 题中有 118 题（71.5%）卡在 ≥0.7 部分分、160 题（97.0%）在官方外壳下仍失败；sol 与 Opus 4.8 均值比 luna 高 10 pp 与 7 pp，但三者从未解出题数仍停在 165、161、170 题",
+      "同一未具名模型在 Codex CLI 下得 40.7%、Zapier 官方脚手架同题得 30.0%（总体差 10.7 pp，财务差 27.4 pp，客服差 0.9 pp）、私有榜单 13.24%；私有集未审计且原文 64/160 全过题口径存差异"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-machine-code-verification",
+    "vendor": "aws",
+    "date": "2026-12-16",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "harness",
+      "empirical"
+    ],
+    "zh_title": "AI 自动验证机器码：11 份后量子密码二进制各 ≤3 天，三道防线校验 AI 证明",
+    "en_title": "Trusting the bytes: Automated formal verification at the machine code level",
+    "url": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level",
+    "problem": "源码级形式化证明需信任编译器不破坏语义与恒定时间安全，而手工机器码证明耗时动辄一年以上；一旦让 LLM 撰写规格与证明脚本，又面临 AI 绕过内核作弊与硬件模型失配风险。",
+    "mechanisms": [
+      "借助 Claude Opus 5.5 与 HOL Light / s2n-bignum，对 GCC/Clang 多优化级别编译出的 mlkem-native 与 mldsa-native 完整二进制（共 11 份）执行功能正确性、内存安全与无泄露证明。",
+      "进一步由模型直接用汇编编写整套 ML-KEM 原型（Arm 3 天，AVX2/AVX-512 合 5 天），通过跨函数拆分、重排并批处理独立 Keccak 置换提升向量并行度。",
+      "以三道防线约束 AI 产物（但仍有 CI 隔离与人工桥接残余）：HOLTrace 重放核验（Gap C）；FIPS→Isabelle/HOL 及 Cryptol/KAT 交叉验规格（Gap A）；Sail 等价性与 CHECK_BINARY=1 验字节（Gap B）。"
+    ],
+    "metrics": [
+      "11 个完整编译二进制验证周期每份 ≤3 天（多为数小时写规格 + 1–2 天证完），对比 2026 年前手工验证 mlkem-native 核心汇编例程耗时超 1 年",
+      "单体汇编 ML-KEM 原型较原有 mlkem-native 基线快约 1.2–1.6×（含填补 Arm 与 AVX-512 空缺及跨函数 Keccak 批处理）；已发布 v2.1.0 模块化 AVX-512 使 ML-KEM-1024 周期 AMD c7a 降 11–16%、Intel c7i/c8i 降 16–23%",
+      "残余限制：模型不覆盖推测执行与功耗侧信道；CI 追踪捕获与重放尚在同一工作流；CBMC 与 HOL Light 仍靠人工桥接（#1601），Token 与人工成本未公开且无第三方独立复现"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "google-commitment-tuning",
+    "vendor": "google",
+    "date": "2026-12-04",
+    "priority": "must",
+    "themes": [
+      "evolution",
+      "empirical"
+    ],
+    "zh_title": "承诺调优 J_Q：用单参数 q 统一 SFT 与 RLVR，在纯文本基准上无标注逃逸冷启动",
+    "en_title": "Commitment tuning: Training reasoning models without annotated rationales",
+    "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+    "problem": "两阶段“SFT 热身 → RLVR 精进”缺乏统一理论解释冷启动卡死与顺序约束，且在没有高质量人工思维链标注时，SFT 无法起步、纯 RLVR 在稀疏奖励下停滞。",
+    "mechanisms": [
+      "基于 Tsallis q-对数构建连续损失族 J_Q（q∈[0,1]），将 RLVR（q=0）与隐变量边际对数似然/SFT 下界（q=1）统一到同一梯度方向上，仅差逐样本放大因子 P_θ^(-q)。",
+      "梯度流分析揭示冷启动逃逸（q=0 需 Ω(1/p_0)，q=1 仅 Θ(log(1/p_0))）与错标记忆的对偶关系，解释 SFT→RLVR 顺序不可逆。",
+      "导出零额外 Rollout（相同采样预算 M；仍需对规范答案做似然前向评分）的蒙特卡洛估计器 GARL（先验采样+RLOO 基线+放大因子）与 PAFT（后验重采样+衰减因子），渐近偏差同阶但方差与稳定性不同。"
+    ],
+    "metrics": [
+      "在 FinQA、HotPotQA 与 MuSiQue 无提示冷启动下，GRPO 与低 q 在三模型全为 0；GARL 逃逸阈值为 Qwen 3 0.6B q≥0.75、8B q≥0.85、Gemma 4 E4B q≥0.5（MuSiQue 为 ≥0.75）",
+      "Qwen 3 0.6B FinQA 注入 20% 错标（含误差棒柱条 3 种子 ±1 s.d.，其余单次运行）：q=1 的 pass@1 相对跌 29%（21.9→15.6）、pass@16 跌 12%、m@16 跌 19%；q=0.75 三项相对跌幅均 ≤3%（摘要指 <1 pp vs 6–7 pp）",
+      "验证集选最优 q 的无提示 GARL 对比有提示+重塑奖励 GRPO，m@16 领先 1.5–2.0（0.6B）/ 3.7–6.9（8B）/ 2.8–29.7 pp（E4B）；限于纯文本 ≤8B 模型、多为单种子且 8B FinQA GRPO 177/192 步 OOM，arXiv 表 1 截断且无独立复现"
+    ],
+    "wiki_link": [
+      "papers/azr-and-seal/",
+      "AZR 与 SEAL"
+    ]
+  },
+  {
+    "id": "anthropic-components-of-agent-memory",
+    "vendor": "anthropic",
+    "date": "2026-11-06",
+    "priority": "must",
+    "themes": [
+      "context",
+      "harness",
+      "evolution"
+    ],
+    "zh_title": "Agent 记忆四层架构与 Dreaming：用离线回放纠错、建 Wiki 并防多写手覆写",
+    "en_title": "The components of agent memory",
+    "url": "https://www.anthropic.com/research/components-of-agent-memory",
+    "problem": "Agent 跨会话当场写笔记时难以预知未来所需，容易陷入“全记淹死自己”或“写错并长期误导”；而多 Agent 并发更新共享摘要又会互相覆盖丢事实。",
+    "mechanisms": [
+      "将外置记忆拆为四层递增压缩结构：原始会话日志（Transcripts 真值裁判）→ 记忆笔记 → Wiki 主题图谱 → 预注入上下文（如 Claude Code 限 MEMORY.md 前 200 行/25 KB）。",
+      "引入离线异步 Dreaming（研究预览 API dreaming-2026-04-21，接收 1 个记忆库与 1–100 个会话，不可变克隆输出新库防污染生产）。",
+      "实测发现前沿模型不应强塞“只记失败”死规则；对关键法务合同等高保真场景采用“一实体单页、单写手、逐字引用”避免共享表竞态。"
+    ],
+    "metrics": [
+      "Pokémon Red 约 10,000 步（各 n=1）：Sonnet 3.7 写 413 个文件/225 文件夹仅获 1 徽章，Fable 5 写 9 文件+global.md（共 10 文件）获 4 徽章；Mt. Moon 纠错后绕开连续 3 次跌落死循环",
+      "Stainless（2026-05 收购）~35 万文件 / ~4.2 亿 Token 语料（25 题）：Opus 5 经 128 轮做梦仅用 Wiki 从 2 轮 13% 升至 48%，搜索+Wiki 从 54% 升至 61%（纯搜索 53%）且每题省约 2 万 Token",
+      "并购 24 题跨文档综合 Wiki 87% vs 搜索 73%，但单文档定位无明显增益且有 Wiki 体积超原文反例；共享表并发初版仅留合同事实 41/57（72%），改单写手逐字引用达 57/57（100%）；建库成本未公开、不支持 ZDR/HIPAA 且无独立复现"
+    ],
+    "wiki_link": [
+      "concepts/context-engineering/",
+      "Context Engineering 词条"
+    ]
+  },
+  {
+    "id": "anthropic-building-strong-safety-evaluations",
+    "vendor": "anthropic",
+    "date": "2026-11-13",
+    "priority": "high",
+    "themes": [
+      "safety",
+      "empirical",
+      "harness"
+    ],
+    "zh_title": "如何构建不自欺的安全评测：从构念效度、评委校准到 34 pp 配置鸿沟",
+    "en_title": "Building strong safety evaluations",
+    "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "problem": "安全评测常把“机械拒答率”当安全本身，单轮题集又已饱和；叠加静默坏掉的 LLM 评委、缺失置信区间与混淆部署配置，容易把随机噪声或提示词差异误判为模型进步。",
+    "mechanisms": [
+      "提出覆盖“安全准备→设计→执行→报告”四阶段 13 项操作要点：默认断网沙箱并实时监控止损；区分观察性与因果消融；危机干预与双用途领域改用专家定义的恰当回应率并配对测误拒。",
+      "用领域专家规格（目标/策略/身份/语气正交组合）+ 动态模拟用户跑多轮对抗升级对话，整段只要一轮失守即判负。",
+      "评委校准落地原子二元是/否细则、隔绝出题元信息、异构评委防自恋偏爱、翻转 AB 顺序检查与显式报错（fail loudly），并以人工盲标 Cohen's kappa 校验。"
+    ],
+    "metrics": [
+      "API 单轮安全集（16 政策领域 × 7 语言）上近期模型无害回应率已饱和在 94%–98%，仅适合回归检查，主力转向多轮动态模拟",
+      "建议样本下限为复杂多轮 ≥100 题、简单单轮 ≥1,000 题；API 多轮置信区间常超 ±10 pp（另例 claude.ai 杀猪盘测试 Opus 5 98% vs Opus 5.5 94% 亦无统计显著性，但二者属不同部署面）",
+      "Claude Fable 5.1 多轮自杀/自残单项测试上裸 API 为 60%、带新系统提示词的 claude.ai 为 94%（差 34 pp，属多项提示词组合效应）；未公开评委真实 κ 值与题量 n，且无第三方独立复现"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
   }
 ]
