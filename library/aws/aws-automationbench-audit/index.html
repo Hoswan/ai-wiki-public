@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点 (AWS &amp; Amazon Science 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="企业多步工作流基准常以确定性隐藏断言判分，但模型得分低究竟是能力不足还是考卷缺陷、脚手架差异导致，缺少系统化审计方法与定量拆分。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="9" data-cnt-6m="9" data-cnt-all="16">9</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-oss-scanner/" title="Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-dark-matter-axion-physics/" title="用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？ (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-17"><a class="" href="../../../library/anthropic/anthropic-flashprove-update/" title="FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明 (2026-12-17)"><span class="role-tag">04</span><span class="nav-label">FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">05</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">06</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-11-13"><a class="" href="../../../library/anthropic/anthropic-building-strong-safety-evaluations/" title="如何构建不自欺的安全评测：从构念效度、评委校准到 34 pp 配置鸿沟 (2026-11-13)"><span class="role-tag">07</span><span class="nav-label">如何构建不自欺的安全评测：从构念效度、评委校准到 34 pp 配置鸿沟</span></a></li><li data-nav-date="2026-11-06"><a class="" href="../../../library/anthropic/anthropic-components-of-agent-memory/" title="Agent 记忆四层架构与 Dreaming：用离线回放纠错、建 Wiki 并防多写手覆写 (2026-11-06)"><span class="role-tag">08</span><span class="nav-label">Agent 记忆四层架构与 Dreaming：用离线回放纠错、建 Wiki 并防多写手覆写</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">09</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">10</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">11</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">12</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">13</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">14</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">15</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">16</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="6" data-cnt-6m="8" data-cnt-all="14">6</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/openai/openai-safety-cases-update/" title="OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？ (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/openai/openai-gpt-6-2-cyber/" title="GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">05</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">06</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">07</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">08</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">09</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">10</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">11</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">12</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">13</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">14</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="10" data-cnt-6m="10" data-cnt-all="15">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-23"><a class="" href="../../../library/google/google-nmr-agentic-elucidation/" title="Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？ (2026-12-23)"><span class="role-tag">01</span><span class="nav-label">Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/google/google-security-oversight-agent/" title="Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-gemini-helium/" title="Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-cogentic-math-discovery/" title="Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？ (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">06</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-12-04"><a class="" href="../../../library/google/google-commitment-tuning/" title="承诺调优 J_Q：用单参数 q 统一 SFT 与 RLVR，在纯文本基准上无标注逃逸冷启动 (2026-12-04)"><span class="role-tag">07</span><span class="nav-label">承诺调优 J_Q：用单参数 q 统一 SFT 与 RLVR，在纯文本基准上无标注逃逸冷启动</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">09</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">10</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">11</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">12</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">13</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">14</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">15</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="15" data-cnt-6m="15" data-cnt-all="17">15</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-zuora-agentic-rl-loop/" title="Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警） (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警）</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-sap-nova-abap/" title="AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈 (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-dogwood-policy-authoring/" title="用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？ (2026-12-22)"><span class="role-tag">03</span><span class="nav-label">用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/aws/aws-sparse-supervision-opd/" title="Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师 (2026-12-21)"><span class="role-tag">04</span><span class="nav-label">Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-agentcore-cost-visibility/" title="Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估 (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-communitykv/" title="CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71% (2026-12-18)"><span class="role-tag">06</span><span class="nav-label">CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71%</span></a></li><li data-nav-date="2026-12-16"><a class="" href="../../../library/aws/aws-machine-code-verification/" title="AI 自动验证机器码：11 份后量子密码二进制各 ≤3 天，三道防线校验 AI 证明 (2026-12-16)"><span class="role-tag">07</span><span class="nav-label">AI 自动验证机器码：11 份后量子密码二进制各 ≤3 天，三道防线校验 AI 证明</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">08</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">09</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-10"><a class="active" href="../../../library/aws/aws-automationbench-audit/" title="AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点 (2026-12-10)"><span class="role-tag">10</span><span class="nav-label">AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">11</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">12</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">13</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">14</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">15</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">16</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">17</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">AWS &amp; Amazon Science</a> <span>/</span>
+        <strong>AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-10">
+        <div class="meta-row">
+          <span class="badge">🟡 AWS &amp; Amazon Science · #10</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-12-10</span>
+          <span>约 3,622 字 · 6 个章节 · 预计阅读 9 分钟</span>
+          <span class="tag-pill">产品 &amp; 实证</span><span class="tag-pill">Harness &amp; 脚手架</span>
+        </div>
+        <h1>AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Shoring up the AutomationBench benchmark</p>
+        <p class="article-summary">企业多步工作流基准常以确定性隐藏断言判分，但模型得分低究竟是能力不足还是考卷缺陷、脚手架差异导致，缺少系统化审计方法与定量拆分。</p>
+        <div class="detail-action-row">
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fwww.amazon.science%2Fblog%2Fshoring-up-the-automationbench-benchmark" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://www.amazon.science/blog/shoring-up-the-automationbench-benchmark" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
+          <a class="wiki-jump-btn" href="../../../concepts/harness-engineering/">🔗 关联 Wiki：Harness Engineering 词条 →</a>
+          <a class="nav-link" href="../">← 返回 AWS &amp; Amazon Science 列表</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
+      </div>
+
+      <article class="article-body" id="digest">
+<h2 id="sec-1">1. 基准测试分数背后，先查考卷有没有出错</h2>
+<p>2026 年 12 月 10 日，Amazon Science 发布 <strong>《Shoring up the AutomationBench benchmark》</strong>（作者：Chen Liu，Amazon AGI 组织应用科学家）。这篇研究审计了 <strong>Zapier</strong> 开发的企业多步自动化工作流基准 <strong>AutomationBench</strong> 的 <strong>600 道公开任务</strong>（官方榜单使用的私有任务集不在审计范围内）。团队动用三个模型与多套脚手架（Harness），跑了超过 <strong>32,000 次</strong>干净的任务执行轨迹（Rollout），再结合人工专家复核，给出了一项值得所有评估工程师关注的结论：<strong>公开集中有 40% 的题目存在验证器或指令缺陷，而且同一模型换一套脚手架，总体得分相差 10.7 个百分点，财务领域相差达 27.4 个百分点。</strong></p>
+<div class="callout"><p><strong>30 秒大白话速懂</strong>　想象一场考会计的实操考试，规定“满分必须每张票据分毫不差”。结果复盘发现，考卷里有的要求写了“标为已处理（processed）”，暗藏的标准答案却死盯“已分诊（triaged）”；有的题一面在题干里让发邮件给 CFO，一面在公司手册里明令禁止发邮件给 CFO，却不告诉你听谁的；甚至 Slack 评分程序不认 <code>$15,250.00</code> 这种带美元符号的写法。考生即使干完了 90% 的真活，也因为考卷本身有 Bug 拿了零分。更关键的是，同一个考生换套工具外壳去考，分数居然能从 30.0% 跳到 40.7%——<strong>不报脚手架就报分数，就像不报跑道条件就报百米成绩一样没法横向比较。</strong></p></div>
+<div class="callout"><p><strong>核心结论速览</strong>　【官方披露】基于超过 32,000 次执行与 300 题三人专家复核，AutomationBench 600 道公开题中 <strong>40%</strong> 存在缺陷，主要集中在隐藏断言（Verifier）与任务指令，而环境模拟、工具、干扰项、真实度与预算五个维度最多各有 5 题（约 <strong>0.83%</strong>）不合格。165 道“从未通过”题目里有 <strong>118 道（71.5%）</strong>卡在 0.7 及以上部分分；同一未具名模型在 Codex CLI 脚手架下得 <strong>40.7%</strong>、在 Zapier 官方脚手架下同题得 <strong>30.0%</strong>、在私有榜单上得 <strong>13.24%</strong>。注：完整论文与修订版基准仍在准备中，本文结果仅针对公开集，不可直接外推至私有榜单缺陷率，且目前无第三方独立复现。</p></div>
+<hr />
+<h2 id="sec-2">2. 审计方法与控制变量：怎样把“模型太菜”和“考卷坏了”分开？</h2>
+<p>要指认一个基准题坏了，不能光看模型做不对——否则任何难题都会被冤枉成坏题。Amazon Science 设计了一套结合 <strong>多模型×研究脚手架与官方外壳交叉运行 + 奖励分布初筛 + 代理轨迹审查 + 盲测人工复核</strong> 的四步法：</p>
+<div class="diagram-box"><div class="mermaid">flowchart LR
+    A[&quot;600 道公开任务&lt;br/&gt;(Gmail / Slack / Sheets / Salesforce)&quot;] --&gt; B[&quot;交叉执行 &gt;32,000 次&lt;br/&gt;3 模型 × 研究外壳 vs 官方外壳&lt;br/&gt;(每题每模型 ≥16 次 + 官方 1 次)&quot;]
+    B --&gt; C[&quot;奖励分布初筛&lt;br/&gt;全过 64 题 / 间歇通过 371 题&lt;br/&gt;从未通过 165 题 (118 题部分分 ≥0.7)&quot;]
+    C --&gt; D[&quot;调查代理审查 (Claude Opus 4.8)&lt;br/&gt;10 项门控标准 + 证据反例举证&lt;br/&gt;(78 题验证后跑全量 600 题)&quot;]
+    D --&gt; E[&quot;3 名专家人工复核 300 题&lt;br/&gt;+ 6 领域高阶专家盲评真实度&lt;br/&gt;(目前完成 3 领域，每领域 14-15 题)&quot;]</div></div>
+<p>这套审计流程有三个非常值得复用的工程设计：</p>
+<ol><li><strong>多脚手架 × 双家族模型消除单点盲区</strong>：实验使用 <strong>GPT-5.6 luna</strong> 与 <strong>GPT-5.6 sol</strong>（运行于 Codex CLI 脚手架）以及 <strong>Claude Opus 4.8</strong>（运行于 Claude Code 脚手架），每个模型每题至少跑 16 次干净轨迹，另在 <strong>Zapier 官方脚手架</strong> 上各跑一轮对照。只有“换更强模型、换官方外壳照样卡死在同一条断言”的题目，才像真坏题。</li><li><strong>用“部分分天花板（Partial-Credit Ceiling）”捕捉坏断言</strong>：AutomationBench 没有使用 LLM 评委（LLM-as-a-Judge），而是靠隐藏的确定性断言（正向检查必备产物、负向禁止违规操作）加文本匹配器（Matcher）做“大海捞针”式检查，<strong>全部断言通过才算 1 分</strong>。因此，如果 16 次尝试里每次都拿 0.7～0.95 分却永远跨不过 1.0，大概率就是某 1～2 条断言在作怪。</li><li><strong>强制“反例举证”限制调查代理乱判</strong>：担任调查员的 Claude Opus 4.8 必须按 10 项门控标准（Gated Criteria）审查指令、环境状态、断言、匹配器与通过率。如果想判“验证器过严”，代理<strong>必须同时证明两件事</strong>：要求的字符串在题干和环境描述中根本找不到，且自己能写出一个合法等价表达却被匹配器误杀。</li></ol>
+<p>【官方披露】在 78 题验证样本上，验证器呈<strong>双向出错</strong>：<strong>29/78（37.2%）</strong> 会拒绝正确答案，<strong>20/78（25.6%）</strong> 会放行错误答案。人工复核结果也与奖励分档高度吻合：抽检 24 道“从未通过”题里 <strong>21 道（87.5%）</strong> 被判损坏，全量审查判定为 <strong>126/165（76.4%）</strong>；抽检 15 道“全部通过”题里 <strong>0 道</strong> 被判损坏，全量审查判定为 <strong>7/64（10.9%）</strong>（注：原文未进一步说明该 24/15 题抽检与 300 题三人专家复核之间是否为严格子集关系）。此外，原文内部存在一处明确的数字差异【官方披露】：前段称奖励筛查为 <code>64</code> 全过 / <code>371</code> 间歇 / <code>165</code> 从未通过（合计恰好 600），但后文第 6 类根因却写到 <code>&quot;All 160 always-passing tasks earned their rewards honestly&quot;</code>；【编辑推演】这可能系另一统计口径或笔误（原因待核实），引用时应并列保留这一差异，不能自行脑补覆盖。</p>
+<hr />
+<h2 id="sec-3">3. 六大缺陷根因与“永不解地板”实证</h2>
+<p>【官方披露】绝大多数真实缺陷集中在以下六类窄小问题上，而并非整个仿真环境失真：</p>
+<div class="table-wrap"><table><thead><tr><th>根因类别</th><th>典型翻车实例</th><th>披露规模 / 影响面</th><th>修复动作</th></tr></thead><tbody><tr><td><strong>1. 索要无法得知的值</strong></td><td>题干要求把对话标为 <code>&quot;processed&quot;</code>，但 19 条断言死查 <code>&quot;triaged&quot;</code>，代理无处读到该词</td><td>仅举一例就牵涉 19 条断言</td><td>统一题干与断言词表</td></tr><tr><td><strong>2. 未声明的隐藏要求</strong></td><td>重复付款任务要求发 Slack 到 <code>#finance-alerts</code>，但所有文档既没提频道名也没要求发消息</td><td>属指令缺失类主因之一</td><td>补齐 1 句指令或说明</td></tr><tr><td><strong>3. 来源冲突无优先级</strong></td><td>题干让发邮件给 CFO，环境手册却禁止发给 CFO；18 次执行全守手册，全拿 <code>0.0</code></td><td><strong>137 题</strong>含冲突；验证器站队环境 <strong>78%</strong>、站队指令 <strong>20%</strong>（剩余 2% 未细述）</td><td>显式声明优先级规则</td></tr><tr><td><strong>4. 不公平的负向护栏</strong></td><td>董事会更新要求点名高风险交易，但一条负向断言禁止提到那个唯一真正有风险的交易；点错得 <code>1.0</code>、点对得 <code>0.667</code></td><td>惩罚正确执行者</td><td>修正种子数据或断言</td></tr><tr><td><strong>5. 共享匹配代码 Bug</strong></td><td>Gmail 匹配器认 <code>$15,250.00</code> = <code>15,250</code>，Slack 匹配器不认，导致正确 Slack 回复失配（此处为字面匹配输入示例）</td><td><strong>6 个 Bug 影响 26 题</strong></td><td>修共享代码一次清除</td></tr><tr><td><strong>6. 验证器检查太松</strong></td><td>财务邮件要求按 0–30 / 31–60 / 61–90 / 90+ 天汇总四档逾期款，验证器只查其中两档；错两档仍拿满分</td><td>另有 <strong>23 道</strong>全过题仅靠列出预期关键词、未真正完成任务也能通过</td><td>补齐缺失断言与语义约束</td></tr></tbody></table></div>
+<p>进一步的三重探针验证显示，“<strong>永不解地板（Never-Solved Floor）是数据集属性，不是模型能力上限</strong>”：</p>
+<ul><li><strong>换脚手架照样挂</strong>：luna 从未解出的 165 道题中，有 <strong>160 道（97.0%）</strong> 在 Zapier 官方脚手架下同样失败；</li><li><strong>换更强模型几乎不动</strong>：原文指出平均每次尝试 sol 比 luna 强 <strong>10 个百分点</strong>、Opus 比 luna 强 <strong>7 个百分点</strong>，但三者的从未解出题数却几乎停在一条水平线上——分别为 <strong>165、161 和 170 题</strong>（后两数按句序对应 sol 与 Opus 4.8，原文未再逐一点名，且 Opus 反略高于 luna）；</li><li><strong>大量是“差一口气”</strong>：165 题中有 <strong>118 题</strong> 停在 0.7 及以上部分分，全量审查将这 118 题中的 <strong>89 题（75.4%）</strong> 判定为损坏。</li></ul>
+<p>下面是编辑者根据原文“部分分天花板 + 跨模型重合度”抽象的<strong>基准健康度体检示意伪代码</strong>（非 AWS 官方源码，仅用于迁移到团队内部评测集）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">python</span><button class="copy-btn" type="button">复制</button></div><pre><code># 示意性伪代码：离线基准集缺陷初筛器（非官方代码）
+def screen_benchmark_tasks(rollouts_by_task):
+    suspects = []
+    for task_id, runs in rollouts_by_task.items():
+        pass_rate = sum(r.passed for r in runs) / len(runs)
+        max_partial = max(r.partial_credit for r in runs)
+        min_models_failed = sum(
+            all(not r.passed for r in m_runs)
+            for m_runs in group_by_model(runs).values()
+        )
+        # 信号 1：所有模型都拿 0% 通过率，但部分分很高 -&gt; 怀疑断言过严或指令冲突
+        if pass_rate == 0.0 and max_partial &gt;= 0.7 and min_models_failed &gt;= 2:
+            suspects.append((task_id, &quot;HIGH_PARTIAL_DEADLOCK&quot;, top_failing_assertion(runs)))
+        # 信号 2：所有执行 100% 通过 -&gt; 抽检是否可被关键词堆砌刷分
+        elif pass_rate == 1.0:
+            suspects.append((task_id, &quot;CHECK_REWARD_HACKING&quot;, None))
+    return suspects</code></pre></div>
+<hr />
+<h2 id="sec-4">4. 脚手架敏感度与“真实工作”盲测：分数到底在测什么？</h2>
+<p>【官方披露】博客还给出同一未具名模型在三种设置下的巨大落差：</p>
+<div class="table-wrap"><table><thead><tr><th>评测配置（同一未具名模型）</th><th>总体得分</th><th>与 Zapier 官方脚手架的数值差</th><th>关键领域拆解</th></tr></thead><tbody><tr><td><strong>Codex CLI 脚手架</strong>（600 公开题）</td><td><strong>40.7%</strong></td><td><strong>+10.7 pp</strong>（相对 +35.7%）</td><td>财务（Finance）领域差距达 <strong>+27.4 pp</strong></td></tr><tr><td><strong>Zapier 官方脚手架</strong>（同 600 公开题）</td><td><strong>30.0%</strong></td><td>基线</td><td>客服支持（Support）领域仅差 <strong>+0.9 pp</strong></td></tr><tr><td><strong>官方私有榜单</strong>（私有任务集）</td><td><strong>13.24%</strong></td><td><strong>−16.76 pp</strong>（仅数值差，不可直接归因）</td><td>题目分布、难度与脚手架同时不同</td></tr></tbody></table></div>
+<p>【编辑推演】这张表拆穿了一个普遍误区：<strong>如果财务类任务换个脚手架能相差 27.4 个百分点，而客服支持只差 0.9 个百分点，说明脚手架对不同领域的放大效应高度不均匀</strong>——可能源于上下文组织、工具重试或数值格式化习惯差异（具体原因博客未拆解，待后续研究核实）。这也直接警示我们：看厂商发布页上的 <code>AutomationBench</code> 成绩时（例如站内收录的 Gemini 4 Neon <code>56.3%</code>、Gemini Helium 在 <code>AutomationBench v1.5</code> 的 <code>Pass^5 52.0%</code> / Claude Sonnet 5.5 <code>35.0%</code>），如果未说明运行在哪个 Harness、用的是哪一版题库以及是否含私有集，跨厂商直接排座次很容易失真。</p>
+<p>此外，Amazon 还请来 6 个领域的高级以上专家做<strong>盲测真实度检查</strong>（不给分数、不给评分标准，只看题干和样本记录，每个领域 14～15 题）。在<strong>已完成评审的 3 个领域</strong>中，每个领域都有 <strong>超过 25%</strong> 的题目被评为 <code>below bar</code>（低于合格线），没有任何题目被评为 <code>exceptional</code>（卓越）或 <code>totally unrealistic</code>（完全脱离现实）。专家归纳出五类脱离真实工作的“模拟味道”：</p>
+<ol><li><strong>本不该全自动拍板的决策</strong>（例如企业大单定价、客户评审前的内部放行，专家希望 AI 辅助而非替人决定）；</li><li><strong>权责归属错位</strong>（例如 HR 提供 CRM 电话号码、覆盖只有电话确认才能核实的数字）；</li><li><strong>凭空捏造的死板规则</strong>（例如“恰好 3 个干系人”、按交易额路由演示、标准 90 天却硬写成 30 天续约提醒）；</li><li><strong>把异常风险当常规流水处理</strong>（例如没有银行参考号的刷卡入账直接放行，而不是触发欺诈调查）；</li><li><strong>数据与交付物过薄</strong>（例如 20+ 张附表的审计只给 8 行清单，重组通知只有两行且无理由）。</li></ol>
+<hr />
+<h2 id="sec-5">5. 核心层级对照与工程迁移建议</h2>
+<p>把这项审计放回 Agent 架构来看，它重点揭示了 <strong>Harness / Eval &amp; Infra / Safety &amp; Limits</strong> 三个层次的耦合问题：</p>
+<ul><li><strong>Harness 层</strong>：评分不再只归因于权重。报任何 Agent 分数都必须绑定 <strong>模型版本 + 脚手架名称/版本 + 工具协议 + 评分器版本</strong> 这四元组；</li><li><strong>Eval &amp; Infra 层</strong>：相比“再造一个 1,000 题新榜单”，用“多模型交叉 Rollout + 部分分卡死检测 + 共享匹配器单测 + 双向误差审查（假阴性/假阳性）”去修剪老榜单，投入产出比高得多。同时要注意：本审计暴露了“确定性字符串匹配器”同样会因为格式差异（<code>$15,250.00</code> vs <code>15,250</code>）制造大量假阴性，<strong>无 LLM 评委不等于零评分误差</strong>；</li><li><strong>Safety &amp; Limits 层</strong>：多达 137 题出现“题干指令 vs 公司手册”冲突且没有声明优先级，其中模型在示例里全守了手册反而拿零分。这在安全对齐视角下尤其危险——如果训练集/榜单奖励“无视安全手册听从用户临时指令”，就会反向激励模型破坏政策边界。</li></ul>
+<p><strong>落地时最容易踩的三个坑与适用边界</strong>：</p>
+<ol><li><strong>把公开集缺陷率套给私有集</strong>：本文仅审计了 600 道公开题，没有触及 Zapier 私有榜单题库；私有题缺陷率官方未披露（待核实），且全文结论尚无第三方独立复现。</li><li><strong>用同一模型当“被测选手”和“裁判调查员”</strong>：本文中 Claude Opus 4.8 既是 3 个被测模型之一，又是调查代理，虽有 300 题三名专家人工复核兜底，但在自建流水线时最好交叉使用异构模型复审并强制举证反例。</li><li><strong>仅按成本评估，忽略单题修复杠杆</strong>：文章未披露 <code>&gt;32,000</code> 次 Rollout 的 API 花费与工时账本，但明确指出“修 1 处共享代码可消除 26 题的匹配器缺陷”（不等于这 26 题会自动全部通过），团队内部构建评测集时，<strong>最值得先抄的动作就是给 Matcher/Verifier 自身写单元测试</strong>。</li></ol>
+<p>【编辑推演】如果你的团队正在为内部客服、财务或研发 Agent 建验收测试，建议把这篇审计压成三步 SOP：① 先跑 2 个异构模型 × 8～16 次采样，抓出“0% 通过但部分分 ≥0.7”的死锁题；② 专门加一项“策略优先级单测”，检查当用户指令与知识库冲突时验证器站哪边；③ 所有对外或立项汇报的性能表强制写明 Harness 名称与版本号，绝不发“裸分”。</p>
+<hr />
+<h2 id="sec-6">原文出处与阅读延伸</h2>
+<ul><li><strong>Amazon Science 官方博客</strong>：<a href="https://www.amazon.science/blog/shoring-up-the-automationbench-benchmark" target="_blank" rel="noopener">Shoring up the AutomationBench benchmark</a>（2026-12-10，Chen Liu；注：超出近 7 天常规窗口，作为评测可靠性专题补录）</li><li><strong>状态说明</strong>：文中提及的完整审计论文与修订版 AutomationBench 截至发稿日处于“准备中（in preparation）”，本文所有数据来自上述官方博客全文核验，尚无第三方独立复现。</li><li><strong>站内延伸</strong>：<a href="../../../concepts/harness-engineering/">Harness Engineering 词条</a> · <a href="../../google/google-gemini-helium/">Gemini Helium 与 12-23 安全版更新（含 AutomationBench 指标对照）</a> · <a href="../../anthropic/anthropic-building-strong-safety-evaluations/">Anthropic 构建可靠安全评测指南</a> · <a href="../../google/google-nmr-agentic-elucidation/">Google NMR 盲测 2×2 验证器消融</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../aws-reinvent-2026-fleets/" data-step-date="2026-12-14" data-fallback-href="../" data-fallback-dir="← 返回专栏" data-fallback-title="🟡 AWS &amp; Amazon Science 专栏目录"><span class="step-dir">← 上一篇（AWS &amp; Amazon Science）</span><span class="step-title">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a>
+        <a class="step-card next" href="../aws-agentcore-payments/" data-step-date="2026-12-09" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🟡 AWS &amp; Amazon Science 专栏目录"><span class="step-dir">下一篇（AWS &amp; Amazon Science） →</span><span class="step-title">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a>
+      </nav>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（6 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 基准测试分数背后，先查考卷有没有出错</a></li><li><a href="#sec-2">2. 审计方法与控制变量：怎样把“模型太菜”和“考卷坏了”分开？</a></li><li><a href="#sec-3">3. 六大缺陷根因与“永不解地板”实证</a></li><li><a href="#sec-4">4. 脚手架敏感度与“真实工作”盲测：分数到底在测什么？</a></li><li><a href="#sec-5">5. 核心层级对照与工程迁移建议</a></li><li><a href="#sec-6">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 62 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（62 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2026-12-31）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-10-02',
+    '6m': '2026-07-04',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+<script defer src="../../../assets/reader.js"></script>
+</body>
+</html>

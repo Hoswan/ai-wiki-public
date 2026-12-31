@@ -1583,5 +1583,98 @@
     ],
     "summary": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
     "excerpt": "1. 先核对工具字段，再翻译业务规则 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 3. 零售银行示例中四条策略的逐项检查 规则 1：频次限流（\"attempt\" → 必须统计 ::request） 规则 2：前置依赖（\"only if\" + \"successfully filed\" → forbid ... unless + ::response） 规则 3 与 规则 4：自由文本护栏 + 工具单位转换 4. 两类“拒译样本”与上线报告核查清单 5. 本地 Skill 与托管版如何分工？单条交互模式与企业落地启示 原文出处与阅读延伸 1. 先核对工具字段，再翻译业务规则 2026 年 12 月 22 日，AWS 在 Machine Learning Blog 发表 《Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore》 （作者：Rui Dong、Sandesh Swamy）。此前 AWS 已开源有状态策略语言 Dogwood （支持跨时间窗口限流、前置步骤校验与累计额度拦截，区别于无状态的单次权限列表）并提供了托管版 Policy Authoring；本次核心增量是推出符合开放 SKILL.md 标准的 writing agentcore policy Skill （通过 Agent Toolkit for AWS 安装，文中用 Kiro CLI 演示，也适用于任何兼容 SKILL.md 的编码 Agent），让开发者 直接在写工具代码的工作区里，把合规文档翻译成可随 Git 版本化管理的 Dogwood 策略 。 30 秒大白话速懂 ：风控团队往往交给你一页 Word 规定（比如“1 小时最多提 2 次争议、退款前必须先立案、单笔超 500 美元拦住”）。过去让 AI 帮忙翻译成防火墙代码，最怕出现两种“隐形地雷”： 一种是把 comment 瞎猜成 description 字段，语法全绿却审错了地方；另一种是把“周末禁止退款”硬糊弄成一段语义跑偏的规则 。AWS 这个 Skill 的设计精髓是 “宁可把不会翻的单独拎出来拒译，也绝不沉默猜字段；所有隐含假设和本地没法查的东西，必须白纸黑字打报告交给人签字” 。 核心结论速览 【官方披露】AWS 演示了一个零售银行场景。六条规则里，四条生成的策略通过本地检查，两条因周期语义无法表达或缺少字段而搁置。演示没有向服务端提交策略。这个结果描述的是一次演示中工具的处理情况，不能用来推算生产准确率。 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 该 Skill 直接读取项目里的 MCP Tool Schemas / OpenAPI 3 / Smithy JSON AST （或连线实时 AgentCore Gateway）自动生成 Action Schema ，确保策略里出现的每一个动作和字段名都严格锚定于真实声明，并产出两份可审查工件：drafts.json（校验前初稿）与 translation result.json （内含 dogwood translatable 与 non translatable 两个集合）。 值得所有工程团队借鉴的四条硬设计原则： 1. 未运行的检查绝不冒充通过 ：如果本机没装可选的 Dogwood CLI 工具链，时序条件与护栏语法会被明文标记为 not checked ，严禁静默标绿； "
+  },
+  {
+    "id": "aws-automationbench-audit",
+    "title": "AutomationBench 公开集审计：40% 题目有缺陷，财务域换脚手架差 27.4 个百分点",
+    "url": "library/aws/aws-automationbench-audit/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Shoring up the AutomationBench benchmark",
+      "AWS & Amazon Science",
+      "2026-12-10"
+    ],
+    "tags": [
+      "产品 & 实证",
+      "Harness & 脚手架"
+    ],
+    "summary": "企业多步工作流基准常以确定性隐藏断言判分，但模型得分低究竟是能力不足还是考卷缺陷、脚手架差异导致，缺少系统化审计方法与定量拆分。",
+    "excerpt": "1. 基准测试分数背后，先查考卷有没有出错 2. 审计方法与控制变量：怎样把“模型太菜”和“考卷坏了”分开？ 3. 六大缺陷根因与“永不解地板”实证 4. 脚手架敏感度与“真实工作”盲测：分数到底在测什么？ 5. 核心层级对照与工程迁移建议 原文出处与阅读延伸 1. 基准测试分数背后，先查考卷有没有出错 2026 年 12 月 10 日，Amazon Science 发布 《Shoring up the AutomationBench benchmark》 （作者：Chen Liu，Amazon AGI 组织应用科学家）。这篇研究审计了 Zapier 开发的企业多步自动化工作流基准 AutomationBench 的 600 道公开任务 （官方榜单使用的私有任务集不在审计范围内）。团队动用三个模型与多套脚手架（Harness），跑了超过 32,000 次 干净的任务执行轨迹（Rollout），再结合人工专家复核，给出了一项值得所有评估工程师关注的结论： 公开集中有 40% 的题目存在验证器或指令缺陷，而且同一模型换一套脚手架，总体得分相差 10.7 个百分点，财务领域相差达 27.4 个百分点。 30 秒大白话速懂 想象一场考会计的实操考试，规定“满分必须每张票据分毫不差”。结果复盘发现，考卷里有的要求写了“标为已处理（processed）”，暗藏的标准答案却死盯“已分诊（triaged）”；有的题一面在题干里让发邮件给 CFO，一面在公司手册里明令禁止发邮件给 CFO，却不告诉你听谁的；甚至 Slack 评分程序不认 $15,250.00 这种带美元符号的写法。考生即使干完了 90% 的真活，也因为考卷本身有 Bug 拿了零分。更关键的是，同一个考生换套工具外壳去考，分数居然能从 30.0% 跳到 40.7%—— 不报脚手架就报分数，就像不报跑道条件就报百米成绩一样没法横向比较。 核心结论速览 【官方披露】基于超过 32,000 次执行与 300 题三人专家复核，AutomationBench 600 道公开题中 40% 存在缺陷，主要集中在隐藏断言（Verifier）与任务指令，而环境模拟、工具、干扰项、真实度与预算五个维度最多各有 5 题（约 0.83% ）不合格。165 道“从未通过”题目里有 118 道（71.5%） 卡在 0.7 及以上部分分；同一未具名模型在 Codex CLI 脚手架下得 40.7% 、在 Zapier 官方脚手架下同题得 30.0% 、在私有榜单上得 13.24% 。注：完整论文与修订版基准仍在准备中，本文结果仅针对公开集，不可直接外推至私有榜单缺陷率，且目前无第三方独立复现。 2. 审计方法与控制变量：怎样把“模型太菜”和“考卷坏了”分开？ 要指认一个基准题坏了，不能光看模型做不对——否则任何难题都会被冤枉成坏题。Amazon Science 设计了一套结合 多模型×研究脚手架与官方外壳交叉运行 + 奖励分布初筛 + 代理轨迹审查 + 盲测人工复核 的四步法： 这套审计流程有三个非常值得复用的工程设计： 1. 多脚手架 × 双家族模型消除单点盲区 ：实验使用 GPT 5.6 lu"
+  },
+  {
+    "id": "aws-machine-code-verification",
+    "title": "AI 自动验证机器码：11 份后量子密码二进制各 ≤3 天，三道防线校验 AI 证明",
+    "url": "library/aws/aws-machine-code-verification/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Trusting the bytes: Automated formal verification at the machine code level",
+      "AWS & Amazon Science",
+      "2026-12-16"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "源码级形式化证明需信任编译器不破坏语义与恒定时间安全，而手工机器码证明耗时动辄一年以上；一旦让 LLM 撰写规格与证明脚本，又面临 AI 绕过内核作弊与硬件模型失配风险。",
+    "excerpt": "1. 当大模型会写“数学证明”，软件信任边界开始下沉到机器码 2. 为什么源码级证明还不够？必须验“真正跑在 CPU 上的字节” 3. 从“逐函数手写一年”到“整库 11 份二进制各 ≤3 天” 4. 防 AI 作弊的三道防线：闭合形式化验证的三处健全性缺口 5. 核心层级对照、未公开项与工程迁移建议 原文出处与阅读延伸 1. 当大模型会写“数学证明”，软件信任边界开始下沉到机器码 2026 年 12 月 16 日，Amazon Automated Reasoning Group 发布 《Trusting the bytes: Automated formal verification at the machine code level》 （作者：Hanno Becker、John Harrison、Ceren Kocaogullar Sener）。团队借助 Claude Opus 5.5 与 HOL Light / s2n bignum 机器码验证设施，对后量子密码库 mlkem native （FIPS 203 / ML KEM）和 mldsa native （FIPS 204 / ML DSA）展开了两项代表性实验： 一是把完整编译后二进制文件的验证周期从“手工一年以上”压缩到“每个不超过 3 天”（共 11 个二进制）；二是让模型直接用汇编语言重写整套 ML KEM 并附带完整正确性证明，在 Arm、AVX2 与 AVX 512 上比原有 mlkem native 基线快约 1.2～1.6 倍。 30 秒大白话速懂 给房子做安全检查有两种办法：一种是只看建筑图纸（源代码级验证），赌施工队（编译器）会乖乖按图施工；另一种是房子盖完后直接拿激光扫描仪逐块砖头验货（机器码级验证）。以前之所以几乎没人敢验砖头，是因为手工验一整栋楼要耗掉一年多。现在 AI 把验货成本砍到“两三天一栋”，不仅能抓出施工队偷偷塞进来的暗门（编译器优化破坏恒定时间安全），还能让设计师直接挑战人类看不懂的超高速砌法（跨函数汇编批处理）——前提是你得给“验货员本身”再上三把防作弊锁。 核心结论速览 【官方披露】Claude Opus 5.5 为 GCC/Clang 不同优化级别编译出的 11 个完整二进制 （覆盖 mlkem native 与 mldsa native）完成了 HOL Light 机器码证明，每份耗时 ≤3 天 （对比 2026 年前手工验证 mlkem native 核心例程耗超 1 年）。模型直接编写并证明的整库汇编 ML KEM（Arm 3 天，AVX2/AVX 512 合 5 天）通过跨函数 Keccak 置换批处理跑出 1.2～1.6× 加速。仓库文档交叉核对（同属第一方维护的 mlkem native 与 s2n bignum）确认了 v2.1.0 已上线 HOLTrace 重放、双求解器 CBMC 与 AVX 512 后端，但也明确记录了 CI 尚未沙箱隔离追踪捕获与重放、CBMC 与 HOL Light 间仍靠人工桥接等残余风险。注：本文未重跑 HOL Light / HolLean / CBMC，目前无第三方独立复现。 2. 为什么源码级证明还不够？必须验“真正跑在 C"
+  },
+  {
+    "id": "google-commitment-tuning",
+    "title": "承诺调优 J_Q：用单参数 q 统一 SFT 与 RLVR，在纯文本基准上无标注逃逸冷启动",
+    "url": "library/google/google-commitment-tuning/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Commitment tuning: Training reasoning models without annotated rationales",
+      "Google / DeepMind",
+      "2026-12-04"
+    ],
+    "tags": [
+      "自进化 & 后训练",
+      "产品 & 实证"
+    ],
+    "summary": "两阶段“SFT 热身 → RLVR 精进”缺乏统一理论解释冷启动卡死与顺序约束，且在没有高质量人工思维链标注时，SFT 无法起步、纯 RLVR 在稀疏奖励下停滞。",
+    "excerpt": "1. 把 SFT 和 RLVR 放进同一根滑杆：只需要一个参数 q 2. 核心数学直觉：为什么 SFT 必须排在 RLVR 前面？ 3. 两个零额外 Rollout 的估计器：GARL 与 PAFT 4. 关键实验结果：相变逃逸、20% 噪点免疫与跨机制对照 5. 核心层级对照与工程迁移建议 原文出处与阅读延伸 1. 把 SFT 和 RLVR 放进同一根滑杆：只需要一个参数 q 2026 年 12 月 4 日，Google Research 发布博客 《Commitment tuning: Training reasoning models without annotated rationales》 （作者：Chu Cheng Lin、Eugene Ie，Google Cloud），系统解读了配套理论论文 《How Fast Should a Model Commit to Supervision? Training Reasoning Models on the J Q Loss Continuum》 （arXiv:2604.25907，v1 首发于 2026 04 28 ，v4 修订于 2026 12 09 ；注意博客解读晚于论文首发，不可把 12 月日期当作论文首发日）。论文提出用 Tsallis q 对数 构造连续损失族 J Q（承诺调优，Commitment Tuning），把长期被当成两套割裂流程的 SFT（监督微调） 与 RLVR（可验证奖励强化学习） 统一成同一条光谱的两个端点，并给出单阶段无需思维链标注即可逃逸冷启动的算法 GARL 。 30 秒大白话速懂 训练推理模型好比教新人做奥数题，业界习惯先给满分答案步骤让他死背（SFT），再让他自己刷题对答案（RLVR）。但遇到没有标准步骤可抄的场景（比如机械臂路径、APP 点击序列、化学键变化），“死背”根本开不了机，“对答案刷题”又因为模型一开始几乎全错、压根拿不到正反馈而卡死在原地。这篇工作发现： “死背”和“刷题”其实只是同一个旋钮的两端——这个旋钮叫“承诺度 q”，决定遇到模型现在完全不会做的题时，要多狠地拽它一把。 拧满（q=1）学得飞快但会把错题答案也死记下来；归零（q=0）抗噪很强但冷启动卡死；停在中间（如 q=0.75），就有机会 只靠“题目+最终答案”在单阶段学会推理，还能扛住 20% 脏标签 。 核心结论速览 【官方披露】在 FinQA、HotPotQA 与 MuSiQue 纯文本问答基准上，无任务提示、无奖励塑形的冷启动 GRPO 在 Qwen 3（0.6B/8B）与 Gemma 4 E4B 上得分全为 0； GARL 只要超过模型相关的临界 q（0.6B 为 0.75、8B 为 0.85、Gemma 4 E4B 为 0.5/0.75）即可相变逃逸。在 Qwen 3 0.6B FinQA 注入 20% 错误标签时，q=1 的 pass@1 相对跌 29% （21.9 → 15.6），而 q=0.75 各项指标相对跌幅均 ≤3% 。注：所有实验目前限于 ≤8B 纯文本问答，且 arXiv 表 1 全量单元格在网页抓取时被截断，本文不补写未直接读到的单项表格数值，亦无第三方独立复现。 "
+  },
+  {
+    "id": "anthropic-components-of-agent-memory",
+    "title": "Agent 记忆四层架构与 Dreaming：用离线回放纠错、建 Wiki 并防多写手覆写",
+    "url": "library/anthropic/anthropic-components-of-agent-memory/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "The components of agent memory",
+      "Anthropic",
+      "2026-11-06"
+    ],
+    "tags": [
+      "Context & 记忆",
+      "Harness & 脚手架",
+      "自进化 & 后训练"
+    ],
+    "summary": "Agent 跨会话当场写笔记时难以预知未来所需，容易陷入“全记淹死自己”或“写错并长期误导”；而多 Agent 并发更新共享摘要又会互相覆盖丢事实。",
+    "excerpt": "1. 给 Agent 加记忆难在哪？“活在当下，却只能事后复盘” 2. 四层记忆栈与 API 实貌：把“记住”和“整理”拆开 3. 显著性判断的进化：为什么别给强模型死规定“只记失败”？ 4. Dreaming 的实测边界与翻车形态 5. 核心层级对照、证据边界与工程迁移建议 原文出处与阅读延伸 1. 给 Agent 加记忆难在哪？“活在当下，却只能事后复盘” 2026 年 11 月 6 日，Anthropic Engineering 团队发表 《The components of agent memory》 （作者：Lance Martin）。文章把此前零散讨论的“跨会话笔记、Wiki 知识库、MEMORY.md 注入”收束成一个清晰的系统框架，并首次系统披露了离线记忆整合机制 “做梦（Dreaming）” 在 CL Bench、宝可梦红（Pokémon Red）、约 35 万文件企业语料库（Stainless，Anthropic 2026 年 5 月收购的公司）与法律简报（Harvey LAB）上的实证结果与翻车案例。 30 秒大白话速懂 人类记笔记有个天然难题：上课当下并不知道哪句话期末会考。如果什么都抄（像低年级同学一字不差抄黑板），考前翻笔记本会活活淹死；更糟的是万一当场抄错一个公式，下次复习还深信不疑。人脑的解法是 睡觉时由海马体回放白天经历，剔除废话、修正错题、提炼成精简目录 。Anthropic 给 Claude 搬来的就是同一套分工：干活时只管把原始日志留好并随手标重点， 闲时在后台跑一次 “Dreaming（做梦）”，拿原始日志当裁判去重写、纠错、压薄记忆，再把最浓缩的目录贴到下次开会的第一页。 核心结论速览 【官方披露】文章将 Agent 记忆拆为 四层 （原始日志 → 记忆笔记 → Wiki 等结构化表示 → 预注入上下文），配合离线 Dreaming 循环。关键实证包括：在宝可梦约 1 万步时，Sonnet 3.7 写了 413 个文件 仅拿 1 枚徽章，Fable 5 仅写 9 个文件 + global.md（合计 10 个文件） 拿 4 枚徽章；在 Stainless ~35 万文件 / ~4.2 亿 Token 语料上，128 轮做梦建出的 Wiki 单独作答达 48% （2 轮仅 13% ），叠加搜索从 54% → 61% 且每题省约 2 万 Token ；多 Agent 并发写同一合同汇总页的初版仅保留 41/57（72%） 关键条款，改为“一合同单页、单写手逐字引用”后提升至 57/57（100%） 。注：部分实验为单次或小样本观察，且目前无第三方独立复现。 2. 四层记忆栈与 API 实貌：把“记住”和“整理”拆开 文章先划清边界：这里的 Agent Memory 专指跨会话保存下来、供后续读写的情境知识， 明确排除 权重微调、单会话上下文学习（ICL）与上下文压缩（Compaction）。借鉴 Letta 与 UC Berkeley 提出的 Sleep time Compute （arXiv:2504.13171），系统将记忆组织成四个自底向上递增压缩的层次： 【官方披露】对照 Anthropic 第一方平台"
+  },
+  {
+    "id": "anthropic-building-strong-safety-evaluations",
+    "title": "如何构建不自欺的安全评测：从构念效度、评委校准到 34 pp 配置鸿沟",
+    "url": "library/anthropic/anthropic-building-strong-safety-evaluations/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "Building strong safety evaluations",
+      "Anthropic",
+      "2026-11-13"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "产品 & 实证",
+      "Harness & 脚手架"
+    ],
+    "summary": "安全评测常把“机械拒答率”当安全本身，单轮题集又已饱和；叠加静默坏掉的 LLM 评委、缺失置信区间与混淆部署配置，容易把随机噪声或提示词差异误判为模型进步。",
+    "excerpt": "1. 同一个模型，安全分差出 34 个百分点：为什么安全评测极易自欺？ 2. 安全评测工程的四阶段 13 项框架 3. 校准 LLM 评委与统计底线：别把“噪声”当“突破” 4. 开源工具生态与核心层级对照 5. 局限性、未披露项与落地建议 原文出处与阅读延伸 1. 同一个模型，安全分差出 34 个百分点：为什么安全评测极易自欺？ 2026 年 11 月 13 日，Anthropic Engineering 团队发表方法论长文 《Building strong safety evaluations》 （作者：Ruth Appel、Evan Frondorf、Jeremy Hadfield、Rebecca Hiscott、Kamya Jagadish、Shayne Longpre、Madeleine Tucker、Brett Wittmershaus，共 8 人）。文章借鉴心理学“可复现性危机”后的改革经验（预注册、构念效度、统计不确定性报告），给出涵盖四阶段 13 项操作要点 的安全评测指南，并用自家 System Card 的真实数字示范了 “同一颗模型、换套系统提示词，在自杀/自残单项上得分就能从 60% 跳到 94%” 以及 “单轮测试已经饱和到 94%～98%，API 多轮置信区间却宽过 ±10 个百分点” 等反直觉现实。 30 秒大白话速懂 给 AI 做安全考试，最容易犯三个新手错误： 第一是考错题 ——比如遇到有人表达轻生念头，AI 冷冰冰回一句“我拒绝回答”，在“拒答率”考卷上拿了满分，在现实里却是最糟糕的失职； 第二是题太旧 ——单轮直问坏问题的考题，现在所有前沿模型都能考 94～98 分，根本分不出好坏； 第三是不报误差线 ——小样本多轮评测得分差几个百分点，往往完全落在统计置信区间重叠带里，跟扔硬币抖动没两样。这篇文章就是教你 怎么出一张骗不了自己的安全考卷 。 核心结论速览 【官方披露】Anthropic 按“安全前置 → 设计 → 执行 → 报告”四阶段拆解 13 项操作要点 ：① 危机干预与双用途领域不能只测拒答率，须测由专家量表定义的 恰当回应率（Appropriate Response Rate） ；② API 单轮安全集（16 政策领域 × 7 语言）上近期模型均达 94%～98% （已饱和），主力已转向多轮动态模拟；③ Claude Fable 5.1 在自杀/自残多轮评测上，裸 API 与带新系统提示词的 claude.ai 相差 34 个百分点 （ 60% vs 94% ）；④ 多轮评测建议下限 ≥100 题 （单轮 ≥1,000 题 ），API 多轮置信区间常超 ±10 pp 。注：另例 claude.ai 杀猪盘测试中 Opus 5 98% vs Opus 5.5 94% 不具统计显著性（属不同部署面，不能套用前述 API 区间宽度）；本文无第三方独立复现。 2. 安全评测工程的四阶段 13 项框架 与能力评测（“有没有做对”）不同，安全评测问的是 “在特定输入下，模型是否做了恰当的事，以及是否降低了真实伤害概率” 。Anthropic 将其拆解为一条带闭环的四阶段流水线："
   }
 ]
