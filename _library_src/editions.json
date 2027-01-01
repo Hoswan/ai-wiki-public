@@ -64,5 +64,11 @@
   },
   "google-gemini-helium": {
     "full_text": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  "aws-mars-serving-search": {
+    "full_text": "https://arxiv.org/html/2612.40066v1"
+  },
+  "openai-gpt-live-1-2": {
+    "zh": "https://openai.com/zh-Hans-CN/index/introducing-gpt-live-1-2/"
   }
 }

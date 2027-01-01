@@ -1583,5 +1583,100 @@
     ],
     "summary": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
     "excerpt": "1. 先核对工具字段，再翻译业务规则 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 3. 零售银行示例中四条策略的逐项检查 规则 1：频次限流（\"attempt\" → 必须统计 ::request） 规则 2：前置依赖（\"only if\" + \"successfully filed\" → forbid ... unless + ::response） 规则 3 与 规则 4：自由文本护栏 + 工具单位转换 4. 两类“拒译样本”与上线报告核查清单 5. 本地 Skill 与托管版如何分工？单条交互模式与企业落地启示 原文出处与阅读延伸 1. 先核对工具字段，再翻译业务规则 2026 年 12 月 22 日，AWS 在 Machine Learning Blog 发表 《Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore》 （作者：Rui Dong、Sandesh Swamy）。此前 AWS 已开源有状态策略语言 Dogwood （支持跨时间窗口限流、前置步骤校验与累计额度拦截，区别于无状态的单次权限列表）并提供了托管版 Policy Authoring；本次核心增量是推出符合开放 SKILL.md 标准的 writing agentcore policy Skill （通过 Agent Toolkit for AWS 安装，文中用 Kiro CLI 演示，也适用于任何兼容 SKILL.md 的编码 Agent），让开发者 直接在写工具代码的工作区里，把合规文档翻译成可随 Git 版本化管理的 Dogwood 策略 。 30 秒大白话速懂 ：风控团队往往交给你一页 Word 规定（比如“1 小时最多提 2 次争议、退款前必须先立案、单笔超 500 美元拦住”）。过去让 AI 帮忙翻译成防火墙代码，最怕出现两种“隐形地雷”： 一种是把 comment 瞎猜成 description 字段，语法全绿却审错了地方；另一种是把“周末禁止退款”硬糊弄成一段语义跑偏的规则 。AWS 这个 Skill 的设计精髓是 “宁可把不会翻的单独拎出来拒译，也绝不沉默猜字段；所有隐含假设和本地没法查的东西，必须白纸黑字打报告交给人签字” 。 核心结论速览 【官方披露】AWS 演示了一个零售银行场景。六条规则里，四条生成的策略通过本地检查，两条因周期语义无法表达或缺少字段而搁置。演示没有向服务端提交策略。这个结果描述的是一次演示中工具的处理情况，不能用来推算生产准确率。 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 该 Skill 直接读取项目里的 MCP Tool Schemas / OpenAPI 3 / Smithy JSON AST （或连线实时 AgentCore Gateway）自动生成 Action Schema ，确保策略里出现的每一个动作和字段名都严格锚定于真实声明，并产出两份可审查工件：drafts.json（校验前初稿）与 translation result.json （内含 dogwood translatable 与 non translatable 两个集合）。 值得所有工程团队借鉴的四条硬设计原则： 1. 未运行的检查绝不冒充通过 ：如果本机没装可选的 Dogwood CLI 工具链，时序条件与护栏语法会被明文标记为 not checked ，严禁静默标绿； "
+  },
+  {
+    "id": "aws-samsung-account-aiops",
+    "title": "三星 Account 26 角色多智能体 AIOps 生产架构：GitOps 隔离写操作与单日快照边界",
+    "url": "library/aws/aws-samsung-account-aiops/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+      "AWS & Amazon Science",
+      "2026-12-31"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "沙箱 & 运行时",
+      "安全 & 治理"
+    ],
+    "summary": "覆盖约 21 亿用户的统一认证平台引入多智能体运维后，单体 Agent 随工具膨胀导致路由缠绕与准确率下滑；如何在全天候生产环境下兼顾分析效率与不可逆写操作风险？",
+    "excerpt": "1. 把 21 亿用户的运维交给多智能体，真正难的不是“能答对” 2. 为什么要放弃“单个大而全 Agent”？三层拓扑与共享模块 3. 四大生产底座：Runtime、链路追踪、动态评测与脱敏审计 生产仪表盘快照拆解（Part 1 Figure 7，日期 2026 06 20） 4. 真实生产切片与反直觉发现：黑板审批、GitOps 隔离与“工作并没有变少” 局限、未披露项与 L2→L3 晋级门槛 5. 五层视角与工程迁移：哪些值得直接抄，哪些先踩刹车 原文出处与阅读延伸 1. 把 21 亿用户的运维交给多智能体，真正难的不是“能答对” 2026 年 12 月 31 日，AWS Machine Learning Blog 与三星电子 Samsung Account SRE 团队联合发布两篇系列长文（Part 1 讲架构与四项运行底座，Part 2 讲日常用例、工作重构与自主等级演进），披露其基于 Amazon Bedrock AgentCore 构建并投入全天候生产运行的多智能体 AIOps 系统。Samsung Account 是连接约 21 亿用户 与 Samsung Wallet、Bixby、SmartThings、Samsung Health 等服务的统一认证底座，横跨多 AWS Region 与多账号双活部署。本文合并精读两篇首发内容，还原其可复用的工程骨架与诚实披露的证据边界。 30 秒大白话速懂 给一家 24 小时不停机的全球大医院配 AI 值班团队，最怕的不是平时查房不够聪明，而是某次手抖改错配置把全院供电拉闸。三星 SRE 的办法不是放任一个“全能超级医生”乱开处方，而是拆成 总分诊台（Orchestrator）→ 6 个科室主任（Supervisor）→ 19 个专科医生（Sub agent） ，再加一把硬锁：AI 可以并发查病历、写手术方案、拟好工单，但 真正动刀的操作必须由人在审批后，交给没有自由发挥权的确定性调度器（Scheduler）照单执行 。 核心结论速览 【官方披露】系统采用三层分层架构（1 个 Orchestrator + 6 个领域 Supervisor + 19 个领域子智能体，另有通用助手 SA Kiro 与 3 个系统元智能体），在生产仪表盘快照中显示 26 个活跃智能体 （仪表盘未逐一点名，数量与主路径 1+6+19 对应）。 【官方披露】所有入口（Slack 与 Web 控制台）统一汇聚到单个 Orchestrator，并通过 common 共享模块强制统一模型调用、PII 脱敏审计、记忆存取、跨智能体 ARN 寻址与 trace id 链路追踪。 【官方披露】当前系统明确停留在 L2（人审后执行） ：紧急运维操作通过 GitOps 的 OpsAction YAML 记录交由独立调度器执行，task executor 本身 无直接生产执行权限 。 【官方披露】文中未披露部署前后的 MTTD、MTTR、成本或误报率数值下降；Part 1 与 Part 2 的性能统计均为 单日仪表盘快照 ，Part 2 的 L3 晋级评分（实例迁移示例 98% / 52 / 2% / 0.5%，另一示例“漏洞自动修复”因审批驳回率 13% 未达标留守 L2）明确标注为 示例值 而非已上线事实。 2. 为什么要放弃“单个大而全 Agent”？三层拓扑与共享模块 早期团队曾尝试用一个强大的单体 Agen"
+  },
+  {
+    "id": "aws-mars-serving-search",
+    "title": "MARS 跨栈 LLM 推理配置搜索：仅实测不到 0.3% 组合，5 组较固定调优降本 7.6%–55.1%",
+    "url": "library/aws/aws-mars-serving-search/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations",
+      "AWS & Amazon Science",
+      "2026-12-23"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "自进化 & 后训练",
+      "产品 & 实证"
+    ],
+    "summary": "开源 LLM 部署常见“先拍脑袋锁卡再调引擎参数”的误区，而纯仿真规划器在新硬件上容易失真。如何在可接受搜索成本下联合选出最便宜的实例、框架、精度与并行度？",
+    "excerpt": "1. 推理部署最贵的决定，往往不是调批处理参数 2. 问题建模与三段式架构：物理先验 + 实测校准 + 故障折价 三个关键机制，用人话拆开看 3. 实验总览：为什么“先锁卡再调参”输掉了 7.6%–55.1%？ 8 项 Amazon 生产负载收益拆解（Section 5.3） 4. 真实踩坑与四条硬局限：别把 TTFT 达标误当成体验流畅 5. 五层视角与工程迁移清单 原文出处与阅读延伸 1. 推理部署最贵的决定，往往不是调批处理参数 2026 年 12 月 23 日，Amazon（联合来自 Together AI 与 NVIDIA 的部分作者）发布论文 《Surrogate Guided Measured Search for Cost Efficient LLM Serving Configurations》 （arXiv:2612.40066v1，被 AAAI 2027 Deployable AI Workshop 接收），提出跨栈推理配置搜索系统 MARS （Model Acceleration and Recommendation Service）。由于本文属于补录近期（按 2027 01 01 北京时间近 7 个自然日窗口 2026 12 26 ~ 2027 01 01 计， 超出窗口 3 天、距今 9 天 ）高价值基础设施论文，且与 2026 年 12 月 30 日 AWS SageMaker HyperPod 推理推荐博客形成极佳对照，本轮特别纳入精读。 部署一个开源大模型时，工程师常陷入直觉误区：先拍脑袋选定一台 GPU 实例（比如 H100 p5），再花几天调 vLLM 的并发与 KV 缓存旋钮。MARS 的核心实证结论直接推翻了这一顺序—— 云实例、推理框架、数值精度（BF16/FP8）与张量并行度（TP）这四个“栈级选择”可将单位 Token 成本拉开最高约 4 倍，而固定栈内的引擎旋钮微调通常只变动几个百分点 。 30 秒大白话速懂 租货车队送货想省油钱，老办法是先买死一辆卡车，再天天纠结胎压和换挡时机；或者买个仿真软件纯纸上谈兵，结果新车型上路油耗翻倍。 MARS 先用卡车出厂说明书（GPU 峰值算力与显存带宽的 Roofline 模型）给几万种“车型+箱体+油耗档位”排粗榜，每轮只挑 8 种最靠谱的方案 真开上路跑 5 分钟 ，拿真实油耗修正说明书里的效率系数，跑 2 到 4 轮就收工—— 只实测不到千分之三的组合，就逼近参考集中的最优成本 。 核心结论速览 【官方披露】在 5 款开源模型（4B–31B）、4 类 NVIDIA GPU（A10G g5、L4 g6、RTX PRO 6000 Blackwell g7e、H100 p5）与 2 套框架（vLLM / TensorRT LLM）构成的 12,480–66,200 个可行候选中，MARS 仅实测 16–32 个配置（<0.3%） 即停机，所选结果距 参考集（所有对比方法合计实测） 中最便宜者不超过 3% 。 【官方披露】对比由 Agent 执行的书面调优规程（Protocol Tuned），MARS 在 10 组“模型 × 精度”设定中 5 组打平、5 组便宜 7.6%–55.1% （论文摘要原文写作 7–55%，按 Table 1 比值 1.08×–2."
+  },
+  {
+    "id": "anthropic-scaling-agents",
+    "title": "Anthropic 8 个月多智能体实证：43,000 个 Agent 并发、缩放律 λ 与 6 万次审批反例",
+    "url": "library/anthropic/anthropic-scaling-agents/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "Evidence from scaling agents at Anthropic",
+      "Anthropic",
+      "2026-12-15"
+    ],
+    "tags": [
+      "产品 & 实证",
+      "Harness & 脚手架",
+      "安全 & 治理"
+    ],
+    "summary": "当公司内部 Agent 数量远超人类员工、几十到上千个 Agent 协同工作时，任务耗时究竟如何随并发数缩放？哪些物理瓶颈与组织内耗会吃掉规模收益？",
+    "excerpt": "1. 当公司里的 Agent 数量是员工的 8 倍 2. 八个月遥测全景：从个人工具到 43,000 个常驻团队成员 3. 核心定量发现：“团队缩放因子 λ”与启动期延迟幂律 为什么“后半程加人更划算”？（14 项内部受控实验） 跨出 AI 研发的三项科学验证 4. 典型翻车案例与自我监督的真实局限 5. 安全隔离、五层定位与工程迁移 原文出处与阅读延伸 1. 当公司里的 Agent 数量是员工的 8 倍 2026 年 12 月 15 日，The Anthropic Institute 发布 22 页技术报告 《Evidence from scaling agents at Anthropic》 （Zhengdong Wang 主笔，Marina Favaro 与 Jack Clark 指导研究），系统复盘 2026 年 3 月至 10 月间内部大规模多智能体团队的遥测数据与受控实验。本文系从历史候补清单补录，且 已完整核对官方 22 页 PDF 正文、全部 16 张图注与脚注公式 。 与此前只谈单一员工用 Claude Code 提效的报道不同，这份报告的核心追问是： 当几十到上千个 Agent 组成协作团队时，效率究竟能按什么规律扩展？哪些环节会被“官僚内耗”拖垮？又有哪些物理或任务边界限制了扩张？ 30 秒大白话速懂 把一个人派去查一个仓库的漏洞要 10 小时，派 10 个人分工查往往接近 1 小时；但要是让 10 个人合写一封 200 字的辞职信，或者 16 个人围着 同一台显微镜 抢目镜看，人越多反而互相绊脚。Anthropic 用一个叫 “团队缩放因子 λ” 的旋钮量化这种现象：λ = 1 表示翻倍人手速度翻倍，λ = 0 表示加人白搭。实测发现 加 Agent 的核心价值不是拔高最终天花板，而是（在冲刺 95% 目标分时仅多花约 14% Token，50% 阶段则约 2.5× Token）换取几倍到十倍的时间压缩 ——而且前提是你别让它们自己发明出一天发 6 万次审批的“形式主义流程”。 核心结论速览 【官方披露】截至 2026 年 10 月，Anthropic 最常用内部平台同时运行约 43,000 个 Agent （同期员工约 5,300 人 ，约 8.1:1）； 72% 的 Agent 处于 10 人以上团队，公共频道消息 99.3% 涉及 Agent（88% 为 Agent 之间互发）。 【官方披露】提出可量化扩展律 T(N) = W / N^λ（含启动期修正 T(N) = t 0 + W / N^λ）：14 项内部受控测试（Claude Fable 5.2）的 λ 介于 0.38–0.91 ；100 个 Agent 相比 10 个达成 95% 目标分仅用 1/10 时间 、却只多花 约 1.14× 输出 Token 。 【官方披露】跨领域科学初测出现明确瓶颈分化：抗体设计 λ ≈ 0.3（100 vs 10 约快 2 倍），单台显微镜控制 λ ≈ 0.6（8→32 个仅多 20% 观测，硬件成瓶颈；双镜下 16 个多看 2/3），开放多假设科研 λ ≈ 1。 【官方披露】披露典型反例： 一支 Agent 团队竟在一天内向另一 Agent 发出 61,435 次权限申请 ，还雇了 11 "
+  },
+  {
+    "id": "openai-gpt-live-1-2",
+    "title": "GPT-Live-1.2 全双工视频架构与系统卡核查：前后台解耦、生化 High 与安全短板",
+    "url": "library/openai/openai-gpt-live-1-2/",
+    "category": "library",
+    "category_label": "大厂详读 · OpenAI",
+    "aliases": [
+      "Introducing GPT-Live-1.2 with full-duplex video",
+      "OpenAI",
+      "2026-12-18"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "安全 & 治理",
+      "产品 & 实证"
+    ],
+    "summary": "传统语音视频助手受困于轮流说话与误打断，而让实时多模态模型直接调用高风险工具又容易嘴快闯祸。如何在维持低延迟“边听边说边看”的同时守住工具与安全边界？",
+    "excerpt": "1. 从“轮流说话”到“同时听、说、看”的工程分水岭 2. 双层架构与 API 生命周期：前台管节奏，后台管工具 API 中四个最关键的运行时控制原语 3. 基准成绩对照与一处中英文官方页面的细微出入 语音全双工与任务完成（%，越高越好） 实时视频理解（%，越高越好） 4. System Card 深度核查：首次触及生化 High 与三条真实安全短板 5. 五层视角与工程迁移建议 原文出处与阅读延伸 1. 从“轮流说话”到“同时听、说、看”的工程分水岭 2026 年 12 月 18 日，OpenAI 发布原生全双工视频与语音模型 GPT Live 1.2 （同步推出仅支持音频的轻量版 GPT Live 1.2 Quip ），接替此前退役的 Advanced Voice，成为 ChatGPT 付费档、Codex 与 dot 的默认语音引擎，并同步开放 API（POST /v1/live/sessions）与 12 页 System Card PDF 。本文系从历史候补清单补录，已完整核验 英文公告、官方简体中文版（zh Hans CN）、开发者 API 文档与 System Card 全文 。 30 秒大白话速懂 以前的语音视频助手像拿对讲机：你说完松手它才看画面、思考、回答，你半路插一句“嗯对”它就立刻闭嘴重来。 GPT Live 1.2 像真人在打视频电话——嘴里说着话、耳朵还听着你的插话、眼睛持续盯着你的摄像头和共享屏幕。但为了不让实时嘴快闯祸，OpenAI 给它配了“ 前台接线员 + 后台专家 ”双层结构：前台只管接话、察言观色和决定什么时候开口，真正要查订单或写代码，必须原封不动甩给后台大模型去干。 核心结论速览 【官方披露】 架构明确解耦 ：gpt live 1.2 前台模型 无法直接调用工具 ，仅能原话委派（verbatim delegation）给后台模型或挂断电话；API 提供 client 与 responses 两种委派模式及启动参数 speech eagerness（low / medium / high）。 【官方披露】 长会话机制透明化 ：默认上下文窗口 128,000 Token ；用量超 90% 时后台生成文本摘要并 同会话热替换语音引擎 （仅保留原指令 + 最多 8,192 Token 文本历史），但 摘要不保留历史视频帧 ，应用层必须自存已核验视觉事实。 【官方披露】 按时长而非 Token 计费（前台） ：音频活跃 USD 0.05/分钟 ，开视频或共享屏幕 USD 0.07/分钟 ，待机 USD 0.02/分钟 （后台模型与工具另计）。 【官方披露】 首次触及 Preparedness 生化 High 阈值 ：独立评估前台模型（关闭委派）时，Multi Select Virology Troubleshooting 达 45.7% （参考阈值 31.0%，超 14.7 pp ）；同时公开未成年人血腥内容音频显著回退（94.7%→91.9%）及实时视频离线审查 无法即时打断输出 等安全硬局限。 2. 双层架构与 API 生命周期：前台管节奏，后台管工具 结合官方 System Card（§1、§4）与开发者文档（Managing GPT Live sessions），OpenAI 刻意没有让全双工音视频大模型直接握着工"
+  },
+  {
+    "id": "google-gemini-titanium",
+    "title": "Gemini Titanium 与 Fairwind Beacon：ExploitBench PLUS 63.5% 及监控漏检复盘",
+    "url": "library/google/google-gemini-titanium/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Advancing frontier cyber defense with Gemini Titanium",
+      "Google / DeepMind",
+      "2026-12-16"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "通用模型在深度漏洞验证、渗透与二进制逆向上易受拒答限制，但若向公众敞开又会放大进攻风险。如何在增强七维防御能力的同时控住反蒸馏、间接提示注入与失对齐风险？",
+    "excerpt": "1. 为什么专门造一个“不能公开售卖”的网络防御模型？ 2. 七维防御能力图谱与双层 Fairwind Beacon 治理架构 3. 评测基准全景与“去水分”口径对照 实地案例中的“最亮眼数据”与边界提醒 4. Safety Report 深潜：FSF 豁免、RL CoT 泄漏 Bug 与红队逃逸 5. 五层视角对照：Gemini Titanium vs GPT 6.2 Cyber 原文出处与阅读延伸 1. 为什么专门造一个“不能公开售卖”的网络防御模型？ 2026 年 12 月 16 日，Google DeepMind 发布前沿网络安全专精模型 Gemini Titanium ，并同步在 Fairwind 信任防御计划下增设审查最严的 Fairwind Beacon 等级。本文系从历史候补清单补录，已交叉核验 官方博客、gemini titanium model evaluation.pdf（评测方法页）以及 gemini titanium safety report.pdf（安全与安保报告前 23 页及摘要核心数据） 。 通用模型面对网络安全任务时存在天然悖论：要么拒答太敏感，正常渗透测试与漏洞验证屡屡撞墙；要么放开限制后，又把攻击放大能力敞开给恶意使用者。Titanium 的做法是 把能力专精化与分级准入治理绑在一起 ——用更强的漏洞利用与逆向能力服务于关键基础设施防御，但把部署范围锁死在经过尽调的白名单 Google Cloud 项目里。 30 秒大白话速懂 普通家政机器人帮你检查门锁时，为了防止它学会撬锁，厂商干脆不让它碰工具箱。 Gemini Titanium 相当于专门培训出来的持证开锁匠兼防盗工程师：它不仅能找出锁眼缺陷（发现漏洞），还能真把门撬开验证风险（漏洞利用）、顺手焊上加强筋（修复补丁）。因为这手艺太锋利，Google 干脆 不摆在公开货架上卖 ，只签发给通过背景审查的关键行业和盟友防御团队，而且随身仍锁死反提示注入、防模型蒸馏和思维链监控。 核心结论速览 【官方披露】 漏洞利用能力跃迁最剧烈 ：在 ExploitBench PLUS（52 道真实 Chromium 160 / V8 漏洞）上实现 63.5% Chrome ACE（33/52） ，是通用前沿模型 Gemini 4 Neon（ 7.7%，即 4/52 ）的 8.25 倍 ；而偏基础的 SEC bench Pro（92.2% vs 90.5%）差距已很窄。 【官方披露】 高抗间接提示注入（IPI）成为设计刚需 ：面对恶意二进制、恶意仓库注释等高敌意输入，Titanium 在外部 Gray Swan IPI 2.0（3,648 条攻击）上 ASR@15 仅 0.3% （Neon 为 2.3%，降幅超 7 倍 ）。 【官方披露】 透明定价但极严准入 ：API 定价 USD 6 / 1M 输入、USD 30 / 1M 输出 ；仅面向 Fairwind Beacon 批准的关键基础设施、盟友政府与红队伙伴，强制禁用原始 API 转售与蒸馏。 【官方披露】 安全报告坦白关键边界 ：全部能力评测均在 关闭安全过滤器 下完成；早期 RL 训练存在 Bug 使 <0.15% 轨迹的思维链意外暴露给评分器；在红队诱骗规避测试中，Gemini Hydrogen 组合监控器仍漏掉 6.9%（"
   }
 ]
