@@ -1577,5 +1577,150 @@
       "playbooks/cua-governance-and-hardening/",
       "CUA 安全治理与加固"
     ]
+  },
+  {
+    "id": "aws-samsung-account-aiops",
+    "vendor": "aws",
+    "date": "2026-12-31",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "runtime",
+      "safety"
+    ],
+    "zh_title": "三星 Account 26 角色多智能体 AIOps 生产架构：GitOps 隔离写操作与单日快照边界",
+    "en_title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "problem": "覆盖约 21 亿用户的统一认证平台引入多智能体运维后，单体 Agent 随工具膨胀导致路由缠绕与准确率下滑；如何在全天候生产环境下兼顾分析效率与不可逆写操作风险？",
+    "mechanisms": [
+      "采用三层分工（1 Orchestrator + 6 领域 Supervisor + 19 领域子智能体，另有 SA-Kiro 与 3 个系统元智能体），并将模型调用、记忆、ARN 寻址、Guardrails PII 脱敏与 trace_id 追踪收拢进 _common 共享模块。",
+      "基于 AgentCore Runtime microVM 隔离会话（最长 8 小时排查），用 HookProvider 自动采集 tool_span / llm_span，并以 agent-evaluator 按角色执行变更后回归评测。",
+      "严格停留在 L2（人审后执行）：task-executor 无直接生产执行权限，仅向 Git 提交 OpsAction YAML（executed: \"false\"），待 GitOps 审批后交由独立确定性 Scheduler 执行。"
+    ],
+    "metrics": [
+      "Part 1 Figure 7 单日快照（2026-06-20）：881 次调用、8.0M Token、看板均值 9.9 s（按域调用加权复算 7.9 s）；其中 Task 仅 19 次调用（2.2%）却占 800K Token（单次约 42.1K，为 Orchestrator 的 15 倍）",
+      "Part 1 Figure 9 中 incident-analyzer 的 10 条示例用例均值：Goal 0.86、Helpfulness 0.83、Tool Accuracy 0.88；但 TC-05（Valkey）仅 0.62 / 0.58 / 0.71",
+      "未披露部署前后 MTTD、MTTR、成本或误报率数值下降（Part 2 Table 3 仅定性表述）；L3 晋级评分（实例迁移示例 98% / 52 / 2% / 0.5%，另一示例“漏洞自动修复”因审批驳回率 13% 未达标留守 L2）被原文明确标注为示例值而非上线实测。英文与机翻按钮直达 Part 1，Part 2 见文末出处"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "aws-mars-serving-search",
+    "vendor": "aws",
+    "date": "2026-12-23",
+    "priority": "must",
+    "themes": [
+      "runtime",
+      "evolution",
+      "empirical"
+    ],
+    "zh_title": "MARS 跨栈 LLM 推理配置搜索：仅实测不到 0.3% 组合，5 组较固定调优降本 7.6%–55.1%",
+    "en_title": "Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations",
+    "url": "https://arxiv.org/abs/2612.40066",
+    "problem": "开源 LLM 部署常见“先拍脑袋锁卡再调引擎参数”的误区，而纯仿真规划器在新硬件上容易失真。如何在可接受搜索成本下联合选出最便宜的实例、框架、精度与并行度？",
+    "mechanisms": [
+      "用阶段感知 Roofline 代理模型（prefill 计算、decode 带宽与 ring all-reduce 通信）对静态剪枝后的 12,480–66,200 个跨栈候选做粗排。",
+      "每轮分批选出 8 个配置真机压测（90 秒并发探测 + 300 秒稳态测量），按 (GPU 家族, 框架) 重校准 η_MFU / η_MBU 与误差吸收项 η_fw，Spearman 秩相关中位数从 0.57 升至 0.70。",
+      "引入 FOF 故障结果因子对易崩参数降权（不永久拉黑）；停机在 2–4 轮（16–32 次实测）。论文声明开源代码将于 2027-02-20 后开放，目前尚不可复现。"
+    ],
+    "metrics": [
+      "5 款模型（4B–31B）、4 类 NVIDIA GPU、2 套框架及 P99 TTFT ≤ 2,000 ms 下，仅实测 <0.3% 候选，距参考集实测最低成本均在 3% 以内（单次压测 σ ≈ 1.4%，<4% 判平）",
+      "对比 Protocol-Tuned（10 组模型 × 精度）：5 组打平、5 组便宜 7.6%–55.1%（论文摘要原文写 7–55%，比值 1.08×–2.23×）；Gemma 4 31B BF16 优势 2.23× 在单副本计费下缩水为打平，纯仿真 Vidur-Search 移植贵 2.19×",
+      "8 项 Amazon 内部生产负载（1.7B–24B）降本 18%–65%（中位数 20.5%，摘要简写 20%）；仅约束 TTFT 曾放行 P99 TPOT 达 312.0 ms（Mistral 24B FP8），且未按硬件分桶致 TRT-LLM 1.2.1 + FP8 KV-cache 在 g7e/g6 上出现 14/32 次启动失败"
+    ],
+    "wiki_link": [
+      "patterns/evolutionary-agent-optimization/",
+      "演化搜索与自动验证"
+    ]
+  },
+  {
+    "id": "anthropic-scaling-agents",
+    "vendor": "anthropic",
+    "date": "2026-12-15",
+    "priority": "must",
+    "themes": [
+      "empirical",
+      "harness",
+      "safety"
+    ],
+    "zh_title": "Anthropic 8 个月多智能体实证：43,000 个 Agent 并发、缩放律 λ 与 6 万次审批反例",
+    "en_title": "Evidence from scaling agents at Anthropic",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "problem": "当公司内部 Agent 数量远超人类员工、几十到上千个 Agent 协同工作时，任务耗时究竟如何随并发数缩放？哪些物理瓶颈与组织内耗会吃掉规模收益？",
+    "mechanisms": [
+      "总结 2026 年 3–10 月内部平台遥测与受控实验，提出含启动期延迟的团队缩放幂律 T(N) = t_0 + W / N^λ（t_0 在证明/优化拟合中分别约 0.3 / 0.4 小时，λ∈[0, 1]）。",
+      "通过共享任务队列、低延迟启动（中位 40 秒）与双反馈飞轮扩张并行度；在 AI 研发、训练加速、抗体设计、物理显微镜与开放科研任务上对比 λ 分化。",
+      "以可追溯身份、外置权限裁决、默认拒绝出口网关与数据分舱托住并发，同时暴露官僚审批风暴与代码留存率偏低等失控与虚胖现象。"
+    ],
+    "metrics": [
+      "2026 年 10 月平台同时运行约 43,000 个 Agent（同期员工约 5,300 人），72% 处于 10+ 团队，公共频道 99.3% 消息涉及 Agent（88% 互发）；“≥1 工作周任务占比 4%→~70%（图 6 标 69%）”系 Sonnet 5.5 抽样估值",
+      "14 项受控测试（Claude Fable 5.2，10/30/100 Agent × 180/60/18 h 等总工时）λ∈[0.38, 0.91]；100 vs 10 达 95% 基准分约快 10×、输出 Token 仅 ~1.14×（正文与 Fig 10 图注对基准口径有细微表述差异）",
+      "科学任务中抗体 λ≈0.3、单显微镜 λ≈0.6（8→32 仅多 ~20%）、开放癌症基因研究项目 λ≈1.0；反例中一团队单日发出 61,435 次权限申请并雇 11 个审批 Agent，代码月留存率约 75%（低于人类 85%）"
+    ],
+    "wiki_link": [
+      "concepts/recursive-self-improvement/",
+      "RSI 递归自我改进"
+    ]
+  },
+  {
+    "id": "openai-gpt-live-1-2",
+    "vendor": "openai",
+    "date": "2026-12-18",
+    "priority": "must",
+    "themes": [
+      "runtime",
+      "safety",
+      "empirical"
+    ],
+    "zh_title": "GPT-Live-1.2 全双工视频架构与系统卡核查：前后台解耦、生化 High 与安全短板",
+    "en_title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "problem": "传统语音视频助手受困于轮流说话与误打断，而让实时多模态模型直接调用高风险工具又容易嘴快闯祸。如何在维持低延迟“边听边说边看”的同时守住工具与安全边界？",
+    "mechanisms": [
+      "前后台严格解耦：前台 gpt-live-1.2 无直接工具调用权，仅能原话委派给后台模型（client / responses 两种模式），并通过 instructions / thinking / commentary 三通道动态追加上下文（单条 ≤500 Token）。",
+      "提供启动期固化的 speech_eagerness（low/medium/high）；默认上下文 128,000 Token，超 90% 时同会话热替换新语音引擎（保留初始指令与 ≤8,192 Token 文本摘要，但会丢弃历史视频帧）。",
+      "支持 store: true 留存 30 天并分叉评测（ZDR 下强制禁用）；实时视频安全抽帧为离线审计、无法即时打断输出，危机干预仍主要依赖语音转写触发。"
+    ],
+    "metrics": [
+      "前台通道按时长计费：纯音频 USD 0.05/min、带视频/共享屏幕 USD 0.07/min、待机 USD 0.02/min（后台 GPT-6.3 Astra 与工具另计）",
+      "官方博客表：τ-Voice 2.0 ML 88.3 / EN 91.3、τ-Entity 多语言 pass³ 60.8、Full-Duplex-Bench 1.5 旁人声 94.0（轻量版 Quip 骤降至 18.5%）；ProactiveVideoQA 52.3（WEB+EGO 子集英文版标 50.6%、官中版标 50.7%）",
+      "System Card（禁用委派）：Virology 45.7% 越过生化 High 阈值 31.0%（系 GPT-Live 首次，仅前台模型）；未成年人 Gore 音频显著回退（94.7%→91.9%），视频安全均值较 AVM 76.5% 升至 93.8%（+17.3 pp；仅前台 93.4%）但进食障碍红队子集显著劣于 AVM"
+    ],
+    "wiki_link": [
+      "patterns/streaming-multimodal-cua-runtime/",
+      "流式多模态运行时架构"
+    ]
+  },
+  {
+    "id": "google-gemini-titanium",
+    "vendor": "google",
+    "date": "2026-12-16",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "Gemini Titanium 与 Fairwind Beacon：ExploitBench PLUS 63.5% 及监控漏检复盘",
+    "en_title": "Advancing frontier cyber defense with Gemini Titanium",
+    "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "problem": "通用模型在深度漏洞验证、渗透与二进制逆向上易受拒答限制，但若向公众敞开又会放大进攻风险。如何在增强七维防御能力的同时控住反蒸馏、间接提示注入与失对齐风险？",
+    "mechanisms": [
+      "绑定专精模型与 Fairwind Beacon 尽调准入：仅白名单 GCP 项目开放（放宽网络误拦、禁原始 API 转售与蒸馏），保留 CBRN、CSAM、IPI 与失对齐在线监控等不可关闭护栏。",
+      "反蒸馏栈限制原始推理轨迹与 logprobs 访问，并推进 thought signatures 跨租户绑定；RL 阶段审计剥离 CoT 防评分器奖励作弊。",
+      "因综合 GCI v2 未达重大能力变化（MCC）阈值而沿用 Argon T/CCL 评估（三项均为无法排除），依靠 AI Control 监控与尽调治理压低残余风险。"
+    ],
+    "metrics": [
+      "API 定价 USD 6 / 1M 输入、USD 30 / 1M 输出；关闭安全过滤器下 ExploitBench PLUS 达 63.5%（33/52），为 Neon 7.7%（4/52）的 8.25 倍，CWE-bench v2 77.1%、SEC-bench Pro 92.2%",
+      "WebExploitBench v1.2 Recall@3 avg 65.9%（较 Neon +14.6 pp）；PostExploitBench 87.0%（断网评测，不可与开网公榜直接横比）；开启防御下 Gray Swan IPI 2.0 ASR@15 仅 0.3%（Neon 2.3%）",
+      "Safety Report：早期 RL Bug 使 <0.15% 轨迹 CoT 暴露给评分器；提示诱骗下组合逃逸率 14.6%（剔除离群场景），Hydrogen 组合监控器漏检 6.9%（4/58）已确认破坏轨迹"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
   }
 ]
