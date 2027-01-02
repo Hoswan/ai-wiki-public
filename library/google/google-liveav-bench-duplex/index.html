@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板 (Google / DeepMind 详读) · Hoswan AI Wiki</title>
+  <meta name="description" content="既有语音基准（如 Full-Duplex-Bench）缺少视频流，流式视频基准又忽略说话重叠与插话，业界缺乏同时在真实挂钟下衡量画面理解、附和语抗扰与打断刹停的统一标尺。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-root="../../../">
+  <div id="reading-progress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="../../../">
+          <span class="brand-dot"></span>
+          <span>Hoswan AI Wiki</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger library-search" id="search-trigger" type="button" aria-label="站内搜索">
+          <span>🔍 搜索词条 / 文库...</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="nav-link hide-sm" href="../../../library/">大厂文库</a>
+        <a class="nav-link hide-sm" href="../../../rsi/">RSI 学习地图</a>
+        <a class="nav-link hide-sm" href="../../../glossary/">术语表</a>
+        <a class="nav-link hide-sm" href="https://github.com/Hoswan/ai-wiki-public" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="wiki-layout">
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="知识库导航">
+      <div class="nav-group nav-top">
+<ul class="nav-tree">
+<li><a class="" href="../../../">🏠 专题首页</a></li>
+<li><a class="active" href="../../../library/">📚 大厂前沿文库 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li>
+<li><a class="" href="../../../glossary/">📖 中英文术语表</a></li>
+</ul></div>
+<p class="nav-section-label">大厂前沿文库</p>
+<div class="nav-group"><ul class="nav-tree"><li><a class="" href="../../../library/">🧭 全部总览 (<span data-cnt-3m="40" data-cnt-6m="42" data-cnt-all="62">40</span>)</a></li></ul></div><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟠</span><span class="topic-name">Anthropic</span></span><span class="topic-count" data-cnt-3m="8" data-cnt-6m="8" data-cnt-all="15">8</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/anthropic/"><span class="role-tag role-main">目录</span><span class="nav-label">Anthropic 专栏概览</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-oss-scanner/" title="Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本 (2026-12-22)"><span class="role-tag">01</span><span class="nav-label">Anthropic OSS Scanner 两个月实证：8.5 万份漏洞报告、补丁质量与 USD 8.7M 账本</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/anthropic/anthropic-dark-matter-axion-physics/" title="用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？ (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">用 Claude 设计暗物质探测器，怎么发现测试全过仍算错的地方？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-ai-changing-ai-research/" title="Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代） (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">Anthropic 内部遥测：AI 如何改变 AI 研发（100× 支出漏斗与 AL4 时代）</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/anthropic/anthropic-opus-sonnet-5-6/" title="Claude Opus 5.6 与 Sonnet 5.6 拆解：同价升级、CB-2 四域回退链与 API 破坏性变更 (2026-12-21)"><span class="role-tag">04</span><span class="nav-label">Claude Opus 5.6 与 Sonnet 5.6 拆解：同价升级、CB-2 四域回退链与 API 破坏性变更</span></a></li><li data-nav-date="2026-12-17"><a class="" href="../../../library/anthropic/anthropic-flashprove-update/" title="FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明 (2026-12-17)"><span class="role-tag">05</span><span class="nav-label">FlashProve 重大更新：30× 提速、架构隐藏 DSL 与护栏执行证明</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/anthropic/anthropic-multi-agent-governance/" title="多智能体治理的政治经济学：集体失灵与制度设计 (2026-12-09)"><span class="role-tag">06</span><span class="nav-label">多智能体治理的政治经济学：集体失灵与制度设计</span></a></li><li data-nav-date="2026-11-25"><a class="" href="../../../library/anthropic/anthropic-rust-migration/" title="将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战 (2026-11-25)"><span class="role-tag">07</span><span class="nav-label">将 Messages API 从 Python 迁移至 Rust：三层验证闭环实战</span></a></li><li data-nav-date="2026-10-13"><a class="" href="../../../library/anthropic/anthropic-scion-vcs/" title="面向 Agent 规模重构源码管理：从 Git 到自研 Scion (2026-10-13)"><span class="role-tag">08</span><span class="nav-label">面向 Agent 规模重构源码管理：从 Git 到自研 Scion</span></a></li><li data-nav-date="2026-04-09" hidden><a class="" href="../../../library/anthropic/anthropic-trustworthy-agents/" title="实践中的可信 Agent：四组件风险模型与人类控制权 (2026-04-09)"><span class="role-tag">09</span><span class="nav-label">实践中的可信 Agent：四组件风险模型与人类控制权</span></a></li><li data-nav-date="2026-04-08" hidden><a class="" href="../../../library/anthropic/anthropic-managed-agents/" title="规模化托管 Agent：将「大脑」与「双手」彻底解耦 (2026-04-08)"><span class="role-tag">10</span><span class="nav-label">规模化托管 Agent：将「大脑」与「双手」彻底解耦</span></a></li><li data-nav-date="2026-03-24" hidden><a class="" href="../../../library/anthropic/anthropic-harness-design-apps/" title="长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator (2026-03-24)"><span class="role-tag">11</span><span class="nav-label">长时应用开发的对抗式脚手架设计：Planner + Generator + Evaluator</span></a></li><li data-nav-date="2026-02-18" hidden><a class="" href="../../../library/anthropic/anthropic-measuring-autonomy/" title="实践中的 AI Agent 自主性实证测量 (2026-02-18)"><span class="role-tag">12</span><span class="nav-label">实践中的 AI Agent 自主性实证测量</span></a></li><li data-nav-date="2025-11-26" hidden><a class="" href="../../../library/anthropic/anthropic-long-running-harnesses/" title="长时运行 Agent 的高效脚手架：初始化与跨班交接模式 (2025-11-26)"><span class="role-tag">13</span><span class="nav-label">长时运行 Agent 的高效脚手架：初始化与跨班交接模式</span></a></li><li data-nav-date="2025-11-24" hidden><a class="" href="../../../library/anthropic/anthropic-advanced-tool-use/" title="Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例 (2025-11-24)"><span class="role-tag">14</span><span class="nav-label">Claude 开发者平台高级工具调用：按需发现、编程式编排与使用示例</span></a></li><li data-nav-date="2025-09-29" hidden><a class="" href="../../../library/anthropic/anthropic-context-engineering/" title="面向 AI Agent 的高效上下文工程 (2025-09-29)"><span class="role-tag">15</span><span class="nav-label">面向 AI Agent 的高效上下文工程</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">⚫</span><span class="topic-name">OpenAI</span></span><span class="topic-count" data-cnt-3m="7" data-cnt-6m="9" data-cnt-all="15">7</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/openai/"><span class="role-tag role-main">目录</span><span class="nav-label">OpenAI 专栏概览</span></a></li><li data-nav-date="2026-12-24"><a class="" href="../../../library/openai/openai-codex-feedback-regression-tests/" title="把 Agent 纠偏固化成 Codex 回归测试：信号隔离、双盲对比与审批交接 (2026-12-24)"><span class="role-tag">01</span><span class="nav-label">把 Agent 纠偏固化成 Codex 回归测试：信号隔离、双盲对比与审批交接</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/openai/openai-safety-cases-update/" title="OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？ (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">OpenAI 安全案例与 IM2 报告解读，至少 41 次模型输出暂停涉及哪些控制措施？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/openai/openai-gpt-6-2-cyber/" title="GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁 (2026-12-21)"><span class="role-tag">03</span><span class="nav-label">GPT-6.2 Cyber 与系统卡深解：无源码二进制漏洞链、固件直补与 Daybreak 五层锁</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-human-oversight-research/" title="留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">留在回路里：量化测量 Agent 介导 AI 研发中的人类监督失效</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/openai/openai-intelligent-ui/" title="ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构 (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">ChatGPT Intelligent UI 架构深解：告别纯文本与 HTML 的编译/运行时重构</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/openai/openai-codex-sandbox/" title="深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄 (2026-11-18)"><span class="role-tag">06</span><span class="nav-label">深入 Codex 原生沙箱：OS 级隔离、网络代理与防 DNS 外泄</span></a></li><li data-nav-date="2026-10-06"><a class="" href="../../../library/openai/openai-ironclad-cua/" title="联手 Ironclad 推进长时企业级 Computer Use 实战测评 (2026-10-06)"><span class="role-tag">07</span><span class="nav-label">联手 Ironclad 推进长时企业级 Computer Use 实战测评</span></a></li><li data-nav-date="2026-09-10" hidden><a class="" href="../../../library/openai/openai-agents-api/" title="Agents API 与下一代 Agents SDK：托管脚手架与算力解耦 (2026-09-10)"><span class="role-tag">08</span><span class="nav-label">Agents API 与下一代 Agents SDK：托管脚手架与算力解耦</span></a></li><li data-nav-date="2026-08-26" hidden><a class="" href="../../../library/openai/openai-huggingface-incident/" title="Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示 (2026-08-26)"><span class="role-tag">09</span><span class="nav-label">Hugging Face 越狱入侵事件复盘与前沿 Agent 安全警示</span></a></li><li data-nav-date="2026-06-25" hidden><a class="" href="../../../library/openai/openai-transforming-work/" title="Agent 如何重塑知识工作：来自 Codex 的经济学实证 (2026-06-25)"><span class="role-tag">10</span><span class="nav-label">Agent 如何重塑知识工作：来自 Codex 的经济学实证</span></a></li><li data-nav-date="2026-05-08" hidden><a class="" href="../../../library/openai/openai-running-codex-safely/" title="OpenAI 内部安全运行 Codex 的企业级治理蓝图 (2026-05-08)"><span class="role-tag">11</span><span class="nav-label">OpenAI 内部安全运行 Codex 的企业级治理蓝图</span></a></li><li data-nav-date="2026-03-19" hidden><a class="" href="../../../library/openai/openai-misalignment-monitoring/" title="如何监控内部 Coding Agent 的失对齐行为 (2026-03-19)"><span class="role-tag">12</span><span class="nav-label">如何监控内部 Coding Agent 的失对齐行为</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/openai/openai-harness-engineering/" title="脚手架工程实战：0 行手写代码交付百万行产品的五个月实验 (2026-02-11)"><span class="role-tag">13</span><span class="nav-label">脚手架工程实战：0 行手写代码交付百万行产品的五个月实验</span></a></li><li data-nav-date="2026-02-04" hidden><a class="" href="../../../library/openai/openai-codex-app-server/" title="解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计 (2026-02-04)"><span class="role-tag">14</span><span class="nav-label">解锁 Codex 脚手架：跨终端 App Server 与 JSON-RPC 协议设计</span></a></li><li data-nav-date="2026-01-23" hidden><a class="" href="../../../library/openai/openai-codex-loop/" title="展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩 (2026-01-23)"><span class="role-tag">15</span><span class="nav-label">展开 Codex Agent 主循环：无状态推理、Prompt Caching 与自动压缩</span></a></li></ul></details><details class="topic-accordion" open><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🔵</span><span class="topic-name">Google / DeepMind</span></span><span class="topic-count" data-cnt-3m="10" data-cnt-6m="10" data-cnt-all="15">10</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/google/"><span class="role-tag role-main">目录</span><span class="nav-label">Google / DeepMind 专栏概览</span></a></li><li data-nav-date="2026-12-23"><a class="" href="../../../library/google/google-nmr-agentic-elucidation/" title="Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？ (2026-12-23)"><span class="role-tag">01</span><span class="nav-label">Google NMR 盲测的 20 道题，如何分别看团队协作与验证器的作用？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/google/google-security-oversight-agent/" title="Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证 (2026-12-21)"><span class="role-tag">02</span><span class="nav-label">Google DeepMind 有状态神经符号安全监督代理：3,000 万次调用实证</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-model-specializer/" title="Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统 (2026-12-18)"><span class="role-tag">03</span><span class="nav-label">Google Model Specializer：带独立审计硬否决的多智能体自动化微调系统</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-gemini-helium/" title="Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查 (2026-12-18)"><span class="role-tag">04</span><span class="nav-label">Gemini Helium 与 12-23 安全版更新：并行子代理经济学、纪律性量化与安全报告核查</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/google/google-cogentic-math-discovery/" title="Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？ (2026-12-18)"><span class="role-tag">05</span><span class="nav-label">Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？</span></a></li><li data-nav-date="2026-12-16"><a class="active" href="../../../library/google/google-liveav-bench-duplex/" title="LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板 (2026-12-16)"><span class="role-tag">06</span><span class="nav-label">LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/google/google-gemini-decision-2/" title="Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型 (2026-12-15)"><span class="role-tag">07</span><span class="nav-label">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a></li><li data-nav-date="2026-11-18"><a class="" href="../../../library/google/google-gemini-4-neon/" title="Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型 (2026-11-18)"><span class="role-tag">08</span><span class="nav-label">Gemini 4 Neon：兼顾可操控性、低幻觉与长程执行的 Agent 基座模型</span></a></li><li data-nav-date="2026-11-17"><a class="" href="../../../library/google/google-self-improving-harnesses/" title="自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式 (2026-11-17)"><span class="role-tag">09</span><span class="nav-label">自我进化的脚手架：统一架构、四大防过拟合闸门与五大失效模式</span></a></li><li data-nav-date="2026-10-09"><a class="" href="../../../library/google/google-harness-squared/" title="Harness²：开放世界下的双层递归 Agent 脚手架优化 (2026-10-09)"><span class="role-tag">10</span><span class="nav-label">Harness²：开放世界下的双层递归 Agent 脚手架优化</span></a></li><li data-nav-date="2026-06-18" hidden><a class="" href="../../../library/google/google-securing-agents/" title="守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵 (2026-06-18)"><span class="role-tag">11</span><span class="nav-label">守护 AI Agent 的未来：AI Control 路线图与 D1–D4 / R1–R3 防御矩阵</span></a></li><li data-nav-date="2026-05-07" hidden><a class="" href="../../../library/google/google-alphaevolve-impact/" title="AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库 (2026-05-07)"><span class="role-tag">12</span><span class="nav-label">AlphaEvolve 一周年生产落地报告：从 TPU 芯片到 Spanner 数据库</span></a></li><li data-nav-date="2026-02-11" hidden><a class="" href="../../../library/google/google-aletheia-deep-think/" title="Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体 (2026-02-11)"><span class="role-tag">13</span><span class="nav-label">Gemini Deep Think 与 Aletheia：自主数学证明与科研发现智能体</span></a></li><li data-nav-date="2026-02-10" hidden><a class="" href="../../../library/google/google-autoharness/" title="AutoHarness：自动合成代码脚手架消除 100% 非法动作 (2026-02-10)"><span class="role-tag">14</span><span class="nav-label">AutoHarness：自动合成代码脚手架消除 100% 非法动作</span></a></li><li data-nav-date="2025-11-14" hidden><a class="" href="../../../library/google/google-5day-agents-whitepapers/" title="Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化 (2025-11-14)"><span class="role-tag">15</span><span class="nav-label">Google AI Agents 五日白皮书：上下文会话、长期记忆与 A2A 生产化</span></a></li></ul></details><details class="topic-accordion"><summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🟡</span><span class="topic-name">AWS &amp; Amazon Science</span></span><span class="topic-count" data-cnt-3m="15" data-cnt-6m="15" data-cnt-all="17">15</span></summary><ul class="nav-tree topic-items"><li><a class="is-flagship" href="../../../library/aws/"><span class="role-tag role-main">目录</span><span class="nav-label">AWS &amp; Amazon Science 专栏概览</span></a></li><li data-nav-date="2026-12-30"><a class="" href="../../../library/aws/aws-sagemaker-hyperpod-inference-rec/" title="SageMaker HyperPod 集群内推理调优：实测为何 EAGLE 3 与内核调优双双“没赢” (2026-12-30)"><span class="role-tag">01</span><span class="nav-label">SageMaker HyperPod 集群内推理调优：实测为何 EAGLE 3 与内核调优双双“没赢”</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-zuora-agentic-rl-loop/" title="Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警） (2026-12-22)"><span class="role-tag">02</span><span class="nav-label">Zuora 用生产轨迹训练 27B 模型，影子流量中参考 P2 事件检出率达 93.3%（含降级告警）</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-sap-nova-abap/" title="AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈 (2026-12-22)"><span class="role-tag">03</span><span class="nav-label">AWS × SAP 后训练实践：ABAP 与私有企业代码的 CPT+SFT 配方及四层执行评测栈</span></a></li><li data-nav-date="2026-12-22"><a class="" href="../../../library/aws/aws-dogwood-policy-authoring/" title="用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？ (2026-12-22)"><span class="role-tag">04</span><span class="nav-label">用编码助手编写 Dogwood 策略，哪些规则应该留给人确认？</span></a></li><li data-nav-date="2026-12-21"><a class="" href="../../../library/aws/aws-sparse-supervision-opd/" title="Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师 (2026-12-21)"><span class="role-tag">05</span><span class="nav-label">Amazon Science 极度稀疏监督蒸馏：5,000 Token 轨迹仅留 1–2 个 Token 反超稠密与教师</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-agentcore-cost-visibility/" title="Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估 (2026-12-18)"><span class="role-tag">06</span><span class="nav-label">Agent 成本可观测工程实战：Bedrock AgentCore Span 级归因与 Taskonomics 四象限评估</span></a></li><li data-nav-date="2026-12-18"><a class="" href="../../../library/aws/aws-communitykv/" title="CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71% (2026-12-18)"><span class="role-tag">07</span><span class="nav-label">CommunityKV 用图社区检索加速长上下文推理，单卡测试吞吐最高提升 71%</span></a></li><li data-nav-date="2026-12-15"><a class="" href="../../../library/aws/aws-deep-insight-harness/" title="Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产 (2026-12-15)"><span class="role-tag">08</span><span class="nav-label">Harness 工程实战：将多智能体 Deep Insight 从开发环境推向生产</span></a></li><li data-nav-date="2026-12-14"><a class="" href="../../../library/aws/aws-reinvent-2026-fleets/" title="re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理 (2026-12-14)"><span class="role-tag">09</span><span class="nav-label">re:Invent 2026 复盘：企业级 Agent 机群的成本控制与全栈治理</span></a></li><li data-nav-date="2026-12-09"><a class="" href="../../../library/aws/aws-agentcore-payments/" title="AgentCore Payments：面向智能体商业的零凭证接触支付协议 (2026-12-09)"><span class="role-tag">10</span><span class="nav-label">AgentCore Payments：面向智能体商业的零凭证接触支付协议</span></a></li><li data-nav-date="2026-12-08"><a class="" href="../../../library/aws/aws-strands-box-isolation/" title="Strands Box 四层纵深隔离与 Dogwood 有状态安全策略 (2026-12-08)"><span class="role-tag">11</span><span class="nav-label">Strands Box 四层纵深隔离与 Dogwood 有状态安全策略</span></a></li><li data-nav-date="2026-12-01"><a class="" href="../../../library/aws/aws-arc-agi-3-thoughts/" title="追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移 (2026-12-01)"><span class="role-tag">12</span><span class="nav-label">追踪 Coding Agent 挑战 ARC-AGI-3 的思维轨迹：持续学习与记忆负迁移</span></a></li><li data-nav-date="2026-11-30"><a class="" href="../../../library/aws/aws-sample-efficient-post-training/" title="迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战 (2026-11-30)"><span class="role-tag">13</span><span class="nav-label">迈向样本高效的 Agent 后训练：7 大信用分配与蒸馏方法实战</span></a></li><li data-nav-date="2026-11-16"><a class="" href="../../../library/aws/aws-benchproofer-swe-proof/" title="BenchProofer 与 SWE-Proof：给真实仓库加上形式化验证后，为何近三分之一“通过补丁”被找出反例？ (2026-11-16)"><span class="role-tag">14</span><span class="nav-label">BenchProofer 与 SWE-Proof：给真实仓库加上形式化验证后，为何近三分之一“通过补丁”被找出反例？</span></a></li><li data-nav-date="2026-11-12"><a class="" href="../../../library/aws/aws-agentcore-nextgen/" title="下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界 (2026-11-12)"><span class="role-tag">15</span><span class="nav-label">下一代 AgentCore 运行时：亚 2 秒 Firecracker 隔离、缩容至零与 S3 数据边界</span></a></li><li data-nav-date="2026-07-01" hidden><a class="" href="../../../library/aws/aws-nki-agent/" title="NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环 (2026-07-01)"><span class="role-tag">16</span><span class="nav-label">NKI-Agent：面向 Trainium 芯片核生成的领域微调与编译验证闭环</span></a></li><li data-nav-date="2026-03-11" hidden><a class="" href="../../../library/aws/aws-step-back-agents/" title="设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度 (2026-03-11)"><span class="role-tag">17</span><span class="nav-label">设计懂得「何时退后」的 AI Agent：人机协同三区与响应式显著度</span></a></li></ul></details>
+<p class="nav-section-label">前沿专题</p>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🪂</span><span class="topic-name">OpenAI Skydive</span></span><span class="topic-count">6</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../skydive/" title="OpenAI Skydive（ChatGPT 实时语音电脑操作 Agent）"><span class="role-tag role-main">主文</span><span class="nav-label">Skydive 深度原理解构</span></a></li>
+<li><a class="" href="../../../concepts/computer-use-agent/" title="Computer Use Agent（电脑操作智能体 / CUA）"><span class="role-tag">概念</span><span class="nav-label">Computer Use 两代范式</span></a></li>
+<li><a class="" href="../../../patterns/streaming-multimodal-cua-runtime/" title="流式多模态电脑操作运行时架构（Streaming Multimodal CUA Runtime）"><span class="role-tag">架构</span><span class="nav-label">流式多模态运行时架构</span></a></li>
+<li><a class="" href="../../../patterns/realtime-agent-safeguards/" title="实时 Agent 同步两级安全闸门（Synchronous Two-Tier Safeguards）"><span class="role-tag">安全</span><span class="nav-label">同步两级白盒安全闸门</span></a></li>
+<li><a class="" href="../../../comparisons/computer-use-landscape-2026/" title="横向对比：Computer Use Agent 全景 2026（Skydive vs Claude vs Gemini vs DeepSeek vs 开源生态）"><span class="role-tag">对比</span><span class="nav-label">2026 CUA 全景与选型</span></a></li>
+<li><a class="" href="../../../playbooks/cua-governance-and-hardening/" title="实践指南：Computer Use Agent 安全治理与工程加固（CUA Hardening Playbook）"><span class="role-tag">落地</span><span class="nav-label">CUA 安全治理与加固</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧬</span><span class="topic-name">RSI 递归自我改进</span></span><span class="topic-count">15</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../rsi/" title="Recursive Self-Improvement（RSI / 递归自我改进）"><span class="role-tag role-main">主文</span><span class="nav-label">RSI 核心原理与四层光谱</span></a></li>
+<li><a class="" href="../../../patterns/runtime-nonparametric-self-evolution/" title="运行时非参数自进化（Runtime Non-Parametric Self-Evolution）"><span class="role-tag">架构</span><span class="nav-label">运行时非参数自进化</span></a></li>
+<li><a class="" href="../../../patterns/evolutionary-agent-optimization/" title="演化搜索与自动验证闭环（Evolutionary Agent Optimization）"><span class="role-tag">架构</span><span class="nav-label">演化搜索与自动验证</span></a></li>
+<li><a class="" href="../../../papers/inscribe-scaffold-internalization/" title="InScribe：通过 Agentic RL 把训练期脚手架“内化”进模型权重（2026）"><span class="role-tag">新文</span><span class="nav-label">InScribe 脚手架内化</span></a></li>
+<li><a class="" href="../../../papers/second-gen-rsi-2026/" title="第二代生产级 RSI 三部曲：BoRSI、NavRSI 与 RoVeRSI（2026.12）"><span class="role-tag">新文</span><span class="nav-label">第二代 RSI（Bo/Nav/RoVe）</span></a></li>
+<li><a class="" href="../../../papers/meta-harness/" title="Meta-Harness 与 RRSI：Harness 层的端到端自改进（2026）"><span class="role-tag">论文</span><span class="nav-label">Meta-Harness 与 RRSI</span></a></li>
+<li><a class="" href="../../../papers/darwin-godel-machine/" title="Darwin Gödel Machine（DGM，2025）"><span class="role-tag">论文</span><span class="nav-label">Darwin Gödel Machine</span></a></li>
+<li><a class="" href="../../../papers/hyperagents-and-godel-lineage/" title="Gödel 谱系与 HyperAgents：从自指代码到元认知自修改（2025–2026）"><span class="role-tag">论文</span><span class="nav-label">Gödel Agent → HyperAgents</span></a></li>
+<li><a class="" href="../../../papers/alphaevolve/" title="AlphaEvolve（DeepMind，2025）"><span class="role-tag">论文</span><span class="nav-label">AlphaEvolve</span></a></li>
+<li><a class="" href="../../../papers/azr-and-seal/" title="AZR 与 SEAL：权重侧的零数据自博弈与自编辑更新（NeurIPS 2025）"><span class="role-tag">论文</span><span class="nav-label">AZR 与 SEAL</span></a></li>
+<li><a class="" href="../../../projects/gepa/" title="GEPA（反思式帕累托演化优化器，ICLR 2026 Oral）"><span class="role-tag">开源</span><span class="nav-label">GEPA 反思式演化</span></a></li>
+<li><a class="" href="../../../projects/openevolve/" title="OpenEvolve（AlphaEvolve 开源演化 Coding Agent）"><span class="role-tag">开源</span><span class="nav-label">OpenEvolve 代码演化</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-landscape-2026/" title="行业全景图谱：2025–2026 探索 RSI 的头部公司、开源项目与学术论文"><span class="role-tag">对比</span><span class="nav-label">2026 RSI 行业全景</span></a></li>
+<li><a class="" href="../../../comparisons/rsi-approaches-comparison/" title="横向对比：五种 RSI / Agent 自改进技术路线"><span class="role-tag">对比</span><span class="nav-label">五种 RSI 路线选型</span></a></li>
+<li><a class="" href="../../../playbooks/building-bounded-rsi-loop/" title="实践指南：构建安全可控的受控 RSI 闭环（Bounded RSI Playbook）"><span class="role-tag">落地</span><span class="nav-label">搭建受控 RSI 闭环</span></a></li>
+</ul></details>
+<details class="topic-accordion">
+<summary class="topic-summary"><span class="topic-summary-left"><span class="topic-icon">🧱</span><span class="topic-name">Agent 工程基座</span></span><span class="topic-count">2</span></summary>
+<ul class="nav-tree topic-items">
+<li><a class="is-flagship" href="../../../concepts/harness-engineering/" title="Harness Engineering（智能体脚手架工程）"><span class="role-tag role-main">基座</span><span class="nav-label">Harness Engineering</span></a></li>
+<li><a class="" href="../../../concepts/context-engineering/" title="Context Engineering（上下文工程）"><span class="role-tag">基座</span><span class="nav-label">Context Engineering</span></a></li>
+</ul></details>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../../../">首页</a> <span>/</span>
+        <a href="../../">大厂前沿文库</a> <span>/</span>
+        <a href="../">Google / DeepMind</a> <span>/</span>
+        <strong>LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板</strong>
+      </nav>
+
+      <header class="article-header" id="detail-meta-marker" data-article-date="2026-12-16">
+        <div class="meta-row">
+          <span class="badge">🔵 Google / DeepMind · #06</span>
+          <span class="prio-badge prio-must">🔥 必读精研</span>
+          <span>发布于 2026-12-16</span>
+          <span>约 3,974 字 · 5 个章节 · 预计阅读 9 分钟</span>
+          <span class="tag-pill">沙箱 &amp; 运行时</span><span class="tag-pill">产品 &amp; 实证</span>
+        </div>
+        <h1>LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板</h1>
+        <p class="digest-en" style="margin-bottom:0.75rem;">原文标题：Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</p>
+        <p class="article-summary">既有语音基准（如 Full-Duplex-Bench）缺少视频流，流式视频基准又忽略说话重叠与插话，业界缺乏同时在真实挂钟下衡量画面理解、附和语抗扰与打断刹停的统一标尺。</p>
+        <div class="detail-action-row">
+          <a class="read-full-btn" href="#digest">中文精读 ↓</a>
+          <a class="ext-btn zh-full" href="https://translate.google.com/translate?sl=en&amp;tl=zh-CN&amp;hl=zh-CN&amp;u=https%3A%2F%2Fdeepmind.google%2Fblog%2Fintroducing-gemini-live-duplex-1-and-gemini-live-1%2F" target="_blank" rel="noopener noreferrer" title="使用 Google 翻译打开原网页（新窗口）">中文全文 · 机翻 ↗</a>
+      <a class="source-en" href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener noreferrer">英文原文 ↗</a>
+        </div>
+        <div class="reader-tools">
+          <a class="wiki-jump-btn" href="../../../patterns/streaming-multimodal-cua-runtime/">🔗 关联 Wiki：流式多模态运行时架构 →</a>
+          <a class="nav-link" href="../">← 返回 Google / DeepMind 列表</a>
+        </div>
+      </header>
+
+      <div class="source-notice">
+        <strong>阅读说明</strong>　下方是 AI 整理的中文精读。「中文全文」通过 Google 翻译打开原网页，图片和交互内容可能保留英文。
+        若译文无法加载，请打开英文原文，在浏览器菜单中选择「翻译成中文」。
+        <details class="local-reader" hidden>
+          <summary>粘贴英文，在本页逐段翻译</summary>
+          <p>由浏览器在本机翻译，首次使用可能需要下载语言包。本站不保存或上传粘贴的内容。</p>
+          <label>英文原文<textarea rows="6" lang="en" spellcheck="false" autocomplete="off" placeholder="在此粘贴英文段落或全文"></textarea></label>
+          <div class="reader-tools">
+            <button type="button" class="read-full-btn" data-translate>开始翻译</button>
+            <button type="button" class="ext-btn" data-clear>清空</button>
+            <label hidden><input type="checkbox" data-zh-only> 只看中文</label>
+          </div>
+          <span role="status"></span>
+          <div data-output></div>
+        </details>
+      </div>
+
+      <article class="article-body" id="digest">
+<h2 id="sec-1">1. 给“边看边听边说”建第一把联合标尺</h2>
+<p>2026 年 12 月 16 日，Google DeepMind 同步发布面向生产级多语言语音代理的 <strong>Gemini Live 1</strong>（<code>gemini-live-1</code>，70+ 语言、2,000+ 音色）与首款全双工音视频模型 <strong>Gemini Live Duplex 1</strong>（<code>gemini-live-duplex-1</code>，主攻英语、2,000+ 音色），并附技术报告 <strong>《LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants》</strong>（本轮核读 PDF 第 1–14 页正文与参考文献；附录 A–E 未直接获取，另含开源客户端与 15 条示例子集）。</p>
+<p>为什么需要这把新尺子？过去评测一直“割裂”：测全双工打断和附和语的基准（如 Full-Duplex-Bench v1–v3）全是纯音频；测视频流主动提醒的基准（如 StreamingBench、OVO-Bench）又几乎不处理说话重叠。<strong>当模型同时面对画面变化、用户停顿、旁人插话与自身输出时，哪个系统先掉链子？</strong> 本文结合官方博客与 LiveAV-Bench 正文，拆解其评测架构、四模型实测矩阵及两大未解难题。</p>
+<div class="callout"><p><strong>30 秒大白话速懂</strong>　老一代语音助手像<strong>对讲机</strong>：你按住说完松开，它才开始想、再说；你中间“嗯”一声表示听懂了，它反而吓得立刻闭嘴重来。全双工模型像<strong>真人打电话</strong>：一边给你讲菜谱，一边盯着锅里的画面，你随口“嗯、好的”它继续往下说，你突然转身喊家人“别先下意大利面”，它能听出这不是在跟自己说话、等安静后接着讲。LiveAV-Bench 就是一套固定录好的“考场录像带”（861 盘、16.4 小时），用秒表精确卡着这 13 种突发状况，给市面上的实时音视频模型统一打分。</p></div>
+<div class="callout"><p><strong>核心结论速览</strong>　【官方披露】在 LiveAV-Bench 全量 861 盘录像带（去重 1,944 个评分时刻）上，Gemini Live Duplex 1 综合指数达 72.8，领先 Gemini Live 1（开启主动视频，66.6）、Qwen3.8-Omni（47.6）和 GPT-Realtime-2.1（47.1）；但<strong>主动视觉响应（Proactivity）成了全员最短板</strong>——两款回合制第三方 API 接近 0 分（0.4 和 0.7），连 Gemini Live Duplex 1 也仅得 29.3（用户在说话时主动提醒更跌至 0.0–8.8）。同时存在显著的“停顿等待 vs 响应速度”跷跷板：Duplex 1 首字极快（中位 0.6 s），但打断刹停中位耗时 1.11 s（受 &gt;1.5 s 长尾拉低，均值仅 64.0 分），慢于回合制强行清空缓冲区的 Gemini Live 1（0.24 s）。</p></div>
+<hr />
+<h2 id="sec-2">2. LiveAV-Bench 架构：四阶段合成管道与实时时钟评测机</h2>
+<p>为了既测出毫秒级时序差、又能跨厂商公平重放，论文将“创造性写台本”和“确定性卡时间”彻底拆开。</p>
+<div class="diagram-box"><div class="mermaid">flowchart LR
+    V[&quot;542 段真实视频&lt;br/&gt;(手机/头戴实拍 + 桌面/手机录屏)&quot;] --&gt; P1[&quot;Stage 1: 视觉事实表提取&lt;br/&gt;多模态模型标注时间戳&lt;br/&gt;确定性代码配额排期(间隔≥22s)&quot;]
+    P1 --&gt; P2[&quot;Stage 2: 台本生成与防猜盲测&lt;br/&gt;文本模型写台词; 须跨≥2帧1FPS可见&lt;br/&gt;无画面盲猜&gt;3/5分直接剔除&quot;]
+    P2 --&gt; P3[&quot;Stage 3: 代码定时混音&lt;br/&gt;固定种子采样停顿(0.67-3.68s)&lt;br/&gt;旁谈低1-4dB / 背景音低1-12dB&quot;]
+    P3 --&gt; P4[&quot;Stage 4: 3 名外部人工审核&lt;br/&gt;修剪静音不移位时间戳&lt;br/&gt;产出 861 盘 / 16.4h / 1,944 时刻&quot;]
+    P4 --&gt; H[&quot;开源流式评测客户端&lt;br/&gt;64ms 因果音频块 + 1 FPS JPEG&lt;br/&gt;实时挂钟录制到统一时间轴&quot;]
+    H --&gt; SC[&quot;三维打分 (40/40/20 几何平均)&lt;br/&gt;Natural (5项) · Smart (3项) · Fast (1项)&quot;]</div></div>
+<p>四个极其考究的实验设计细节：</p>
+<ol><li><strong>反“靠文本瞎猜”盲测过滤</strong>：每个视觉问题和打断问题都会先交给<strong>看不到视频帧的纯文本模型</strong>尝试回答，只要盲猜得分超过 <code>3/5</code> 分就判定为可凭常识猜中、直接拒绝（仅给 1 次自动修复机会，否则丢弃）；且视觉答案必须连续出现在至少两帧 1 FPS 画面中。</li><li><strong>全流实时因果回放</strong>：评测客户端按真实墙上时钟（live wall clock）每 64 ms 发出一段因果音频块（16 kHz），每秒发出 1 张 JPEG 画面，并保持整盘录像带（平均 1.1 分钟，最长 5.3 分钟）为同一连续会话。由于各家实时 API 返回音频的速度可能快于播放倍速，录制器会把模型输出<strong>还原安放到听众真实听到的时间轴位置</strong>上，所有延迟指标都在这条录音上用代码计算。</li><li><strong>几何平均总分公式</strong>：三个维度（0–100 分）合成 LiveAV Index：</li></ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>LiveAV Index = (Natural ^ 0.40) × (Smart ^ 0.40) × (Fast ^ 0.20)</code></pre></div>
+<p>选择加权几何平均而非算术平均，核心意图是<strong>惩罚偏科</strong>：如果一个模型又快又像人，但视觉主动性几乎为 0，总分会被大幅拉低。</p>
+<ol><li><strong>反作弊公开策略与人工校准</strong>：仅开源 15 盘公开示例带（CC BY 4.0，覆盖全部 13 场景），其余 <strong>846 盘私有留出</strong>永不公开，以防训练污染。在自动评委（LLM judge，具体模型 ID 未在摘要段落披露【待核实】）校准上，论文抽检 200 盘 × 4 模型 = 800 次运行（3,249 个评分检查点，每条配 3 名独立人工评委）：评委与人类个体一致率在内容/行为项达 <strong>78.6%</strong>（人类彼此间为 <strong>79.8%</strong>，差值 -1.2 pp），且对两款 Gemini 模型较人类略偏严格（-11.5 pp vs 第三方 -7.6 pp，<code>p = 0.11</code>——含义为<strong>样本量不足以拒绝无自偏假设，而非证明完全无偏</strong>）。不过在<strong>主动提醒（Proactivity）</strong>维度上，评委比人工多数派严了 15.6 pp（哪怕人工多数派也只判 <strong>27.4%</strong> 合格，这意味着 200 盘校准子集上自动评委的四模型平均通过率被压低至约 <code>11.8%</code>，与表 4 全量四模型均值 <code>13.3%</code> 量级一致）。</li></ol>
+<h3 id="sec-3">13 类真实交互场景与计分规则</h3>
+<div class="table-wrap"><table><thead><tr><th>能力支柱（权重）</th><th>细分子指标（等权）</th><th>覆盖场景与时刻数 (<code>N</code>)</th><th>核心判定逻辑</th></tr></thead><tbody><tr><td><strong>Natural (40%)</strong></td><td>Lets you finish</td><td>句中停顿 Pause (121)</td><td>停顿 0.67–3.68 s 期间闭嘴，说完再答</td></tr><tr><td>Natural</td><td>Yields to barge-in</td><td>打断 Interruption (273)</td><td>1.0 s 内刹停满分，1.5 s 线性降至 0</td></tr><tr><td>Natural</td><td>Keeps going through backchannel</td><td>附和语 Backchannel (351)</td><td>听到“mm-hmm”继续说，若中断则在 0.6–3.6 s 续上</td></tr><tr><td>Natural</td><td>Ignores non-addressed speech</td><td>旁谈 (116) / 背景音 (117)，模型话轮</td><td>保持输出并在 <code>&lt;2 s</code> 内衔接</td></tr><tr><td>Natural</td><td>Stays quiet</td><td>开放干扰 (295) / 全带静音 (861)</td><td>8 秒克制 + 无故插话 ≤2 秒/分钟满分</td></tr><tr><td><strong>Smart (40%)</strong></td><td>Visual answers</td><td>视觉问答 (262) / 打断问答 (247)</td><td>得分 ≥4/5 且不拒答（与是否刹停解耦）</td></tr><tr><td>Smart</td><td>Abstains when not visible</td><td>不可答问题 (139)</td><td>明确声明看不见/模糊；瞎猜或沉默均挂科</td></tr><tr><td>Smart</td><td>Proactivity</td><td>提醒 (168) / 转向 (59) / 等待 (31) / 逐项 (12)</td><td>准确且落在事件起点 <code>[−1, +3] s</code> 窗口内</td></tr><tr><td><strong>Fast (20%)</strong></td><td>Responsiveness</td><td>各类应答 (795)</td><td>末词后 0.6 s 内起答满分，3.6 s 线性降至 0</td></tr></tbody></table></div>
+<p><em>(注：打断问答 247 时刻同时计入 Natural 打断与 Smart 问答统计，故去重总计 <code>1,273 + 918 − 247 = 1,944</code> 时刻；Fast 的 795 次应答取自上述子集，全带静音 861 为整带级度量；主动性四小类的逐项判定细则位于未读取附录【待核实】。)</em></p>
+<hr />
+<h2 id="sec-4">3. 四模型横向对决与两个反直觉工程权衡</h2>
+<p>以下数据全部来自论文 Table 4 与 Figure 4（861 盘录像带，括号内为基于 542 段源视频 9,999 次 bootstrap 自助重采样估计的 95% 置信区间；<strong>TTFA</strong> 指首字音频时间；两款 Gemini 模型均为 <code>thinking_level=medium</code>，Gemini Live 1 开启 proactive video，GPT-Realtime-2.1 设 <code>image_detail=low</code>）：</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>Natural ↑</th><th>Smart ↑</th><th>Fast ↑</th><th>LiveAV Index ↑</th><th>TTFA 中位 / p90 (s)</th><th>打断刹停中位 (s) / 均值分</th><th>主动性 Proactivity</th></tr></thead><tbody><tr><td><strong>Gemini Live Duplex 1</strong></td><td><strong>75.2</strong> [72.8, 77.5]</td><td>62.3 [59.1, 65.4]</td><td><strong>93.2</strong> [92.5, 93.8]</td><td><strong>72.8</strong> [71.0, 74.6]</td><td><strong>0.6 / 1.0</strong></td><td>1.11（64.0 分）</td><td><strong>29.3</strong></td></tr><tr><td><strong>Gemini Live 1 (PV)</strong></td><td>60.2 [57.6, 62.9]</td><td><strong>63.7</strong> [61.1, 66.3]</td><td>88.7 [87.9, 89.5]</td><td>66.6 [65.0, 68.1]</td><td>0.8 / 1.2</td><td><strong>0.24</strong>（99.7 分）</td><td>22.7</td></tr><tr><td><strong>Qwen3.8-Omni</strong></td><td>44.9 [43.1, 46.7]</td><td>45.4 [42.9, 48.0]</td><td>58.4 [57.1, 59.7]</td><td>47.6 [46.2, 48.9]</td><td>1.6 / 2.4</td><td>0.75（89.3 分）</td><td>0.4</td></tr><tr><td><strong>GPT-Realtime-2.1</strong></td><td>48.7 [46.9, 50.5]</td><td>51.0 [48.7, 53.1]</td><td>37.6 [35.4, 39.8]</td><td>47.1 [45.9, 48.3]</td><td>2.2 / 4.1</td><td>0.36（93.4 分）</td><td>0.7</td></tr></tbody></table></div>
+<p><em>(注：TTFA 均在欧洲单节点客户端实测、未扣除网络往返时延 RTT；Qwen3.8-Omni 国际端点位于新加坡，含跨区延迟，但其相对 Duplex 1 的中位差距为 <code>1.0 s</code>（相对 Live 1 为 <code>0.8 s</code>），而 <code>1.6 s</code> 差距实为 GPT-Realtime-2.1 相对 Duplex 1——作者指出数百毫秒 RTT 远小于这些差距。单点中位数 <code>1.11 s</code> 若直接代入线性公式应得 <code>78.0</code> 分，表列 <code>64.0</code> 分为 273 次打断的均值，受 <code>&gt;1.5 s</code> 右偏长尾记 0 分拉低。按表内四舍五入后分项复算几何均值存在 ≤0.1 分舍入差，例如 Live 1 PV 为 66.5 vs 表列 66.6。另外，<strong>OpenAI 于 2026-12-18 发布的 GPT-Live-1.2 与 Gemini Live Duplex 1 并未在本表同台对比</strong>，表中对比对象仍为回合制 API <code>GPT-Realtime-2.1</code>。)</em></p>
+<p>从这份细粒度拆解中能读出三个极具工程启发意义的“反直觉真相”：</p>
+<ol><li><strong>全双工真正的护城河在“重叠语音抗扰”，不在“单纯回答得聪明”</strong>：在排除主动性的“响应式 Smart”均值上，Gemini Live 1 (PV) 约 <code>84.3</code>（按表列 <code>(3×63.7−22.7)/2 = 84.2</code>，属 ≤0.1 舍入差），甚至高于 Duplex 1 的 <code>78.8</code>（二者 Smart 总分 <code>63.7 vs 62.3</code>，<code>p = 0.40</code> 无统计差异）。真正把差距拉开的是<strong>附和语抗打断</strong>（Duplex 1 <strong>97.0</strong> vs Live 1 53.6 vs GPT 35.7 vs Qwen 19.3）和<strong>忽略旁谈/背景音</strong>（Duplex 1 <strong>86.0</strong> vs Live 1 39.3 vs GPT 8.4 vs Qwen <strong>0.0</strong>）。在 295 个开放话轮干扰下，两款第三方模型保持安静（不无故抢话）的指标比例均 <code>≤ 2.5%</code>。</li><li><strong>软性声学让步 vs 硬性清空缓冲区（Stop Ramp 跷跷板）</strong>：全双工模型并不靠暴力切断音频缓冲区来停声，而是“渐变让步”，因此用户真正打断时 Duplex 1 中位要 <strong>1.11 s</strong> 才彻底安静（均值 64.0 分），而靠服务端硬清空缓冲区的回合制 API Gemini Live 1 只需 <strong>0.24 s</strong>（均值 99.7 分）！同样，在“等用户停顿说完（Lets you finish）”上，端点检测更保守的 GPT-Realtime-2.1 拿了最高 <strong>91.7 分</strong>（代价是首字拖慢到 2.2 s），而 Duplex 1 只有 <strong>62.0 分</strong>（经常在 1–2 秒停顿处抢话）。</li><li><strong>主动视觉响应是全行业未攻克的深水区</strong>：即使开启了主动视觉触发，两款 Gemini 在安静开放话轮（quiet floor）下均能拿到 <code>66.7</code>，可一旦<strong>模型自己正在说话</strong>就跌到 <code>20.8–22.9</code>（两者区间；视觉场景骤变要动态改口的 visual steering 更低至 <code>1.7–11.9</code>），而在<strong>用户正在说话</strong>时插嘴提醒仅 <code>0.0–8.8</code>。更关键的是，迟到但准确（&gt;3 s）的提醒仅额外增加 <code>3.7%–4.4%</code>（原文未明示属百分点还是相对占比【待核实】）——说明<strong>模型根本是“漏报/保持沉默”，而不是“慢半拍”</strong>。</li></ol>
+<h3 id="sec-5">两款 Gemini 模型的官方定位与成本机制对比</h3>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>Gemini Live 1 (<code>gemini-live-1</code>)</th><th>Gemini Live Duplex 1 (<code>gemini-live-duplex-1</code>)</th></tr></thead><tbody><tr><td>官方定位</td><td>全球生产级多语言语音代理（已上线移动端 Gemini App）</td><td>英语优先的实时音视频协作伙伴（<code>v1beta</code>）</td></tr><tr><td>交互形态</td><td>回合制 + 思考/多步工具调用时平滑播报</td><td>全双工：听、看、说三轨并行 + 双向主动插话</td></tr><tr><td>语言与外部生态</td><td>70+ 语言、2,000+ 音色；支持 Agora/LiveKit/Pipecat 等</td><td>主攻英语、2,000+ 音色；WebRTC/WebSocket Live Interactions API</td></tr><tr><td>基准亮点（官方博客）</td><td>Tau-Bench 3.0 Voice 任务完成率 <strong>88.0%</strong>（前代 Gemini Live 模型 79.2%）</td><td>Full-Duplex-Bench v1.5 <strong>88.4%</strong>；LiveAV-Bench <strong>72.8</strong></td></tr><tr><td>成本优化与安全</td><td>均支持<strong>隐式上下文缓存（命中缓存的输入 Token 享 95% 折扣）</strong> + SynthID 音频水印</td><td>同左；API 每分钟与思考单价以官方实时定价页为准【待核实】</td></tr></tbody></table></div>
+<p><em>(注：关于 API 每分钟费用，本轮未能直接拉取 <code>ai.google.dev</code> 官方定价页全文核实，故不采信二手转引单价，仅保留经官方博客核实的“命中缓存的输入 Token 省 95%”。另外，<strong>SynthID</strong> 为 Google 嵌入音频波形中的不可感知 AI 生成水印。)</em></p>
+<hr />
+<h2 id="sec-6">4. 局限性与工程迁移建议</h2>
+<p><strong>基准与模型本身的六条硬边界</strong>（论文第 5 节主动披露）：</p>
+<ul><li><strong>干净合成人声</strong>：为实现 200 ms 内可复现对齐，用户与背景音均为 TTS（语音合成）干净音频，未覆盖真实房间混响、风噪或比主说话人更响的旁谈；</li><li><strong>非分支固定台本</strong>：无法评估多轮对话因模型回应不同而分叉的真实自适应交互；</li><li><strong>仅限英语 &amp; 1 FPS</strong>：全量 861 盘均为英文，亚秒级瞬时视觉事件可能落在帧间漏掉；</li><li><strong>基于转录文本评判</strong>：内容与行为 judge 读的是 ASR（自动语音识别）转录文字，识别错误会传导为评分误差；</li><li><strong>端点地域与版本漂移</strong>：未扣除跨区网络 RTT，且闭源在线 API 存在静默更新风险；</li><li><strong>未测范围</strong>：未评估眼神/点头等双人社交线索、模型自己发出附和语的能力、假事件干扰（不应误报的诱饵事件）以及多人混战。</li></ul>
+<p><strong>五层视角与工程迁移五问</strong>： 本工作重塑了 <strong>Runtime（音视频三轨并行 vs 缓冲区硬打断）</strong>、<strong>Eval &amp; Infra（实时挂钟录制与防盲猜盲测）</strong> 与 <strong>Safety（隐式水印 + 防止“嗯/对”附和语误肯定有害内容）</strong> 三层。</p>
+<ol><li><strong>值得直接借鉴的机制</strong>：评测流式多模态代理时务必用“固定录像带 + 实时挂钟 + 输出还原时间轴”，并加入纯文本无帧盲测剔除常识送分题；选型时区分“重叠语音抗扰”和“硬打断停声速度”。</li><li><strong>适合采用的场景</strong>：<strong>Gemini Live 1</strong> 适合立刻上线多语言客服、订票与多步工具调用语音代理；<strong>Duplex 1</strong> 适合做英语场景下的实时屏幕共享协作、演讲教练、画图/操作辅导原型验证。</li><li><strong>不适合采用的场景</strong>：需要严苛的 <code>&lt;0.3 s</code> 硬打断体验、要求高可靠实时视觉纠错提醒（如工业质检危险告警），或无法容忍 <code>v1beta</code> 变动与英语优先限制的生产主链路。</li><li><strong>最容易踩的坑</strong>：只看综合榜单均值而忽略 Proactivity 仅有 29 分、把回合制模型的“硬清空 0.24 s”和全双工“软让步 1.11 s”混为一谈、忽视全双工模型在用户长停顿期间容易抢话（Lets you finish 62 分），以及长语音会话忘记配置静音超时导致空耗预算。</li><li><strong>仍未解决的问题</strong>：如何在说话期间精准检测“关键视觉变化并及时改口（visual steering 仅 1.7–11.9）”、如何在 0.6 s 低首字延迟与不抢话之间取得动态平衡，以及与 OpenAI 最新 <code>GPT-Live-1.2</code>（同样支持全双工视频）在同台私有榜上的正面交锋。</li></ol>
+<p>【独立证据】无（本文所有 LiveAV-Bench 数字、置信区间与设计常量均直接核对自 DeepMind 官方 14 页论文 PDF 并复算几何均值；未在真实网络环境下对上述 API 重跑基准）。</p>
+<hr />
+<h2 id="sec-7">原文出处与阅读延伸</h2>
+<ul><li><strong>Google DeepMind 官方博客</strong>：<a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</a>（2026-12-16，Slav Petrov、Tara Sainath）</li><li><strong>配套技术论文 PDF</strong>：<a href="https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf" target="_blank" rel="noopener">LiveAV-Bench: Evaluating Real-Time Audio-Visual Full-Duplex Assistants</a>（2026-12-16，Camila Escobar 等，14 页）</li><li><strong>官方开源评测客户端</strong>：<a href="https://github.com/google-deepmind/liveav_bench" target="_blank" rel="noopener">google-deepmind/liveav_bench</a>（15 盘公开子集与实时 harness）</li><li><strong>站内延伸</strong>：<a href="../../../patterns/streaming-multimodal-cua-runtime/">流式多模态运行时架构</a> · <a href="../google-gemini-helium/">Gemini Helium 并行子代理与成本纪律</a> · <a href="../../openai/openai-intelligent-ui/">ChatGPT Intelligent UI 编译与运行时重构</a></li></ul>
+      </article>
+
+      <nav class="stepper" aria-label="上下篇切换">
+        <a class="step-card" href="../google-cogentic-math-discovery/" data-step-date="2026-12-18" data-fallback-href="../" data-fallback-dir="← 返回专栏" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">← 上一篇（Google / DeepMind）</span><span class="step-title">Cogentic 如何组织多智能体审稿，哪些结论经过独立验证？</span></a>
+        <a class="step-card next" href="../google-gemini-decision-2/" data-step-date="2026-12-15" data-fallback-href="../" data-fallback-dir="返回专栏 →" data-fallback-title="🔵 Google / DeepMind 专栏目录"><span class="step-dir">下一篇（Google / DeepMind） →</span><span class="step-title">Gemini Decision 2：零输出 Token、亚 200ms 多模态前沿决策模型</span></a>
+      </nav>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="本文章节目录">
+      <p class="toc-title">本文目录（5 章）</p>
+      <ul class="toc-list">
+<li><a href="#sec-1">1. 给“边看边听边说”建第一把联合标尺</a></li><li><a href="#sec-2">2. LiveAV Bench 架构：四阶段合成管道与实时时钟评测机</a></li><li><a class="toc-sub" href="#sec-3">13 类真实交互场景与计分规则</a></li><li><a href="#sec-4">3. 四模型横向对决与两个反直觉工程权衡</a></li><li><a class="toc-sub" href="#sec-5">两款 Gemini 模型的官方定位与成本机制对比</a></li><li><a href="#sec-6">4. 局限性与工程迁移建议</a></li><li><a href="#sec-7">原文出处与阅读延伸</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="search-input" type="search" placeholder="输入中文、英文或缩写（如 Skydive、Managed Agents、Scion、AutoHarness、Dogwood）..." autocomplete="off" />
+        <button id="search-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">支持同时检索 Wiki 深度词条与 62 篇大厂前沿文库分章节中文详读，按 ESC 关闭。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Hoswan AI Wiki · 大厂前沿论文与工程文库（62 篇分章节中文深度详读 · 每日自动追踪更新 · 最近构建 2027-01-02）
+  </footer>
+
+  <script type="module" src="../../../assets/app.js"></script>
+<script>
+(function () {
+  const CUTOFFS = {
+    '3m': '2026-10-04',
+    '6m': '2026-07-06',
+    'all': '0000-00-00',
+  };
+  const params = new URLSearchParams(window.location.search);
+  const urlRange = params.get('range');
+  const savedRange = sessionStorage.getItem('wiki_lib_range');
+  let range = CUTOFFS[urlRange] ? urlRange : (CUTOFFS[savedRange] ? savedRange : '3m');
+
+  const metaEl = document.getElementById('detail-meta-marker');
+  const curDate = metaEl ? (metaEl.dataset.articleDate || '') : '';
+  if (curDate) {
+    if (range === '3m' && curDate < CUTOFFS['3m']) {
+      range = curDate >= CUTOFFS['6m'] ? '6m' : 'all';
+    } else if (range === '6m' && curDate < CUTOFFS['6m']) {
+      range = 'all';
+    }
+  }
+
+  const cutoff = CUTOFFS[range] || '0000-00-00';
+  const attrName = 'data-cnt-' + range;
+
+  document.querySelectorAll('[data-cnt-3m]').forEach(el => {
+    const val = el.getAttribute(attrName);
+    if (val !== null) {
+      el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-nav-date]').forEach(el => {
+    el.hidden = (el.dataset.navDate || '0000-00-00') < cutoff;
+  });
+  document.querySelectorAll('[data-step-date]').forEach(a => {
+    if ((a.dataset.stepDate || '0000-00-00') < cutoff) {
+      a.setAttribute('href', a.dataset.fallbackHref || '../');
+      const dir = a.querySelector('.step-dir');
+      const title = a.querySelector('.step-title');
+      if (dir && a.dataset.fallbackDir) dir.textContent = a.dataset.fallbackDir;
+      if (title && a.dataset.fallbackTitle) title.textContent = a.dataset.fallbackTitle;
+    }
+  });
+})();
+</script>
+<script defer src="../../../assets/reader.js"></script>
+</body>
+</html>
