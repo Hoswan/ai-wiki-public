@@ -1583,5 +1583,97 @@
     ],
     "summary": "将自然语言写成策略时，缺失字段、时间窗口、金额单位都可能改变原意。语法通过后仍要核实业务条件与实际执行范围。",
     "excerpt": "1. 先核对工具字段，再翻译业务规则 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 3. 零售银行示例中四条策略的逐项检查 规则 1：频次限流（\"attempt\" → 必须统计 ::request） 规则 2：前置依赖（\"only if\" + \"successfully filed\" → forbid ... unless + ::response） 规则 3 与 规则 4：自由文本护栏 + 工具单位转换 4. 两类“拒译样本”与上线报告核查清单 5. 本地 Skill 与托管版如何分工？单条交互模式与企业落地启示 原文出处与阅读延伸 1. 先核对工具字段，再翻译业务规则 2026 年 12 月 22 日，AWS 在 Machine Learning Blog 发表 《Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore》 （作者：Rui Dong、Sandesh Swamy）。此前 AWS 已开源有状态策略语言 Dogwood （支持跨时间窗口限流、前置步骤校验与累计额度拦截，区别于无状态的单次权限列表）并提供了托管版 Policy Authoring；本次核心增量是推出符合开放 SKILL.md 标准的 writing agentcore policy Skill （通过 Agent Toolkit for AWS 安装，文中用 Kiro CLI 演示，也适用于任何兼容 SKILL.md 的编码 Agent），让开发者 直接在写工具代码的工作区里，把合规文档翻译成可随 Git 版本化管理的 Dogwood 策略 。 30 秒大白话速懂 ：风控团队往往交给你一页 Word 规定（比如“1 小时最多提 2 次争议、退款前必须先立案、单笔超 500 美元拦住”）。过去让 AI 帮忙翻译成防火墙代码，最怕出现两种“隐形地雷”： 一种是把 comment 瞎猜成 description 字段，语法全绿却审错了地方；另一种是把“周末禁止退款”硬糊弄成一段语义跑偏的规则 。AWS 这个 Skill 的设计精髓是 “宁可把不会翻的单独拎出来拒译，也绝不沉默猜字段；所有隐含假设和本地没法查的东西，必须白纸黑字打报告交给人签字” 。 核心结论速览 【官方披露】AWS 演示了一个零售银行场景。六条规则里，四条生成的策略通过本地检查，两条因周期语义无法表达或缺少字段而搁置。演示没有向服务端提交策略。这个结果描述的是一次演示中工具的处理情况，不能用来推算生产准确率。 2. 端到端翻译与校验工作流：Coding Agent + 批量多阶段校验器 该 Skill 直接读取项目里的 MCP Tool Schemas / OpenAPI 3 / Smithy JSON AST （或连线实时 AgentCore Gateway）自动生成 Action Schema ，确保策略里出现的每一个动作和字段名都严格锚定于真实声明，并产出两份可审查工件：drafts.json（校验前初稿）与 translation result.json （内含 dogwood translatable 与 non translatable 两个集合）。 值得所有工程团队借鉴的四条硬设计原则： 1. 未运行的检查绝不冒充通过 ：如果本机没装可选的 Dogwood CLI 工具链，时序条件与护栏语法会被明文标记为 not checked ，严禁静默标绿； "
+  },
+  {
+    "id": "aws-sagemaker-hyperpod-inference-rec",
+    "title": "SageMaker HyperPod 集群内推理调优：实测为何 EAGLE 3 与内核调优双双“没赢”",
+    "url": "library/aws/aws-sagemaker-hyperpod-inference-rec/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+      "AWS & Amazon Science",
+      "2026-12-30"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "托管侧临时实例的推理压测难以复现客户 EKS HyperPod 集群的 VPC 拓扑、镜像与调度策略；若盲目开启投机解码或内核调优，在高并发和错误数据分布下反而会拖慢线上吞吐。",
+    "excerpt": "1. 把推理调优搬回真实 HyperPod 集群，但别盲信“默认开启优化” 2. 六步控制流与集群隔离边界 两种模式的核心差异 生产集群“零扰动”约束与测量可信度标记 3. 实验拆解：为什么 EAGLE 3 和内核调优双双“没赢”？ 吞吐目标实验（100 输入 Token，每档 3,000 请求） 第二轮对照与 TTFT 目标实验（证明“数据分布”与“并发拐点”的决定作用） 4. 成本账本、时间开销与真实踩坑清单 5. 五层视角与工程迁移建议 原文出处与阅读延伸 1. 把推理调优搬回真实 HyperPod 集群，但别盲信“默认开启优化” 2026 年 12 月 30 日，AWS 在 Machine Learning Blog 发布 《Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters》 （作者：Ayush Kumar、Shashi Kiran、Ram Vittal）。此前 SageMaker 推理配置推荐只能在托管侧临时实例上压测；本次更新通过 ComputeSpec.ClusterConfig 在客户 EKS HyperPod 集群内临时扩容一台压测节点、VPC 内直连压测并导出 deployment.yaml（安装推理算子时附加 InferenceEndpointConfig）。 最值得精读的是作者 完整公开了多组“没跑赢基线”的实测反例 ：合成模板训出的 EAGLE 3 草稿模型高并发吞吐跌至基线 51.2%、内核调优器 12 分钟返回 0 个可用配置、16 次任务有 9 次因容量不足 1 分钟内失败，以及替代分词器令吞吐虚高 17%。 30 秒大白话速懂 给模型选部署参数就像给外卖厨房配炉灶和帮厨。过去只能在厂家样板间试菜，搬回门店还要手抄配方；现在系统把临时试菜车开进你家后厨用模拟订单实测，测完开走并留成绩单。这次实测还证明：配一个“猜菜帮厨”（投机解码）如果练的菜谱太假，或订单挤爆柜台，反而比单人炒菜慢将近一半。 核心结论速览 【官方披露】在 ml.g7.12xlarge（双卡 RTX PRO 4500 Blackwell，32 GB/卡）上压测 Llama 3.2 3B Instruct（张量并行 TP=1 即单卡放完整模型，合成流式对话，平均输出 64 Token）时，200 条模板对话训出的 EAGLE 3 草稿模型仅获 23% 平均接受比例（每步 1.69 Token），256 并发下输出吞吐为 3,309.78 tok/s，仅为无优化 vLLM 0.35.0 基线（6,466.74 tok/s）的 51.2%。换用 3,000 条 Magpie 对话将接受比例提到 44% 后，低并发 4 时反超基线 13.1%，但并发升至 32 和 40 时转为慢 2% 和 4%。上述吞吐受 TinyLlama 分词器影响，较 Llama 3.2 服务端实计偏高 17%（折算须 ÷ 1.17）。 2. 六步控制流与集群隔离边界 过去在 SageMaker AI 上做推理参数寻优，只能测托管实例上的 Endpoint 配置，无法复现客户 HyperPod 集群里的 VPC 拓扑、Kubernetes 调度策略和实"
+  },
+  {
+    "id": "openai-codex-feedback-regression-tests",
+    "title": "把 Agent 纠偏固化成 Codex 回归测试：信号隔离、双盲对比与审批交接",
+    "url": "library/openai/openai-codex-feedback-regression-tests/",
+    "category": "library",
+    "category_label": "大厂详读 · OpenAI",
+    "aliases": [
+      "Turn agent feedback into regression tests for Codex",
+      "OpenAI",
+      "2026-12-24"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "团队迭代 Agent 提示词常凭肉眼看坏例随手修改，既容易拆东墙补西墙，又存在把客户数据或 API Key 泄露给第三方评测 CLI、或让 Coding Agent 越权直改线上 Prompt 的风险。",
+    "excerpt": "1. 先把一次人工纠偏固化成回归测试，再允许 Codex 提修改建议 2. 端到端数据流、信号隔离与 improve.py 源码机制 3. 五道财务尽调回归题与“审计规则漏放”陷阱 配套的离线练习：为何“必须有净提升（Require gain）”会漏掉好补丁？ 4. 成本核算、常见误判与局限边界 5. 五层视角与工程迁移建议 原文出处与阅读延伸 1. 先把一次人工纠偏固化成回归测试，再允许 Codex 提修改建议 2026 年 12 月 24 日，OpenAI 在 Cookbook 发布工程实战指南 《Turn agent feedback into regression tests for Codex》 （作者：Justin Beckwith，对应仓库目录 examples/agents sdk/agent improvement/），并于同期配套发布了离线回放与审核规则审计文档 《Replay an agent evaluation》 （2026 12 18）。 很多团队改进 Agent 提示词时仍停留在“看一条坏回复，随手改两句 System Prompt，再肉眼感觉好不好”。这套示例给出了一套极度克制、可本地离线复现的工程脚手架： 不让 Coding Agent 直接自动改线上 Prompt，而是先把人工纠偏写成带必需引用 ID 的测试用例，跑完隔离的盲评对比后，由 Promptfoo 的确定性断言输出一份“只含已核验状态、不含模型生成命令”的 codex handoff.md，再交由人工审查并批准唯一一处窄修改。 30 秒大白话速懂 想象你开了一家财务尽调事务所，实习生（Agent）看了一份销售常见问题表，就误把“完成了初级审计”写成“全部审计已完成”，漏看了安全团队说“正式审计还在进行中”的底稿。与其每次口头骂他“下次仔细点”，更好的办法是把这道错题放进固定考试卷里：每次修改工作手册（Prompt），都让新旧两版手册做同一套闭卷考题；阅卷时撕掉名字标签、交替顺序打分，还要用程序硬查“是不是真引用了安全团队那张纸”。最后把错题本交给资深助手（Codex）提一条修改建议，但 修改必须由主管签字才能合入 。 核心结论速览 【官方披露】示例内含 5 道虚构财务尽调回归题（runway、revenue、concentration、security、metrics），真实运行模式（ live，调用 gpt 6.3 astra）单轮消耗 15 次付费 API 请求（每题 2 次回答 + 1 次跨题交替 A/B 顺序的双盲判分）；离线演示模式零 API 成本即可验证 security 用例从 false 到 true 的状态变化。【官方源码静态核验】直接核对 GitHub 仓库 improve.py（252 行）与 cases.json（68 行），确认评测器 Promptfoo （本地开源测试工具）仅以 echo 原样回显提供方接收脱敏标记串（如 [known] [source 1] [supported]），不接触原始文档、模型输出或 API Key；注：同模型自判且仅 5 道虚构用例，不可外推线上收益。 2. 端到端数据流、信号隔离与 improve.py 源码机制 这套脚手架的设计亮点，在于 把"
+  },
+  {
+    "id": "google-liveav-bench-duplex",
+    "title": "LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板",
+    "url": "library/google/google-liveav-bench-duplex/",
+    "category": "library",
+    "category_label": "大厂详读 · Google / DeepMind",
+    "aliases": [
+      "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "Google / DeepMind",
+      "2026-12-16"
+    ],
+    "tags": [
+      "沙箱 & 运行时",
+      "产品 & 实证"
+    ],
+    "summary": "既有语音基准（如 Full-Duplex-Bench）缺少视频流，流式视频基准又忽略说话重叠与插话，业界缺乏同时在真实挂钟下衡量画面理解、附和语抗扰与打断刹停的统一标尺。",
+    "excerpt": "1. 给“边看边听边说”建第一把联合标尺 2. LiveAV Bench 架构：四阶段合成管道与实时时钟评测机 13 类真实交互场景与计分规则 3. 四模型横向对决与两个反直觉工程权衡 两款 Gemini 模型的官方定位与成本机制对比 4. 局限性与工程迁移建议 原文出处与阅读延伸 1. 给“边看边听边说”建第一把联合标尺 2026 年 12 月 16 日，Google DeepMind 同步发布面向生产级多语言语音代理的 Gemini Live 1 （gemini live 1，70+ 语言、2,000+ 音色）与首款全双工音视频模型 Gemini Live Duplex 1 （gemini live duplex 1，主攻英语、2,000+ 音色），并附技术报告 《LiveAV Bench: Evaluating Real Time Audio Visual Full Duplex Assistants》 （本轮核读 PDF 第 1–14 页正文与参考文献；附录 A–E 未直接获取，另含开源客户端与 15 条示例子集）。 为什么需要这把新尺子？过去评测一直“割裂”：测全双工打断和附和语的基准（如 Full Duplex Bench v1–v3）全是纯音频；测视频流主动提醒的基准（如 StreamingBench、OVO Bench）又几乎不处理说话重叠。 当模型同时面对画面变化、用户停顿、旁人插话与自身输出时，哪个系统先掉链子？ 本文结合官方博客与 LiveAV Bench 正文，拆解其评测架构、四模型实测矩阵及两大未解难题。 30 秒大白话速懂 老一代语音助手像 对讲机 ：你按住说完松开，它才开始想、再说；你中间“嗯”一声表示听懂了，它反而吓得立刻闭嘴重来。全双工模型像 真人打电话 ：一边给你讲菜谱，一边盯着锅里的画面，你随口“嗯、好的”它继续往下说，你突然转身喊家人“别先下意大利面”，它能听出这不是在跟自己说话、等安静后接着讲。LiveAV Bench 就是一套固定录好的“考场录像带”（861 盘、16.4 小时），用秒表精确卡着这 13 种突发状况，给市面上的实时音视频模型统一打分。 核心结论速览 【官方披露】在 LiveAV Bench 全量 861 盘录像带（去重 1,944 个评分时刻）上，Gemini Live Duplex 1 综合指数达 72.8，领先 Gemini Live 1（开启主动视频，66.6）、Qwen3.8 Omni（47.6）和 GPT Realtime 2.1（47.1）；但 主动视觉响应（Proactivity）成了全员最短板 ——两款回合制第三方 API 接近 0 分（0.4 和 0.7），连 Gemini Live Duplex 1 也仅得 29.3（用户在说话时主动提醒更跌至 0.0–8.8）。同时存在显著的“停顿等待 vs 响应速度”跷跷板：Duplex 1 首字极快（中位 0.6 s），但打断刹停中位耗时 1.11 s（受 1.5 s 长尾拉低，均值仅 64.0 分），慢于回合制强行清空缓冲区的 Gemini Live 1（0.24 s）。 2. LiveAV Bench 架构：四阶段"
+  },
+  {
+    "id": "aws-benchproofer-swe-proof",
+    "title": "BenchProofer 与 SWE-Proof：给真实仓库加上形式化验证后，为何近三分之一“通过补丁”被找出反例？",
+    "url": "library/aws/aws-benchproofer-swe-proof/",
+    "category": "library",
+    "category_label": "大厂详读 · AWS & Amazon Science",
+    "aliases": [
+      "BenchProofer: Formally verified coding benchmarks, on demand",
+      "AWS & Amazon Science",
+      "2026-11-16"
+    ],
+    "tags": [
+      "Harness & 脚手架",
+      "安全 & 治理",
+      "自进化 & 后训练"
+    ],
+    "summary": "Coding Agent 基准普遍靠有限单元测试打分，容易漏掉边界输入并滋生 reward hacking；但在大型真实仓库上全量形式化验证一直因体量过大而不可行。",
+    "excerpt": "1. 测试全过却依然有 Bug：给真实代码仓加上形式化验证“裁判” 2. 核心架构：环境公理化与多层准入门控 以 matplotlib 24177 为例看懂“规格 + 公理 + 证明”长什么样 3. 五大实证发现与“版本口径核对” 五条硬核结论（核心洞察在 Finding 4 & 5） 外推能力：SWE bench Pro（修改规模成倍放大） 4. 局限性与工程迁移建议 原文出处与阅读延伸 1. 测试全过却依然有 Bug：给真实代码仓加上形式化验证“裁判” 2026 年 11 月 16 日，Amazon Science 发布 BenchProofer 与配套基准 SWE Proof （论文 arXiv:2609.21190 首发于 2026 年 9 月，本文核对 2026 11 23 更新的 v3；UC Berkeley、Georgia Tech、UIUC 与 AWS AI Labs 合作）。 主流 Coding Agent 排行榜依赖隐藏单元测试，难以防住漏测与 reward hacking。BenchProofer 采用折中方案： 只形式化建模新增/修改的代码，把未改动被调函数总结为经模糊测试检验的公理（Axioms），再用机械与对抗两道门控准入 ，把 SWE bench Verified 全部 500 题（及 SWE bench Pro Python 266 题中的 242 题）转为带机器校验的 SWE Proof。 30 秒大白话速懂 单元测试像只抽查 3 道题，学生硬编码答案也能过关；形式化验证则要求交出编译器逐行核对的数学证明。大仓库无法全盘证明，BenchProofer 就“划圈隔离”：只严证新改的几行，对调用的老函数写份合同（公理）并用 10 万组随机数据去撞——撞不破才准入。结果一审：原本通过测试的补丁里，近三分之一被找出区分反例（人工抽检其中约一半为真缺陷）。 核心结论速览 【官方披露】基于 arXiv:2609.21190v3 对 Claude Opus 4.8（500 题全量）的评测：① 测试确实漏网严重 ：原通过隐藏测试的 425 个补丁（85.0%）中，对抗审计在 134 个（31.5%） 里找到了与参考补丁行为不一致的区分输入，总体通过率跌至 58.2% （ 26.8 pp）；博客另披露对其中 41 个标记补丁的人工抽检发现 21 个真实缺陷（51.2%） 、20 个合法等价解（48.8%）。② 结构化自然语言规格（EARS）救不了场 ，但 正确的形式化规格 把三后端平均解决率从 85.0% 推升至 95.1% （+10.1 pp）。③ 真正卡脖子的是“忠实写规格” ：让 Agent 自己写规格并验证，平均几乎零增益；独立生成的规格仅有 46.0%（Nagini）/ 60.0%（Velvet）/ 61.4%（Lean） 通过五属性审计（论文摘要取三后端均值写作 56%），头号死因是 忠实度（Faithfulness）缺失 ——漏建模了一部分需求（平均失败率 42.5%）。 2. 核心架构：环境公理化与多层准入门控 BenchProofer 的核心理论保障是 Claim 1（Verify ⇒ Resolve） ：在规格 S 和未改动函数公理 A 下，如果形式化实现 I 通过验证器检查，且仓库 Python 补丁 P "
+  },
+  {
+    "id": "anthropic-opus-sonnet-5-6",
+    "title": "Claude Opus 5.6 与 Sonnet 5.6 拆解：同价升级、CB-2 四域回退链与 API 破坏性变更",
+    "url": "library/anthropic/anthropic-opus-sonnet-5-6/",
+    "category": "library",
+    "category_label": "大厂详读 · Anthropic",
+    "aliases": [
+      "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "Anthropic",
+      "2026-12-21"
+    ],
+    "tags": [
+      "安全 & 治理",
+      "Harness & 脚手架",
+      "产品 & 实证"
+    ],
+    "summary": "两款模型维持前代单价并大幅拉升编码与科学推理得分，但能力跃升触及 RSP 生化阈值后引入的多域拦截、降级回退链与多项 API 破坏性变更，直接重构了生产集成的安全与成本边界。",
+    "excerpt": "1. 同价升级背后的“硬护栏与回退链”权衡 2. 基准全景、思考档位（Effort）经济学与隐性成本 3. 四域护栏与回退链：安全架构如何影响可用性与风险面 API 迁移必须处理的四项破坏性变更 4. 对齐审计亮点与公开资料缺口 5. 五层视角与工程迁移建议 原文出处与阅读延伸 1. 同价升级背后的“硬护栏与回退链”权衡 2026 年 12 月 21 日，Anthropic 发布 Claude Opus 5.6 （claude opus 5 6）与 Claude Sonnet 5.6 （claude sonnet 5 6），并公开 276 页 System Card 。两款模型维持 5.5 世代单价（Opus： USD 4 / 20 每百万输入/输出 Token；Sonnet： USD 2 / 10 ；Batch 半价，美国驻留推理 1.1×），并接入主动代理 Claude Duet 与 3D 工件工具 3D Builds ，Sonnet 5.6 成为免费版默认模型。 相比跑分，工程侧更关键的信号在 System Card 与 API 变更 ： Opus 5.6 跨越了负责任扩展政策（RSP）的 CB 2 新型生化专家替代阈值 ，因此比原计划推迟至 12 月 21 日才带护栏上线；网安、密码学、前沿预训练与非标芯片内核四域启用了 分类器拦截 + 回退旧模型 ——官方坦承，该机制会引入 故意触发拦截以诱导降级至抗注入更弱旧模型 的新攻击面。 30 秒大白话速懂 公司请来价格不变、本事大涨的新主力（Opus 5.6）与更稳的助手（Sonnet 5.6）。因新主力太强，公司设了四道“安保刷卡门”（生化、网安、密码分析、大模型预训练）：遇敏感情节就把工单转给“老员工”（如 Opus 4.8 / 5.5）。副作用很现实：无害数学和密码学研究有时被误拦；坏人还可能故意触发门禁把任务踢给老员工，而老员工更易被暗藏假指令忽悠。 核心结论速览 【官方披露】① 能力与成本 ：Opus 5.6 最高档将 FrontierCode 2.0 推至 57.6%（Opus 5.5 为 47.3%，+10.3 pp）、Terminal Bench Science 0.1 推至 79.3%（+20.6 pp）、BenchCAD 2.1 推至 91.4%（+26.1 pp）、RoboDojo Sim 推至 82.2%（+42.8 pp）；但在 AutomationBench 1.5 上仍落后于 Gemini 4 Neon（63.0% vs 71.0%），且 Sonnet 5.6 在 Terminal Bench 4.1 略低 0.9 pp（67.9% vs 68.8%）。② 安全定级 ：Opus 5.6 跨越 CB 2 （Sonnet 5.6 仍属 CB 1）；二者网安均达前沿控制框架（FCF）Tier 1（未达 Tier 2），均未单独跨过 AI 研发自动化阈值。③ API 破坏性变更 ：仅接受 adaptive 思考模式（传 enabled/disabled/between tools 报 400）；修改历史 system/tools/消息会因 preserved"
   }
 ]

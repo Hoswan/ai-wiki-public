@@ -1577,5 +1577,147 @@
       "playbooks/cua-governance-and-hardening/",
       "CUA 安全治理与加固"
     ]
+  },
+  {
+    "id": "aws-sagemaker-hyperpod-inference-rec",
+    "vendor": "aws",
+    "date": "2026-12-30",
+    "priority": "high",
+    "themes": [
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "SageMaker HyperPod 集群内推理调优：实测为何 EAGLE 3 与内核调优双双“没赢”",
+    "en_title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "problem": "托管侧临时实例的推理压测难以复现客户 EKS HyperPod 集群的 VPC 拓扑、镜像与调度策略；若盲目开启投机解码或内核调优，在高并发和错误数据分布下反而会拖慢线上吞吐。",
+    "mechanisms": [
+      "通过 ComputeSpec.ClusterConfig 将昂贵的模型优化（SageMaker 训练作业）与集群压测解耦，在客户集群临时扩容 1 台打 PreferNoSchedule 污点的压测节点，由 VPC 内 ml.m5.4xlarge 运行 AIPerf 无代理直连压测并导出 deployment.yaml（安装推理算子时附加 InferenceEndpointConfig）。",
+      "候选 Pod 优先级锁定为 0 且不抢占业务 Pod，内置 MeasurementValidity、MeasurementDegraded 与 NotApplied 等显式可信度标记，受干扰或未跑赢基线的优化不会静默标绿。",
+      "仅在 VPC 子网 ID 字典序最小的可用区扩容压测节点；单作业限 1 种实例型号（NodeLimits MaxNodes: 1），且要求集群已执行 UpdateClusterSoftware 补丁以确保任务后自动删节点。"
+    ],
+    "metrics": [
+      "ml.g7.12xlarge（TP=1，Llama-3.2-3B-Instruct，vLLM 0.35.0 基线，100 输入/64 输出、每档 3,000 请求）：200 条模板数据 EAGLE 3 仅获 23% 平均接受比例（1.69 Token/步），256 并发吞吐 3,309.78 vs 基线 6,466.74 tok/s（51.2%），中位 TTFT 315.85 vs 146.28 ms（NotApplied）；因替代 TinyLlama 分词器，上述吞吐较服务端实计偏高 17%（折算 ÷1.17）",
+      "换用 3,000 条 Magpie 对话使接受比例接近翻倍至 44%（1.91×）：低并发 4 反超 13.1%（507.93 vs 449.03 tok/s）、并发 16 快 5%，并发 32/40 转慢 2%/4%；两次实验均触发 MeasurementDegraded=true（starting_state_sane 弱化通过，仅作参考指示）",
+      "TTFT 任务（512 输入/64 输出、每档 100 请求）内核调优跑 12 分钟返回 0 个可用配置（并发 8 中位 TTFT 30.06 ms）；吞吐耗时 2h32m（优化 81m）、TTFT 64m，训练后存在 30 分钟计费热池（最坏 4 作业可 +120m）；16 次作业中 9 次（56.25%）因容量不足 1 分钟内失败"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "openai-codex-feedback-regression-tests",
+    "vendor": "openai",
+    "date": "2026-12-24",
+    "priority": "high",
+    "themes": [
+      "harness",
+      "empirical"
+    ],
+    "zh_title": "把 Agent 纠偏固化成 Codex 回归测试：信号隔离、双盲对比与审批交接",
+    "en_title": "Turn agent feedback into regression tests for Codex",
+    "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison",
+    "problem": "团队迭代 Agent 提示词常凭肉眼看坏例随手修改，既容易拆东墙补西墙，又存在把客户数据或 API Key 泄露给第三方评测 CLI、或让 Coding Agent 越权直改线上 Prompt 的风险。",
+    "mechanisms": [
+      "将人工纠偏整理为 {documents, required, feedback} 回归用例（仅 grader 可见 feedback），对 baseline 与 candidate 做匿名且跨题交替 A/B 顺序的双盲成对判分。",
+      "源码 improve.py 用空 HOME/USERPROFILE 隔离本地 Promptfoo CLI（不透传 OPENAI_API_KEY、禁遥测与分享），仅通过 echo provider 传入脱敏标记串（[known]/[unknown]、[source-i]、[supported]/[unsupported]），并对 report.json 与退出码（0|100）做反向防篡改校验。",
+      "handoff() 按固定模板生成不含模型生成命令的 codex_handoff.md（退化项置顶），强制人工审批后才由 Codex 提出单处窄 diff；配套 audit.py（规则：确认整数美元后仅发一笔等额退款，未确认须追问）演示开发集打平掩盖收益与口头回复掩盖副作用账本两类陷阱。"
+    ],
+    "metrics": [
+      "5 道虚构财务尽调回归题；--live 模式（gpt-6.3-astra）每轮 15 次 API 请求（5×2 作答 + 5×1 跨题交替 A/B 判分），扩展 K 题为 3K（若双向交换 A/B 或逐条判分则 4K）；traces.json 仅计作答 Token",
+      "离线 audit.py（样本行数本轮未抓全，待核实）：Require gain 拦截了留出集确有提升的 rush-v2，Allow ties 放行；两规则均放行了口头称退 USD 23 但账本拆成 USD 10+13 两笔的 retry-v2（另 partial-v2 为 gain、fallback-v2 为 block/unproven）",
+      "局限与核验：白名单 ID 合法不等于陈述忠实于文档内容；同模型自判且仅 5 题（README 标为候选示例）；已完成官方源码 improve.py（252 行）与 cases.json（68 行）静态核验，未在本地运行 Python 3.14 / Node 24.15 付费实验"
+    ],
+    "wiki_link": [
+      "concepts/harness-engineering/",
+      "Harness Engineering 词条"
+    ]
+  },
+  {
+    "id": "google-liveav-bench-duplex",
+    "vendor": "google",
+    "date": "2026-12-16",
+    "priority": "must",
+    "themes": [
+      "runtime",
+      "empirical"
+    ],
+    "zh_title": "LiveAV-Bench 与 Gemini Live Duplex 1：全双工音视频评测架构及主动性短板",
+    "en_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "problem": "既有语音基准（如 Full-Duplex-Bench）缺少视频流，流式视频基准又忽略说话重叠与插话，业界缺乏同时在真实挂钟下衡量画面理解、附和语抗扰与打断刹停的统一标尺。",
+    "mechanisms": [
+      "四阶段合成管道：从 542 段视频提取视觉事实表并写台本（经无画面盲测 >3/5 分剔除常识题），固定种子定时混入停顿（0.67–3.68 s）、旁谈（低 1–4 dB）与背景音（低 1–12 dB），经 3 名外部人工审核产出 861 盘录像带（仅公开 15 盘示例，846 盘私有留出防污染）。",
+      "开源流式评测客户端按真实墙上时钟每 64 ms 发 16 kHz 音频块 + 1 FPS JPEG，并将模型输出还原到听众时间轴，按 40/40/20 加权几何平均合成 LiveAV Index 以惩罚偏科。",
+      "LLM 评委与人类个体一致率在内容/行为项达 78.6%（人工间 79.8%，Δ=-1.2 pp），Gemini 较人类 -11.5 pp vs 第三方 -7.6 pp（p=0.11，不足以拒绝无自偏假设）；但主动性评委比人工多数派严 15.6 pp（人工仅判 27.4% 合格，隐含自动评委严重压低）。"
+    ],
+    "metrics": [
+      "861 盘（16.4 h，去重 1,944 时刻；Gemini 设 thinking_level=medium，GPT 设 image_detail=low，Qwen 新加坡端点含跨区 RTT）Table 4：Duplex 1 指数 72.8（Nat 75.2 / Smart 62.3 / Fast 93.2），领先 Live 1 PV（66.6）、Qwen3.8-Omni（47.6）与 GPT-Realtime-2.1（47.1）；未对比 2026-12-18 发布的 GPT-Live-1.2",
+      "关键跷跷板：Duplex 1 附和语抗打断 97.0、忽略旁谈 86.0、中位 TTFA 0.6 s，但软性让步刹停中位 1.11 s（273 次打断均值 64.0 分，受 >1.5 s 长尾拉低）、停顿等待 62.0；回合制 Live 1 硬清空缓冲区仅 0.24 s（均值 99.7 分）且响应式 Smart 均值 84.3 高于 Duplex 1（78.8）",
+      "全员短板：主动性 Proactivity 仅 Duplex 1 得 29.3、Live 1 得 22.7（GPT 0.7 / Qwen 0.4），用户在说话时跌至 0.0–8.8、视觉骤变改口 1.7–11.9；官方披露命中缓存的输入 Token 享 95% 折扣，API 每分钟单价本轮未直接核实"
+    ],
+    "wiki_link": [
+      "patterns/streaming-multimodal-cua-runtime/",
+      "流式多模态运行时架构"
+    ]
+  },
+  {
+    "id": "aws-benchproofer-swe-proof",
+    "vendor": "aws",
+    "date": "2026-11-16",
+    "priority": "must",
+    "themes": [
+      "harness",
+      "safety",
+      "evolution"
+    ],
+    "zh_title": "BenchProofer 与 SWE-Proof：给真实仓库加上形式化验证后，为何近三分之一“通过补丁”被找出反例？",
+    "en_title": "BenchProofer: Formally verified coding benchmarks, on demand",
+    "url": "https://www.amazon.science/blog/benchproofer-formally-verified-coding-benchmarks-on-demand",
+    "problem": "Coding Agent 基准普遍靠有限单元测试打分，容易漏掉边界输入并滋生 reward hacking；但在大型真实仓库上全量形式化验证一直因体量过大而不可行。",
+    "mechanisms": [
+      "划圈隔离 + 环境公理化：只形式化建模新增/修改代码，将未改动的被调函数抽象为公理并经模糊测试撞击检验（Claim 1 的两处显式信任边界），同步支持 Nagini、Velvet 与纯 Lean 4 三后端及 EARS 自然语言对照。",
+      "多层机械与对抗门控：要求参考实现通过、修复前实现必败、一阶变异杀死与禁用 sorry，再经 ≥10⁵ 输入影子差分比对、健全/完备性攻击与防泄密检查，扩展至 SWE-bench Verified 全量 500 题及 SWE-bench Pro Python 242/266 题（函数数 4.5×、代码行 10.4×）。",
+      "工程复现要点（GitHub reproducing.md 静态核验）：Nagini 包装脚本需锁定 SBN_PARALLEL_VERIFIERS=1 以免求解器争核引发虚假 no verdict 超时；产物按 CC-BY-NC-4.0 发布且声明未经法务批准不得用于训练。"
+    ],
+    "metrics": [
+      "arXiv:2609.21190v3（v1 首发 2026-09，v3 更新 2026-11-23）Table 2（Claude Opus 4.8，500 题）：隐藏测试通过 425 题（85.0%），对抗审计在 134 题（31.5%）找到反例使总体跌至 58.2%（-26.8 pp）；博客人工抽检 n=41 发现 21 个真缺陷（51.2%）、20 个合法等价解（48.8%），点估计真缺陷约占原 425 通过补丁的 16.1%（占全量 500 题约 13.7%，无 CI）",
+      "给定参考规格后三形式化后端 Row 6 均值升至 95.1%（较 Row 4 仅定位 +6.9 pp，但 EARS 97.8% 提示规格含位置外线索）；Row 7 强制验证 94.2%（均掉 0.93 pp；EARS NL 从 97.8% 暴跌 17.8 pp 至 80.0%）；博客另报 Lean 后端 GPT-5.5 从 79.6%（398/500）升至 94.4%（472/500）",
+      "独立规格审计仅 Nagini 46.0% / Velvet 60.0% / Lean 61.4% 通过（v3 摘要 56% 为均值 55.8%），头号败因忠实度缺失平均 42.5%；Row 5 给定位可把自写验证拉升至 89.6%–92.0%；盲审端到端未解决题规格失败率 92.3% vs 已解决题 50.5%"
+    ],
+    "wiki_link": [
+      "patterns/evolutionary-agent-optimization/",
+      "演化搜索与自动验证"
+    ]
+  },
+  {
+    "id": "anthropic-opus-sonnet-5-6",
+    "vendor": "anthropic",
+    "date": "2026-12-21",
+    "priority": "must",
+    "themes": [
+      "safety",
+      "harness",
+      "empirical"
+    ],
+    "zh_title": "Claude Opus 5.6 与 Sonnet 5.6 拆解：同价升级、CB-2 四域回退链与 API 破坏性变更",
+    "en_title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "problem": "两款模型维持前代单价并大幅拉升编码与科学推理得分，但能力跃升触及 RSP 生化阈值后引入的多域拦截、降级回退链与多项 API 破坏性变更，直接重构了生产集成的安全与成本边界。",
+    "mechanisms": [
+      "四域分类器 + 训练期裁剪 + 回退路由：生化（Opus→5 / Sonnet→5.5，LSVP 白名单豁免）、网安（Opus→4.8 / Sonnet→5，CVP 白名单豁免）、预训练与非标芯片内核（Opus→5.5 / Sonnet→5）启用透明拦截回退，并明确在训练期限制前沿预训练与非标加速器内核能力。",
+      "System Card 执行摘要（交叉引用 §5.2）坦承跨代际回退引入“降级攻击面”：攻击者可故意触发网安拦截将请求诱导至抗提示注入更弱的旧模型；另披露过度谨慎（静默缩小任务范围）、隐藏 CoT 时逃避监测能力最强与评估感知增强。",
+      "API 强制契约：仅接受 adaptive 思考（disabled/between_tools 报 400），preserved thinking 前缀校验拦截对 system/tools/历史消息及 MCP 工具列表的改写，新增 schema_enforcement_failed 终态（SDK 不自动重试），Opus 5.6 默认需 30 天留存。"
+    ],
+    "metrics": [
+      "单价维持 Opus 5.6 USD 4/20、Sonnet 5.6 USD 2/10 每百万 Token（Batch 半价、美国驻留 1.1×）；较 Opus 5.5，Opus 5.6 FrontierCode 2.0 (xhigh) 达 57.6%（+10.3 pp）、TB-Science 0.1 达 79.3%（+20.6 pp）、BenchCAD 2.1 达 91.4%（+26.1 pp）、RoboDojo Sim†（Anthropic 自跑）82.2%（+42.8 pp），AutomationBench 1.5（Google 标为 Pass^5）仍落后 Gemini 4 Neon（63.0% vs 71.0%）",
+      "Effort 经济学与跨站口径：Opus 5.6 Medium FrontierCode 56%（Opus 5.5 为 31%）且单次更省（美元原值未披露）；Sonnet 5.6 在 Claude Code 默认 Medium 档约贵 10%（FrontierCode Medium 15%→47% 但 USD 0.37→0.59，Low 42% / USD 0.48）；Sonnet 5.6 TB 4.1 为 67.9%（Anthropic 表列 Sonnet 5.5 为 68.8%，低 0.9 pp；Google Helium 卡标作弊修正为 63.9%，差 4.9 pp）",
+      "安全定级与缺口：Opus 5.6 跨过 CB-2（推迟至 12-21 发布；Sonnet 5.6 为 CB-1），网安均达 FCF Tier 1 未达 Tier 2；本轮核读 276 页 System Card pp. 1–19，第 5.2 / 6.1.2 / 8.14–8.15 节等定量原表未直读，列为待核实"
+    ],
+    "wiki_link": [
+      "patterns/realtime-agent-safeguards/",
+      "同步两级安全闸门"
+    ]
   }
 ]
